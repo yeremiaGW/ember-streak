@@ -218,7 +218,7 @@ dialog input[type=file]{width:100%;padding:8px}
 .chips button.try{border:1px solid var(--o);color:var(--ink)}
 .chips button[aria-pressed=true]{background:var(--o);border-color:var(--o);color:#0B0B0B}
 .links{display:flex;gap:0 18px;flex-wrap:wrap}
-.coin{display:inline-block;width:.66em;height:.66em;margin-right:.32em;background:#F2C94C;box-shadow:inset -.12em -.12em 0 #B8902F,inset .12em .12em 0 #FFE9A6}
+.coin{display:inline-block;width:.66em;height:.66em;margin-right:.32em;background:#EB5A1E;box-shadow:inset -.14em -.14em 0 #8A2E0C,inset .14em .14em 0 #FFC24A}
 .shopg{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;margin-top:6px}
 .it{display:flex;flex-direction:column;gap:6px;border-radius:10px;background:#121211;padding:6px;border:1px solid transparent}
 .it.try{border-color:#F2C94C}.it.on{border-color:var(--o)}
@@ -501,8 +501,8 @@ section{border:1px solid #232322}
   </section>
 
   <section aria-label="Shop" data-tab="ember" id="shopsec" hidden>
-    <div class="row"><div><p class="lb">Shop</p><h2 id="coinh">0 coins</h2></div><p class="lb" id="shopcount"></p></div>
-    <p class="note">Earn 5 coins for every 15 minutes, 50 for a week on goal and 20 for each achievement tier. Tap a picture to try a look on, tap its price twice to buy it.</p>
+    <div class="row"><div><p class="lb">Shop</p><h2 id="coinh">0 cinders</h2></div><p class="lb" id="shopcount"></p></div>
+    <p class="note">Earn 5 cinders for every 15 minutes, 50 for a week on goal and 20 for each achievement tier. Tap a picture to try a look on, tap its price twice to buy it.</p>
     <div id="shop"></div>
   </section>
 
@@ -557,11 +557,11 @@ section{border:1px solid #232322}
   <details><summary>Looks</summary>
     <ul><li>On the <b>Ember</b> tab, dress Ember with headwear, spark colours, auras and scenes.</li>
     <li>Each look unlocks with an achievement. Tap a locked one to try it on and see what it needs.</li></ul></details>
-  <details><summary>Coins and the shop</summary>
-    <ul><li>Workouts also earn <b>coins</b>: 5 for every 15 minutes (or a ticked day), 50 for each week on goal and 20 for each achievement tier. Everything you logged before counts too.</li>
+  <details><summary>Cinders and the shop</summary>
+    <ul><li>Workouts also earn <b>cinders</b>: 5 for every 15 minutes (or a ticked day), 50 for each week on goal and 20 for each achievement tier. Everything you logged before counts too.</li>
     <li>Spend them in the <b>shop</b> on the Ember tab: hats, spark colours, auras, scenes and a buddy to keep Ember company.</li>
     <li>Tap a picture to try a look on. Tap its price, then <b>Buy?</b>, to buy it. Bought looks are yours for good and are saved in backups.</li>
-    <li>Coins are separate from XP: spending them never slows Ember’s levels.</li></ul></details>
+    <li>Cinders are separate from XP: spending them never slows Ember’s levels.</li></ul></details>
   <details><summary>Live session and heart rate</summary>
     <ul><li>On <b>Workout</b>, pick a sport and tap <b>Start</b>. Stopping adds the time, rounded to 15 minutes.</li>
     <li>Tap <b>Connect device</b> to read heart rate from a Bluetooth strap, armband or a watch that broadcasts heart rate.</li>
@@ -854,12 +854,12 @@ const COS={
   pet:['Buddy',[['none','None'],['mini','Mini spark','$',300],['chick','Chick','$',400],['cat','Cat','$',500]]],
 };
 const REW={};for(const c in COS)COS[c][1].forEach(it=>{if(it.length>2&&it[2]!=='$')REW[it[2]+':'+it[3]]=it[1]+({bg:' scene',spark:' sparks',aura:' aura'}[c]||'')});
-// Coins: 5 for every 15 minutes (or a ticked day), 50 for a week on goal, 20 for each achievement tier.
+// Cinders (the shop currency, 'coins' in the code): 5 for every 15 minutes (or a ticked day), 50 for a week on goal, 20 for each achievement tier.
 // The balance is worked out from the log, minus what the owned shop looks cost, so it survives backups and edits.
 const COIN={blk:5,week:50,ach:20},SHOP=[];for(const c in COS)COS[c][1].forEach(it=>{if(it[2]==='$')SHOP.push({c,it,k:c+':'+it[0]})});
 const coinsOf=(g,A)=>(Math.floor(g.tot/STEP)+g.tk)*COIN.blk+g.hits*COIN.week+A.n*COIN.ach;
 const spentCoins=()=>SHOP.reduce((a,x)=>a+(OWN[x.k]?x.it[3]:0),0);
-const coinTxt=n=>n.toLocaleString('en')+' coin'+(n===1?'':'s');
+const coinTxt=n=>n.toLocaleString('en')+' cinder'+(n===1?'':'s');
 const tierName=(a,n)=>a[1]+(a[3].length>1?' '+ROMAN[n-1]:'');
 function achieve(g){let xp=0,n=0,tot=0;const list=ACH.map(a=>{const v=g[a[0]]||0;let d=0;a[3].forEach(([t,x])=>{tot++;if(v>=t){d++;n++;xp+=x}});return{a,v,d}});return{list,xp,n,tot}}
 function game(st){const g=gstats(st),A=achieve(g),earned=g.xp+A.xp,coins=coinsOf(g,A);return{g,A,earned,fuel:Math.max(0,earned-fed),coins,bal:Math.max(0,coins-spentCoins())}}
@@ -1089,8 +1089,8 @@ function change(k,fn){
   save(k);
   const st=render();
   const won=[],rws=[];let wxp=0;achieve(gstats(st)).list.forEach((x,i)=>{for(let d=a0[i];d<x.d;d++){won.push(tierName(x.a,d+1));wxp+=x.a[3][d][1];if(REW[x.a[0]+':'+(d+1)])rws.push(REW[x.a[0]+':'+(d+1)])}});
-  const am=won.length?(won.length===1?'Achievement: '+won[0]:won.length+' achievements unlocked')+' · +'+wxp+' XP · +'+won.length*COIN.ach+' coins'+(rws.length?' · '+rws[0]+' unlocked':''):'';
-  if(!before&&st.hitNow){toast('Week hit! Streak '+st.s+' · +'+WEEKXP+' XP · +'+COIN.week+' coins');if(am)setTimeout(()=>toast(am),2700)}
+  const am=won.length?(won.length===1?'Achievement: '+won[0]:won.length+' achievements unlocked')+' · +'+wxp+' XP · +'+won.length*COIN.ach+' cinders'+(rws.length?' · '+rws[0]+' unlocked':''):'';
+  if(!before&&st.hitNow){toast('Week hit! Streak '+st.s+' · +'+WEEKXP+' XP · +'+COIN.week+' cinders');if(am)setTimeout(()=>toast(am),2700)}
   else if(am)toast(am);
 }
 function save(k){mirror()}
@@ -1137,7 +1137,7 @@ $('shop').addEventListener('click',e=>{
   if(OWN[x.k]){wear(x.c,x.it[0]);return}
   if(th){const same=TRY&&TRY.c===x.c&&TRY.id===x.it[0];TRY=same?null:{c:x.c,id:x.it[0]};ARM=null;render();if(TRY)show();return}
   const bal=game(stats()).bal;
-  if(bal<x.it[3]){TRY={c:x.c,id:x.it[0]};ARM=null;render();toast('Need '+coinTxt(x.it[3]-bal).replace(' coin',' more coin'));return}
+  if(bal<x.it[3]){TRY={c:x.c,id:x.it[0]};ARM=null;render();toast('Need '+coinTxt(x.it[3]-bal).replace(' cinder',' more cinder'));return}
   if(!ARM||ARM.k!==x.k){ARM={k:x.k,t:Date.now()+3000};TRY={c:x.c,id:x.it[0]};render();setTimeout(render,3100);return}
   ARM=null;OWN[x.k]=1;TRY=null;LOOK[x.c]=x.it[0];mirror();render();show();try{navigator.vibrate&&navigator.vibrate([20,40,60])}catch(e){}
   toast('Bought '+x.it[1]+' · Ember is wearing it');
