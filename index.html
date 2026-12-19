@@ -328,7 +328,7 @@ section[data-tab=stats][hidden]{display:none}
       <div><p class="lb">Best day</p><b id="sbest">—</b></div>
     </div>
     <p class="note" id="hcnote">Steps and workouts from your watch come in through Health Connect in the Ember Streak Android app. <a href="https://github.com/yeremiaGW/ember-streak/releases/latest">Get the Android app</a></p>
-    <div class="bkrow"><button class="ghost" id="hcset" type="button" hidden>Health Connect settings</button></div>
+    <div class="bkrow"><button class="ghost" id="hcset" type="button" hidden>Open permissions</button></div>
   </section>
 
   <section aria-label="Monthly totals" data-tab="stats" hidden>
@@ -879,7 +879,7 @@ const hcNote=m=>{$('hcnote').textContent=m};
 function hcCall(m,o){const C=window.Capacitor,P=C&&C.Plugins&&C.Plugins.HealthConnect;if(P&&typeof P[m]==='function')return P[m](o||{});return C.nativePromise('HealthConnect',m,o||{})}
 function renderHC(){
   if(!NATIVE)return;
-  const b=$('hcbtn'),set=$('hcset'),g=hcS.granted.length>0;b.hidden=false;set.hidden=!g;
+  const b=$('hcbtn'),set=$('hcset'),g=hcS.granted.length>0;b.hidden=false;set.hidden=hcS.status!=='available';
   if(hcS.status==='unavailable'){b.textContent='Install Health Connect';hcNote('Health Connect isn’t on this phone yet. Install it from the Play Store, then come back.')}
   else if(hcS.status==='update'){b.textContent='Update Health Connect';hcNote('Health Connect needs an update before Ember Streak can use it.')}
   else if(hcS.status==='error'){b.textContent='Try again';hcNote('Couldn’t reach Health Connect.')}
@@ -934,11 +934,11 @@ $('hcbtn').addEventListener('click',async()=>{
   if(hcS.status==='error'){await hcRefresh();return}
   if(!hcS.granted.length){
     try{const r=await hcCall('authorize');hcS.granted=Array.isArray(r.granted)?r.granted:[]}catch(e){hcNote('Couldn’t open Health Connect: '+(e&&e.message?e.message:'unknown error'))}
-    renderHC();if(hcS.granted.length)hcSync(true);else hcNote('No access given. Tap Connect to try again, and allow steps and workouts.');return;
+    renderHC();if(hcS.granted.length)hcSync(true);else hcNote('Nothing was allowed yet. If no permission screen appeared, tap Open permissions, choose Ember Streak if you see a list of apps, and turn on Steps, Exercise, Heart rate and Weight. Then come back here.');return;
   }
   hcSync(true);
 });
-$('hcset').addEventListener('click',()=>{hcCall('openSettings').catch(()=>hcNote('Couldn’t open Health Connect.'))});
+$('hcset').addEventListener('click',()=>{hcCall('openPermissions').catch(()=>hcCall('openSettings')).catch(()=>hcNote('Couldn’t open Health Connect. Open it from your phone’s Settings instead: search for Health Connect, then App permissions, then Ember Streak.'))});
 document.addEventListener('visibilitychange',async()=>{if(!NATIVE||document.visibilityState!=='visible')return;await hcRefresh();if(hcS.granted.length&&Date.now()-H.last>10*60000)hcSync(false)});
 
 // ---------- boot ----------

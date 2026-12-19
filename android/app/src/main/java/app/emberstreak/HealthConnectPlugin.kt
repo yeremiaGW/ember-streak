@@ -2,7 +2,8 @@ package app.emberstreak
 
 import android.content.Intent
 import android.net.Uri
-import androidx.activity.result.ActivityResult
+import android.os.Build
+import androidx.activity.result.ActivityResultLauncher
 import androidx.health.connect.client.HealthConnectClient
 import androidx.health.connect.client.PermissionController
 import androidx.health.connect.client.permission.HealthPermission
@@ -19,7 +20,6 @@ import com.getcapacitor.JSObject
 import com.getcapacitor.Plugin
 import com.getcapacitor.PluginCall
 import com.getcapacitor.PluginMethod
-import com.getcapacitor.annotation.ActivityCallback
 import com.getcapacitor.annotation.CapacitorPlugin
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -85,6 +85,7 @@ class HealthConnectPlugin : Plugin() {
     fun status(call: PluginCall) {
         val s = sdk()
         val r = JSObject()
+        r.put("android", Build.VERSION.SDK_INT)
         r.put(
             "status",
             when (s) {
@@ -108,25 +109,66 @@ class HealthConnectPlugin : Plugin() {
         }
     }
 
+    /** Health Connect's own permission request, registered once when the plugin loads. */
+    private var launcher: ActivityResultLauncher<Set<String>>? = null
+    private var pending: PluginCall? = null
+
+    override fun load() {
+        launcher = activity.registerForActivityResult(contract) { _ ->
+            val call = pending
+            pending = null
+            if (call != null) {
+                scope.launch {
+                    try {
+                        val r = JSObject()
+                        r.put("granted", names(granted()))
+                        call.resolve(r)
+                    } catch (e: Exception) {
+                        fail(call, e)
+                    }
+                }
+            }
+        }
+    }
+
     /** Shows Health Connect's permission screen. */
     @PluginMethod
     fun authorize(call: PluginCall) {
         if (!ready(call)) return
-        val intent = contract.createIntent(context, perms.values.toSet())
-        startActivityForResult(call, intent, "authorizeResult")
+        val l = launcher
+        if (l == null) {
+            call.reject("The permission screen is not ready", "NOT_READY")
+            return
+        }
+        pending?.reject("Replaced by a newer request", "CANCELLED")
+        pending = call
+        try {
+            l.launch(perms.values.toSet())
+        } catch (e: Exception) {
+            pending = null
+            fail(call, e)
+        }
     }
 
-    @ActivityCallback
-    private fun authorizeResult(call: PluginCall?, result: ActivityResult) {
-        if (call == null) return
-        scope.launch {
-            try {
-                val r = JSObject()
-                r.put("granted", names(granted()))
-                call.resolve(r)
-            } catch (e: Exception) {
-                fail(call, e)
+    /** Opens Health Connect's permission page for this app, for when the request screen doesn't show. */
+    @PluginMethod
+    fun openPermissions(call: PluginCall) {
+        val settings = Intent(HealthConnectClient.ACTION_HEALTH_CONNECT_SETTINGS)
+        try {
+            if (Build.VERSION.SDK_INT >= 34) {
+                val own = Intent("android.health.connect.action.MANAGE_HEALTH_PERMISSIONS")
+                    .putExtra(Intent.EXTRA_PACKAGE_NAME, context.packageName)
+                try {
+                    activity.startActivity(own)
+                } catch (e: Exception) {
+                    activity.startActivity(settings)
+                }
+            } else {
+                activity.startActivity(settings)
             }
+            call.resolve()
+        } catch (e: Exception) {
+            fail(call, e)
         }
     }
 

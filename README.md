@@ -65,7 +65,9 @@ The Android app is the same app, plus steps and watch workouts from **Health Con
 
 **Connect your watch's data**
 1. In **Mi Fitness**, turn on sharing with **Health Connect**: look for Health Connect or third-party data in its settings, and allow steps, exercise, heart rate and weight.
-2. In Ember Streak, tap **Connect** in the Steps panel and allow access.
+2. In Ember Streak, open the **Workout** tab, tap **Connect** in the Steps panel and allow everything on Health Connect's screen.
+   - No Connect button? You're in the web app. Install the APK above.
+   - No permission screen? Tap **Open permissions**, choose Ember Streak, and turn on Steps, Exercise, Heart rate and Weight. You can also get there from your phone's Settings: search for Health Connect, then App permissions.
 3. The app syncs when you open it (at most every 10 minutes) and when you tap **Sync now**.
 
 **What it reads**
