@@ -43,9 +43,40 @@ Intensity comes from your average heart rate as a share of your max: under 64 % 
 
 **Updating the app:** after changing any file, change `VERSION` in `sw.js` (for example `ember-v2`). Installed copies then pick up the new files the next time they open while online.
 
-## Not possible in a web app yet
+## Android app (Health Connect)
 
-Importing workouts the watch recorded on its own, and daily steps, come from Mi Fitness through Android's **Health Connect**. Only a native Android app can read Health Connect. The planned next step is an Android version of this app that reads it.
+The Android app is the same app, plus steps and watch workouts from **Health Connect**. Mi Fitness (and many other fitness apps) write your watch's data there, and Ember Streak reads it. It never writes anything back.
+
+**Install**
+1. On your phone, open the [latest release](https://github.com/yeremiaGW/ember-streak/releases/latest) and download `ember-streak.apk`.
+2. Open it and allow installing from your browser when Android asks.
+
+**Connect your watch's data**
+1. In **Mi Fitness**, turn on sharing with **Health Connect**: look for Health Connect or third-party data in its settings, and allow steps, exercise, heart rate and weight.
+2. In Ember Streak, tap **Connect** in the Steps panel and allow access.
+3. The app syncs when you open it (at most every 10 minutes) and when you tap **Sync now**.
+
+**What it reads**
+- **Steps:** daily totals for the last 14 days, with a 7-day average, this month's total and your best day.
+- **Workouts:** runs, gym sessions (strength, weights, HIIT, rowing machine, elliptical, stair machine) and swims are added to their day once, rounded to 15 minutes. Other workouts, like walks or rides, are skipped. The first sync looks back 30 days, later syncs 14 days.
+- **Heart rate:** the average during each workout sets its intensity, once your age is entered in the Live session panel.
+- **Weight:** added to your weight history on days that have no entry yet.
+
+**Good to know**
+- Don't log a watch workout by hand as well, or it counts twice. The day editor shows how much of a day came from the watch.
+- **Undo** reverses a sync, and those workouts are not imported again.
+- Live heart rate over Bluetooth works only in the web app in Chrome. Android's built-in browser view used by the app doesn't support Bluetooth.
+- The Android app keeps its own data, separate from the web app. Use **Backup** to move data between them.
+
+**Updates and the signing key**
+
+GitHub builds a new APK on every push to `main`. For each build to install over the previous one and keep your data, the builds must share one signing key. Add it as repository secrets under **Settings → Secrets and variables → Actions**:
+- `EMBER_KEYSTORE_B64`: the keystore file, base64-encoded
+- `EMBER_KEYSTORE_PASSWORD`: its password (the key alias is `ember-streak`)
+
+Without these, each build uses a temporary key. Android then refuses to update the app in place, so you'd have to uninstall first (download a backup before you do).
+
+**Building it yourself:** `npm ci`, then `npm run sync`, then `./gradlew assembleRelease` in `android/`. This needs Node 24, JDK 21 and the Android SDK.
 
 ## Credits
 
