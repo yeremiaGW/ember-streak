@@ -3,13 +3,23 @@
 A weekly sport streak tracker with a pixel-art ember mascot. It installs on your phone like an app and works offline.
 
 - Log Run, Gym and Swim in 15-minute taps. Set each session as light, moderate or hard.
-- A week counts when it has 4 active days. Your streak is the run of weeks that hit that goal, and the ember grows from Spark to Sun blaze as it gets longer.
-- See estimated calories, monthly totals, your weight history and personal records.
+- A week counts when it has 4 active days. Your streak is the run of weeks that hit that goal.
+- Workouts earn XP. Tap **Feed Ember** to give it to your ember, which levels up and grows from Spark to Sun blaze.
+- Achievements track your bests and pay bonus XP.
+- See estimated calories, monthly totals and your weight history.
 - **Live session:** times a workout and reads live heart rate from your watch over Bluetooth. When you stop, the minutes go to today, with an intensity worked out from your heart rate.
 
-The app has five tabs: **Today** (streak, week, day editor), **Workout** (live session, steps), **Stats** (monthly totals, last 16 weeks), **Weight** and **Records** (personal records, ember forms).
+The app has five tabs: **Today** (streak, week, day editor), **Workout** (live session, steps), **Stats** (monthly totals, last 16 weeks), **Weight** and **Awards** (achievements, ember forms).
 
 It's plain HTML, CSS and JavaScript, with no build step.
+
+## XP, levels and achievements
+
+- **Earning XP:** every 15 minutes of a sport gives 10 XP (light), 15 (moderate) or 20 (hard). A ticked day with no minutes gives 10. Each week that hits the goal adds 50.
+- **Feeding:** earned XP waits until you tap **Feed Ember** on the Today tab. Fed XP is never lost, even if a streak breaks.
+- **Levels:** level 2 needs 100 XP, and each level after that needs 40 more than the one before.
+- **Forms:** Spark (level 1), Flicker (2), Flame (5), Blaze (10), Crowned blaze (18), Sun blaze (25).
+- **Achievements:** 17 achievements with 54 tiers in total, such as Long run, Streak keeper and Perfect week. Each tier pays 25 to 1,500 XP. The old streak milestones (4, 12, 26 and 52 weeks) are tiers of Streak keeper.
 
 ## Install it on your phone
 
