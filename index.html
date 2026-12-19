@@ -48,6 +48,7 @@ section{background:var(--p);border-radius:14px;padding:clamp(16px,2.4vw,24px)}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .facts div{border-top:1px solid #33332F;padding-top:10px}
 .facts b{display:block;font:800 30px/1.05 Archivo,sans-serif}
+#lvint{font-size:clamp(20px,6.2vw,30px);overflow-wrap:anywhere}
 .bar{height:8px;background:var(--off);border-radius:4px;overflow:hidden;margin-top:8px}
 .bar i{display:block;height:100%;background:var(--o)}
 .row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -143,6 +144,13 @@ dialog textarea{width:100%;height:auto;min-height:96px;padding:10px;font:500 14p
 dialog input[type=file]{width:100%;padding:8px}
 .bkrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .bkrow .go{min-height:48px;font-size:17px}
+#hrlist{display:grid;gap:6px;margin-top:4px;max-height:52vh;overflow:auto}
+.hrdev{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:56px;padding:8px 12px;border-radius:10px;border:1px solid #33332F;background:#121211;text-align:left}
+.hrdev b{font:700 17px/1.2 Archivo,sans-serif;color:var(--ink);overflow-wrap:anywhere}
+.hrdev small{display:block;font:500 12px 'JetBrains Mono',monospace;text-transform:uppercase;color:var(--dim);margin-top:2px}
+.hrdev.hr{border-color:var(--o)}
+.hrdev .sig{font:500 12px 'JetBrains Mono',monospace;color:var(--dim);white-space:nowrap}
+#hrpnote{min-height:1.4em}
 .sbars{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;height:130px;margin-top:14px}
 .sb{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;height:100%}
 .sb i{display:block;background:#55554F;border-radius:3px 3px 0 0;min-height:2px}
@@ -324,7 +332,7 @@ section[data-tab=stats][hidden]{display:none}
   </section>
 
   <section aria-label="Live session" id="live" data-tab="workout" hidden>
-    <div class="row"><div><p class="lb">Live session</p><h2 id="lvtitle">Track a workout</h2></div><button class="ghost" id="hrbtn" type="button">Connect watch</button></div>
+    <div class="row"><div><p class="lb">Live session</p><h2 id="lvtitle">Track a workout</h2></div><button class="ghost" id="hrbtn" type="button">Connect device</button></div>
     <div class="seg lvs" id="lvsport" role="group" aria-label="Sport"></div>
     <div class="lvbig">
       <div><p class="lb">Time</p><b id="lvtime">0:00</b></div>
@@ -338,7 +346,7 @@ section[data-tab=stats][hidden]{display:none}
       <div><p class="lb">Intensity</p><b id="lvint">—</b></div>
     </div>
     <div class="lvact"><button type="button" class="go" id="lvgo">Start Run</button><button type="button" class="ghost" id="lvcancel" hidden>Discard</button></div>
-    <p class="note" id="lvnote">Heart rate needs Chrome on Android and a watch with heart rate broadcast turned on. Without it, this works as a timer.</p>
+    <p class="note" id="lvnote">Connect a Bluetooth chest strap, armband or watch with heart rate broadcast turned on. Without one, this works as a timer.</p>
     <div class="agerow"><label class="lb" for="age">Age</label><input id="age" type="number" inputmode="numeric" min="10" max="100" step="1" autocomplete="off"><span class="lb" id="maxhr">Sets your max heart rate</span></div>
   </section>
 
@@ -412,6 +420,13 @@ section[data-tab=stats][hidden]{display:none}
   <textarea id="bktext" rows="4" placeholder="Paste backup text here"></textarea>
   <div class="bkrow"><button type="button" id="bkgo" class="go">Restore</button><button type="button" id="bkclose" class="ghost">Close</button></div>
   <p class="lb" id="bkmsg" style="margin-top:12px"></p>
+</dialog>
+<dialog id="hrpick">
+  <h2>Heart rate device</h2>
+  <p id="hrpnote">Looking for devices…</p>
+  <div id="hrlist"></div>
+  <div class="bkrow"><button type="button" id="hrscan" class="ghost">Search again</button><button type="button" id="hrfix" class="ghost" hidden>Open settings</button><button type="button" id="hrclose" class="ghost">Close</button></div>
+  <p class="note">Your watch or strap must be broadcasting heart rate. On a watch this is often called “Heart rate broadcast” or “Share heart rate”, in its settings or a workout’s options. Devices marked “heart rate” were found sharing it.</p>
 </dialog>
 <dialog id="lvup">
   <p class="lb">Level up</p>
@@ -956,15 +971,15 @@ function renderLive(){
   $('lvcancel').hidden=!run;if(!run)discardArm=0;$('lvcancel').textContent=discardArm>Date.now()?'Tap again':'Discard';
   document.querySelector('#tabs [data-t=workout]').classList.toggle('live',run);
   $('lvtitle').textContent=run?sname(S.sport)+' in progress':'Track a workout';
-  const hb=$('hrbtn');hb.textContent=HRS.state==='on'?'Watch connected':HRS.state==='wait'?'Connecting…':HRS.state==='lost'?'Reconnect watch':'Connect watch';hb.classList.toggle('on',HRS.state==='on');
+  const hb=$('hrbtn');hb.textContent=HRS.state==='on'?'Connected':HRS.state==='wait'?'Connecting…':HRS.state==='lost'?'Reconnect':'Connect device';hb.classList.toggle('on',HRS.state==='on');
   $('maxhr').textContent=mh?'Max heart rate '+mh+' bpm':'Sets your max heart rate';
 }
-async function lockScreen(){try{if(S&&navigator.wakeLock&&!wake){wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',()=>{wake=null})}}catch(e){}}
+async function lockScreen(){if(NATIVE&&S)hrCall('keepAwake',{on:true}).catch(()=>{});try{if(S&&navigator.wakeLock&&!wake){wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',()=>{wake=null})}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S){lockScreen();renderLive()}});
 function runTimer(){clearInterval(lvTimer);lvTimer=setInterval(renderLive,1000)}
 function startS(){S={sport:lvSport,start:Date.now(),sum:0,n:0,max:0};saveS();lockScreen();runTimer();renderLive();toast(sname(S.sport)+' started')}
 function stopS(keep){
-  const q=S;S=null;saveS();clearInterval(lvTimer);try{wake&&wake.release()}catch(e){}wake=null;
+  const q=S;S=null;saveS();clearInterval(lvTimer);try{wake&&wake.release()}catch(e){}wake=null;if(NATIVE)hrCall('keepAwake',{on:false}).catch(()=>{});
   if(!keep||!q){renderLive();toast('Session discarded');return}
   const a=toAdd(Date.now()-q.start),avg=q.n?q.sum/q.n:null,li=lvlFromHR(avg),d=new Date(q.start),k=key(d);
   if(!a){renderLive();toast('Under a minute — nothing added');return}
@@ -979,6 +994,10 @@ $('age').addEventListener('change',e=>{const v=clampAge(e.target.value);if(e.tar
 function onHR(e){
   const v=e.target.value;if(!v||v.byteLength<2)return;
   const f=v.getUint8(0),b=f&1?(v.byteLength>=3?v.getUint16(1,true):0):v.getUint8(1);if(!b)return;
+  gotHR(b);
+}
+function gotHR(b){
+  if(!(b>20&&b<250))return;
   HRS.bpm=b;HRS.last=Date.now();HRS.state='on';
   if(S){S.sum+=b;S.n++;S.max=Math.max(S.max,b);if(Date.now()-lvSaveT>5000){lvSaveT=Date.now();saveS()}}
   renderLive();
@@ -987,8 +1006,9 @@ async function gattUp(dev){const srv=await dev.gatt.connect(),svc=await srv.getP
 function onDrop(){if(HRS.manual){HRS.manual=false;return}HRS.state='lost';HRS.bpm=null;renderLive();
   if(retry<3&&HRS.dev){const d=HRS.dev;retry++;setTimeout(()=>{if(HRS.state==='lost')gattUp(d).catch(()=>{})},2000*retry)}}
 $('hrbtn').addEventListener('click',async()=>{
-  if(HRS.state==='on'&&HRS.dev){HRS.manual=true;HRS.dev.gatt.disconnect();HRS.state='off';HRS.bpm=null;renderLive();lnote('Watch disconnected');return}
-  if(!navigator.bluetooth){lnote(NATIVE?'Live heart rate isn’t available inside the Android app. Start the workout on your watch instead: Mi Fitness sends it to Health Connect and it’s added here when you sync. You can still use the timer.':'This browser can’t use Bluetooth. Open Ember Streak in Chrome on Android. You can still use the timer.');return}
+  if(NATIVE){nativeHrTap();return}
+  if(HRS.state==='on'&&HRS.dev){HRS.manual=true;HRS.dev.gatt.disconnect();HRS.state='off';HRS.bpm=null;renderLive();lnote('Disconnected');return}
+  if(!navigator.bluetooth){lnote('This browser can’t use Bluetooth. Open Ember Streak in Chrome on Android, or use the Android app. You can still use the timer.');return}
   if(HRS.state==='wait')return;
   const was=HRS.state;HRS.state='wait';renderLive();
   try{
@@ -998,6 +1018,78 @@ $('hrbtn').addEventListener('click',async()=>{
   }catch(e){HRS.state=HRS.dev&&HRS.dev.gatt&&HRS.dev.gatt.connected?'on':(was==='lost'?'lost':'off');renderLive();
     lnote(e&&e.name==='NotFoundError'?'No watch chosen. Turn on heart rate broadcast on the watch, then try again.':'Couldn’t connect: '+(e&&e.message?e.message:'unknown error')+'. Check that heart rate broadcast is on.')}
 });
+
+// ---------- live heart rate in the Android app (native Bluetooth) ----------
+// The Android web view has no Web Bluetooth, so the app's HeartRate plugin talks to the device instead.
+const HRK='ember.hrdev.v1',HRP=NATIVE&&window.Capacitor&&Capacitor.registerPlugin?Capacitor.registerPlugin('HeartRate'):null;
+let hrLast=null,hrFound={},hrRetry=0,hrFixAct=null;
+try{hrLast=JSON.parse(localStorage.getItem(HRK)||'null')}catch(e){}
+function hrCall(m,o){if(HRP&&typeof HRP[m]==='function')return HRP[m](o||{});return window.Capacitor.nativePromise('HeartRate',m,o||{})}
+const esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const hrNote=m=>{$('hrpnote').textContent=m};
+const hrName=d=>d.name||'Unnamed device';
+function hrFix(label,act){const b=$('hrfix');b.hidden=!act;b.textContent=label||'Open settings';hrFixAct=act}
+function hrErr(e,where){
+  const c=e&&e.code,m=e&&e.message||'unknown error';
+  if(c==='BT_OFF'){hrNote('Bluetooth is off. Turn it on, then tap Search again.');hrFix('Bluetooth settings','openBluetoothSettings');return}
+  if(c==='DENIED'){hrNote('Ember Streak needs the Nearby devices permission to find your watch or strap. Allow it in the app’s settings.');hrFix('App settings','openAppSettings');return}
+  if(c==='NO_BT'){hrNote('This phone has no Bluetooth.');hrFix();return}
+  if(c==='NO_HR'){hrNote((where||'This device')+' doesn’t share heart rate over Bluetooth. Turn on heart rate broadcast on it, or pick another device.');hrFix();return}
+  hrNote(m);hrFix();
+}
+function hrList(){
+  const ds=Object.values(hrFound),rank=d=>(d.hr?0:2)+(hrLast&&d.id===hrLast.id?-1:0)+(d.source==='paired'?1:0);
+  ds.sort((a,b)=>rank(a)-rank(b)||(b.rssi??-999)-(a.rssi??-999));
+  $('hrlist').innerHTML=ds.map(d=>{
+    const tags=[d.hr?'heart rate':null,hrLast&&d.id===hrLast.id?'last used':null,d.connected?'connected to this phone':d.paired?'paired':null].filter(Boolean).join(' · ');
+    const sig=d.rssi!=null?(d.rssi>-60?'strong':d.rssi>-80?'good':'weak'):'';
+    return'<button type="button" class="hrdev'+(d.hr?' hr':'')+'" data-id="'+esc(d.id)+'"><span><b>'+esc(hrName(d))+'</b><small>'+tags+'</small></span><span class="sig">'+sig+'</span></button>'}).join('');
+}
+function hrAdd(d,src){const o=hrFound[d.id]||{id:d.id};o.name=d.name||o.name||'';if(src==='nearby'){o.hr=true;o.rssi=d.rssi}if(src==='connected')o.connected=true;if(src==='paired')o.paired=true;hrFound[d.id]=o}
+async function hrSearch(){
+  hrFix();hrNote('Looking for devices…');
+  try{
+    const r=await hrCall('devices');hrFound={};if(hrLast)hrAdd(hrLast,'last');(r.devices||[]).forEach(d=>hrAdd(d,d.source));hrList();
+    await hrCall('scan');$('hrscan').disabled=true;
+    hrNote(Object.keys(hrFound).length?'Searching for devices sharing heart rate… or pick one below.':'Searching for devices sharing heart rate…');
+  }catch(e){hrList();hrErr(e)}
+}
+if(HRP){
+  HRP.addListener('device',d=>{hrAdd(d,'nearby');if($('hrpick').open)hrList()});
+  HRP.addListener('scan',x=>{$('hrscan').disabled=false;if(!$('hrpick').open||HRS.state==='wait')return;if(x.state!=='failed'&&Object.values(hrFound).some(d=>d.hr))hrNote('Tap a device to connect.');else if(x.state!=='failed')hrNote(Object.keys(hrFound).length?'No device sharing heart rate found nearby. Pick one below to check it, or turn on heart rate broadcast and search again.':'Nothing found. Turn on heart rate broadcast on your watch or wear your strap, then search again.');if(x.state==='failed')hrNote('Searching failed. Try turning Bluetooth off and on.')});
+  HRP.addListener('hr',x=>{if(x.contact===false&&HRS.state==='on'&&Date.now()-(HRS.noContact||0)>15000){HRS.noContact=Date.now();lnote('No skin contact. Wear the strap or watch snugly.')}gotHR(Math.round(+x.bpm))});
+  HRP.addListener('state',x=>{if(x.state==='connected'){HRS.state='on';hrRetry=0;renderLive();return}
+    if(HRS.manual){HRS.manual=false;return}
+    HRS.state='lost';HRS.bpm=null;renderLive();
+    if(hrLast&&hrRetry<3){hrRetry++;lnote('Lost '+hrName(hrLast)+'. Reconnecting…');setTimeout(()=>{if(HRS.state==='lost')hrConnect(hrLast,true)},2000*hrRetry)}
+    else lnote('Lost the connection to '+(hrLast?hrName(hrLast):'your device')+'. Tap Reconnect.');
+  });
+}
+async function hrConnect(d,quiet){
+  HRS.state='wait';renderLive();if(!quiet)hrNote('Connecting to '+hrName(d)+'…');
+  try{
+    const r=await hrCall('connect',{id:d.id});hrLast={id:d.id,name:r.name||d.name||''};localStorage.setItem(HRK,JSON.stringify(hrLast));
+    HRS.state='on';hrRetry=0;renderLive();if($('hrpick').open)$('hrpick').close();
+    lnote('Connected to '+hrName(hrLast)+'. Heart rate shows once it sends it.');
+  }catch(e){
+    HRS.state=quiet?'lost':'off';renderLive();
+    if(quiet){lnote('Couldn’t reconnect to '+hrName(d)+'. Tap Reconnect.');return}
+    hrErr(e,hrName(d));
+  }
+}
+async function nativeHrTap(){
+  if(HRS.state==='wait')return;
+  if(HRS.state==='on'){HRS.manual=true;await hrCall('disconnect').catch(()=>{});HRS.state='off';HRS.bpm=null;renderLive();lnote('Disconnected');return}
+  if(HRS.state==='lost'&&hrLast){hrRetry=3;await hrConnect(hrLast,true);if(HRS.state==='on')return}
+  hrFound={};$('hrlist').innerHTML='';$('hrpick').showModal();hrSearch();
+}
+$('hrlist').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b||HRS.state==='wait')return;const d=hrFound[b.dataset.id];if(d)hrConnect(d)});
+$('hrscan').addEventListener('click',()=>hrSearch());
+$('hrfix').addEventListener('click',()=>{if(hrFixAct)hrCall(hrFixAct).catch(()=>{})});
+$('hrclose').addEventListener('click',()=>$('hrpick').close());
+$('hrpick').addEventListener('close',()=>{hrCall('stopScan').catch(()=>{});$('hrscan').disabled=false});
+// Coming back from settings: search again so a newly allowed permission or Bluetooth shows up.
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&$('hrpick').open&&hrFixAct)hrSearch()});
 
 // ---------- Health Connect (Android app only) ----------
 let hcS={status:NATIVE?'checking':'web',granted:[]},hcBusy=false;
