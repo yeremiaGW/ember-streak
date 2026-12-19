@@ -151,6 +151,8 @@ dialog input[type=file]{width:100%;padding:8px}
 .hrdev.hr{border-color:var(--o)}
 .hrdev .sig{font:500 12px 'JetBrains Mono',monospace;color:var(--dim);white-space:nowrap}
 #hrpnote{min-height:1.4em}
+.hrsub{margin:10px 0 0}
+.hrdev.try{opacity:.6}
 .sbars{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;height:130px;margin-top:14px}
 .sb{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;height:100%}
 .sb i{display:block;background:#55554F;border-radius:3px 3px 0 0;min-height:2px}
@@ -1029,8 +1031,12 @@ const esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const hrNote=m=>{$('hrpnote').textContent=m};
 const hrName=d=>d.name||'Unnamed device';
 function hrFix(label,act){const b=$('hrfix');b.hidden=!act;b.textContent=label||'Open settings';hrFixAct=act}
-function hrErr(e,where){
-  const c=e&&e.code,m=e&&e.message||'unknown error';
+function hrErr(e,dev){
+  const c=e&&e.code,m=e&&e.message||'unknown error',where=dev?hrName(dev):null;
+  if(dev&&(c==='TIMEOUT'||c==='CONNECT')){
+    hrNote(dev.hr?where+' was found but didn’t connect. Keep it close, close other apps that use it for heart rate, and try again.'
+      :where+' didn’t answer. It isn’t sharing heart rate over Bluetooth right now, so Ember Streak can’t reach it. Turn on heart rate broadcast on the device (some watches only do this during a workout started on the watch). It then shows up at the top, marked “heart rate”. Tap Search again.');
+    hrFix();return}
   if(c==='BT_OFF'){hrNote('Bluetooth is off. Turn it on, then tap Search again.');hrFix('Bluetooth settings','openBluetoothSettings');return}
   if(c==='DENIED'){hrNote('Ember Streak needs the Nearby devices permission to find your watch or strap. Allow it in the app’s settings.');hrFix('App settings','openAppSettings');return}
   if(c==='NO_BT'){hrNote('This phone has no Bluetooth.');hrFix();return}
@@ -1040,10 +1046,11 @@ function hrErr(e,where){
 function hrList(){
   const ds=Object.values(hrFound),rank=d=>(d.hr?0:2)+(hrLast&&d.id===hrLast.id?-1:0)+(d.source==='paired'?1:0);
   ds.sort((a,b)=>rank(a)-rank(b)||(b.rssi??-999)-(a.rssi??-999));
-  $('hrlist').innerHTML=ds.map(d=>{
+  const nHr=ds.filter(d=>d.hr).length;let shown=0;
+  $('hrlist').innerHTML=ds.map(d=>{const head=!d.hr&&shown++===0?'<p class="lb hrsub">'+(nHr?'Not seen sharing heart rate':'Not seen sharing heart rate · may not work')+'</p>':'';
     const tags=[d.hr?'heart rate':null,hrLast&&d.id===hrLast.id?'last used':null,d.connected?'connected to this phone':d.paired?'paired':null].filter(Boolean).join(' · ');
     const sig=d.rssi!=null?(d.rssi>-60?'strong':d.rssi>-80?'good':'weak'):'';
-    return'<button type="button" class="hrdev'+(d.hr?' hr':'')+'" data-id="'+esc(d.id)+'"><span><b>'+esc(hrName(d))+'</b><small>'+tags+'</small></span><span class="sig">'+sig+'</span></button>'}).join('');
+    return head+'<button type="button" class="hrdev'+(d.hr?' hr':'')+'" data-id="'+esc(d.id)+'"><span><b>'+esc(hrName(d))+'</b><small>'+tags+'</small></span><span class="sig">'+sig+'</span></button>'}).join('');
 }
 function hrAdd(d,src){const o=hrFound[d.id]||{id:d.id};o.name=d.name||o.name||'';if(src==='nearby'){o.hr=true;o.rssi=d.rssi}if(src==='connected')o.connected=true;if(src==='paired')o.paired=true;hrFound[d.id]=o}
 async function hrSearch(){
@@ -1067,14 +1074,15 @@ if(HRP){
 }
 async function hrConnect(d,quiet){
   HRS.state='wait';renderLive();if(!quiet)hrNote('Connecting to '+hrName(d)+'…');
+  document.querySelectorAll('.hrdev').forEach(b=>b.classList.toggle('try',b.dataset.id!==d.id));
   try{
     const r=await hrCall('connect',{id:d.id});hrLast={id:d.id,name:r.name||d.name||''};localStorage.setItem(HRK,JSON.stringify(hrLast));
     HRS.state='on';hrRetry=0;renderLive();if($('hrpick').open)$('hrpick').close();
     lnote('Connected to '+hrName(hrLast)+'. Heart rate shows once it sends it.');
   }catch(e){
-    HRS.state=quiet?'lost':'off';renderLive();
+    HRS.state=quiet?'lost':'off';renderLive();document.querySelectorAll('.hrdev.try').forEach(b=>b.classList.remove('try'));
     if(quiet){lnote('Couldn’t reconnect to '+hrName(d)+'. Tap Reconnect.');return}
-    hrErr(e,hrName(d));
+    hrErr(e,d);
   }
 }
 async function nativeHrTap(){

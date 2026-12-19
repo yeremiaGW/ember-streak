@@ -56,7 +56,11 @@ class HeartRatePlugin : Plugin() {
     private var pending: PluginCall? = null
     private var scanning = false
     private val stopScanLater = Runnable { stopScanning() }
-    private val connectTimeout = Runnable { failPending("The device didn’t answer. Make sure it’s near and broadcasting heart rate.", "TIMEOUT") }
+    private val connectTimeout = Runnable { failPending("The device didn’t answer.", "TIMEOUT") }
+    private var target: BluetoothDevice? = null
+    private var attempts = 0
+    // Some devices never confirm the notification switch; carry on after a few seconds anyway.
+    private val descFallback = Runnable { gatt?.let { finish(it) } }
 
     private fun adapter(): BluetoothAdapter? =
         (context.getSystemService(Context.BLUETOOTH_SERVICE) as? BluetoothManager)?.adapter
@@ -172,8 +176,10 @@ class HeartRatePlugin : Plugin() {
         close()
         failPending("Cancelled", "CANCELLED")
         pending = call
-        main.postDelayed(connectTimeout, 20_000)
-        gatt = dev.connectGatt(context, false, gattCb, BluetoothDevice.TRANSPORT_LE)
+        target = dev
+        attempts = 0
+        main.postDelayed(connectTimeout, 12_000)
+        open(dev)
     }
 
     @PluginMethod
@@ -206,6 +212,20 @@ class HeartRatePlugin : Plugin() {
         call.resolve()
     }
 
+    @Suppress("DEPRECATION")
+    private fun open(dev: BluetoothDevice) {
+        gatt = dev.connectGatt(context, false, gattCb, BluetoothDevice.TRANSPORT_LE)
+    }
+
+    private fun finish(g: BluetoothGatt) {
+        main.removeCallbacks(descFallback)
+        main.removeCallbacks(connectTimeout)
+        val c = pending ?: return
+        pending = null
+        c.resolve(JSObject().put("id", g.device.address).put("name", g.device.name ?: ""))
+        notifyListeners("state", JSObject().put("state", "connected"))
+    }
+
     private fun close() {
         val g = gatt ?: return
         gatt = null
@@ -214,6 +234,7 @@ class HeartRatePlugin : Plugin() {
 
     private fun failPending(msg: String, code: String) {
         main.removeCallbacks(connectTimeout)
+        main.removeCallbacks(descFallback)
         val c = pending ?: return
         pending = null
         c.reject(msg, code)
@@ -241,7 +262,15 @@ class HeartRatePlugin : Plugin() {
                 main.post { if (!g.discoverServices()) failPending("Couldn’t read the device.", "GATT") }
             } else if (newState == BluetoothProfile.STATE_DISCONNECTED) {
                 if (pending != null) {
-                    failPending("Couldn’t connect. Make sure the device is near and broadcasting heart rate.", "CONNECT")
+                    // Android often fails a first connection with a generic error (133); try once more.
+                    val dev = target
+                    if (attempts < 1 && dev != null) {
+                        attempts++
+                        close()
+                        main.postDelayed({ if (pending != null) open(dev) }, 600)
+                        return
+                    }
+                    failPending("Couldn’t connect (error $status).", "CONNECT")
                 } else {
                     close()
                     notifyListeners("state", JSObject().put("state", "disconnected"))
@@ -250,6 +279,7 @@ class HeartRatePlugin : Plugin() {
         }
 
         override fun onServicesDiscovered(g: BluetoothGatt, status: Int) {
+            if (g != gatt) return
             val ch = g.getService(HR_SERVICE)?.getCharacteristic(HR_MEASUREMENT)
             if (ch == null) {
                 failPending("This device doesn’t share heart rate over Bluetooth.", "NO_HR")
@@ -258,7 +288,7 @@ class HeartRatePlugin : Plugin() {
             g.setCharacteristicNotification(ch, true)
             val d = ch.getDescriptor(CCCD)
             if (d == null) { done(g); return }
-            if (!writeOn(g, d)) done(g)
+            if (writeOn(g, d)) main.postDelayed(descFallback, 4_000) else done(g)
         }
 
         override fun onDescriptorWrite(g: BluetoothGatt, d: BluetoothGattDescriptor, status: Int) {
@@ -277,13 +307,7 @@ class HeartRatePlugin : Plugin() {
             return g.writeDescriptor(d)
         }
 
-        private fun done(g: BluetoothGatt) {
-            main.removeCallbacks(connectTimeout)
-            val c = pending ?: return
-            pending = null
-            c.resolve(JSObject().put("id", g.device.address).put("name", g.device.name ?: ""))
-            notifyListeners("state", JSObject().put("state", "connected"))
-        }
+        private fun done(g: BluetoothGatt) = finish(g)
 
         override fun onCharacteristicChanged(g: BluetoothGatt, ch: BluetoothGattCharacteristic, value: ByteArray) {
             if (ch.uuid == HR_MEASUREMENT) parse(value)

@@ -1,5 +1,5 @@
 // Ember Streak offline cache. Bump VERSION whenever any file below changes.
-const VERSION = 'ember-v8';
+const VERSION = 'ember-v9';
 const FILES = [
   './', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png',
