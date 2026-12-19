@@ -4,12 +4,12 @@ A weekly sport streak tracker with a pixel-art ember mascot. It installs on your
 
 - Log Run, Gym and Swim in 15-minute taps. Set each session as light, moderate or hard.
 - A week counts when it has 4 active days. Your streak is the run of weeks that hit that goal.
-- Workouts earn XP. Tap **Feed Ember** to give it to your ember, which levels up and grows from Spark to Sun blaze.
+- Workouts earn XP. Tap **Feed Ember** to give it to your ember, which levels up and evolves. How you train decides which of four paths it takes.
 - Achievements track your bests and pay bonus XP.
 - See estimated calories, monthly totals and your weight history.
 - **Live session:** times a workout and reads live heart rate from your watch over Bluetooth. When you stop, the minutes go to today, with an intensity worked out from your heart rate.
 
-The app has five tabs: **Today** (streak, week, day editor), **Workout** (live session, steps), **Stats** (monthly totals, last 16 weeks), **Weight** and **Awards** (achievements, ember forms).
+The app has five tabs: **Today** (streak, week, day editor), **Workout** (live session, steps), **Stats** (monthly totals, weight, last 16 weeks), **Ember** (looks, evolution paths) and **Awards** (achievements).
 
 It's plain HTML, CSS and JavaScript, with no build step.
 
@@ -18,7 +18,18 @@ It's plain HTML, CSS and JavaScript, with no build step.
 - **Earning XP:** every 15 minutes of a sport gives 10 XP (light), 15 (moderate) or 20 (hard). A ticked day with no minutes gives 10. Each week that hits the goal adds 50.
 - **Feeding:** earned XP waits until you tap **Feed Ember** on the Today tab. Fed XP is never lost, even if a streak breaks.
 - **Levels:** level 2 needs 100 XP, and each level after that needs 40 more than the one before.
-- **Forms:** Spark (level 1), Flicker (2), Flame (5), Blaze (10), Crowned blaze (18), Sun blaze (25).
+- **Forms:** Spark (level 1) and Flicker (2), then Ember evolves at levels 5, 10, 18 and 25 along one of four paths:
+
+  | Path | Chosen when | Level 5 | Level 10 | Level 18 | Level 25 |
+  |---|---|---|---|---|---|
+  | Sun | balanced mix | Flame | Blaze | Crowned blaze | Sun blaze |
+  | Wildfire | running is half or more | Dash | Wildfire | Firestorm | Comet |
+  | Forge | gym is half or more | Coal | Forge | Magma | Titan |
+  | Tide | swimming is half or more | Wisp | Tide | Riptide | Maelstrom |
+
+  The path is picked each time Ember evolves, from your minutes over the last 8 weeks, and that form is then kept. So Ember can change path between stages if your training changes.
+- **Heat:** a 0 to 100 meter. Each day cools Ember by 12. A day with a workout adds 30, plus up to 20 more for long sessions (1 per 3 minutes). Heat sets Ember's mood: Smouldering (under 15), Glowing coals, Steady (40 and up) and Blazing (70 and up). Heat only changes how Ember looks and moves. Levels and forms are never lost.
+- **Looks:** headwear, spark colours, auras and scenes for Ember, on the Ember tab. Each one unlocks with an achievement tier, for example the Crown with Streak keeper II.
 - **Achievements:** 17 achievements with 54 tiers in total, such as Long run, Streak keeper and Perfect week. Each tier pays 25 to 1,500 XP. The old streak milestones (4, 12, 26 and 52 weeks) are tiers of Streak keeper.
 
 ## Install it on your phone

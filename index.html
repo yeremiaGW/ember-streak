@@ -35,6 +35,8 @@ main{max-width:1180px;margin:0 auto;padding:14px max(16px,4vw,env(safe-area-inse
 section{background:var(--p);border-radius:14px;padding:clamp(16px,2.4vw,24px)}
 .hero{display:flex;flex-direction:column;gap:18px;overflow:hidden}
 .stage{position:relative;aspect-ratio:1;width:100%;max-width:420px;margin:0 auto;border-radius:10px;background:radial-gradient(circle at 50% 58%,#2a1206 0,#140b06 38%,var(--p) 70%)}
+.stage.hot{background:radial-gradient(circle at 50% 58%,#3d1a08 0,#1c0e06 44%,var(--p) 76%)}
+.stage.look{max-width:260px;margin-top:14px}
 .stage.dim{background:radial-gradient(circle at 50% 58%,#1d1410 0,var(--p) 60%)}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
 .stage .lb{position:absolute;left:0;right:0;bottom:12px;text-align:center}
@@ -198,6 +200,23 @@ dialog input[type=file]{width:100%;padding:8px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--o);color:#0B0B0B;font:800 17px Archivo,sans-serif;padding:12px 20px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .25s}
 #toast.show{opacity:1}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.lk{margin-top:14px}
+.chips button{min-height:44px;border-radius:10px;border:1px solid #33332F;background:none;padding:4px 12px;font:700 15px/1.2 Archivo,sans-serif;color:var(--ink);text-align:left}
+.chips button small{display:block;font:500 13px 'JetBrains Mono',monospace;color:var(--dim)}
+.chips button.lock{color:var(--dim);border-style:dashed}
+.chips button[aria-pressed=true]{background:var(--o);border-color:var(--o);color:#0B0B0B}
+.mixbar{display:flex;height:12px;border-radius:3px;overflow:hidden;background:#121211;margin-top:14px}
+.mixbar i{display:block;height:100%}
+#evmix{margin-top:8px}
+.trow{margin-top:14px}
+.tree4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}
+.tree4 .form{padding:8px 4px}
+.tree4 .form b{font-size:13px;overflow-wrap:anywhere}
+.tree4 .form canvas{width:min(64px,100%)}
+.form.miss{opacity:.28}
+.form.next{border:1px dashed var(--dim);opacity:.75}
+.ach .rw{color:var(--o)}
 .lvn{font:900 26px/1 Archivo,sans-serif}
 .xpb{height:14px;border-radius:4px;margin-top:8px}
 #nextform{margin-top:8px}
@@ -247,7 +266,7 @@ section[data-tab=stats][hidden]{display:none}
   <button type="button" data-t="today" aria-current="page">Today</button>
   <button type="button" data-t="workout">Workout</button>
   <button type="button" data-t="stats">Stats</button>
-  <button type="button" data-t="weight">Weight</button>
+  <button type="button" data-t="ember">Ember</button>
   <button type="button" data-t="awards">Awards</button>
 </nav>
 
@@ -255,12 +274,16 @@ section[data-tab=stats][hidden]{display:none}
   <section class="hero" aria-label="Ember" data-tab="today">
     <div class="stage" id="stage"><canvas id="ember" aria-label="Ember mascot"></canvas><p class="lb" id="formname">Spark</p></div>
     <div>
+      <div class="row"><p class="lb" id="heatlb">Heat 0</p><p class="lb" id="heathint">Cools 12 a day</p></div>
+      <div class="bar"><i id="heatbar" style="width:0"></i></div>
+    </div>
+    <div>
       <div class="row"><b class="lvn" id="lvn">Level 1</b><p class="lb" id="xpn">0 / 100 XP</p></div>
       <div class="bar xpb"><i id="xpbar" style="width:0"></i></div>
       <p class="lb" id="nextform">Flicker at level 2</p>
     </div>
     <button type="button" class="go" id="feed" disabled>Nothing to feed yet</button>
-    <p class="note">Workouts earn XP: every 15 minutes gives 10 (light), 15 (moderate) or 20 (hard). A week on goal adds 50, and achievements pay bonuses. Feed it to Ember to level up.</p>
+    <p class="note">Every 15 minutes earns 10, 15 or 20 XP by intensity. Workouts also add heat, which cools on rest days.</p>
     <div class="big">
       <div class="num" id="streak">0</div>
       <div class="unit" id="streakunit">week streak<small id="streaknote">Hit 4 active days this week</small></div>
@@ -340,7 +363,7 @@ section[data-tab=stats][hidden]{display:none}
     <p class="lb cmp" id="mcmp"></p>
   </section>
 
-  <section class="wide" aria-label="Weight" id="wsec" data-tab="weight" hidden>
+  <section class="wide" aria-label="Weight" id="wsec" data-tab="stats" hidden>
     <div class="row"><div><p class="lb">Weight</p><h2 class="wnow" id="wnow">—</h2><p class="lb" id="wchg">No entries yet</p></div>
       <div class="seg" id="wrange" role="group" aria-label="Chart range"></div></div>
     <div class="wbox"><svg id="wchart" role="img" aria-label="Weight over time"></svg><p class="empty" id="wempty">Log your weight to start the chart</p></div>
@@ -362,9 +385,19 @@ section[data-tab=stats][hidden]{display:none}
     <div class="hist" id="hist"></div>
   </section>
 
-  <section class="wide" aria-label="Forms" data-tab="awards" hidden>
-    <div class="row"><div><p class="lb">Ember grows as you feed it</p><h2>Six forms</h2></div></div>
-    <div class="forms" id="forms"></div>
+  <section aria-label="Looks" data-tab="ember" hidden>
+    <div class="row"><div><p class="lb">Ember’s look</p><h2>Dress Ember</h2></div><p class="lb" id="lookcount"></p></div>
+    <div class="stage look" id="lookstage"><canvas id="lookcv" aria-label="Ember preview"></canvas><p class="lb" id="lookname">Spark</p></div>
+    <div id="looks"></div>
+    <p class="note">Looks unlock with achievements. Tap a locked one to see what it needs.</p>
+  </section>
+
+  <section aria-label="Evolution" data-tab="ember" hidden>
+    <div class="row"><div><p class="lb">Evolution</p><h2 id="evtitle">Not branched yet</h2></div></div>
+    <div class="mixbar" id="mixbar"></div>
+    <p class="lb" id="evmix"></p>
+    <div id="tree"></div>
+    <p class="note">Ember evolves at levels 5, 10, 18 and 25. Each time, your last 8 weeks decide the form: if running, gym or swimming makes up half or more of your minutes, Ember takes that path (Wildfire, Forge or Tide). A balanced mix follows the Sun path.</p>
   </section>
   <p class="status wide" id="status">Saved on this phone</p>
 </main>
@@ -399,6 +432,13 @@ const FORMS=[
   ["..w.w.w.","..wwwww.","..ooooo.",".oooooo.","oo.oo.oo",".owwwwo.",".owwwwo.","..oooo.."],
 ];
 const NAMES=['Spark','Flicker','Flame','Blaze','Crowned blaze','Sun blaze'];
+// Evolution paths: one per training style, four forms each (levels 5, 10, 18, 25).
+const LINES={
+  sun:{name:"Sun",pal:{body:'#EB5A1E',hi:'#F2F2EF'},names:["Flame", "Blaze", "Crowned blaze", "Sun blaze"],forms:FORMS.slice(2)},
+  run:{name:"Wildfire",pal:{body:'#F29A1E',hi:'#FFF3D6'},names:["Dash", "Wildfire", "Firestorm", "Comet"],forms:[["....o...","...oo..o","..ooo.o.","..ooooo.",".o.oo.o.",".oooooo.","..owwo..","..o..o.."],[".o..o..o",".oo.oo.o",".ooooooo",".oooooo.",".o.oo.o.",".oooooo.","..owwo..",".oo..oo."],[".w..w..w",".oo.oo.o",".ooooooo","oooooooo","oo.oo.oo",".oooooo.","..owwo..",".oo..oo."],[".w..w..w",".ow.ow.o",".ooooooo","oooooooo","oo.oo.oo",".owwwwo.","..owwo..",".oo..oo."]]},
+  gym:{name:"Forge",pal:{body:'#D8341E',hi:'#F2C94C'},names:["Coal", "Forge", "Magma", "Titan"],forms:[["........","...oo...","..oooo..",".oooooo.",".o.oo.o.","oooooooo","oowwwwoo",".oooooo."],["...oo...","o.oooo.o","oooooooo","oooooooo","oo.oo.oo","oooooooo",".owwwwo.",".oo..oo."],["w..oo..w","o.oooo.o","oooooooo","oooooooo","oo.oo.oo","oooooooo",".owwwwo.",".oo..oo."],["w..ww..w","o.oooo.o","oooooooo","oooooooo","oo.oo.oo","owwwwwwo",".owwwwo.",".oo..oo."]]},
+  swim:{name:"Tide",pal:{body:'#3EA6F2',hi:'#E6F6FF'},names:["Wisp", "Tide", "Riptide", "Maelstrom"],forms:[["....o...","...oo...","..oooo..",".oooooo.",".o.oo.o.",".oooooo.","..owwo..","...oo..."],["..ooo...",".oo..o..",".ooooo..",".oooooo.",".o.oo.o.",".oooooo.","o.owwo.o","...oo..."],["..www...",".oo..w..",".ooooo..","oooooooo","oo.oo.oo",".oooooo.","o.owwo.o","..o..o.."],["..www...",".ow..w..",".ooooo..","oooooooo","oo.oo.oo",".owwwwo.","o.owwo.o","..o..o.."]]}
+};
 const SPORTS=[['run','Run'],['gym','Gym'],['swim','Swim']];
 const GOAL=4,STEP=15,MAXM=600,BACK=14,DOTS=10,BLOCK=30;
 const BODY='#EB5A1E',HI='#F2F2EF',DIM='#A2481B';
@@ -427,7 +467,7 @@ const isKey=k=>typeof k==='string'&&/^\d{4}-\d\d-\d\d$/.test(k);
 const fmtM=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'');
 
 let days={},undoStack=[],weight=null,wlog={},WL=null;
-let mOff=0,wr='3M',age=null,fed=0,shown=null,feeding=false;
+let mOff=0,wr='3M',age=null,fed=0,shown=null,feeding=false,paths={},LOOK={wear:'none',spark:'none',aura:'none',bg:'none'},UNL={},MX=null;
 const LSH='ember.health.v1';
 const NATIVE=!!(window.Capacitor&&((Capacitor.isNativePlatform&&Capacitor.isNativePlatform())||(Capacitor.getPlatform&&Capacitor.getPlatform()==='android')));
 let H={steps:{},imp:{},last:0};
@@ -448,10 +488,11 @@ const kcal=(o,w)=>w&&o?SPORTS.reduce((a,[id])=>a+kc(id,o,w),0):null;
 const fmtK=n=>'≈ '+n.toLocaleString('en')+' kcal';
 let sel=null,off=0,lastDay=key(today());
 
+function loadLook(o){if(o&&o.paths)for(const f of [2,3,4,5])if(!paths[f]&&LINES[o.paths[f]])paths[f]=o.paths[f];if(o&&o.look)for(const c in LOOK)if(typeof o.look[c]==='string')LOOK[c]=o.look[c]}
 // ---------- local copy ----------
 try{const raw=JSON.parse(localStorage.getItem(LS)||'{}');for(const k in raw)if(isKey(k))days[k]=clean(raw[k])}catch(e){}
-try{const pr=JSON.parse(localStorage.getItem(LSW)||'{}')||{};weight=clampW(pr.weight);age=clampAge(pr.age);fed=Math.max(0,Math.round(Number(pr.fed)||0));const lg=pr.log||{};for(const k in lg){const v=clampW(lg[k]);if(isKey(k)&&v)wlog[k]=v}}catch(e){}
-function mirror(){try{localStorage.setItem(LS,JSON.stringify(days));localStorage.setItem(LSW,JSON.stringify({weight,log:wlog,age,fed}))}catch(e){}}
+try{const pr=JSON.parse(localStorage.getItem(LSW)||'{}')||{};weight=clampW(pr.weight);age=clampAge(pr.age);fed=Math.max(0,Math.round(Number(pr.fed)||0));loadLook(pr);const lg=pr.log||{};for(const k in lg){const v=clampW(lg[k]);if(isKey(k)&&v)wlog[k]=v}}catch(e){}
+function mirror(){try{localStorage.setItem(LS,JSON.stringify(days));localStorage.setItem(LSW,JSON.stringify({weight,log:wlog,age,fed,paths,look:LOOK}))}catch(e){}}
 
 // ---------- stats ----------
 function stats(){
@@ -468,37 +509,59 @@ function stats(){
 
 // ---------- pixel drawing ----------
 function hash(x,y,n){let h=Math.imul(x+1,73856093)^Math.imul(y+1,19349663)^Math.imul(n+1,83492791);h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967296}
-function sprite(cv,f,lit){
-  const c=cv.getContext('2d');cv.width=8;cv.height=8;c.clearRect(0,0,8,8);
-  FORMS[f].forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch==='.')return;c.fillStyle=lit?(ch==='w'?HI:BODY):DIM;c.fillRect(x,y,1,1)}));
+const shade=(hex,k)=>'#'+[1,3,5].map(i=>Math.round(parseInt(hex.slice(i,i+2),16)*k).toString(16).padStart(2,'0')).join('');
+function sprite(cv,grid,pal,lit=true){
+  const c=cv.getContext('2d');cv.width=8;cv.height=8;c.clearRect(0,0,8,8);const dim=shade(pal.body,.69);
+  grid.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch==='.')return;c.fillStyle=lit?(ch==='w'?pal.hi:pal.body):dim;c.fillRect(x,y,1,1)}));
 }
-const cv=$('ember'),cx=cv.getContext('2d');
-let E={form:0,lit:false},sparks=[],tk=0;
-const ro=new ResizeObserver(()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=Math.max(1,Math.round(r.width*d));cv.height=Math.max(1,Math.round(r.height*d));drawEmber()});
-ro.observe(cv);
-function drawEmber(){
-  const W=cv.width,H=cv.height,u=Math.max(1,Math.floor(Math.min(W,H)/13));
+// Scenes are drawn on the same 14×14 pixel grid as Ember (who sits at columns and rows 3 to 10).
+const GOLD='#F2C94C',STARS=[[1,1],[5,0],[9,1],[2,4],[12,5],[0,8],[13,9],[6,2]];
+const stars=(cell,t)=>STARS.forEach(([x,y],i)=>cell(x,y,((t>>3)+i)%4?'#6B6B65':'#E4E4E2',.4));
+const SCENES={
+  night(cell,t){stars(cell,t);[[11,1],[12,1],[11,2],[12,2]].forEach(([x,y])=>cell(x,y,'#E4E4E2'));cell(12,1,'#A3A39E')},
+  camp(cell,t){stars(cell,t);for(let x=3;x<=10;x++)cell(x,12,'#5A3A22');for(let x=2;x<=11;x++)if(x<5||x>8)cell(x,13,'#3F2817');},
+  forge(cell){for(let y=0;y<11;y++)for(let x=0;x<14;x++)if((x+(y&1)*2)%4)cell(x,y,'#21130F');for(let x=2;x<=11;x++)cell(x,12,'#55554F');for(let x=5;x<=8;x++)cell(x,13,'#3A3A37')},
+  light(cell,t){stars(cell,t);const k=(t>>4)&1;for(let x=0;x<3;x++){cell(x,6+((x+k)&1),'rgba(242,201,76,.22)');cell(13-x,6+((x+k)&1),'rgba(242,201,76,.22)')}
+    for(let x=4;x<=9;x++)cell(x,12,'#E4E4E2');for(let x=5;x<=8;x++)cell(x,13,'#B33A2A');for(let x=0;x<14;x++)if(x<5||x>8)cell(x,13,(x+k)&1?'#12324A':'#1B4767')},
+};
+const VIEWS=[{cv:$('ember'),sparks:[]},{cv:$('lookcv'),sparks:[]}];
+let E={grid:FORMS[0],pal:LINES.sun.pal,f:0,heat:2,boost:0},tk=0;
+// What Ember is wearing right now: an equipped look only shows while its achievement is unlocked.
+const looks=()=>{const o={};for(const c in COS){const it=COS[c][1].find(q=>q[0]===LOOK[c]);o[c]=it&&(it.length<3||UNL[c+':'+it[0]])?it:COS[c][1][0]}return o};
+function paint(v){
+  const cv=v.cv,cx=v.cx,W=cv.width,H=cv.height;if(W<8)return;
+  const u=Math.max(1,Math.floor(Math.min(W,H)/14)),gx=Math.round((W-14*u)/2),gy=Math.round((H-14*u)/2),ox=gx+3*u,oy=gy+3*u;
   cx.clearRect(0,0,W,H);
-  const g=FORMS[E.form],lit=E.lit||E.boost>Date.now(),top=g.findIndex(r=>/[ow]/.test(r));
-  const ox=Math.round((W-8*u)/2),oy=Math.round((H-8*u)/2);
-  const bob=reduce?0:Math.round(Math.sin(tk/(lit?5:8))*u*(lit?.4:.18));
-  // flat ground shadow
+  const hot=E.boost>Date.now(),hs=hot?3:E.heat,g=E.grid,pal=E.pal,L=looks(),top=g.findIndex(r=>/[ow]/.test(r)),t=reduce?0:tk;
+  const cell=(x,y,c,k)=>{cx.fillStyle=c;const z=k?Math.max(1,Math.round(u*k)):u,o=(u-z)>>1;cx.fillRect(gx+x*u+o,gy+y*u+o,z,z)};
+  if(SCENES[L.bg[0]])SCENES[L.bg[0]](cell,t);
+  const bob=reduce?0:Math.round(Math.sin(tk/[9,7,5,4][hs])*u*[.18,.25,.4,.5][hs]);
+  const body=hs>1?pal.body:shade(pal.body,hs?.85:.69),hi=hs>1?pal.hi:hs?shade(pal.hi,.85):body,sc=L.spark[4]||pal.body;
   cx.fillStyle='rgba(0,0,0,.45)';cx.fillRect(ox+u,oy+8*u+Math.round(u*.6),6*u,Math.max(1,Math.round(u*.4)));
+  if(L.aura[0]==='ring')for(let i=0;i<16;i++){if((i+(t>>2))%2)continue;const a=i*Math.PI/8;cell(Math.round(6.5+6*Math.cos(a)),Math.round(6.5+6*Math.sin(a)),shade(sc,.6))}
+  if(L.aura[0]==='orbit')for(let i=0;i<3;i++){const a=t/7+i*2.094;cell(Math.round(6.5+6*Math.cos(a)),Math.round(6.5+5*Math.sin(a)),sc)}
+  const px=(x,y,c)=>{cx.fillStyle=c;cx.fillRect(ox+x*u,oy+y*u+bob,u,u)};
   for(let y=0;y<8;y++)for(let x=0;x<8;x++){
     const ch=g[y][x];if(ch==='.')continue;let dx=0;
-    if(lit&&!reduce&&y<top+2){const r=hash(x,y,Math.floor(tk/2));if(r<.14)continue;if(r>.86)dx=r>.93?1:-1}
-    cx.fillStyle=lit?(ch==='w'?HI:BODY):DIM;
-    cx.fillRect(ox+(x+dx)*u,oy+y*u+bob,u,u);
+    if(hs>1&&!reduce&&y<top+2){const r=hash(x,y,Math.floor(tk/2));if(r<.14)continue;if(r>.86)dx=r>.93?1:-1}
+    px(x+dx,y,ch==='w'?hi:body);
   }
-  if(lit&&!reduce){
-    for(let n=E.boost>Date.now()?4:1;n--;)if(n||Math.random()<.3)sparks.push({x:ox+(1.5+Math.random()*5)*u,y:oy+top*u+bob,v:u*(.18+Math.random()*.22),l:1});
-    sparks.forEach(p=>{p.y-=p.v;p.l-=.035;p.x+=(Math.random()-.5)*u*.25});
-    sparks=sparks.filter(p=>p.l>0&&p.y>0);
-    const s=Math.max(1,Math.round(u*.45));
-    sparks.forEach(p=>{cx.globalAlpha=Math.max(0,p.l);cx.fillStyle=p.l>.65?HI:BODY;cx.fillRect(Math.round(p.x),Math.round(p.y),s,s)});
-    cx.globalAlpha=1;
-  }else sparks=[];
+  const w=L.wear[0];
+  if(w==='crown'){[2,4,6].forEach(x=>px(x,top-2,GOLD));for(let x=2;x<=6;x++)px(x,top-1,GOLD)}
+  if(w==='halo')for(let x=2;x<=5;x++)px(x,top-2,GOLD);
+  if(E.f>1&&w==='band'){let last=0;for(let x=0;x<8;x++)if(g[3][x]!=='.'){px(x,3,'#F2F2EF');last=x}px(Math.min(7,last+1),4,'#F2F2EF')}
+  if(E.f>1&&w==='shades'){for(let x=1;x<=6;x++)px(x,4,'#0B0B0B');px(2,4,'#55554F')}
+  if(reduce){v.sparks=[];return}
+  let n=hot?4:Math.random()<[.07,.08,.3,.6][hs]?1:0;
+  while(n--)v.sparks.push({x:ox+(1.5+Math.random()*5)*u,y:oy+top*u+bob,v:u*(hs?.18+Math.random()*.22:.07+Math.random()*.06),l:1,smoke:!hs});
+  v.sparks.forEach(p=>{p.y-=p.v;p.l-=p.smoke?.02:.035;p.x+=(Math.random()-.5)*u*.25});
+  v.sparks=v.sparks.filter(p=>p.l>0&&p.y>0);
+  const z=Math.max(1,Math.round(u*.45));
+  v.sparks.forEach(p=>{cx.globalAlpha=Math.max(0,p.l);cx.fillStyle=p.smoke?'#55554F':p.l>.65?pal.hi:sc;cx.fillRect(Math.round(p.x),Math.round(p.y),z,z)});
+  cx.globalAlpha=1;
 }
+function drawEmber(){VIEWS.forEach(paint)}
+VIEWS.forEach(v=>{v.cx=v.cv.getContext('2d');v.ro=new ResizeObserver(()=>{const r=v.cv.getBoundingClientRect(),d=devicePixelRatio||1;v.cv.width=Math.max(1,Math.round(r.width*d));v.cv.height=Math.max(1,Math.round(r.height*d));paint(v)});v.ro.observe(v.cv)});
 let lastT=0;
 function loop(t){if(!document.hidden&&t-lastT>85){lastT=t;tk++;drawEmber()}requestAnimationFrame(loop)}
 if(!reduce)requestAnimationFrame(loop);
@@ -548,20 +611,45 @@ const ACH=[
   ['weigh','Weigh-in','Weight entries logged',[[1,25],[10,75],[30,200]],v=>plural(v,'entry').replace('entrys','entries')],
   ['steps','Ten thousand','Most steps in a day',[[10000,50],[15000,100],[20000,200]],v=>v.toLocaleString('en')],
 ];
+// Heat: every day cools Ember by 12; an active day adds 30 plus up to 20 for long sessions. Nothing is lost when it cools.
+const HEAT=['Smouldering','Glowing coals','Steady','Blazing'],heatState=h=>h>=70?3:h>=40?2:h>=15?1:0;
+function heatNow(){const t=today();let h=0;for(let i=45;i>=0;i--){const o=days[key(add(t,-i))];h=Math.max(0,h-12);if(active(o))h=Math.min(100,h+30+Math.min(20,Math.round(mins(o)/3)))}return h}
+// Training mix over the last 8 weeks (all time if those are empty) picks the evolution path.
+function mix(){
+  const t0=key(add(today(),-55)),m={run:0,gym:0,swim:0},all={run:0,gym:0,swim:0};
+  for(const k in days){const o=days[k];SPORTS.forEach(([id])=>{all[id]+=o[id];if(k>=t0)m[id]+=o[id]})}
+  const recent=m.run+m.gym+m.swim>0,use=recent?m:all,tot=use.run+use.gym+use.swim;let line='sun';
+  if(tot)SPORTS.forEach(([id])=>{if(use[id]/tot>=.5)line=id});
+  return{use,tot,line,recent};
+}
+function formAt(f){
+  if(f<2)return{grid:FORMS[f],pal:LINES.sun.pal,name:NAMES[f],line:null};
+  const line=paths[f]||(MX||mix()).line,Ln=LINES[line];return{grid:Ln.forms[f-2],pal:Ln.pal,name:Ln.names[f-2],line};
+}
+function ensurePaths(L){let ch=false;for(let f=2;f<=formOf(L);f++)if(!paths[f]){paths[f]=(MX||mix()).line;ch=true}if(ch)mirror()}
+// Looks: [id, name, achievement id, tier needed, colour]. The first of each kind is free.
+const COS={
+  wear:['Wear',[['none','None'],['band','Headband','act',2],['shades','Shades','hard',2],['halo','Halo','wdays',1],['crown','Crown','best',2]]],
+  spark:['Sparks',[['none','Natural'],['gold','Gold','hits',1,'#F2C94C'],['ice','Ice','swim',1,'#7FD4FF'],['rose','Rose','row',1,'#FF7AA8'],['ghost','Ghost','tot',2,'#F2F2EF']]],
+  aura:['Aura',[['none','None'],['orbit','Orbit','triw',1],['ring','Ring','mdays',1]]],
+  bg:['Scene',[['none','Plain'],['night','Night sky','act',1],['camp','Campfire','day',1],['forge','Forge','gym',1],['light','Lighthouse','hits',2]]],
+};
+const REW={};for(const c in COS)COS[c][1].forEach(it=>{if(it.length>2)REW[it[2]+':'+it[3]]=it[1]+({bg:' scene',spark:' sparks',aura:' aura'}[c]||'')});
+const tierName=(a,n)=>a[1]+(a[3].length>1?' '+ROMAN[n-1]:'');
 function achieve(g){let xp=0,n=0,tot=0;const list=ACH.map(a=>{const v=g[a[0]]||0;let d=0;a[3].forEach(([t,x])=>{tot++;if(v>=t){d++;n++;xp+=x}});return{a,v,d}});return{list,xp,n,tot}}
 function game(st){const g=gstats(st),A=achieve(g),earned=g.xp+A.xp;return{g,A,earned,fuel:Math.max(0,earned-fed)}}
 function renderXP(GM){
-  const lv=levelOf(shown??fed),f=formOf(lv.L);E.form=f;
-  $('formname').textContent=NAMES[f]+(E.lit?' · lit':' · log today to light it');
+  const lv=levelOf(shown??fed),f=formOf(lv.L),F=formAt(f);E.f=f;E.grid=F.grid;E.pal=F.pal;
+  $('formname').textContent=F.name+' · '+HEAT[E.heat];
   $('lvn').textContent='Level '+lv.L;$('xpn').textContent=Math.floor(lv.into)+' / '+lv.need+' XP';$('xpbar').style.width=(lv.into/lv.need*100).toFixed(1)+'%';
-  $('nextform').textContent=f<5?NAMES[f+1]+' at level '+FORM_LV[f+1]:'Final form reached';
+  $('nextform').textContent=f>4?'Final form reached':f<1?'Flicker at level 2':'Next form at level '+FORM_LV[f+1]+' · on course for '+LINES[(MX||mix()).line].names[f-1];
   if(!GM)return;
   const b=$('feed');b.disabled=!GM.fuel||feeding;b.textContent=feeding?'Feeding…':GM.fuel?'Feed Ember · +'+GM.fuel.toLocaleString('en')+' XP':'Nothing to feed yet';
   document.querySelector('#tabs [data-t=today]').classList.toggle('dot',GM.fuel>0);
 }
 function levelUp(L,grew){
-  sprite($('lvcv'),formOf(L),true);$('lvh').textContent='Level '+L;
-  $('lvp').textContent=grew?'Ember grew into '+NAMES[formOf(L)]+'!':formOf(L)<5?NAMES[formOf(L)+1]+' arrives at level '+FORM_LV[formOf(L)+1]+'.':'Ember is at full blaze.';
+  const f=formOf(L),F=formAt(f);sprite($('lvcv'),F.grid,F.pal);$('lvh').textContent='Level '+L;
+  $('lvp').textContent=grew?'Ember grew into '+F.name+'!'+(!F.line?'':F.line==='sun'?' A balanced mix keeps it on the Sun path.':' Your '+{run:'running',gym:'gym work',swim:'swimming'}[F.line]+' set it on the '+LINES[F.line].name+' path.'):f<5?'Next form at level '+FORM_LV[f+1]+'.':'Ember is in its final form.';
   try{navigator.vibrate&&navigator.vibrate([30,50,80])}catch(e){}
   $('lvup').showModal();
 }
@@ -660,9 +748,28 @@ const ago=ms=>{const m=Math.round((Date.now()-ms)/60000);return m<1?'just now':m
 function render(){
   const t=today(),tkey=key(t),st=stats();
   if(!sel)sel=tkey;
-  const GM=game(st);E.lit=st.lit;renderXP(GM);const form=E.form;drawEmber();
-  $('stage').classList.toggle('dim',!st.lit);
-  sprite($('logo'),form,st.lit);
+  const GM=game(st),heat=heatNow();MX=mix();ensurePaths(levelOf(fed).L);E.heat=heatState(heat);
+  UNL={};const AD={};GM.A.list.forEach(x=>{AD[x.a[0]]=x.d});for(const c in COS)COS[c][1].forEach(it=>{if(it.length>2&&AD[it[2]]>=it[3])UNL[c+':'+it[0]]=1});
+  renderXP(GM);const form=E.f,hcls=E.heat<2?' dim':E.heat>2?' hot':'';drawEmber();
+  $('stage').className='stage'+hcls;$('lookstage').className='stage look'+hcls;
+  sprite($('logo'),E.grid,E.pal,E.heat>1);
+  $('heatlb').textContent='Heat '+heat+' · '+HEAT[E.heat];$('heatbar').style.width=heat+'%';
+  $('heathint').textContent=active(days[tkey])?'Stoked today':heat?'Cools 12 a day':'Work out to light it';
+  // looks
+  const LK=looks();let ln=0,lt=0;
+  $('looks').innerHTML=Object.keys(COS).map(c=>'<div class="lk"><p class="lb">'+COS[c][0]+'</p><div class="chips">'+COS[c][1].map(it=>{
+    const free=it.length<3,ok=free||!!UNL[c+':'+it[0]];if(!free){lt++;if(ok)ln++}
+    return'<button type="button" data-c="'+c+'" data-i="'+it[0]+'" aria-pressed="'+(LK[c]===it)+'"'+(ok?'':' class="lock"')+'>'+it[1]+(ok?'':'<small>'+tierName(ACH.find(q=>q[0]===it[2]),it[3])+'</small>')+'</button>'}).join('')+'</div></div>').join('');
+  $('lookcount').textContent=ln+' of '+lt+' unlocked';$('lookname').textContent=$('formname').textContent;
+  // evolution
+  const mt=MX.tot,tcell=(k,f,cls,lit)=>'<div class="form'+cls+'"><canvas data-k="'+k+'" data-f="'+f+'" data-lit="'+(lit?1:0)+'" width="8" height="8" aria-hidden="true"></canvas><b>'+(k?LINES[k].names[f-2]:NAMES[f])+'</b><p class="lb">Level '+FORM_LV[f]+'</p></div>';
+  $('evtitle').textContent=form<2?'Not branched yet':LINES[paths[form]].name+' path';
+  $('mixbar').innerHTML=mt?SPORTS.map(([id])=>'<i style="width:'+(MX.use[id]/mt*100).toFixed(1)+'%;background:'+LINES[id].pal.body+'"></i>').join(''):'';
+  $('evmix').textContent=mt?(MX.recent?'Last 8 weeks: ':'All time: ')+SPORTS.map(([id,l])=>l+' '+Math.round(MX.use[id]/mt*100)+'%').join(' · ')+(form<5?' · next form: '+LINES[MX.line].name+' path':''):'Log workouts to set a path';
+  $('tree').innerHTML='<div class="trow"><p class="lb">Start</p><div class="tree4">'+[0,1].map(f=>tcell('',f,form>=f?(f===form?' cur':''):' no',form>=f)).join('')+'</div></div>'+
+    Object.keys(LINES).map(k=>'<div class="trow"><p class="lb">'+LINES[k].name+' path · '+(k==='sun'?'balanced':SPORTS.find(q=>q[0]===k)[1].toLowerCase()+'-heavy')+'</p><div class="tree4">'+[2,3,4,5].map(f=>{
+      const got=form>=f&&paths[f]===k;return tcell(k,f,got?(f===form?' cur':''):form>=f?' miss':f===form+1&&MX.line===k?' next':' no',got)}).join('')+'</div></div>').join('');
+  document.querySelectorAll('#tree canvas').forEach(c=>{const f=+c.dataset.f,k=c.dataset.k;sprite(c,k?LINES[k].forms[f-2]:FORMS[f],LINES[k||'sun'].pal,c.dataset.lit==='1')});
   const sn=$('streak');sn.textContent=st.s;sn.classList.toggle('zero',!st.s);
     const left=Math.max(0,GOAL-st.week);
   $('streaknote').textContent=st.hitNow?'This week counts':left+' more active day'+(left===1?'':'s')+' this week';
@@ -695,7 +802,7 @@ function render(){
   $('achs').innerHTML=GM.A.list.map(({a,v,d})=>{const ts=a[3],nx=ts[d],pv=d?ts[d-1][0]:0,got=ts.slice(0,d).reduce((x,q)=>x+q[1],0),one=ts.length===1;
     const pct=nx?Math.max(0,Math.min(100,(v-pv)/(nx[0]-pv)*100)):100;
     const hint=!nx?'Complete · '+got.toLocaleString('en')+' XP earned':a[0]==='kc'&&!hasW?'Log your weight to count calories':a[0]==='steps'&&!NATIVE&&!v?'Needs the Android app':one?'Reward · +'+nx[1]+' XP':'Next: '+a[4](nx[0])+' · +'+nx[1]+' XP';
-    return'<div class="rec ach'+(nx?'':' done')+'"><div class="row"><p class="lb">'+a[1]+'</p><span class="pips" aria-label="'+d+' of '+ts.length+' tiers">'+ts.map((_,i)=>'<i class="'+(i<d?'on':'')+'"></i>').join('')+'</span></div><b class="'+(v?'':'none')+'">'+(v?a[4](v):'—')+'</b><p class="lb">'+a[2]+'</p><div class="bar"><i style="width:'+pct.toFixed(1)+'%"></i></div><p class="lb nx">'+hint+'</p></div>'}).join('');
+    return'<div class="rec ach'+(nx?'':' done')+'"><div class="row"><p class="lb">'+a[1]+'</p><span class="pips" aria-label="'+d+' of '+ts.length+' tiers">'+ts.map((_,i)=>'<i class="'+(i<d?'on':'')+'"></i>').join('')+'</span></div><b class="'+(v?'':'none')+'">'+(v?a[4](v):'—')+'</b><p class="lb">'+a[2]+'</p><div class="bar"><i style="width:'+pct.toFixed(1)+'%"></i></div><p class="lb nx">'+hint+'</p>'+(nx&&REW[a[0]+':'+(d+1)]?'<p class="lb rw">Unlocks '+REW[a[0]+':'+(d+1)]+'</p>':'')+'</div>'}).join('');
   $('achtitle').textContent=GM.A.n+' of '+GM.A.tot+' unlocked';$('achxp').textContent=GM.A.xp.toLocaleString('en')+' XP from achievements';
   let im=0;for(const id in H.imp)if(H.imp[id].d===sel)im+=H.imp[id].m;
   $('dayimp').textContent=im?'Includes '+fmtM(im)+' from your watch':'';
@@ -706,9 +813,6 @@ function render(){
   $('hist').innerHTML=weeks.map(w=>{const k=key(w),c=Math.min(7,st.counts[k]||0),h=c>=GOAL;if(h)hits++;
     return'<div class="w'+(h?' hit':'')+(k===st.cw?' now':'')+'" title="Week of '+w.getDate()+' '+MON[w.getMonth()]+': '+c+' active days">'+Array.from({length:7},(_,j)=>'<i class="'+(6-j<c?'f':'')+'"></i>').join('')+'<span>'+(w.getDate()<=7?MON[w.getMonth()]:w.getDate())+'</span></div>'}).join('')+'<div class="goal" style="bottom:calc(18px + (100% - 18px) * 4 / 7)"></div>';
   $('histtitle').textContent=hits+' of 16 weeks hit the goal';
-  // forms
-  $('forms').innerHTML=FORM_LV.map((f,i)=>'<div class="form'+(form>=i?'':' no')+(i===form?' cur':'')+'"><canvas data-f="'+i+'" width="8" height="8" aria-hidden="true"></canvas><b>'+NAMES[i]+'</b><p class="lb">Level '+f+'</p></div>').join('');
-  document.querySelectorAll('#forms canvas').forEach(c=>{const i=+c.dataset.f;sprite(c,i,form>=i)});
   $('undo').disabled=!undoStack.length;
   return st;
 }
@@ -724,8 +828,8 @@ function change(k,fn){
   if(empty(o))delete days[k];else days[k]=clean(o);
   save(k);
   const st=render();
-  const won=[];let wxp=0;achieve(gstats(st)).list.forEach((x,i)=>{for(let d=a0[i];d<x.d;d++){won.push(x.a[1]+(x.a[3].length>1?' '+ROMAN[d]:''));wxp+=x.a[3][d][1]}});
-  const am=won.length?(won.length===1?'Achievement: '+won[0]:won.length+' achievements unlocked')+' · +'+wxp+' XP':'';
+  const won=[],rws=[];let wxp=0;achieve(gstats(st)).list.forEach((x,i)=>{for(let d=a0[i];d<x.d;d++){won.push(tierName(x.a,d+1));wxp+=x.a[3][d][1];if(REW[x.a[0]+':'+(d+1)])rws.push(REW[x.a[0]+':'+(d+1)])}});
+  const am=won.length?(won.length===1?'Achievement: '+won[0]:won.length+' achievements unlocked')+' · +'+wxp+' XP'+(rws.length?' · '+rws[0]+' unlocked':''):'';
   if(!before&&st.hitNow){toast('Week hit! Streak '+st.s+' · +'+WEEKXP+' XP');if(am)setTimeout(()=>toast(am),2700)}
   else if(am)toast(am);
 }
@@ -751,18 +855,24 @@ $('wform').addEventListener('submit',e=>{e.preventDefault();const k=$('wdate').v
   const had=wlog[k];setW(k,kg);$('wkg').value='';toast((had?'Updated ':'Saved ')+fmtKg(kg)+' for '+dlabel(k))});
 $('wlist').addEventListener('click',e=>{const b=e.target.closest('button[data-del]');if(!b||!isKey(b.dataset.del))return;setW(b.dataset.del,null);toast('Entry removed · Undo to bring it back')});
 $('wrange').addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(!b)return;wr=b.dataset.r;renderWeight()});
-$('wjump').addEventListener('click',()=>{showTab('weight');setTimeout(()=>$('wkg').focus(),50)});
+$('wjump').addEventListener('click',()=>{showTab('stats');setTimeout(()=>{$('wsec').scrollIntoView({block:'start'});$('wkg').focus({preventScroll:true})},50)});
 $('mchart').addEventListener('click',e=>{const b=e.target.closest('.mc');if(!b)return;mOff=+b.dataset.m;renderMonth(today())});
 $('mprev').addEventListener('click',()=>{mOff=Math.max(-11,mOff-1);renderMonth(today())});
 $('mnext').addEventListener('click',()=>{mOff=Math.min(0,mOff+1);renderMonth(today())});
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='z'&&!e.shiftKey){e.preventDefault();undo()}});
 $('feed').addEventListener('click',feedEmber);
+$('looks').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-c]');if(!b)return;const c=b.dataset.c,it=COS[c]&&COS[c][1].find(q=>q[0]===b.dataset.i);if(!it)return;
+  if(it.length>2&&!UNL[c+':'+it[0]]){const a=ACH.find(q=>q[0]===it[2]);toast('Locked · '+tierName(a,it[3])+': '+a[2].toLowerCase()+', '+a[4](a[3][it[3]-1][0]));return}
+  LOOK[c]=it[0];mirror();render();
+});
 $('lvok').addEventListener('click',()=>$('lvup').close());
 
 // ---------- tabs ----------
-const TABS=['today','workout','stats','weight','awards'];
+const TABS=['today','workout','stats','ember','awards'];
 function showTab(t,quiet){
   if(t==='records')t='awards';
+  if(t==='weight')t='stats';
   if(!TABS.includes(t))t='today';
   document.querySelectorAll('main section[data-tab]').forEach(x=>{x.hidden=x.dataset.tab!==t});
   document.querySelectorAll('#tabs button').forEach(b=>{if(b.dataset.t===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
@@ -772,7 +882,7 @@ $('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t]'
 addEventListener('hashchange',()=>showTab(location.hash.slice(1),true));
 
 // ---------- backup ----------
-const backup=()=>JSON.stringify({app:'ember-streak',version:2,goal:GOAL,weightKg:curW(),weightLog:wlog,age,fed,days},null,1);
+const backup=()=>JSON.stringify({app:'ember-streak',version:2,goal:GOAL,weightKg:curW(),weightLog:wlog,age,fed,paths,look:LOOK,days},null,1);
 const bmsg=m=>{$('bkmsg').textContent=m};
 $('bkopen').addEventListener('click',()=>{bmsg('');$('bk').showModal()});
 $('bkclose').addEventListener('click',()=>$('bk').close());
@@ -787,6 +897,7 @@ function restore(txt){
   WL=null;const L=wl();weight=L.length?L[L.length-1][1]:(clampW(j.weightKg)??weight);
   if(clampAge(j.age)&&!age)age=clampAge(j.age);
   if(Number(j.fed)>fed)fed=Math.round(Number(j.fed));
+  loadLook(j);
   mirror();render();$('age').value=age??'';
   return'Restored '+n+' day'+(n===1?'':'s')+(w?' and '+w+' weight entr'+(w===1?'y':'ies'):'')+'. Undo reverses it.';
 }
