@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Berry Streak</title>
+
+<meta name="theme-color" content="#FFF5F3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Berry Streak">
+<meta name="description" content="Weekly workout streak tracker with a pixel-art strawberry that grows as you move.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+@font-face{font-family:Fredoka;font-weight:500;font-display:swap;src:url(fonts/fredoka-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Fredoka;font-weight:600;font-display:swap;src:url(fonts/fredoka-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Fredoka;font-weight:700;font-display:swap;src:url(fonts/fredoka-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:400;font-display:swap;src:url(fonts/nunito-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:600;font-display:swap;src:url(fonts/nunito-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(fonts/nunito-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(fonts/nunito-latin-800-normal.woff2) format("woff2")}
+:root{color-scheme:light;--g:#FFF5F3;--p:#FFFFFF;--ink:#3B0F1C;--dim:#8A5A66;--o:#E11D48;--off:#F8DFE4;--leaf:#4FB36B;--pl:#FFF0F3;--pi:#3B0F1C;--pd:#8A5A66;--pb:#F3CBD3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--g);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--o);outline-offset:2px}
+button:disabled{opacity:.35;cursor:default}
+.lb{font:800 13px/1.25 Nunito,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin:0}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:1180px;margin:0 auto;padding:max(14px,calc(env(safe-area-inset-top,0px) + 8px),calc(var(--safe-area-inset-top,0px) + 8px)) max(16px,4vw,env(safe-area-inset-right,0px)) 0 max(16px,4vw,env(safe-area-inset-left,0px))}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto}
+.brand h1{font:700 22px/1.05 Fredoka,sans-serif;margin:0;letter-spacing:-.01em}
+.brand canvas{width:24px;height:24px;image-rendering:pixelated}
+.ghost{background:none;border:1px solid #F3CBD3;border-radius:8px;min-height:44px;padding:0 14px;font:800 13px Nunito,system-ui,sans-serif;text-transform:uppercase;color:var(--dim)}
+main{max-width:1180px;margin:0 auto;padding:14px max(16px,4vw,env(safe-area-inset-right,0px)) max(48px,calc(env(safe-area-inset-bottom,0px) + 32px),calc(var(--safe-area-inset-bottom,0px) + 32px)) max(16px,4vw,env(safe-area-inset-left,0px));display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:880px){main{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.hero{grid-row:span 2}.wide{grid-column:1/-1}}
+section{background:var(--p);border-radius:14px;padding:clamp(16px,2.4vw,24px)}
+.hero{display:flex;flex-direction:column;gap:18px;overflow:hidden}
+.stage{position:relative;aspect-ratio:1;width:100%;max-width:420px;margin:0 auto;border-radius:10px;background:radial-gradient(circle at 50% 58%,#FFD0DA 0,#FFECF0 42%,var(--p) 72%)}
+.stage.hot{background:radial-gradient(circle at 50% 58%,#FFB3C4 0,#FFE1E8 46%,var(--p) 78%)}
+.stage.look{max-width:260px;margin-top:14px}
+.stage.dim{background:radial-gradient(circle at 50% 58%,#F1E4E6 0,var(--p) 62%)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.stage .lb{position:absolute;left:0;right:0;bottom:12px;text-align:center}
+.big{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.num{font:700 clamp(76px,13vw,128px)/.85 Fredoka,sans-serif;letter-spacing:-.04em}
+.num.zero{color:var(--dim)}
+.unit{font:600 22px/1.1 Fredoka,sans-serif;padding-bottom:6px}
+.unit small{display:block;font:800 13px Nunito,system-ui,sans-serif;text-transform:uppercase;color:var(--dim);letter-spacing:.06em;margin-top:4px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.facts div{border-top:1px solid #F3CBD3;padding-top:10px}
+.facts b{display:block;font:600 30px/1.05 Fredoka,sans-serif}
+#lvint{font-size:clamp(20px,6.2vw,30px);overflow-wrap:anywhere}
+.bar{height:8px;background:var(--off);border-radius:4px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--o)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.weekhead h2,.dayhead h2,.wide h2{font:600 24px/1.1 Fredoka,sans-serif;margin:4px 0 0}
+.goal b{color:var(--o)}
+.nav{display:flex;gap:6px}
+.nav button{width:44px;height:44px;border-radius:10px;background:#FFE3E9;border:0;font-size:20px}
+.chart{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:16px}
+.col{background:none;border:1px solid transparent;border-radius:10px;padding:8px 2px 6px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.col.sel{border-color:var(--o);background:#FFE9EE}
+.col:disabled{opacity:.3}
+.dots{display:grid;grid-template-rows:repeat(10,auto);gap:4px;margin-bottom:6px}
+.dots i{width:clamp(7px,1.6vw,11px);aspect-ratio:1;border-radius:50%;background:var(--off)}
+.dots i.on{background:var(--o)}
+.dots i.tk{background:var(--ink)}
+.col .d{font:800 13px Nunito,system-ui,sans-serif;color:var(--dim)}
+.col .n{font:600 17px/1 Fredoka,sans-serif}
+.col.today .d{color:var(--o)}
+.col .act{width:100%;height:3px;border-radius:2px;background:transparent;margin-top:3px}
+.col .act.on{background:var(--o)}
+.key{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.key i{width:9px;height:9px;border-radius:50%;background:var(--o);display:inline-block}
+.key i.w{background:var(--ink)}
+.burn{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid #F3CBD3}
+.burn b{display:block;font:600 28px/1.1 Fredoka,sans-serif}
+.burn b.none{color:var(--dim);font-size:20px}
+.wt{display:flex;align-items:center;gap:8px}
+.wt input{width:96px;height:48px;border-radius:10px;border:1px solid #D9A3AF;background:#FFF0F3;color:var(--ink);font:600 20px Fredoka,sans-serif;text-align:right;padding:0 10px}
+.wt input:focus-visible{outline:2px solid var(--o);outline-offset:2px}
+.note{font:800 13px/1.45 Nunito,system-ui,sans-serif;color:var(--dim);margin:10px 0 0}
+.lvl{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.sport .lvl button{width:auto;height:44px;border-radius:10px;border:2px solid var(--pb);background:transparent;color:var(--pi);font:700 15px Nunito,sans-serif}
+.sport .lvl button[aria-pressed=true]{background:var(--o);border-color:var(--o);color:#FFFFFF;font-weight:800}
+.mchart{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;height:150px;margin-top:16px}
+@media(max-width:560px){.mchart{grid-template-columns:repeat(6,minmax(0,1fr))}.mchart .mc:nth-child(-n+6){display:none}}
+.mc{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;height:100%;background:none;border:1px solid transparent;border-radius:8px;padding:4px 2px 2px}
+.mc.sel{border-color:var(--o);background:#FFE9EE}
+.mc .st{display:flex;flex-direction:column-reverse;flex:1;border-radius:3px;overflow:hidden;background:#FFF0F3}
+.mc .st i{display:block;flex:none}
+.mc span{font:800 13px Nunito,system-ui,sans-serif;color:var(--dim);text-align:center;white-space:nowrap;overflow:hidden}
+.mc.now span{color:var(--o)}
+.mfig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.mfig div{border-top:1px solid #F3CBD3;padding-top:10px}
+.mfig b{display:block;font:600 28px/1.1 Fredoka,sans-serif}
+.ms{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;align-items:center;gap:10px;margin-top:10px}
+.ms b{font:600 17px Fredoka,sans-serif}
+.ms .tr{height:12px;border-radius:3px;background:#FFF0F3;overflow:hidden}
+.ms .tr i{display:block;height:100%}
+.ms .v{font:800 13px Nunito,system-ui,sans-serif;color:var(--dim);text-align:right;white-space:nowrap}
+.cmp{margin-top:14px}
+.cmp.up{color:var(--o)}
+.wnow{font:700 clamp(40px,7vw,56px)/1 Fredoka,sans-serif!important;margin:6px 0 4px!important}
+.wnow small{font:800 15px Nunito,system-ui,sans-serif;color:var(--dim);margin-left:6px}
+.seg{display:flex;gap:4px;flex-wrap:wrap}
+.seg button{min-width:44px;height:44px;border-radius:10px;border:1px solid #F3CBD3;background:none;font:800 13px Nunito,system-ui,sans-serif;color:var(--dim)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#FFFFFF;border-color:var(--ink)}
+.wbox{position:relative;margin-top:14px}
+.wbox svg{display:block;width:100%;height:190px}
+.wbox .empty{position:absolute;inset:0;display:grid;place-items:center;margin:0;font:700 16px Nunito,sans-serif;color:var(--dim);background:#FFF0F3;border-radius:10px;text-align:center;padding:16px}
+.wbox .empty[hidden]{display:none}
+.wform{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto;gap:8px;align-items:end;margin-top:16px}
+.wform div{display:flex;flex-direction:column;gap:6px}
+.wform input{height:48px;border-radius:10px;border:1px solid #D9A3AF;background:#FFF0F3;color:var(--ink);font:700 17px Nunito,sans-serif;padding:0 10px;width:100%;color-scheme:light}
+.wform input:focus-visible{outline:2px solid var(--o);outline-offset:2px}
+.wform button{height:48px;border-radius:10px;border:0;background:var(--o);color:#FFFFFF;font:600 17px Fredoka,sans-serif;padding:0 18px}
+.wrow{display:grid;grid-template-columns:minmax(0,1fr) auto 4.5em 44px;align-items:center;gap:8px;border-top:1px solid #F3CBD3;min-height:52px}
+.wrow:first-child{margin-top:14px}
+.wrow b{font:600 18px Fredoka,sans-serif}
+.wrow .lb{text-align:right}
+.wrow button{width:44px;height:44px;border-radius:10px;border:0;background:none;color:var(--dim);font-size:20px}
+.lvs{margin-top:14px}
+.lvs button{flex:1;font:700 15px Nunito,sans-serif}
+.lvbig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 8px}
+.lvbig b{display:inline-block;font:700 clamp(48px,9vw,72px)/1 Fredoka,sans-serif;font-variant-numeric:tabular-nums;margin-right:6px}
+#lvhr{color:var(--o)}
+.zb{margin-top:4px}
+#lvzl{margin-top:8px}
+.lvact{display:flex;gap:8px;margin-top:16px}
+.go{flex:1;min-height:56px;border:0;border-radius:12px;background:var(--o);color:#FFFFFF;font:700 19px Fredoka,sans-serif;padding:0 16px}
+.go.stop{background:var(--ink)}
+.lvact .ghost{min-height:56px}
+.ghost.on{border-color:var(--o);color:var(--o)}
+.agerow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid #F3CBD3;padding-top:12px;margin-top:12px}
+.agerow input,dialog textarea,dialog input[type=file]{height:44px;border-radius:10px;border:1px solid #D9A3AF;background:#FFF0F3;color:var(--ink);font:700 17px Nunito,sans-serif;padding:0 10px;color-scheme:light}
+.agerow input{width:84px}
+dialog{background:var(--p);color:var(--ink);border:1px solid #F3CBD3;border-radius:14px;padding:clamp(16px,3vw,24px);width:min(520px,calc(100vw - 32px))}
+dialog::backdrop{background:rgba(59,15,28,.45)}
+dialog h2{font:600 24px/1.1 Fredoka,sans-serif;margin:0 0 8px}
+dialog h3{font:600 19px/1.1 Fredoka,sans-serif;margin:22px 0 6px}
+dialog p{margin:0 0 12px;color:var(--dim)}
+dialog textarea{width:100%;height:auto;min-height:96px;padding:10px;font:800 14px Nunito,system-ui,sans-serif;resize:vertical;margin-top:8px}
+dialog input[type=file]{width:100%;padding:8px}
+.bkrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.bkrow .go{min-height:48px;font-size:17px}
+#hrlist{display:grid;gap:6px;margin-top:4px;max-height:52vh;overflow:auto}
+.hrdev{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:56px;padding:8px 12px;border-radius:10px;border:1px solid #F3CBD3;background:#FFF0F3;text-align:left}
+.hrdev b{font:700 17px/1.2 Nunito,sans-serif;color:var(--ink);overflow-wrap:anywhere}
+.hrdev small{display:block;font:800 12px Nunito,system-ui,sans-serif;text-transform:uppercase;color:var(--dim);margin-top:2px}
+.hrdev.hr{border-color:var(--o)}
+.hrdev .sig{font:800 12px Nunito,system-ui,sans-serif;color:var(--dim);white-space:nowrap}
+#hrpnote{min-height:1.4em}
+.hrsub{margin:10px 0 0}
+.hrdev.try{opacity:.6}
+.sbars{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;height:130px;margin-top:14px}
+.sb{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;height:100%}
+.sb i{display:block;background:#D9A3AF;border-radius:3px 3px 0 0;min-height:2px}
+.sb.now i{background:var(--o)}
+.sb span{font:800 13px Nunito,system-ui,sans-serif;color:var(--dim);text-align:center}
+.sb.now span{color:var(--o)}
+#hc .note a{color:var(--o)}
+#dayimp{margin-top:8px}
+#dayimp:empty{display:none}
+.recs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+@media(max-width:640px){.recs{grid-template-columns:repeat(2,minmax(0,1fr))}.rec{padding:12px}.rec b{font-size:22px}}
+.rec{border-radius:10px;background:#FFF0F3;padding:14px;border:1px solid transparent;position:relative}
+.rec b{display:block;font:700 clamp(26px,4vw,36px)/1.05 Fredoka,sans-serif;margin:6px 0 4px}
+.rec b.none{color:#D9A3AF}
+.rec .lb+.lb{color:#A77783}
+.rec.new{border-color:var(--o)}
+.rec.new::after{content:'New';position:absolute;top:12px;right:12px;font:800 13px Nunito,system-ui,sans-serif;color:var(--o);text-transform:uppercase}
+.rec.new .lb:first-child{padding-right:44px}
+.sport .k{font:800 13px Nunito,system-ui,sans-serif;color:var(--pd);margin:3px 0 0}
+.plate{background:var(--pl);color:var(--pi)}
+.plate .lb{color:var(--pd)}
+.tick{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;margin:14px 0 6px;border-radius:10px;border:2px solid var(--pb);background:transparent;padding:0 14px;font-weight:800;text-align:left;color:var(--pi)}
+.tick .box{width:24px;height:24px;border-radius:6px;border:2px solid var(--pd);flex:none;display:grid;place-items:center;color:#fff;font-size:16px;line-height:1}
+.tick[aria-pressed=true]{border-color:var(--o)}
+.tick[aria-pressed=true] .box{background:var(--o);border-color:var(--o)}
+.tick .lb{margin-left:auto;text-align:right}
+.sport{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--pb)}
+.sport:first-of-type{border-top:0}
+.sport h3{margin:0;font:600 20px/1.1 Fredoka,sans-serif}
+.sport .m{font:700 30px/1 Fredoka,sans-serif;min-width:3.2ch;text-align:right}
+.sport .m small{font:800 13px Nunito,system-ui,sans-serif;color:var(--pd);margin-left:3px}
+.sport button{width:48px;height:48px;border-radius:12px;border:0;background:var(--pi);color:var(--pl);font:600 24px/1 Fredoka,sans-serif}
+.sport button.minus{background:transparent;border:2px solid var(--pb);color:var(--pi)}
+.tot{margin-top:6px;padding-top:12px;border-top:1px solid var(--pb)}
+.tot b{font:700 22px Fredoka,sans-serif}
+.hist{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:4px;align-items:end;height:150px;margin-top:18px;position:relative}
+.hist .w{display:flex;flex-direction:column;justify-content:flex-end;height:100%;gap:3px}
+.hist .w i{display:block;height:calc((100% - 18px) / 7 - 3px);background:var(--off);border-radius:2px}
+.hist .w.hit i.f{background:var(--o)}
+.hist .w i.f{background:#D9A3AF}
+.hist .w.now{outline:1px dashed #D9A3AF;outline-offset:3px;border-radius:3px}
+.hist .w span{font:800 13px Nunito,system-ui,sans-serif;color:var(--dim);text-align:center;height:15px;line-height:15px;white-space:nowrap;overflow:hidden}
+.hist .goal{position:absolute;left:0;right:0;border-top:1px dashed var(--ink);opacity:.5;pointer-events:none}
+.hist .goal::after{content:'goal 4';position:absolute;right:0;top:-18px;font:800 13px Nunito,system-ui,sans-serif;color:var(--dim)}
+@media(max-width:560px){.hist{grid-template-columns:repeat(10,minmax(0,1fr))}.hist .w:nth-child(-n+6){display:none}}
+.forms{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:18px}
+@media(max-width:720px){.forms{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.form{border-radius:10px;background:#FFF0F3;padding:12px 8px;text-align:center;border:1px solid transparent}
+.form canvas{width:min(80px,100%);aspect-ratio:1;image-rendering:pixelated;display:block;margin:0 auto 8px}
+.form b{display:block;font:600 16px/1.15 Fredoka,sans-serif}
+.form.no{opacity:.45}
+.form.cur{border-color:var(--o)}
+.status{font:800 13px Nunito,system-ui,sans-serif;color:var(--dim);text-align:center;margin:4px 0 0}
+@media(max-width:480px){.brand h1{font-size:19px}.ghost{padding:0 10px}.tick .lb{display:none}}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--o);color:#FFFFFF;font:600 17px Fredoka,sans-serif;padding:12px 20px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .25s}
+#toast.show{opacity:1}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.lk{margin-top:14px}
+.chips button{min-height:44px;border-radius:10px;border:1px solid #F3CBD3;background:none;padding:4px 12px;font:700 15px/1.2 Nunito,sans-serif;color:var(--ink);text-align:left}
+.chips button small{display:block;font:800 13px Nunito,system-ui,sans-serif;color:var(--dim)}
+.chips button.lock{color:var(--dim);border-style:dashed}
+.chips button.try{border:1px solid var(--o);color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--o);border-color:var(--o);color:#FFFFFF}
+.mixbar{display:flex;height:12px;border-radius:3px;overflow:hidden;background:#FFF0F3;margin-top:14px}
+.mixbar i{display:block;height:100%}
+#evmix{margin-top:8px}
+.trow{margin-top:14px}
+.tree4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}
+.tree4 .form{padding:8px 4px}
+.tree4 .form b{font-size:13px;overflow-wrap:anywhere}
+.tree4 .form canvas{width:min(64px,100%)}
+.form.miss{opacity:.28}
+.form.next{border:1px dashed var(--dim);opacity:.75}
+.ach .rw{color:var(--o)}
+.lvn{font:700 26px/1 Fredoka,sans-serif}
+.xpb{height:14px;border-radius:4px;margin-top:8px}
+#nextform{margin-top:8px}
+#feed{flex:none;width:100%}
+#feed:disabled{background:#FFE3E9;color:var(--dim);opacity:1}
+.hero .note{margin:-8px 0 0}
+.ach .row{flex-wrap:nowrap}
+.pips{display:flex;gap:3px;flex:none}
+.pips i{width:9px;height:9px;background:#F3CBD3}
+.pips i.on{background:var(--o)}
+.ach .bar{margin:8px 0 6px;height:6px}
+.ach.done{border-color:#6b3a1c}
+.ach.done b{color:var(--o)}
+.ach .nx{color:var(--dim)}
+#lvup{text-align:center}
+#lvup canvas{width:128px;height:128px;image-rendering:pixelated;display:block;margin:10px auto}
+#lvup h2{font-size:40px;margin-bottom:6px}
+#lvup .go{width:100%}
+section[hidden]{display:none}
+main{padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px)))}
+#toast{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px)))}
+#tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#FFF0F3;border-top:1px solid #F3CBD3;padding:0 max(4px,env(safe-area-inset-right,0px)) max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-left,0px))}
+#tabs button{position:relative;background:none;border:0;border-top:3px solid transparent;min-height:56px;font:700 14px Nunito,sans-serif;color:var(--dim);padding:0 2px}
+#tabs button[aria-current=page]{color:var(--o);border-top-color:var(--o)}
+#tabs button.live::after,#tabs button.dot::after{content:'';position:absolute;top:9px;right:calc(50% - 34px);width:8px;height:8px;border-radius:50%;background:var(--o)}
+@media(min-width:880px){
+main{padding-bottom:48px}
+#toast{bottom:24px}
+#tabs{position:static;display:flex;gap:6px;max-width:1180px;margin:14px auto 0;padding:0 max(16px,4vw);background:none;border:0}
+#tabs button{border:1px solid #F3CBD3;border-radius:10px;min-height:44px;padding:0 18px;font-size:15px}
+#tabs button[aria-current=page]{background:var(--o);color:#FFFFFF;border-color:var(--o)}
+#tabs button.live::after,#tabs button.dot::after{top:6px;right:6px}
+section[data-tab=stats]{display:flex;flex-direction:column}
+section[data-tab=stats][hidden]{display:none}
+.hist{flex:1;height:auto;min-height:150px}
+}
+/* ---- polish ---- */
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+main section[data-tab]:not([hidden]){animation:rise .3s cubic-bezier(.2,.7,.2,1) both}
+button{transition:transform .08s}
+button:active:not(:disabled){transform:scale(.97)}
+dialog[open]{animation:rise .22s ease both}
+}
+/* LED-style meters, to match the dot-matrix charts */
+.bar{border-radius:0;-webkit-mask:repeating-linear-gradient(90deg,#000 0 6px,transparent 6px 8px);mask:repeating-linear-gradient(90deg,#000 0 6px,transparent 6px 8px)}
+.stage::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle,rgba(225,29,72,.13) 1px,transparent 1.5px) 0 0/12px 12px;-webkit-mask:radial-gradient(circle at 50% 56%,#000 22%,transparent 70%);mask:radial-gradient(circle at 50% 56%,#000 22%,transparent 70%)}
+section{border:1px solid #F6DCE1}
+.link{background:none;border:0;padding:0;min-height:44px;font:800 13px Nunito,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);text-decoration:underline;text-underline-offset:4px;text-align:left}
+#tabs button{display:flex;align-items:center;justify-content:center;gap:8px}
+#tabs svg{width:16px;height:16px;flex:none}
+@media(max-width:879px){
+#tabs button{flex-direction:column;gap:4px;font-size:12px;min-height:60px}
+#tabs svg{width:20px;height:20px}
+#tabs button.live::after,#tabs button.dot::after{top:7px;right:calc(50% - 20px)}
+}
+/* live heart rate trace and session summary */
+#lvspark{display:block;width:100%;height:44px;margin-top:10px}
+#lvspark polyline,.hrg polyline{fill:none;stroke:var(--o);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.hrg{display:block;width:100%;height:110px;margin-top:14px;background:#FFF0F3;border-radius:10px}
+.hrg line{stroke:#D9A3AF;stroke-width:1;stroke-dasharray:3 4;vector-effect:non-scaling-stroke}
+.sumf{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px}
+.sumf b{font-size:clamp(20px,6vw,28px)}
+.zones{display:grid;gap:6px;margin-top:14px}
+.zr{display:grid;grid-template-columns:104px minmax(0,1fr) 52px;gap:8px;align-items:center}
+.zr .lb{white-space:nowrap}
+.zr .t{text-align:right;color:var(--ink)}
+.zr .bar{margin:0}
+.sesl{display:grid;gap:6px;margin-top:14px}
+.ses{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:56px;padding:8px 12px;border-radius:10px;border:1px solid #F3CBD3;background:#FFF0F3;text-align:left}
+.ses b{font:700 17px/1.2 Nunito,sans-serif}
+.ses small{display:block;font:800 12px Nunito,system-ui,sans-serif;text-transform:uppercase;color:var(--dim);margin-top:2px}
+.ses .x{font:600 20px Fredoka,sans-serif;color:var(--o);white-space:nowrap}
+/* year heatmap */
+.yrm{display:grid;grid-template-columns:repeat(53,minmax(0,1fr));gap:2px;margin-top:16px;height:16px}
+.yrm span{font:800 11px Nunito,system-ui,sans-serif;color:var(--dim);text-transform:uppercase;white-space:nowrap;overflow:visible}
+.yr{display:grid;grid-template-rows:repeat(7,auto);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px}
+.yr i{display:block;aspect-ratio:1;border-radius:50%;background:var(--off)}
+.yr i.l1{background:#FFC9D4}.yr i.l2{background:#FF8FA8}.yr i.l3{background:var(--o)}.yr i.fu{background:none}
+.yr i.td{outline:1px solid var(--ink);outline-offset:1px}
+.yrk{display:flex;align-items:center;gap:5px;justify-content:flex-end;margin-top:10px}
+.yrk i{width:9px;height:9px;border-radius:50%;background:var(--off)}
+.yrk i.l1{background:#FFC9D4}.yrk i.l2{background:#FF8FA8}.yrk i.l3{background:var(--o)}
+/* weekday pattern */
+.wdc{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:16px}
+.wdc div{display:flex;flex-direction:column-reverse;align-items:center;gap:3px}
+.wdc i{width:min(14px,60%);aspect-ratio:1;border-radius:50%;background:var(--off)}
+.wdc i.f{background:#D9A3AF}.wdc .top i.f{background:var(--o)}
+.wdc span{font:800 13px Nunito,system-ui,sans-serif;color:var(--dim);order:-1;margin-top:4px}
+.wdc .top span{color:var(--ink)}
+/* guide */
+#guide details{border-top:1px solid #F3CBD3}
+#guide summary{font:600 17px Fredoka,sans-serif;padding:13px 0;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+#guide summary::-webkit-details-marker{display:none}
+#guide summary::after{content:'+';color:var(--o);font-weight:900}
+#guide details[open] summary::after{content:'–'}
+#guide details p,#guide details li{color:var(--dim);font-size:15px}
+#guide ul{margin:0 0 12px;padding-left:18px}
+#guide{max-height:min(86vh,760px);overflow:auto}
+/* ---- Berry Streak: iPhone build has no Bluetooth heart rate or Health Connect ---- */
+#hc,#hrbtn,.lvbig>div:nth-child(2),.zb,#lvzl,#lvspark,#live .facts,.agerow{display:none!important}
+.lvbig{grid-template-columns:1fr}
+/* soft, round strawberries-and-cream look */
+section{border-radius:22px;border:1px solid #F8DFE4;box-shadow:0 3px 0 #F8DFE4}
+.bar{border-radius:99px;-webkit-mask:none;mask:none;height:10px}
+.bar i{border-radius:99px}
+.go{border-radius:18px;box-shadow:0 4px 0 #B3123A}
+.go:active:not(:disabled){box-shadow:0 1px 0 #B3123A}
+.go:disabled{box-shadow:none}
+.ghost,.seg button,.chips button{border-radius:14px}
+.stage{border-radius:18px}
+dialog{border-radius:22px}
+.lb{letter-spacing:.07em;font-size:12px}
+.links{display:flex;gap:4px 18px;flex-wrap:wrap}
+.actsel{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 12px;align-items:center}
+.actsel select{height:48px;border-radius:14px;border:1px solid #D9A3AF;background:#FFF0F3;color:var(--ink);font:700 17px Nunito,sans-serif;padding:0 12px;color-scheme:light}
+.yr i.td{outline-color:var(--o)}
+.plate{border-color:#F3CBD3}
+.sport button{background:var(--o);color:#fff;border-radius:16px;box-shadow:0 3px 0 #B3123A}
+.sport button.minus{background:#fff;color:var(--o);box-shadow:none}
+.sport .lvl button{box-shadow:none;background:#fff;border-radius:14px}
+.tick{background:#fff;border-radius:16px}
+.tick .box{border-radius:8px}
+.seg button[aria-pressed=true]{background:var(--o);border-color:var(--o)}
+.col,.mc{border-radius:14px;border-width:2px}
+.stage .lb{left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:92%;background:rgba(255,255,255,.88);padding:4px 12px;border-radius:99px}
+.tree4 .form b{font-size:12px;overflow-wrap:normal;hyphens:auto;-webkit-hyphens:auto}
+.yrm span{font-size:10px;letter-spacing:0}
+@media(max-width:480px){header{gap:8px}.brand{gap:8px}.brand h1{font-size:18px}header .ghost{padding:0 9px;font-size:11.5px;min-height:40px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><canvas id="logo" width="8" height="8" aria-hidden="true"></canvas><h1>Berry Streak</h1></div>
+  <button class="ghost" id="undo" type="button" disabled>Undo</button>
+  <button class="ghost" id="inst" type="button" hidden>Install</button>
+  <button class="ghost" id="bkopen" type="button">Backup</button>
+</header>
+<nav id="tabs" aria-label="Sections">
+  <button type="button" data-t="today" aria-current="page">Today</button>
+  <button type="button" data-t="workout">Workout</button>
+  <button type="button" data-t="stats">Stats</button>
+  <button type="button" data-t="ember">Berry</button>
+  <button type="button" data-t="awards">Awards</button>
+</nav>
+
+<main>
+  <section class="hero" aria-label="Berry" data-tab="today">
+    <div class="stage" id="stage"><canvas id="ember" aria-label="Berry mascot"></canvas><p class="lb" id="formname">Spark</p></div>
+    <div>
+      <div class="row"><p class="lb" id="heatlb">Freshness 0</p><p class="lb" id="heathint">Fades 12 a day</p></div>
+      <div class="bar"><i id="heatbar" style="width:0"></i></div>
+    </div>
+    <div>
+      <div class="row"><b class="lvn" id="lvn">Level 1</b><p class="lb" id="xpn">0 / 100 XP</p></div>
+      <div class="bar xpb"><i id="xpbar" style="width:0"></i></div>
+      <p class="lb" id="nextform">Flicker at level 2</p>
+    </div>
+    <button type="button" class="go" id="feed" disabled>Nothing to pour yet</button>
+    <div class="links"><button type="button" class="link" id="help">How Berry Streak works</button><button type="button" class="link" id="actopen">Change activities</button></div>
+    <div class="big">
+      <div class="num" id="streak">0</div>
+      <div class="unit" id="streakunit">week streak<small id="streaknote">Hit 4 active days this week</small></div>
+    </div>
+    <div class="facts">
+      <div><p class="lb">Best</p><b id="best">0</b></div>
+      <div><p class="lb">This week</p><b id="wk">0/4</b></div>
+      <div><p class="lb">Awards</p><b id="awn">0</b></div>
+    </div>
+  </section>
+
+  <section aria-label="Week" data-tab="today">
+    <div class="row weekhead">
+      <div><p class="lb" id="weeklb">This week</p><h2 id="weekrange">Mon 14 – Sun 20 Dec</h2></div>
+      <div class="nav"><button id="prev" type="button" aria-label="Previous week">‹</button><button id="nextw" type="button" aria-label="Next week">›</button></div>
+    </div>
+    <div class="chart" id="chart"></div>
+    <div class="key">
+      <span class="lb"><i></i>1 dot = 30 min</span>
+      <span class="lb"><i class="w"></i>Ticked, no minutes</span>
+    </div>
+    <div class="burn">
+      <div><p class="lb">Estimated burn</p><b id="burn" class="none">Log your weight</b></div>
+      <button class="ghost" id="wjump" type="button">Log weight</button>
+    </div>
+    <p class="note">Calories are a rough estimate from the activity, its intensity, the minutes and the weight you logged on or before that day.</p>
+  </section>
+
+  <section class="plate" aria-label="Day" data-tab="today">
+    <div class="row dayhead">
+      <div><p class="lb" id="daylb">Today</p><h2 id="dayname">Saturday 19 December</h2></div>
+    </div>
+    <button class="tick" id="tick" type="button" aria-pressed="false"><span class="box" id="tickbox"></span><span>Active day</span><span class="lb" id="ticknote">Tap to tick</span></button>
+    <div id="sports"></div>
+    <div class="row tot"><p class="lb" id="totlb">Total</p><b id="total">0 min</b></div>
+    <p class="lb" id="dayimp"></p>
+  </section>
+
+  <section aria-label="Live session" id="live" data-tab="workout" hidden>
+    <div class="row"><div><p class="lb">Live session</p><h2 id="lvtitle">Track a workout</h2></div><button class="ghost" id="hrbtn" type="button">Connect device</button></div>
+    <div class="seg lvs" id="lvsport" role="group" aria-label="Sport"></div>
+    <div class="lvbig">
+      <div><p class="lb">Time</p><b id="lvtime">0:00</b></div>
+      <div><p class="lb">Heart rate</p><b id="lvhr">—</b><span class="lb">bpm</span></div>
+    </div>
+    <div class="bar zb"><i id="lvzone" style="width:0"></i></div>
+    <p class="lb" id="lvzl"></p>
+    <svg id="lvspark" viewBox="0 0 300 44" preserveAspectRatio="none" aria-hidden="true" hidden><polyline points=""/></svg>
+    <div class="facts" style="margin-top:14px">
+      <div><p class="lb">Average</p><b id="lvavg">—</b></div>
+      <div><p class="lb">Max</p><b id="lvmax">—</b></div>
+      <div><p class="lb">Intensity</p><b id="lvint">—</b></div>
+    </div>
+    <div class="lvact"><button type="button" class="go" id="lvgo">Start Run</button><button type="button" class="ghost" id="lvcancel" hidden>Discard</button></div>
+    <p class="note" id="lvnote">Pick an activity and start the timer. When you stop, the time is added to today, rounded to 15 minutes.</p>
+    <div class="agerow"><label class="lb" for="age">Age</label><input id="age" type="number" inputmode="numeric" min="10" max="100" step="1" autocomplete="off"><span class="lb" id="maxhr">Sets your max heart rate</span></div>
+  </section>
+
+  <section aria-label="Recent sessions" data-tab="workout" hidden>
+    <div class="row"><div><p class="lb">Recent sessions</p><h2 id="sestitle">No sessions yet</h2></div></div>
+    <div class="sesl" id="sesl"></div>
+    <p class="note" id="sesnote">Workouts you time here are kept in this list.</p>
+  </section>
+
+  <section aria-label="Steps and Health Connect" id="hc" data-tab="workout" hidden>
+    <div class="row"><div><p class="lb">Steps today</p><h2 class="wnow" id="stoday">—</h2><p class="lb" id="ssub">From Health Connect</p></div>
+      <button class="ghost" id="hcbtn" type="button" hidden>Connect</button></div>
+    <div class="sbars" id="sbars" aria-label="Steps, last 14 days"></div>
+    <div class="facts" style="margin-top:14px">
+      <div><p class="lb">7-day average</p><b id="savg">—</b></div>
+      <div><p class="lb">This month</p><b id="smonth">—</b></div>
+      <div><p class="lb">Best day</p><b id="sbest">—</b></div>
+    </div>
+    <p class="note" id="hcnote"></p>
+    <div class="bkrow"><button class="ghost" id="hcset" type="button" hidden>Open permissions</button></div>
+  </section>
+
+  <section aria-label="Monthly totals" data-tab="stats" hidden>
+    <div class="row"><div><p class="lb" id="mlb">This month</p><h2 id="mname">December</h2></div>
+      <div class="nav"><button id="mprev" type="button" aria-label="Previous month">‹</button><button id="mnext" type="button" aria-label="Next month">›</button></div></div>
+    <div class="mchart" id="mchart"></div>
+    <div class="mfig" id="mfig"></div>
+    <div id="msport"></div>
+    <p class="lb cmp" id="mcmp"></p>
+  </section>
+
+  <section aria-label="Year" data-tab="stats" hidden>
+    <div class="row"><div><p class="lb">Last 12 months</p><h2 id="yrtitle">0 active days</h2></div><p class="lb" id="yrsub"></p></div>
+    <div class="yrm" id="yrm" aria-hidden="true"></div>
+    <div class="yr" id="yr" role="img" aria-label="Activity over the last 12 months"></div>
+    <div class="yrk"><span class="lb">Less</span><i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><span class="lb">More</span></div>
+  </section>
+
+  <section class="wide" aria-label="Weight" id="wsec" data-tab="stats" hidden>
+    <div class="row"><div><p class="lb">Weight</p><h2 class="wnow" id="wnow">—</h2><p class="lb" id="wchg">No entries yet</p></div>
+      <div class="seg" id="wrange" role="group" aria-label="Chart range"></div></div>
+    <div class="wbox"><svg id="wchart" role="img" aria-label="Weight over time"></svg><p class="empty" id="wempty">Log your weight to start the chart</p></div>
+    <form class="wform" id="wform">
+      <div><label class="lb" for="wdate">Date</label><input id="wdate" type="date" required></div>
+      <div><label class="lb" for="wkg">Kg</label><input id="wkg" type="number" inputmode="decimal" min="20" max="300" step="0.1" required autocomplete="off"></div>
+      <button type="submit">Save</button>
+    </form>
+    <div id="wlist"></div>
+  </section>
+
+  <section class="wide" aria-label="Achievements" data-tab="awards" hidden>
+    <div class="row"><div><p class="lb">Achievements</p><h2 id="achtitle">0 unlocked</h2></div><p class="lb" id="achxp"></p></div>
+    <div class="recs" id="achs"></div>
+  </section>
+
+  <section aria-label="History" data-tab="stats" hidden>
+    <div class="row"><div><p class="lb">Last 16 weeks</p><h2 id="histtitle">Weeks that hit the goal</h2></div></div>
+    <div class="hist" id="hist"></div>
+  </section>
+
+  <section aria-label="Patterns" data-tab="stats" hidden>
+    <div class="row"><div><p class="lb">Patterns</p><h2 id="pttitle">How you train</h2></div></div>
+    <div class="wdc" id="wdc" role="img" aria-label="Active days by weekday"></div>
+    <div class="facts" id="ptfacts" style="margin-top:16px"></div>
+    <div class="facts" id="ptfacts2" style="margin-top:12px"></div>
+  </section>
+
+  <section aria-label="Looks" data-tab="ember" hidden>
+    <div class="row"><div><p class="lb">Berry’s look</p><h2>Dress Berry</h2></div><p class="lb" id="lookcount"></p></div>
+    <div class="stage look" id="lookstage"><canvas id="lookcv" aria-label="Berry preview"></canvas><p class="lb" id="lookname">Spark</p></div>
+    <div id="looks"></div>
+    <p class="note">Looks unlock with achievements. Tap a locked one to try it on and see what it needs.</p>
+  </section>
+
+  <section aria-label="Evolution" data-tab="ember" hidden>
+    <div class="row"><div><p class="lb">Evolution</p><h2 id="evtitle">Not branched yet</h2></div></div>
+    <div class="mixbar" id="mixbar"></div>
+    <p class="lb" id="evmix"></p>
+    <div id="tree"></div>
+    <p class="note">Berry grows at levels 5, 10, 18 and 25. Each time, your last 8 weeks decide the form: if one activity makes up half or more of your minutes, Berry takes its flavour (Wild, Choco or Cream). A balanced mix stays Classic.</p>
+  </section>
+  <p class="status wide" id="status">Saved on this phone</p>
+</main>
+<dialog id="bk">
+  <h2>Backup</h2>
+  <p>Your data is saved on this phone only. Download a backup now and then, and use it to move to a new phone.</p>
+  <div class="bkrow"><button type="button" id="bkdl" class="go">Download backup</button><button type="button" id="bkcp" class="ghost">Copy</button></div>
+  <h3>Restore</h3>
+  <p>Choose a backup file, or paste the text from “Copy data” in the Claude version. Matching days are replaced.</p>
+  <input type="file" id="bkfile" accept=".json,application/json,text/plain">
+  <textarea id="bktext" rows="4" placeholder="Paste backup text here"></textarea>
+  <div class="bkrow"><button type="button" id="bkgo" class="go">Restore</button><button type="button" id="bkclose" class="ghost">Close</button></div>
+  <p class="lb" id="bkmsg" style="margin-top:12px"></p>
+</dialog>
+<dialog id="sum">
+  <p class="lb" id="sumwhen"></p>
+  <h2 id="sumh"></h2>
+  <div class="facts sumf" id="sumfacts"></div>
+  <div id="sumhr"></div>
+  <div class="bkrow"><button type="button" class="go" id="sumok">Done</button></div>
+</dialog>
+<dialog id="guide">
+  <h2>How Berry Streak works</h2>
+  <p>The short version: move on 4 days a week, water Berry, keep the streak.</p>
+  <details open><summary>Logging a day</summary>
+    <ul><li>On <b>Today</b>, tap <b>+</b> under an activity. Each tap adds 15 minutes.</li>
+    <li>Pick Light, Moderate or Hard. It sets calories and XP.</li>
+    <li>Did something else? Tick the day as active without minutes.</li>
+    <li>Tap a day in the week chart to edit it. You can go back 14 days. <b>Undo</b> reverses your last change.</li></ul></details>
+  <details><summary>Streak and weekly goal</summary>
+    <ul><li>A week runs Monday to Sunday. It <b>hits</b> when 4 days are active.</li>
+    <li>Your streak is the number of weeks in a row that hit. The current week never breaks the streak before Sunday ends.</li></ul></details>
+  <details><summary>XP, levels and watering</summary>
+    <ul><li>Every 15 minutes earns 10 XP (light), 15 (moderate) or 20 (hard). A ticked day earns 10. A week on goal adds 50.</li>
+    <li>Achievements pay bonus XP for each tier.</li>
+    <li>Earned XP waits until you tap <b>Water Berry</b>. XP you have poured is never lost.</li></ul></details>
+  <details><summary>Freshness</summary>
+    <ul><li>Freshness runs from 0 to 100. A workout day adds 30 to 50. Every day fades it by 12.</li>
+    <li>It only changes how Berry looks: Wilting, Fresh, Sweet or Juicy. You never lose levels.</li></ul></details>
+  <details><summary>How Berry grows</summary>
+    <ul><li>Berry starts as a seed and grows at levels 2, 5, 10, 18 and 25.</li>
+    <li>Your last 8 weeks decide the flavour. Half or more of your minutes in one activity picks Wild, Choco or Cream. A balanced mix stays Classic.</li></ul></details>
+  <details><summary>Looks</summary>
+    <ul><li>On the <b>Berry</b> tab, dress Berry with a bow, shades, sparkle colours, auras and scenes.</li>
+    <li>Each look unlocks with an achievement. Tap a locked one to try it on and see what it needs.</li></ul></details>
+  <details><summary>Timing a workout</summary>
+    <ul><li>On <b>Workout</b>, pick an activity and tap <b>Start</b>. Stopping adds the time, rounded to 15 minutes, and saves a summary.</li></ul></details>
+  <details><summary>Your activities</summary>
+    <ul><li>Tap <b>Change activities</b> on the Today tab to pick your three activities.</li>
+    <li>Changing one renames the minutes already logged in that slot.</li></ul></details>
+  <details><summary>Calories and weight</summary>
+    <ul><li>Log your weight on <b>Stats</b>. Calories are estimated from the activity, intensity, minutes and your weight.</li></ul></details>
+  <details id="ginst"><summary>Install on iPhone</summary>
+    <ul><li>Open this page in <b>Safari</b>.</li>
+    <li>Tap the <b>Share</b> button, then <b>Add to Home Screen</b>, then <b>Add</b>.</li>
+    <li>Open Berry Streak from the Home Screen. It works offline.</li></ul></details>
+  <details><summary>Backup and moving phones</summary>
+    <ul><li>Everything is saved on this phone only. Tap <b>Backup</b> to download a file, and use <b>Restore</b> on the new phone.</li>
+    <li>Add the app to your Home Screen. iPhone can clear data from sites that are only opened in Safari and not used for a while.</li></ul></details>
+  <div class="bkrow"><button type="button" class="ghost" id="guideclose">Close</button></div>
+</dialog>
+<dialog id="actdlg">
+  <h2 id="acth">Your activities</h2>
+  <p id="actp">Pick the three activities you do most.</p>
+  <div class="actsel">
+    <label class="lb" for="act0">Activity 1</label><select id="act0"></select>
+    <label class="lb" for="act1">Activity 2</label><select id="act1"></select>
+    <label class="lb" for="act2">Activity 3</label><select id="act2"></select>
+  </div>
+  <p class="note" id="actnote">Changing an activity renames the minutes already logged in that slot.</p>
+  <div class="bkrow"><button type="button" class="go" id="actsave">Save</button><button type="button" class="ghost" id="actclose">Cancel</button></div>
+</dialog>
+<dialog id="hrpick">
+  <h2>Heart rate device</h2>
+  <p id="hrpnote">Looking for devices…</p>
+  <div id="hrlist"></div>
+  <div class="bkrow"><button type="button" id="hrscan" class="ghost">Search again</button><button type="button" id="hrfix" class="ghost" hidden>Open settings</button><button type="button" id="hrclose" class="ghost">Close</button></div>
+  <p class="note">Your watch or strap must be broadcasting heart rate. On a watch this is often called “Heart rate broadcast” or “Share heart rate”, in its settings or a workout’s options. Devices marked “heart rate” were found sharing it.</p>
+</dialog>
+<dialog id="lvup">
+  <p class="lb">Level up</p>
+  <canvas id="lvcv" width="8" height="8" aria-hidden="true"></canvas>
+  <h2 id="lvh">Level 2</h2>
+  <p id="lvp"></p>
+  <button type="button" class="go" id="lvok">Keep going</button>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const FORMS=[["........","........","........","....g...","...oo...","..oooo..","...oo...","........"],["........","..g..g..","..gg.gg.","...ggg..","....g...","...oo...","..oooo..","...oo..."]];
+const NAMES=['Seed','Sprout'];
+// Evolution paths: one per training style, four forms each (levels 5, 10, 18, 25).
+// Pixels: o body, w highlight, g leaf, k eye, p blush, y gold, c chocolate.
+const LINES={
+  sun:{name:"Classic",pal:{body:'#E11D48',hi:'#FFF1DC',blush:'#FF8FA8'},names:["Berry bud","Strawberry","Sweetheart","Royal berry"],forms:[["...gg...","..gggg..","..oooo..",".oooooo.",".okooko.",".oooooo.","..owwo..","...oo..."],["..gggg..",".gggggg.",".oooooo.","oowoowoo","ookookoo","oooooooo",".oowwoo.","..oooo.."],[".g.gg.g.",".gggggg.","oooooooo","owoooowo","ookookoo","opoooopo",".oowwoo.","..oooo.."],[".y.yy.y.",".yyyyyy.",".gggggg.","oowoowoo","ookookoo","opoooopo",".owwwwo.","..oooo.."]]},
+  run:{name:"Wild",pal:{body:'#B3123A',hi:'#FFE9C9',blush:'#F2668A'},names:["Wildling","Wild berry","Bramble","Forest queen"],forms:[["..g..g..","..gggg..","...oo...","..oooo..",".okooko.",".oooooo.","..owwo..","...oo..."],["g..gg..g",".gggggg.",".oooooo.",".owoowo.","ookookoo",".oooooo.","..owwo..","...oo..."],["g.g..g.g",".gggggg.","oooooooo","owoooowo","ookookoo",".oooooo.","..owwo..","...oo..."],["w.g..g.w","gwggggwg","oooooooo","owoooowo","ookookoo","opoooopo","..owwo..","...oo..."]]},
+  gym:{name:"Choco",pal:{body:'#E11D48',hi:'#FFF1DC',blush:'#FF8FA8'},names:["Dipped","Choco berry","Truffle","Golden truffle"],forms:[["...gg...","..gggg..","..oooo..",".oooooo.",".okooko.",".cccccc.","..cwwc..","...cc..."],["..gggg..",".gggggg.",".oooooo.","oooooooo","ookookoo","cccccccc",".ccwwcc.","..cccc.."],[".g.gg.g.",".gggggg.","oooooooo","oooooooo","ookookoo","cwccccwc",".ccwwcc.","..cccc.."],[".y.yy.y.",".gggggg.","oooooooo","oyooooyo","ookookoo","cyccccyc",".ccwwcc.","..cccc.."]]},
+  swim:{name:"Cream",pal:{body:'#FF85AB',hi:'#FFFFFF',blush:'#F0437A'},names:["Milky","Strawberry cream","Parfait","Sundae"],forms:[["...ww...","..wwww..","..oooo..",".oooooo.",".okooko.",".oooooo.","..owwo..","...oo..."],["...g....","..wwww..",".wwwwww.",".oooooo.","ookookoo","oooooooo",".oowwoo.","..oooo.."],["..wgw...",".wwwwww.","wwwwwwww","oooooooo","ookookoo","opoooopo",".oowwoo.","..oooo.."],[".w.gg.w.","wwwwwwww","wwwwwwww","oooooooo","ookookoo","opoooopo",".owwwwo.","..oooo.."]]}
+};
+const ACTS={walk:['Walk',[2.8,3.8,5]],run:['Run',[6,9,11.5]],gym:['Gym',[3.5,5,6]],yoga:['Yoga',[2,3,4]],pilates:['Pilates',[2.5,3.5,4.5]],swim:['Swim',[5,7,10]],cycle:['Cycle',[4,6.8,10]],dance:['Dance',[3.5,5.5,7.5]],hike:['Hike',[4.5,6,7.5]],tennis:['Tennis',[4.5,6,8]],badminton:['Badminton',[4,5.5,7]],hiit:['HIIT',[6,8,11]]};
+const okActs=a=>Array.isArray(a)&&a.length===3&&a.every(x=>ACTS[x])&&new Set(a).size===3;
+let acts=['run','gym','yoga'];try{const a=JSON.parse(localStorage.getItem('berry.profile.v1')||'{}').acts;if(okActs(a))acts=a}catch(e){}
+// The three activity slots are saved under these keys whatever they are called.
+const SLOT=['run','gym','swim'],SPORTS=SLOT.map((id,i)=>[id,ACTS[acts[i]][0]]);
+const GOAL=4,STEP=15,MAXM=600,BACK=14,DOTS=10,BLOCK=30;
+const BODY='#E11D48',HI='#4FB36B',DIM='#FF8FB1';
+const MET={run:ACTS[acts[0]][1],gym:ACTS[acts[1]][1],swim:ACTS[acts[2]][1]};
+const LVL=['Light','Moderate','Hard'];
+const LS='berry.days.v1',LSW='berry.profile.v1';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d,12)};
+const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12);
+const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate(),12)};
+const monday=d=>add(d,-((d.getDay()+6)%7));
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DAY=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const DAYL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const clampM=v=>{v=Math.round(Number(v)/STEP)*STEP;return Number.isFinite(v)?Math.max(0,Math.min(MAXM,v)):0};
+const lvl=v=>[1,2,3].includes(Number(v))?Number(v):2;
+const clean=o=>({tick:!!(o&&o.tick),run:clampM(o&&o.run),gym:clampM(o&&o.gym),swim:clampM(o&&o.swim),runI:lvl(o&&o.runI),gymI:lvl(o&&o.gymI),swimI:lvl(o&&o.swimI)});
+const mins=o=>o?o.run+o.gym+o.swim:0;
+const active=o=>!!o&&(o.tick||mins(o)>0);
+const empty=o=>!o||(!o.tick&&mins(o)===0);
+const isKey=k=>typeof k==='string'&&/^\d{4}-\d\d-\d\d$/.test(k);
+const fmtM=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'');
+
+let days={},undoStack=[],weight=null,wlog={},WL=null;
+let mOff=0,wr='3M',age=null,fed=0,shown=null,feeding=false,paths={},LOOK={wear:'none',spark:'none',aura:'none',bg:'none'},UNL={},MX=null;
+const LSH='berry.health.v1';
+const NATIVE=!!(window.Capacitor&&((Capacitor.isNativePlatform&&Capacitor.isNativePlatform())||(Capacitor.getPlatform&&Capacitor.getPlatform()==='android')));
+let H={steps:{},imp:{},last:0};
+try{const h=JSON.parse(localStorage.getItem(LSH)||'{}')||{};for(const k in h.steps||{}){const n=Math.round(Number(h.steps[k]));if(isKey(k)&&n>=0)H.steps[k]=n}for(const k in h.imp||{}){const v=h.imp[k];if(v&&isKey(v.d))H.imp[k]=v}H.last=Number(h.last)||0}catch(e){}
+const saveH=()=>{try{localStorage.setItem(LSH,JSON.stringify(H))}catch(e){}};
+const clampAge=v=>{v=Math.round(Number(v));return v>=10&&v<=100?v:null};
+const WR=[['1M',30],['3M',91],['6M',182],['1Y',365],['All',0]];
+const SC={run:BODY,gym:DIM,swim:HI};
+const isWK=k=>typeof k==='string'&&/^w-\d{4}-\d\d-\d\d$/.test(k);
+const wl=()=>WL||(WL=Object.keys(wlog).sort().map(k=>[k,wlog[k]]));
+const curW=()=>{const L=wl();return L.length?L[L.length-1][1]:weight};
+const weightOn=k=>{const L=wl();if(!L.length)return weight;let w=L[0][1];for(const[d,v]of L){if(d<=k)w=v;else break}return w};
+const fmtKg=v=>v.toFixed(1)+' kg';
+const fmtD=v=>(v>0?'+':v<0?'−':'±')+Math.abs(v).toFixed(1);
+const clampW=v=>{v=Math.round(Number(v)*10)/10;return v>=20&&v<=300?v:null};
+const kc=(id,o,w)=>Math.round(MET[id][lvl(o[id+'I'])-1]*o[id]/60*w);
+const kcal=(o,w)=>w&&o?SPORTS.reduce((a,[id])=>a+kc(id,o,w),0):null;
+const fmtK=n=>'≈ '+n.toLocaleString('en')+' kcal';
+let sel=null,off=0,lastDay=key(today());
+
+function loadLook(o){if(o&&o.paths)for(const f of [2,3,4,5])if(!paths[f]&&LINES[o.paths[f]])paths[f]=o.paths[f];if(o&&o.look)for(const c in LOOK)if(typeof o.look[c]==='string')LOOK[c]=o.look[c]}
+// ---------- local copy ----------
+try{const raw=JSON.parse(localStorage.getItem(LS)||'{}');for(const k in raw)if(isKey(k))days[k]=clean(raw[k])}catch(e){}
+try{const pr=JSON.parse(localStorage.getItem(LSW)||'{}')||{};weight=clampW(pr.weight);age=clampAge(pr.age);fed=Math.max(0,Math.round(Number(pr.fed)||0));loadLook(pr);const lg=pr.log||{};for(const k in lg){const v=clampW(lg[k]);if(isKey(k)&&v)wlog[k]=v}}catch(e){}
+function mirror(){try{localStorage.setItem(LS,JSON.stringify(days));localStorage.setItem(LSW,JSON.stringify({weight,log:wlog,age,fed,paths,look:LOOK,acts}))}catch(e){}}
+
+// ---------- stats ----------
+function stats(){
+  const t=today(),cw=key(monday(t)),counts={};
+  for(const k in days)if(active(days[k])){const w=key(monday(parse(k)));counts[w]=(counts[w]||0)+1}
+  const hit=w=>(counts[w]||0)>=GOAL;
+  let s=0,w=monday(t);
+  if(!hit(key(w)))w=add(w,-7);
+  while(hit(key(w))){s++;w=add(w,-7)}
+  let best=0,run=0,prev=null;
+  for(const k of Object.keys(counts).filter(hit).sort()){run=prev&&key(add(parse(prev),7))===k?run+1:1;best=Math.max(best,run);prev=k}
+  return{s,best,counts,cw,week:counts[cw]||0,hitNow:hit(cw),lit:active(days[key(t)])};
+}
+
+// ---------- pixel drawing ----------
+function hash(x,y,n){let h=Math.imul(x+1,73856093)^Math.imul(y+1,19349663)^Math.imul(n+1,83492791);h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967296}
+const shade=(hex,k)=>'#'+[1,3,5].map(i=>Math.round(parseInt(hex.slice(i,i+2),16)*k).toString(16).padStart(2,'0')).join('');
+const FIX={g:'#4FB36B',k:'#3B0F1C',y:'#F5B93A',c:'#6B3A2A'};
+const pcol=(ch,pal)=>ch==='o'?pal.body:ch==='w'?pal.hi:ch==='p'?(pal.blush||pal.hi):FIX[ch]||pal.body;
+const blend=(a,b,k)=>'#'+[1,3,5].map(i=>{const x=parseInt(a.slice(i,i+2),16),y=parseInt(b.slice(i,i+2),16);return Math.round(x+(y-x)*k).toString(16).padStart(2,'0')}).join('');
+function sprite(cv,grid,pal,lit=true){
+  const c=cv.getContext('2d');cv.width=8;cv.height=8;c.clearRect(0,0,8,8);
+  grid.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch==='.')return;c.fillStyle=lit?pcol(ch,pal):'#E3B9C3';c.fillRect(x,y,1,1)}));
+}
+// Scenes are drawn on the same 14×14 pixel grid as Berry (who sits at columns and rows 3 to 10).
+const GOLD='#F5B93A',STARS=[[1,1],[5,0],[9,1],[2,4],[12,5],[0,8],[13,9],[6,2]];
+const mixw=(hex,k)=>'#'+[1,3,5].map(i=>{const v=parseInt(hex.slice(i,i+2),16);return Math.round(v+(255-v)*k).toString(16).padStart(2,'0')}).join('');
+const stars=(cell,t)=>STARS.forEach(([x,y],i)=>cell(x,y,((t>>3)+i)%4?'#B9A8E8':'#FFFFFF',.4));
+const SCENES={
+  // grass, flowers and a sun
+  garden(cell,t){[[11,1],[12,1],[11,2],[12,2]].forEach(([x,y])=>cell(x,y,'#F9C74F'));for(let x=0;x<14;x++){cell(x,11,x%2?'#7CCB8F':'#63BD7A');cell(x,12,'#4FB36B')}
+    [[1,10,'#FF8FB1'],[12,10,'#FFFFFF'],[3,10,'#F9C74F'],[10,10,'#FF8FB1']].forEach(([x,y,c],i)=>cell(x,y-(((t>>4)+i)&1?0:0),c,.6))},
+  // blue sky, a cloud and a gingham blanket
+  picnic(cell,t){for(let y=0;y<11;y++)for(let x=0;x<14;x++)cell(x,y,'#DFF3FF');const d=(t>>5)%3;[[1,1],[2,1],[3,1],[2,0]].forEach(([x,y])=>cell(x+d,y,'#FFFFFF'));[[10,3],[11,3],[11,2]].forEach(([x,y])=>cell(x,y,'#FFFFFF'));
+    for(let x=0;x<14;x++){cell(x,11,x%2?'#E11D48':'#FFFFFF');cell(x,12,x%2?'#FFFFFF':'#F58CA3')}},
+  // Berry sits on top of a strawberry shortcake
+  cake(cell){for(let x=2;x<=11;x++)cell(x,11,'#FFFFFF');[3,6,9].forEach(x=>cell(x,11,'#FFE3E9'));for(let x=2;x<=11;x++)cell(x,12,x%3?'#F5D08A':'#EFC377');cell(1,11,'#FFFFFF');cell(12,11,'#FFFFFF')},
+  night(cell,t){for(let y=0;y<14;y++)for(let x=0;x<14;x++)cell(x,y,y>10?'#3A2A66':'#2B2147');stars(cell,t);[[11,1],[12,1],[11,2],[12,2]].forEach(([x,y])=>cell(x,y,'#FFF1DC'));cell(12,1,'#D9CFB8')},
+};
+const VIEWS=[{cv:$('ember'),sparks:[]},{cv:$('lookcv'),sparks:[],preview:true}];
+let TRY=null; // a locked look being tried on in the Berry tab preview
+const EYES=['shades'],tryItem=()=>TRY&&COS[TRY.c][1].find(q=>q[0]===TRY.id);
+let E={grid:FORMS[0],pal:LINES.sun.pal,f:0,heat:2,boost:0},tk=0;
+// What Berry is wearing right now: an equipped look only shows while its achievement is unlocked.
+const looks=()=>{const o={};for(const c in COS){const it=COS[c][1].find(q=>q[0]===LOOK[c]);o[c]=it&&(it.length<3||UNL[c+':'+it[0]])?it:COS[c][1][0]}return o};
+function paint(v){
+  const cv=v.cv,cx=v.cx,W=cv.width,H=cv.height;if(W<8)return;
+  const u=Math.max(1,Math.floor(Math.min(W,H)/14)),gx=Math.round((W-14*u)/2),gy=Math.round((H-14*u)/2),ox=gx+3*u,oy=gy+3*u;
+  cx.clearRect(0,0,W,H);
+  const hot=E.boost>Date.now();let hs=hot?3:E.heat,g=E.grid,pal=E.pal,f=E.f,L=looks();
+  // Trying on: shown blazing so spark colours show, and on the first evolved form for looks that sit on the eyes.
+  if(v.preview&&TRY){L=Object.assign({},L,{[TRY.c]:tryItem()});hs=3;if(EYES.includes(TRY.id)&&f<2){const F=formAt(2);g=F.grid;pal=F.pal;f=2}}
+  const top=g.findIndex(r=>/[^.]/.test(r)),t=reduce?0:tk;
+  const cell=(x,y,c,k)=>{cx.fillStyle=c;const z=k?Math.max(1,Math.round(u*k)):u,o=(u-z)>>1;cx.fillRect(gx+x*u+o,gy+y*u+o,z,z)};
+  if(SCENES[L.bg[0]])SCENES[L.bg[0]](cell,t);
+  const bob=reduce?0:Math.round(Math.sin(tk/[9,7,5,4][hs])*u*[.18,.25,.4,.5][hs]);
+  // A wilting Berry fades towards grey; it never loses its shape.
+  const tone=c=>hs>1?c:blend(c,'#D9CCCF',hs?.25:.5),sc=L.spark[4]||'#FF7A9C';
+  cx.fillStyle='rgba(120,30,50,.16)';cx.fillRect(ox+u,oy+8*u+Math.round(u*.6),6*u,Math.max(1,Math.round(u*.4)));
+  if(L.aura[0]==='ring')for(let i=0;i<16;i++){if((i+(t>>2))%2)continue;const a=i*Math.PI/8;cell(Math.round(6.5+6*Math.cos(a)),Math.round(6.5+6*Math.sin(a)),mixw(sc,.35))}
+  if(L.aura[0]==='orbit')for(let i=0;i<3;i++){const a=t/7+i*2.094;cell(Math.round(6.5+6*Math.cos(a)),Math.round(6.5+5*Math.sin(a)),sc)}
+  const px=(x,y,c)=>{cx.fillStyle=c;cx.fillRect(ox+x*u,oy+y*u+bob,u,u)};
+  for(let y=0;y<8;y++)for(let x=0;x<8;x++){
+    const ch=g[y][x];if(ch==='.')continue;
+    px(x,y,tone(pcol(ch,pal)));
+  }
+  const w=L.wear[0];
+  if(w==='crown'){[2,4,6].forEach(x=>px(x,top-2,GOLD));for(let x=2;x<=6;x++)px(x,top-1,GOLD)}
+  if(w==='halo'){[[2,top-2],[1,top-1],[3,top-1],[2,top]].forEach(([x,y])=>px(x,y,'#FFFFFF'));px(2,top-1,GOLD)}   // a little flower
+  if(w==='band'){[[4,top-1],[6,top-1],[4,top],[6,top]].forEach(([x,y])=>px(x,y,'#FF6B9A'));px(5,top,'#C2185B');px(5,top-1,'#FF6B9A')}   // a bow
+  if(f>1&&w==='shades'){for(let x=1;x<=6;x++)px(x,4,'#2A0A14');px(2,4,'#8A5A66')}
+  if(reduce){v.sparks=[];return}
+  let n=hot?4:hs&&Math.random()<[0,.06,.22,.45][hs]?1:0;
+  while(n--)v.sparks.push({x:ox+(1.5+Math.random()*5)*u,y:oy+top*u+bob,v:u*(hs?.18+Math.random()*.22:.07+Math.random()*.06),l:1,smoke:!hs});
+  v.sparks.forEach(p=>{p.y-=p.v;p.l-=p.smoke?.02:.035;p.x+=(Math.random()-.5)*u*.25});
+  v.sparks=v.sparks.filter(p=>p.l>0&&p.y>0);
+  const z=Math.max(1,Math.round(u*.45));
+  v.sparks.forEach(p=>{cx.globalAlpha=Math.max(0,p.l);cx.fillStyle=p.l>.65?mixw(sc,.35):sc;cx.fillRect(Math.round(p.x),Math.round(p.y),z,z)});
+  cx.globalAlpha=1;
+}
+function drawEmber(){VIEWS.forEach(paint)}
+VIEWS.forEach(v=>{v.cx=v.cv.getContext('2d');v.ro=new ResizeObserver(()=>{const r=v.cv.getBoundingClientRect(),d=devicePixelRatio||1;v.cv.width=Math.max(1,Math.round(r.width*d));v.cv.height=Math.max(1,Math.round(r.height*d));paint(v)});v.ro.observe(v.cv)});
+let lastT=0;
+function loop(t){if(!document.hidden&&t-lastT>85){lastT=t;tk++;drawEmber()}requestAnimationFrame(loop)}
+if(!reduce)requestAnimationFrame(loop);
+
+// ---------- game: XP, levels, achievements ----------
+const XPB=[10,15,20],WEEKXP=50,FORM_LV=[1,2,5,10,18,25],ROMAN=['I','II','III','IV','V'];
+const need=L=>100+40*(L-1);
+function levelOf(xp){let L=1;while(xp>=need(L)){xp-=need(L);L++}return{L,into:xp,need:need(L)}}
+const formOf=L=>{let f=0;FORM_LV.forEach((v,i)=>{if(L>=v)f=i});return f};
+const dayXP=o=>{if(!active(o))return 0;let x=0;SPORTS.forEach(([id])=>{x+=o[id]/STEP*XPB[lvl(o[id+'I'])-1]});return x||10};
+function gstats(st){
+  const g={act:0,run:0,gym:0,swim:0,day:0,tot:0,hard:0,tri:0,triw:0,row:0,wdays:0,mdays:0,kc:0,xp:0};
+  const wk={},mo={},ks=Object.keys(days).filter(k=>active(days[k])).sort();let run=0,prev=null;
+  for(const k of ks){
+    const o=days[k],w=key(monday(parse(k))),m=k.slice(0,7);
+    g.act++;g.xp+=dayXP(o);g.tot+=mins(o);g.day=Math.max(g.day,mins(o));
+    SPORTS.forEach(([id])=>{g[id]=Math.max(g[id],o[id]);if(o[id]&&lvl(o[id+'I'])===3)g.hard++});
+    if(o.run&&o.gym&&o.swim)g.tri=1;
+    const W=wk[w]=wk[w]||{c:0,s:{}};W.c++;SPORTS.forEach(([id])=>{if(o[id])W.s[id]=1});
+    mo[m]=(mo[m]||0)+1;
+    const kg=weightOn(k);if(kg)g.kc+=kcal(o,kg);
+    run=prev&&key(add(parse(prev),1))===k?run+1:1;prev=k;g.row=Math.max(g.row,run);
+  }
+  g.hits=0;for(const w in wk){g.wdays=Math.max(g.wdays,wk[w].c);if(wk[w].c>=GOAL)g.hits++;if(Object.keys(wk[w].s).length===3)g.triw=1}
+  for(const m in mo)g.mdays=Math.max(g.mdays,mo[m]);
+  g.best=st.best;g.xp+=g.hits*WEEKXP;g.weigh=Object.keys(wlog).length;g.steps=Math.max(0,...Object.values(H.steps));
+  return g;
+}
+const plural=(v,w)=>v.toLocaleString('en')+' '+w+(v===1?'':'s'),yes=v=>v?'Done':'—';
+// [id, name, what it counts, tiers [target, XP], how to show a value]
+const ACH=[
+  ['act','Seedling','Active days logged',[[1,25],[10,50],[50,150],[100,300],[250,600]],v=>plural(v,'day')],
+  ['hits','Goal getter','Weeks that hit the goal',[[1,50],[5,100],[20,300],[40,600]],v=>plural(v,'week')],
+  ['best','Streak keeper','Weeks in a row on goal',[[2,75],[4,150],[12,400],[26,800],[52,1500]],v=>plural(v,'week')],
+  ['row','On a roll','Active days in a row',[[3,50],[7,150],[14,400]],v=>plural(v,'day')],
+  ['wdays','Perfect week','Active days in one week',[[5,50],[6,100],[7,200]],v=>v+'/7'],
+  ['mdays','Big month','Active days in one month',[[12,100],[16,200],[20,400]],v=>plural(v,'day')],
+  ['run','Long '+SPORTS[0][1].toLowerCase(),'Longest '+SPORTS[0][1].toLowerCase()+' in a day',[[30,25],[60,75],[90,150],[120,300]],fmtM],
+  ['gym','Long '+SPORTS[1][1].toLowerCase(),'Longest '+SPORTS[1][1].toLowerCase()+' in a day',[[45,25],[90,100],[120,250]],fmtM],
+  ['swim','Long '+SPORTS[2][1].toLowerCase(),'Longest '+SPORTS[2][1].toLowerCase()+' in a day',[[30,25],[60,100],[90,250]],fmtM],
+  ['day','Big day','Most minutes in one day',[[60,25],[120,100],[180,250]],fmtM],
+  ['tot','Time well spent','Total training time',[[600,50],[3000,200],[6000,400],[15000,800]],fmtM],
+  ['hard','Red zone','Hard sessions',[[1,25],[10,100],[50,300]],v=>plural(v,'session')],
+  ['triw','Triple scoop','All three activities in one week',[[1,100]],yes],
+  ['tri','Triple day','All three activities in one day',[[1,200]],yes],
+  ['kc','Sugar burner','Total calories burned',[[5000,50],[25000,200],[100000,500]],v=>Math.round(v).toLocaleString('en')+' kcal'],
+  ['weigh','Weigh-in','Weight entries logged',[[1,25],[10,75],[30,200]],v=>plural(v,'entry').replace('entrys','entries')],
+];
+// Heat: every day cools Berry by 12; an active day adds 30 plus up to 20 for long sessions. Nothing is lost when it cools.
+const HEAT=['Wilting','Fresh','Sweet','Juicy'],heatState=h=>h>=70?3:h>=40?2:h>=15?1:0;
+function heatNow(){const t=today();let h=0;for(let i=45;i>=0;i--){const o=days[key(add(t,-i))];h=Math.max(0,h-12);if(active(o))h=Math.min(100,h+30+Math.min(20,Math.round(mins(o)/3)))}return h}
+// Training mix over the last 8 weeks (all time if those are empty) picks the evolution path.
+function mix(){
+  const t0=key(add(today(),-55)),m={run:0,gym:0,swim:0},all={run:0,gym:0,swim:0};
+  for(const k in days){const o=days[k];SPORTS.forEach(([id])=>{all[id]+=o[id];if(k>=t0)m[id]+=o[id]})}
+  const recent=m.run+m.gym+m.swim>0,use=recent?m:all,tot=use.run+use.gym+use.swim;let line='sun';
+  if(tot)SPORTS.forEach(([id])=>{if(use[id]/tot>=.5)line=id});
+  return{use,tot,line,recent};
+}
+function formAt(f){
+  if(f<2)return{grid:FORMS[f],pal:LINES.sun.pal,name:NAMES[f],line:null};
+  const line=paths[f]||(MX||mix()).line,Ln=LINES[line];return{grid:Ln.forms[f-2],pal:Ln.pal,name:Ln.names[f-2],line};
+}
+function ensurePaths(L){let ch=false;for(let f=2;f<=formOf(L);f++)if(!paths[f]){paths[f]=(MX||mix()).line;ch=true}if(ch)mirror()}
+// Looks: [id, name, achievement id, tier needed, colour]. The first of each kind is free.
+const COS={
+  wear:['Wear',[['none','None'],['band','Bow','act',2],['shades','Shades','hard',2],['halo','Flower','wdays',1],['crown','Crown','best',2]]],
+  spark:['Sparkles',[['none','Pink'],['gold','Gold','hits',1,'#F5B93A'],['mint','Mint','swim',1,'#3FBF9A'],['lilac','Lilac','row',1,'#A77BFF'],['sky','Sky','tot',2,'#4FAEF0']]],
+  aura:['Aura',[['none','None'],['orbit','Orbit','triw',1],['ring','Ring','mdays',1]]],
+  bg:['Scene',[['none','Plain'],['garden','Garden','act',1],['picnic','Picnic','day',1],['cake','Shortcake','gym',1],['night','Starry night','hits',2]]],
+};
+const REW={};for(const c in COS)COS[c][1].forEach(it=>{if(it.length>2)REW[it[2]+':'+it[3]]=it[1]+({bg:' scene',spark:' sparkles',aura:' aura'}[c]||'')});
+const tierName=(a,n)=>a[1]+(a[3].length>1?' '+ROMAN[n-1]:'');
+function achieve(g){let xp=0,n=0,tot=0;const list=ACH.map(a=>{const v=g[a[0]]||0;let d=0;a[3].forEach(([t,x])=>{tot++;if(v>=t){d++;n++;xp+=x}});return{a,v,d}});return{list,xp,n,tot}}
+function game(st){const g=gstats(st),A=achieve(g),earned=g.xp+A.xp;return{g,A,earned,fuel:Math.max(0,earned-fed)}}
+function renderXP(GM){
+  const lv=levelOf(shown??fed),f=formOf(lv.L),F=formAt(f);E.f=f;E.grid=F.grid;E.pal=F.pal;
+  $('formname').textContent=F.name+' · '+HEAT[E.heat];
+  $('lvn').textContent='Level '+lv.L;$('xpn').textContent=Math.floor(lv.into)+' / '+lv.need+' XP';$('xpbar').style.width=(lv.into/lv.need*100).toFixed(1)+'%';
+  $('nextform').textContent=f>4?'Final form reached':f<1?'Sprout at level 2':'Next form at level '+FORM_LV[f+1]+' · on course for '+LINES[(MX||mix()).line].names[f-1];
+  if(!GM)return;
+  const b=$('feed');b.disabled=!GM.fuel||feeding;b.textContent=feeding?'Watering…':GM.fuel?'Water Berry · +'+GM.fuel.toLocaleString('en')+' XP':'Nothing to pour yet';
+  document.querySelector('#tabs [data-t=today]').classList.toggle('dot',GM.fuel>0);
+}
+function levelUp(L,grew){
+  const f=formOf(L),F=formAt(f);sprite($('lvcv'),F.grid,F.pal);$('lvh').textContent='Level '+L;
+  $('lvp').textContent=grew?'Berry grew into '+F.name+'!'+(!F.line?'':F.line==='sun'?' A balanced mix keeps it on the Classic path.':' Your '+SPORTS.find(q=>q[0]===F.line)[1].toLowerCase()+' sessions set it on the '+LINES[F.line].name+' path.'):f<5?'Next form at level '+FORM_LV[f+1]+'.':'Berry is in its final form.';
+  try{navigator.vibrate&&navigator.vibrate([30,50,80])}catch(e){}
+  $('lvup').showModal();
+}
+function feedEmber(){
+  const G=game(stats());if(!G.fuel||feeding)return;
+  const from=fed,to=fed+G.fuel,l0=levelOf(from).L;
+  fed=to;mirror();try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}
+  const done=()=>{shown=null;feeding=false;render();const l1=levelOf(to).L;if(l1>l0)levelUp(l1,formOf(l1)>formOf(l0));else toast('Berry drank '+G.fuel.toLocaleString('en')+' XP')};
+  if(reduce){done();return}
+  feeding=true;shown=from;renderXP(G);E.boost=Date.now()+1700;
+  const t0=performance.now(),dur=Math.min(2200,900+G.fuel*2);
+  const step=t=>{const q=Math.min(1,(t-t0)/dur);shown=from+(to-from)*(1-Math.pow(1-q,3));renderXP();if(q<1)requestAnimationFrame(step);else done()};
+  requestAnimationFrame(step);
+}
+const dlabel=k=>{const d=parse(k);return DAY[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()]+(d.getFullYear()!==today().getFullYear()?' '+d.getFullYear():'')};
+
+// ---------- monthly totals ----------
+function month(y,m){
+  const pre=y+'-'+pad(m+1)+'-',r={act:0,min:0,kc:0,ses:0,run:{m:0,s:0},gym:{m:0,s:0},swim:{m:0,s:0}};
+  for(const k in days){if(!k.startsWith(pre))continue;const o=days[k];if(!active(o))continue;r.act++;r.min+=mins(o);
+    const w=weightOn(k);if(w)r.kc+=kcal(o,w);SPORTS.forEach(([id])=>{if(o[id]){r[id].m+=o[id];r[id].s++;r.ses++}})}
+  return r;
+}
+// ---------- insights: year heatmap and patterns ----------
+function renderYear(t){
+  const m0=add(monday(t),-52*7),tk=key(t);let cells='',n=0,cur=0,best=0,labels='',lastM=-1;
+  for(let w=0;w<53;w++){
+    const ws=add(m0,w*7),fm=add(ws,6).getMonth();if(fm!==lastM){const first=lastM<0;lastM=fm;if(!first&&w<51)labels+='<span style="grid-column:'+(w+1)+'">'+MON[lastM]+'</span>'}
+    for(let d=0;d<7;d++){const dt=add(ws,d),k=key(dt),o=days[k],fu=k>tk,a=!fu&&active(o),mm=mins(o);
+      if(a){n++;cur++;best=Math.max(best,cur)}else if(!fu)cur=0;
+      cells+='<i class="'+(fu?'fu':a?(mm>=60?'l3':mm>=30?'l2':'l1'):'')+(k===tk?' td':'')+'"></i>'}
+  }
+  $('yr').innerHTML=cells;$('yrm').innerHTML=labels;
+  $('yrtitle').textContent=n+' active day'+(n===1?'':'s');$('yrsub').textContent=best>1?'Longest run '+best+' days':'';
+}
+function renderPatterns(t){
+  const wd=[0,0,0,0,0,0,0],tot={run:0,gym:0,swim:0};let n=0,all=0;
+  for(const k in days){const o=days[k];if(!active(o))continue;n++;wd[(parse(k).getDay()+6)%7]++;all+=mins(o);SPORTS.forEach(([id])=>{tot[id]+=o[id]})}
+  const mx=Math.max(1,...wd),top=n?wd.indexOf(Math.max(...wd)):-1,L=['M','T','W','T','F','S','S'],LN=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+  $('wdc').innerHTML=wd.map((v,i)=>{const f=Math.round(v/mx*6);return'<div'+(i===top?' class="top"':'')+'><span>'+L[i]+'</span>'+[0,1,2,3,4,5].map(j=>'<i'+(j<f?' class="f"':'')+'></i>').join('')+'</div>'}).join('');
+  $('pttitle').textContent=top<0?'How you train':'You train most on '+LN[top]+'s';
+  // average active days over the last 8 finished weeks
+  const m=monday(t);let a8=0;for(let w=1;w<=8;w++)for(let d=0;d<7;d++)if(active(days[key(add(m,-w*7+d))]))a8++;
+  const fav=SPORTS.map(([id,l])=>[l,tot[id]]).sort((x,y)=>y[1]-x[1])[0],f=(l,v,sub)=>'<div><p class="lb">'+l+'</p><b>'+v+'</b>'+(sub?'<p class="lb">'+sub+'</p>':'')+'</div>';
+  $('ptfacts').innerHTML=f('Days a week',(a8/8).toFixed(1),'last 8 weeks')+f('Per active day',n?fmtM(Math.round(all/n)):'—')+f('Top sport',all&&fav[1]?fav[0]:'—',all&&fav[1]?Math.round(fav[1]/all*100)+'% of time':'');
+  $('ptfacts2').innerHTML=f('Active days',n.toLocaleString('en'),'all time')+f('Total time',all?Math.round(all/60).toLocaleString('en')+' h':'—')+f('Sessions',sessions.length?sessions.length:'—',sessions.length?'tracked live':'');
+}
+function renderMonth(t){
+  const ms=Array.from({length:12},(_,i)=>{const d=new Date(t.getFullYear(),t.getMonth()+i-11,1,12);return{d,r:month(d.getFullYear(),d.getMonth())}});
+  const max=Math.max(60,...ms.map(x=>x.r.min)),si=11+mOff,cur=ms[si];
+  $('mchart').innerHTML=ms.map((x,i)=>'<button type="button" class="mc'+(i===si?' sel':'')+(i===11?' now':'')+'" data-m="'+(i-11)+'" aria-label="'+MONL[x.d.getMonth()]+' '+x.d.getFullYear()+': '+fmtM(x.r.min)+'"><span class="st">'+SPORTS.map(([id])=>'<i style="height:'+(x.r[id].m/max*100).toFixed(2)+'%;background:'+SC[id]+'"></i>').join('')+'</span><span>'+MON[x.d.getMonth()]+'</span></button>').join('');
+  const d=cur.d,r=cur.r,w=curW()!=null;
+  $('mlb').textContent=mOff===0?'This month':mOff===-1?'Last month':'Monthly totals';
+  $('mname').textContent=MONL[d.getMonth()]+(d.getFullYear()!==t.getFullYear()?' '+d.getFullYear():'');
+  $('mprev').disabled=mOff<=-11;$('mnext').disabled=mOff>=0;
+  $('mfig').innerHTML=[['Active days',r.act],['Time',fmtM(r.min)],['Calories',w?'≈ '+Math.round(r.kc).toLocaleString('en'):'—'],['Sessions',r.ses]].map(([l,v])=>'<div><p class="lb">'+l+'</p><b>'+v+'</b></div>').join('');
+  const sm=Math.max(1,...SPORTS.map(([id])=>r[id].m));
+  $('msport').innerHTML=SPORTS.map(([id,l])=>'<div class="ms"><b>'+l+'</b><span class="tr"><i style="width:'+(r[id].m/sm*100).toFixed(1)+'%;background:'+SC[id]+'"></i></span><span class="v">'+fmtM(r[id].m)+' · '+r[id].s+'×</span></div>').join('');
+  const pv=si>0?ms[si-1]:{d:new Date(d.getFullYear(),d.getMonth()-1,1,12),r:month(d.getFullYear(),d.getMonth()-1)},c=$('mcmp');
+  if(pv.r.min&&r.min){const pc=Math.round((r.min-pv.r.min)/pv.r.min*100);c.textContent='Time '+(pc>0?'+':pc<0?'−':'±')+Math.abs(pc)+'% vs '+MONL[pv.d.getMonth()];c.classList.toggle('up',pc>0)}
+  else{c.textContent=r.min?'No sessions in '+MONL[pv.d.getMonth()]+' to compare':'';c.classList.remove('up')}
+}
+
+// ---------- weight ----------
+function wpoints(){
+  const L=wl(),days0=WR.find(x=>x[0]===wr)[1];
+  if(!days0)return{L,t0:L.length?parse(L[0][0]):today()};
+  const t0=add(today(),-days0),k0=key(t0);return{L:L.filter(x=>x[0]>=k0),t0};
+}
+function renderWeight(){
+  const L=wl(),cw=curW();
+  const wn=$('wnow');wn.textContent=cw!=null?cw.toFixed(1):'—';if(cw!=null){const sm=document.createElement('small');sm.textContent='kg';wn.append(sm)}
+  const {L:P}=wpoints();
+  $('wchg').textContent=!L.length?(weight?'Saved before the log started · no date':'No entries yet'):P.length>1?fmtD(P[P.length-1][1]-P[0][1])+' kg since '+dlabel(P[0][0]):P.length?'1 entry in this range':'No entries in this range';
+  $('wrange').innerHTML=WR.map(([n])=>'<button type="button" data-r="'+n+'" aria-pressed="'+(n===wr)+'">'+n+'</button>').join('');
+  $('wlist').innerHTML=L.slice(-6).reverse().map(([k,v],i,a)=>{const pv=L[L.length-2-i];return'<div class="wrow"><span>'+dlabel(k)+'</span><b>'+fmtKg(v)+'</b><span class="lb">'+(pv?fmtD(v-pv[1]):'')+'</span><button type="button" data-del="'+k+'" aria-label="Remove '+dlabel(k)+' entry">×</button></div>'}).join('');
+  const wd=$('wdate');wd.max=key(today());if(!wd.value)wd.value=key(today());
+  if(document.activeElement!==$('wkg')&&!$('wkg').value&&cw!=null)$('wkg').placeholder=cw.toFixed(1);
+  $('wjump').textContent=cw!=null?'Weight '+fmtKg(cw):'Log weight';
+  drawW();
+}
+function drawW(){
+  const svg=$('wchart'),W=Math.max(200,svg.clientWidth||300),H=190,{L:P,t0}=wpoints();
+  $('wempty').hidden=P.length>0;
+  $('wempty').textContent=wl().length?'No entries in this range':'Log your weight to start the chart';
+  svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  if(!P.length){svg.innerHTML='';return}
+  const pl=44,pr=14,pt=14,pb=28,T0=Math.min(t0.getTime(),parse(P[0][0]).getTime()),T1=today().getTime();
+  const vs=P.map(p=>p[1]);let lo=Math.floor(Math.min(...vs)-.5),hi=Math.ceil(Math.max(...vs)+.5);if(hi-lo<2){lo-=1;hi+=1}
+  const X=k=>pl+(T1===T0?.5:(parse(k).getTime()-T0)/(T1-T0))*(W-pl-pr),Y=v=>pt+(hi-v)/(hi-lo)*(H-pt-pb);
+  const ticks=[lo,(lo+hi)/2,hi];
+  let g=ticks.map(v=>'<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#F3CBD3"/><text x="'+(pl-8)+'" y="'+(Y(v)+4)+'" text-anchor="end" fill="var(--dim)" font-size="13" font-family="Nunito,sans-serif" font-weight="700">'+(Math.round(v*10)/10)+'</text>').join('');
+  const s0=new Date(T0),fx=d=>d.getDate()+' '+MON[d.getMonth()];
+  g+='<text x="'+pl+'" y="'+(H-6)+'" fill="var(--dim)" font-size="13" font-family="Nunito,sans-serif" font-weight="700">'+fx(s0)+'</text><text x="'+(W-pr)+'" y="'+(H-6)+'" text-anchor="end" fill="var(--dim)" font-size="13" font-family="Nunito,sans-serif" font-weight="700">Today</text>';
+  g+='<polyline fill="none" stroke="var(--o)" stroke-width="2.5" stroke-linejoin="round" points="'+P.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ')+'"/>';
+  g+=P.map((p,i)=>'<circle cx="'+X(p[0]).toFixed(1)+'" cy="'+Y(p[1]).toFixed(1)+'" r="'+(i===P.length-1?5:3.5)+'" fill="'+(i===P.length-1?'var(--ink)':'var(--o)')+'"><title>'+dlabel(p[0])+': '+fmtKg(p[1])+'</title></circle>').join('');
+  const lp=P[P.length-1],lx=X(lp[0]),ly=Y(lp[1]);
+  g+='<text x="'+(lx-10)+'" y="'+(ly>pt+24?ly-10:ly+20)+'" text-anchor="end" fill="var(--ink)" font-size="14" font-weight="800" font-family="Fredoka,sans-serif">'+lp[1].toFixed(1)+'</text>';
+  svg.innerHTML=g;
+}
+const wro=new ResizeObserver(()=>drawW());wro.observe($('wchart'));
+
+// ---------- steps ----------
+function renderSteps(t){
+  const ks=Array.from({length:14},(_,i)=>key(add(t,i-13))),vals=ks.map(k=>H.steps[k]);
+  const max=Math.max(1000,...vals.map(v=>v||0)),tk=key(t),has=Object.keys(H.steps).length>0;
+  $('sbars').innerHTML=ks.map((k,i)=>{const v=vals[i]||0,d=parse(k);return'<div class="sb'+(k===tk?' now':'')+'" title="'+dlabel(k)+': '+v.toLocaleString('en')+' steps"><i style="height:'+(v/max*100).toFixed(1)+'%"></i><span>'+DAY[d.getDay()][0]+'</span></div>'}).join('');
+  const st=$('stoday');st.textContent=H.steps[tk]!=null?H.steps[tk].toLocaleString('en'):'—';
+  const last7=ks.slice(-7).map(k=>H.steps[k]).filter(v=>v!=null);
+  $('savg').textContent=last7.length?Math.round(last7.reduce((a,b)=>a+b,0)/last7.length).toLocaleString('en'):'—';
+  const pre=key(t).slice(0,8);let mt=0,mn=0;for(const k in H.steps)if(k.startsWith(pre)){mt+=H.steps[k];mn++}
+  $('smonth').textContent=mn?mt.toLocaleString('en'):'—';
+  let b=null;for(const k in H.steps)if(!b||H.steps[k]>H.steps[b])b=k;
+  $('sbest').textContent=b&&H.steps[b]?H.steps[b].toLocaleString('en'):'—';
+  $('ssub').textContent=has?(H.last?'Synced '+ago(H.last):'From Health Connect'):'From Health Connect';
+}
+const ago=ms=>{const m=Math.round((Date.now()-ms)/60000);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':dlabel(key(new Date(ms)))};
+
+// ---------- render ----------
+function render(){
+  const t=today(),tkey=key(t),st=stats();
+  if(!sel)sel=tkey;
+  const GM=game(st),heat=heatNow();MX=mix();ensurePaths(levelOf(fed).L);E.heat=heatState(heat);
+  UNL={};const AD={};GM.A.list.forEach(x=>{AD[x.a[0]]=x.d});for(const c in COS)COS[c][1].forEach(it=>{if(it.length>2&&AD[it[2]]>=it[3])UNL[c+':'+it[0]]=1});
+  renderXP(GM);const form=E.f,hcls=E.heat<2?' dim':E.heat>2?' hot':'';drawEmber();
+  $('stage').className='stage'+hcls;$('lookstage').className='stage look'+hcls;
+  sprite($('logo'),E.grid,E.pal,E.heat>1);
+  $('heatlb').textContent='Freshness '+heat+' · '+HEAT[E.heat];$('heatbar').style.width=heat+'%';
+  $('heathint').textContent=active(days[tkey])?'Refreshed today':heat?'Fades 12 a day':'Work out to perk Berry up';
+  // looks
+  const LK=looks();let ln=0,lt=0;
+  $('looks').innerHTML=Object.keys(COS).map(c=>'<div class="lk"><p class="lb">'+COS[c][0]+'</p><div class="chips">'+COS[c][1].map(it=>{
+    const free=it.length<3,ok=free||!!UNL[c+':'+it[0]];if(!free){lt++;if(ok)ln++}
+    return'<button type="button" data-c="'+c+'" data-i="'+it[0]+'" aria-pressed="'+(LK[c]===it)+'"'+(ok?'':' class="lock"')+'>'+it[1]+(ok?'':'<small>'+tierName(ACH.find(q=>q[0]===it[2]),it[3])+'</small>')+'</button>'}).join('')+'</div></div>').join('');
+  $('lookcount').textContent=ln+' of '+lt+' unlocked';const ti=tryItem();
+  $('lookname').textContent=ti?'Trying on '+ti[1]+(EYES.includes(ti[0])&&form<2?' · on '+formAt(2).name:'')+' · locked':$('formname').textContent+(EYES.includes(LK.wear[0])&&form<2?' · '+LK.wear[1].toLowerCase()+' shows from level 5':'');
+  if(ti)document.querySelector('#looks button[data-c="'+TRY.c+'"][data-i="'+TRY.id+'"]').classList.add('try');
+  // evolution
+  const mt=MX.tot,tcell=(k,f,cls,lit)=>'<div class="form'+cls+'"><canvas data-k="'+k+'" data-f="'+f+'" data-lit="'+(lit?1:0)+'" width="8" height="8" aria-hidden="true"></canvas><b>'+(k?LINES[k].names[f-2]:NAMES[f])+'</b><p class="lb">Level '+FORM_LV[f]+'</p></div>';
+  $('evtitle').textContent=form<2?'Not branched yet':LINES[paths[form]].name+' path';
+  $('mixbar').innerHTML=mt?SPORTS.map(([id])=>'<i style="width:'+(MX.use[id]/mt*100).toFixed(1)+'%;background:'+LINES[id].pal.body+'"></i>').join(''):'';
+  $('evmix').textContent=mt?(MX.recent?'Last 8 weeks: ':'All time: ')+SPORTS.map(([id,l])=>l+' '+Math.round(MX.use[id]/mt*100)+'%').join(' · ')+(form<5?' · next form: '+LINES[MX.line].name+' path':''):'Log workouts to set a path';
+  $('tree').innerHTML='<div class="trow"><p class="lb">Start</p><div class="tree4">'+[0,1].map(f=>tcell('',f,form>=f?(f===form?' cur':''):' no',form>=f)).join('')+'</div></div>'+
+    Object.keys(LINES).map(k=>'<div class="trow"><p class="lb">'+LINES[k].name+' path · '+(k==='sun'?'balanced':SPORTS.find(q=>q[0]===k)[1].toLowerCase()+'-heavy')+'</p><div class="tree4">'+[2,3,4,5].map(f=>{
+      const got=form>=f&&paths[f]===k;return tcell(k,f,got?(f===form?' cur':''):form>=f?' miss':f===form+1&&MX.line===k?' next':' no',got)}).join('')+'</div></div>').join('');
+  document.querySelectorAll('#tree canvas').forEach(c=>{const f=+c.dataset.f,k=c.dataset.k;sprite(c,k?LINES[k].forms[f-2]:FORMS[f],LINES[k||'sun'].pal,c.dataset.lit==='1')});
+  const sn=$('streak');sn.textContent=st.s;sn.classList.toggle('zero',!st.s);
+    const left=Math.max(0,GOAL-st.week);
+  $('streaknote').textContent=st.hitNow?'This week counts':left+' more active day'+(left===1?'':'s')+' this week';
+  $('best').textContent=st.best;
+  $('wk').textContent=st.week+'/'+GOAL;
+  $('awn').textContent=GM.A.n+'/'+GM.A.tot;
+  // week chart
+  const m0=add(monday(t),off*7),sun=add(m0,6),oldest=key(add(t,-BACK));
+  $('weeklb').textContent=off===0?'This week':off===-1?'Last week':'2 weeks ago';
+  $('weekrange').textContent=DAY[1]+' '+m0.getDate()+(m0.getMonth()!==sun.getMonth()?' '+MON[m0.getMonth()]:'')+' – '+DAY[0]+' '+sun.getDate()+' '+MON[sun.getMonth()];
+  $('prev').disabled=key(add(m0,-1))<oldest;$('nextw').disabled=off>=0;
+  $('chart').innerHTML=[0,1,2,3,4,5,6].map(i=>{
+    const d=add(m0,i),k=key(d),o=days[k],mm=mins(o),n=Math.min(DOTS,Math.ceil(mm/BLOCK)),tickOnly=o&&o.tick&&!mm;
+    const ok=k<=tkey&&k>=oldest;
+    const dots=Array.from({length:DOTS},(_,j)=>{const lv=DOTS-1-j;return'<i class="'+(lv<n?'on':tickOnly&&lv===0?'tk':'')+'"></i>'}).join('');
+    return'<button type="button" class="col'+(k===sel?' sel':'')+(k===tkey?' today':'')+'" data-k="'+k+'"'+(ok?'':' disabled')+' aria-label="'+DAYL[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()]+', '+(active(o)?fmtM(mm)+(o.tick?' ticked':''):'not active')+'"><span class="dots">'+dots+'</span><span class="d">'+DAY[d.getDay()][0]+'</span><span class="n">'+d.getDate()+'</span><span class="act'+(active(o)?' on':'')+'"></span></button>';
+  }).join('');
+  let wm=0,wkc=0;for(let i=0;i<7;i++){const o=days[key(add(m0,i))];if(o){wm+=mins(o);wkc+=kcal(o,weightOn(key(add(m0,i))))||0}}
+  const hasW=curW()!=null,bn=$('burn');bn.classList.toggle('none',!hasW);bn.textContent=hasW?fmtK(wkc)+' · '+fmtM(wm):'Log your weight';
+  // day editor
+  const sd=parse(sel),so=days[sel]||clean({}),diff=Math.round((t-sd)/864e5),ws=weightOn(sel);
+  $('daylb').textContent=diff===0?'Today':diff===1?'Yesterday':diff+' days ago';
+  $('dayname').textContent=DAYL[sd.getDay()]+' '+sd.getDate()+' '+MONL[sd.getMonth()];
+  $('tick').setAttribute('aria-pressed',so.tick);$('tickbox').textContent=so.tick?'✓':'';
+  $('ticknote').textContent=mins(so)?'Has minutes':so.tick?'Counts':'Tap to tick';
+  $('sports').innerHTML=SPORTS.map(([id,label])=>'<div class="sport"><div><h3>'+label+'</h3>'+(ws&&so[id]?'<p class="k">'+fmtK(kc(id,so,ws))+'</p>':'')+'</div><button type="button" class="minus" data-s="'+id+'" data-d="-1" aria-label="'+label+' minus 15 minutes"'+(so[id]<=0?' disabled':'')+'>−</button><span class="m" aria-live="polite">'+so[id]+'<small>min</small></span><button type="button" data-s="'+id+'" data-d="1" aria-label="'+label+' plus 15 minutes"'+(so[id]>=MAXM?' disabled':'')+'>+</button>'+(so[id]?'<div class="lvl" role="group" aria-label="'+label+' intensity">'+LVL.map((n,i)=>'<button type="button" data-s="'+id+'" data-i="'+(i+1)+'" aria-pressed="'+(lvl(so[id+'I'])===i+1)+'">'+n+'</button>').join('')+'</div>':'')+'</div>').join('');
+  $('total').textContent=fmtM(mins(so))+(ws&&mins(so)?' · '+fmtK(kcal(so,ws)):'');
+  $('totlb').textContent='Total'+(dayXP(so)?' · +'+dayXP(so)+' XP':'');
+  // achievements
+  $('achs').innerHTML=GM.A.list.map(({a,v,d})=>{const ts=a[3],nx=ts[d],pv=d?ts[d-1][0]:0,got=ts.slice(0,d).reduce((x,q)=>x+q[1],0),one=ts.length===1;
+    const pct=nx?Math.max(0,Math.min(100,(v-pv)/(nx[0]-pv)*100)):100;
+    const hint=!nx?'Complete · '+got.toLocaleString('en')+' XP earned':a[0]==='kc'&&!hasW?'Log your weight to count calories':a[0]==='steps'&&!NATIVE&&!v?'Needs the Android app':one?'Reward · +'+nx[1]+' XP':'Next: '+a[4](nx[0])+' · +'+nx[1]+' XP';
+    return'<div class="rec ach'+(nx?'':' done')+'"><div class="row"><p class="lb">'+a[1]+'</p><span class="pips" aria-label="'+d+' of '+ts.length+' tiers">'+ts.map((_,i)=>'<i class="'+(i<d?'on':'')+'"></i>').join('')+'</span></div><b class="'+(v?'':'none')+'">'+(v?a[4](v):'—')+'</b><p class="lb">'+a[2]+'</p><div class="bar"><i style="width:'+pct.toFixed(1)+'%"></i></div><p class="lb nx">'+hint+'</p>'+(nx&&REW[a[0]+':'+(d+1)]?'<p class="lb rw">Unlocks '+REW[a[0]+':'+(d+1)]+'</p>':'')+'</div>'}).join('');
+  $('achtitle').textContent=GM.A.n+' of '+GM.A.tot+' unlocked';$('achxp').textContent=GM.A.xp.toLocaleString('en')+' XP from achievements';
+  let im=0;for(const id in H.imp)if(H.imp[id].d===sel)im+=H.imp[id].m;
+  $('dayimp').textContent=im?'Includes '+fmtM(im)+' from your watch':'';
+  renderMonth(t);renderWeight();renderSteps(t);renderYear(t);renderPatterns(t);renderSessions();
+  // history
+  const cw=monday(t);let hits=0;
+  const weeks=Array.from({length:16},(_,i)=>add(cw,(i-15)*7));
+  $('hist').innerHTML=weeks.map(w=>{const k=key(w),c=Math.min(7,st.counts[k]||0),h=c>=GOAL;if(h)hits++;
+    return'<div class="w'+(h?' hit':'')+(k===st.cw?' now':'')+'" title="Week of '+w.getDate()+' '+MON[w.getMonth()]+': '+c+' active days">'+Array.from({length:7},(_,j)=>'<i class="'+(6-j<c?'f':'')+'"></i>').join('')+'<span>'+(w.getDate()<=7?MON[w.getMonth()]:w.getDate())+'</span></div>'}).join('')+'<div class="goal" style="bottom:calc(18px + (100% - 18px) * 4 / 7)"></div>';
+  $('histtitle').textContent=hits+' of 16 weeks hit the goal';
+  $('undo').disabled=!undoStack.length;
+  return st;
+}
+
+function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2600)}
+function status(msg){$('status').textContent=msg}
+
+// ---------- changes ----------
+function change(k,fn){
+  const s0=stats(),before=s0.hitNow,prev=days[k]?{...days[k]}:null,a0=achieve(gstats(s0)).list.map(x=>x.d);
+  const o=fn(days[k]?{...days[k]}:clean({}));
+  undoStack.push({k,prev});if(undoStack.length>40)undoStack.shift();
+  if(empty(o))delete days[k];else days[k]=clean(o);
+  save(k);
+  const st=render();
+  const won=[],rws=[];let wxp=0;achieve(gstats(st)).list.forEach((x,i)=>{for(let d=a0[i];d<x.d;d++){won.push(tierName(x.a,d+1));wxp+=x.a[3][d][1];if(REW[x.a[0]+':'+(d+1)])rws.push(REW[x.a[0]+':'+(d+1)])}});
+  const am=won.length?(won.length===1?'Achievement: '+won[0]:won.length+' achievements unlocked')+' · +'+wxp+' XP'+(rws.length?' · '+rws[0]+' unlocked':''):'';
+  if(!before&&st.hitNow){toast('Week hit! Streak '+st.s+' · +'+WEEKXP+' XP');if(am)setTimeout(()=>toast(am),2700)}
+  else if(am)toast(am);
+}
+function save(k){mirror()}
+
+// ---------- events ----------
+$('chart').addEventListener('click',e=>{const b=e.target.closest('.col');if(!b||b.disabled)return;sel=b.dataset.k;render()});
+$('tick').addEventListener('click',()=>change(sel,o=>({...o,tick:!o.tick})));
+$('sports').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b||b.disabled)return;const s=b.dataset.s;if(b.dataset.i){const i=+b.dataset.i;if(lvl(days[sel]&&days[sel][s+'I'])!==i)change(sel,o=>({...o,[s+'I']:i}));return}const d=+b.dataset.d;change(sel,o=>({...o,[s]:clampM(o[s]+d*STEP)}))});
+$('prev').addEventListener('click',()=>{off=Math.max(-2,off-1);const m0=add(monday(today()),off*7),six=key(add(m0,6));sel=six<key(today())?six:key(today());render()});
+$('nextw').addEventListener('click',()=>{off=Math.min(0,off+1);const m0=add(monday(today()),off*7),six=key(add(m0,6)),tk2=key(today());sel=off===0?tk2:six;render()});
+function undo(){const u=undoStack.pop();if(!u)return;if(u.all){const x=JSON.parse(u.all);days=x.days;wlog=x.wlog;weight=x.weight;WL=null;mirror();render();toast('Undone');return}if(u.w){if(u.prev==null)delete wlog[u.w];else wlog[u.w]=u.prev;WL=null;save('w-'+u.w);if(weight!==u.pw){weight=u.pw;save('profile')}render();toast('Undone');return}if(u.prev)days[u.k]=u.prev;else delete days[u.k];save(u.k);sel=u.k;render();toast('Undone')}
+$('undo').addEventListener('click',undo);
+function setW(k,kg){
+  undoStack.push({w:k,prev:wlog[k]??null,pw:weight});if(undoStack.length>40)undoStack.shift();
+  if(kg==null)delete wlog[k];else wlog[k]=kg;WL=null;save('w-'+k);
+  const L=wl();if(L.length&&weight!==L[L.length-1][1]){weight=L[L.length-1][1];save('profile')}
+  render();
+}
+$('wform').addEventListener('submit',e=>{e.preventDefault();const k=$('wdate').value,kg=clampW($('wkg').value);
+  if(!isKey(k)||k>key(today())){toast('Pick a date up to today');return}
+  if(!kg){toast('Enter a weight between 20 and 300 kg');return}
+  const had=wlog[k];setW(k,kg);$('wkg').value='';toast((had?'Updated ':'Saved ')+fmtKg(kg)+' for '+dlabel(k))});
+$('wlist').addEventListener('click',e=>{const b=e.target.closest('button[data-del]');if(!b||!isKey(b.dataset.del))return;setW(b.dataset.del,null);toast('Entry removed · Undo to bring it back')});
+$('wrange').addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(!b)return;wr=b.dataset.r;renderWeight()});
+$('wjump').addEventListener('click',()=>{showTab('stats');setTimeout(()=>{$('wsec').scrollIntoView({block:'start'});$('wkg').focus({preventScroll:true})},50)});
+$('mchart').addEventListener('click',e=>{const b=e.target.closest('.mc');if(!b)return;mOff=+b.dataset.m;renderMonth(today())});
+$('mprev').addEventListener('click',()=>{mOff=Math.max(-11,mOff-1);renderMonth(today())});
+$('mnext').addEventListener('click',()=>{mOff=Math.min(0,mOff+1);renderMonth(today())});
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='z'&&!e.shiftKey){e.preventDefault();undo()}});
+$('feed').addEventListener('click',feedEmber);
+$('looks').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-c]');if(!b)return;const c=b.dataset.c,it=COS[c]&&COS[c][1].find(q=>q[0]===b.dataset.i);if(!it)return;
+  if(it.length>2&&!UNL[c+':'+it[0]]){
+    const a=ACH.find(q=>q[0]===it[2]),same=TRY&&TRY.c===c&&TRY.id===it[0];TRY=same?null:{c,id:it[0]};
+    if(!same)toast('Locked · '+tierName(a,it[3])+': '+a[2].toLowerCase()+', '+a[4](a[3][it[3]-1][0]));
+    render();if(TRY&&innerWidth<880)$('lookstage').scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});return}
+  TRY=null;LOOK[c]=it[0];mirror();render();
+});
+$('lvok').addEventListener('click',()=>$('lvup').close());
+
+// ---------- tabs ----------
+const TABS=['today','workout','stats','ember','awards'];
+// Pixel icons for the tabs, drawn on the same 8×8 grid as Berry.
+const ICON={
+  today:["..o.o...","...oo...",".oooooo.","oooooooo","oooooooo",".oooooo.","..oooo..","...oo..."],
+  workout:["........",".oo..oo.","oooooooo","oooooooo","oooooooo",".oooooo.","..oooo..","...oo..."],
+  stats:["........","......oo","......oo","...oo.oo","...oo.oo","oo.oo.oo","oo.oo.oo","oo.oo.oo"],
+  ember:["...oo...","..oooo..",".oooooo.",".o.oo.o.",".oooooo.",".oo..oo.","..oooo..","........"],
+  awards:["oooooooo","o.oooo.o","o.oooo.o",".oooooo.","..oooo..","...oo...","...oo...","..oooo.."],
+};
+document.querySelectorAll('#tabs button').forEach(b=>{const g=ICON[b.dataset.t];if(!g)return;let d='';g.forEach((r,y)=>[...r].forEach((c,x)=>{if(c==='o')d+='M'+x+' '+y+'h1v1h-1z'}));
+  b.innerHTML='<svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="'+d+'"/></svg><span>'+b.textContent+'</span>'});
+function showTab(t,quiet){
+  if(t==='records')t='awards';
+  if(t==='weight')t='stats';
+  if(t!=='ember'&&TRY){TRY=null;render()}
+  if(!TABS.includes(t))t='today';
+  document.querySelectorAll('main section[data-tab]').forEach(x=>{x.hidden=x.dataset.tab!==t});
+  document.querySelectorAll('#tabs button').forEach(b=>{if(b.dataset.t===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  if(!quiet){try{history.replaceState(null,'','#'+t)}catch(e){}scrollTo(0,0)}
+}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(b)showTab(b.dataset.t)});
+addEventListener('hashchange',()=>showTab(location.hash.slice(1),true));
+
+// ---------- backup ----------
+const backup=()=>JSON.stringify({app:'berry-streak',version:2,acts,goal:GOAL,weightKg:curW(),weightLog:wlog,age,fed,paths,look:LOOK,sessions,days},null,1);
+const bmsg=m=>{$('bkmsg').textContent=m};
+$('bkopen').addEventListener('click',()=>{bmsg('');$('bk').showModal()});
+$('bkclose').addEventListener('click',()=>$('bk').close());
+$('bkdl').addEventListener('click',()=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([backup()],{type:'application/json'}));a.href=u;a.download='berry-streak-backup-'+key(today())+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);bmsg('Backup file downloaded')});
+$('bkcp').addEventListener('click',()=>{navigator.clipboard.writeText(backup()).then(()=>bmsg('Backup copied'),()=>bmsg('Copy was blocked — use Download instead'))});
+function restore(txt){
+  let j;try{j=JSON.parse(txt)}catch(e){return'That isn’t a backup.'}
+  if(!j||typeof j!=='object'||!j.days||typeof j.days!=='object')return'No days found in that backup.';
+  undoStack.push({all:JSON.stringify({days,wlog,weight})});
+  let n=0,w=0;for(const k in j.days)if(isKey(k)){const o=clean(j.days[k]);if(empty(o))continue;days[k]=o;n++}
+  const lg=j.weightLog&&typeof j.weightLog==='object'?j.weightLog:{};for(const k in lg){const v=clampW(lg[k]);if(isKey(k)&&v){wlog[k]=v;w++}}
+  WL=null;const L=wl();weight=L.length?L[L.length-1][1]:(clampW(j.weightKg)??weight);
+  if(clampAge(j.age)&&!age)age=clampAge(j.age);
+  if(Number(j.fed)>fed)fed=Math.round(Number(j.fed));
+  if(okActs(j.acts)&&j.acts.join()!==acts.join()){acts=j.acts.slice();setTimeout(()=>{mirror();location.reload()},500)}
+  if(Array.isArray(j.sessions)){const have=new Set(sessions.map(x=>x.t));j.sessions.filter(okSes).forEach(x=>{if(!have.has(x.t))sessions.push(x)});sessions.sort((a,b)=>b.t-a.t);sessions=sessions.slice(0,40);saveSessions()}
+  loadLook(j);
+  mirror();render();$('age').value=age??'';
+  return'Restored '+n+' day'+(n===1?'':'s')+(w?' and '+w+' weight entr'+(w===1?'y':'ies'):'')+'. Undo reverses it.';
+}
+$('bkgo').addEventListener('click',async()=>{const f=$('bkfile').files[0];let t=$('bktext').value.trim();if(f)t=await f.text();if(!t){bmsg('Choose a file or paste a backup first');return}bmsg(restore(t));$('bkfile').value='';$('bktext').value=''});
+
+// ---------- install + offline ----------
+let dp=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();if(NATIVE)return;dp=e;$('inst').hidden=false});
+$('inst').addEventListener('click',async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(e){}dp=null;$('inst').hidden=true});
+addEventListener('appinstalled',()=>{$('inst').hidden=true;toast('Berry Streak installed')});
+if(!NATIVE&&'serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().then(ok=>status(ok?'Saved on this phone · protected from cleanup':'Saved on this phone · download a backup now and then'))}catch(e){}
+
+setInterval(()=>{const k=key(today());if(k!==lastDay){if(sel===lastDay)sel=k;if($('wdate').value===lastDay)$('wdate').value=k;lastDay=k;off=0;mOff=0;render()}},30000);
+
+// ---------- live session ----------
+const LSL='berry.live.v1';
+let S=null,lvSport='run',wake=null,lvTimer=null,lvSaveT=0,retry=0,discardArm=0;
+// Heart rate zones as a share of max heart rate, and the saved log of tracked sessions.
+const ZN=[['Z1 Warm-up',0,'#D9A3AF'],['Z2 Easy',.6,'#C98A99'],['Z3 Aerobic',.7,'#F5B93A'],['Z4 Hard',.8,'#EB5A1E'],['Z5 Max',.9,'#D8341E']],zoneOf=q=>q>=.9?4:q>=.8?3:q>=.7?2:q>=.6?1:0;
+const HRS={dev:null,bpm:null,last:0,state:'off',manual:false};
+try{const x=JSON.parse(localStorage.getItem(LSL)||'null');if(x&&SPORTS.some(q=>q[0]===x.sport)&&Number.isFinite(x.start)&&x.start<=Date.now()&&Date.now()-x.start<12*36e5)S={sport:x.sport,start:x.start,sum:+x.sum||0,n:+x.n||0,max:+x.max||0,z:Array.isArray(x.z)&&x.z.length===5?x.z.map(v=>+v||0):[0,0,0,0,0],hr:Array.isArray(x.hr)?x.hr.slice(0,1080):[],lt:0}}catch(e){}
+if(S)lvSport=S.sport;
+const sname=id=>SPORTS.find(q=>q[0]===id)[1];
+const maxHR=()=>age?Math.round(208-0.7*age):null;
+const saveS=()=>{try{S?localStorage.setItem(LSL,JSON.stringify(S)):localStorage.removeItem(LSL)}catch(e){}};
+const fmtT=ms=>{const t2=Math.max(0,Math.floor(ms/1000)),h=Math.floor(t2/3600),m=Math.floor(t2%3600/60),x=t2%60;return(h?h+':'+pad(m):m)+':'+pad(x)};
+const liveBpm=()=>HRS.bpm&&Date.now()-HRS.last<10000?HRS.bpm:null;
+const toAdd=ms=>{const m=ms/60000;return m<1?0:Math.max(STEP,Math.round(m/STEP)*STEP)};
+const lvlFromHR=avg=>{const mh=maxHR();if(!mh||!avg)return null;const q=avg/mh;return q<.64?1:q<=.76?2:3};
+const lnote=m=>{$('lvnote').textContent=m};
+function renderLive(){
+  const run=!!S,now=Date.now(),bpm=liveBpm(),mh=maxHR();
+  $('lvsport').innerHTML=SPORTS.map(([id,l])=>'<button type="button" data-ls="'+id+'" aria-pressed="'+(lvSport===id)+'"'+(run?' disabled':'')+'>'+l+'</button>').join('');
+  $('lvtime').textContent=run?fmtT(now-S.start):'0:00';
+  $('lvhr').textContent=bpm??'—';
+  const pc=bpm&&mh?Math.min(100,bpm/mh*100):0;$('lvzone').style.width=pc+'%';
+  $('lvzl').textContent=bpm&&mh?Math.round(pc)+'% of max · '+LVL[lvlFromHR(bpm)-1]:mh?'Max heart rate '+mh+' bpm':'Add your age below to rate intensity';
+  const sp=$('lvspark'),tr=S?hrPts(S.hr.slice(-60),300,44,4):'';sp.hidden=!tr;if(tr)sp.firstElementChild.setAttribute('points',tr);
+  const avg=S&&S.n?Math.round(S.sum/S.n):null,li=lvlFromHR(avg);
+  $('lvavg').textContent=avg??'—';$('lvmax').textContent=S&&S.max?S.max:'—';$('lvint').textContent=li?LVL[li-1]:'—';
+  const a=run?toAdd(now-S.start):0,g=$('lvgo');
+  g.textContent=run?(a?'Stop · add '+fmtM(a):'Stop'):'Start '+sname(lvSport);g.classList.toggle('stop',run);
+  $('lvcancel').hidden=!run;if(!run)discardArm=0;$('lvcancel').textContent=discardArm>Date.now()?'Tap again':'Discard';
+  document.querySelector('#tabs [data-t=workout]').classList.toggle('live',run);
+  $('lvtitle').textContent=run?sname(S.sport)+' in progress':'Track a workout';
+  const hb=$('hrbtn');hb.textContent=HRS.state==='on'?'Connected':HRS.state==='wait'?'Connecting…':HRS.state==='lost'?'Reconnect':'Connect device';hb.classList.toggle('on',HRS.state==='on');
+  $('maxhr').textContent=mh?'Max heart rate '+mh+' bpm':'Sets your max heart rate';
+}
+async function lockScreen(){if(NATIVE&&S)hrCall('keepAwake',{on:true}).catch(()=>{});try{if(S&&navigator.wakeLock&&!wake){wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',()=>{wake=null})}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S){lockScreen();renderLive()}});
+function runTimer(){clearInterval(lvTimer);lvTimer=setInterval(renderLive,1000)}
+function startS(){S={sport:lvSport,start:Date.now(),sum:0,n:0,max:0,z:[0,0,0,0,0],hr:[],lt:0};saveS();lockScreen();runTimer();renderLive();toast(sname(S.sport)+' started')}
+function stopS(keep){
+  const q=S;S=null;saveS();clearInterval(lvTimer);try{wake&&wake.release()}catch(e){}wake=null;if(NATIVE)hrCall('keepAwake',{on:false}).catch(()=>{});
+  if(!keep||!q){renderLive();toast('Session discarded');return}
+  const a=toAdd(Date.now()-q.start),avg=q.n?q.sum/q.n:null,li=lvlFromHR(avg),d=new Date(q.start),k=key(d);
+  if(!a){renderLive();toast('Under a minute — nothing added');return}
+  sel=k;off=Math.max(-2,Math.round((monday(parse(k))-monday(today()))/(7*864e5)));
+  change(k,o=>{const om=o[q.sport],oi=lvl(o[q.sport+'I']),ni=li??oi,wi=om?Math.round((oi*om+ni*a)/(om+a)):ni;return{...o,[q.sport]:clampM(om+a),[q.sport+'I']:lvl(wi)}});
+  const t0=$('toast').textContent;if(!/^(Week hit|New record)/.test(t0)||!$('toast').classList.contains('show'))toast('Added '+fmtM(a)+' of '+sname(q.sport).toLowerCase()+(li?' · '+LVL[li-1].toLowerCase():''));
+  const use=li??2,rec={t:q.start,ms:Date.now()-q.start,sport:q.sport,add:a,avg:avg?Math.round(avg):null,max:q.max||null,li:li||null,kc:weight?Math.round(MET[q.sport][use-1]*weight*a/60):null,xp:XPB[use-1]*a/STEP,z:(q.z||[]).map(v=>Math.round(v/1000)),hr:shrink(q.hr||[],240)};
+  sessions.unshift(rec);sessions=sessions.slice(0,40);saveSessions();renderSessions();renderPatterns(today());showSummary(rec);
+}
+$('lvsport').addEventListener('click',e=>{const b=e.target.closest('button[data-ls]');if(!b||S)return;lvSport=b.dataset.ls;renderLive()});
+$('lvgo').addEventListener('click',()=>S?stopS(true):startS());
+$('lvcancel').addEventListener('click',()=>{if(discardArm>Date.now()){stopS(false);return}discardArm=Date.now()+3000;renderLive();setTimeout(renderLive,3100)});
+$('age').addEventListener('change',e=>{const v=clampAge(e.target.value);if(e.target.value!==''&&v===null){e.target.value=age??'';toast('Enter an age between 10 and 100');return}age=v;mirror();renderLive()});
+function onHR(e){
+  const v=e.target.value;if(!v||v.byteLength<2)return;
+  const f=v.getUint8(0),b=f&1?(v.byteLength>=3?v.getUint16(1,true):0):v.getUint8(1);if(!b)return;
+  gotHR(b);
+}
+function gotHR(b){
+  if(!(b>20&&b<250))return;
+  HRS.bpm=b;HRS.last=Date.now();HRS.state='on';
+  if(S){S.sum+=b;S.n++;S.max=Math.max(S.max,b);
+    const now=Date.now(),mh=maxHR(),bk=Math.floor((now-S.start)/10000);
+    if(S.lt&&mh)S.z[zoneOf(b/mh)]+=Math.min(5000,now-S.lt);S.lt=now;
+    if(bk>=0&&bk<1080)S.hr[bk]=b;   // one reading every 10 seconds, up to 3 hours
+    if(now-lvSaveT>5000){lvSaveT=now;saveS()}}
+  renderLive();
+}
+async function gattUp(dev){const srv=await dev.gatt.connect(),svc=await srv.getPrimaryService('heart_rate'),ch=await svc.getCharacteristic('heart_rate_measurement');ch.addEventListener('characteristicvaluechanged',onHR);await ch.startNotifications();HRS.state='on';retry=0;renderLive()}
+function onDrop(){if(HRS.manual){HRS.manual=false;return}HRS.state='lost';HRS.bpm=null;renderLive();
+  if(retry<3&&HRS.dev){const d=HRS.dev;retry++;setTimeout(()=>{if(HRS.state==='lost')gattUp(d).catch(()=>{})},2000*retry)}}
+$('hrbtn').addEventListener('click',async()=>{
+  if(NATIVE){nativeHrTap();return}
+  if(HRS.state==='on'&&HRS.dev){HRS.manual=true;HRS.dev.gatt.disconnect();HRS.state='off';HRS.bpm=null;renderLive();lnote('Disconnected');return}
+  if(!navigator.bluetooth){lnote('This browser can’t use Bluetooth. Open Berry Streak in Chrome on Android, or use the Android app. You can still use the timer.');return}
+  if(HRS.state==='wait')return;
+  const was=HRS.state;HRS.state='wait';renderLive();
+  try{
+    if(was==='lost'&&HRS.dev){await gattUp(HRS.dev);lnote('Reconnected');return}
+    const dev=await navigator.bluetooth.requestDevice({filters:[{services:['heart_rate']}]});
+    HRS.dev=dev;dev.addEventListener('gattserverdisconnected',onDrop);await gattUp(dev);lnote('Connected to '+(dev.name||'your watch')+'. Heart rate shows once the watch sends it.');
+  }catch(e){HRS.state=HRS.dev&&HRS.dev.gatt&&HRS.dev.gatt.connected?'on':(was==='lost'?'lost':'off');renderLive();
+    lnote(e&&e.name==='NotFoundError'?'No watch chosen. Turn on heart rate broadcast on the watch, then try again.':'Couldn’t connect: '+(e&&e.message?e.message:'unknown error')+'. Check that heart rate broadcast is on.')}
+});
+
+// ---------- session log and summary ----------
+const SSK='berry.sessions.v1';
+let sessions=[];
+const okSes=x=>x&&Number.isFinite(x.t)&&SPORTS.some(q=>q[0]===x.sport)&&Number.isFinite(x.ms);
+try{const x=JSON.parse(localStorage.getItem(SSK)||'[]');if(Array.isArray(x))sessions=x.filter(okSes).slice(0,40)}catch(e){}
+const saveSessions=()=>{try{localStorage.setItem(SSK,JSON.stringify(sessions))}catch(e){}};
+// Averages a long list of readings down to at most n points; gaps stay as null.
+function shrink(a,n){const L=a.length;if(L<=n)return Array.from(a,v=>v||null);const out=[];for(let i=0;i<n;i++){let s2=0,c=0;for(let j=Math.floor(i*L/n);j<Math.floor((i+1)*L/n);j++)if(a[j]){s2+=a[j];c++}out.push(c?Math.round(s2/c):null)}return out}
+// Polyline points for a heart rate trace inside a w×h box.
+function hrPts(a,w,h,pad){const v=Array.from(a,x=>x||null),ok=v.filter(Boolean);if(ok.length<2)return'';const lo=Math.min(...ok)-3,hi=Math.max(...ok)+3,n=v.length;
+  return v.map((x,i)=>x?(n>1?i/(n-1)*w:0).toFixed(1)+','+(h-pad-(x-lo)/(hi-lo)*(h-2*pad)).toFixed(1):null).filter(Boolean).join(' ')}
+const fmtZ=sec=>sec>=3600?Math.floor(sec/3600)+':'+pad(Math.floor(sec%3600/60))+':'+pad(sec%60):Math.floor(sec/60)+':'+pad(sec%60);
+const sesDay=t=>{const d=new Date(t);return['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()]};
+function renderSessions(){
+  const n=sessions.length;$('sestitle').textContent=n?n+' tracked session'+(n===1?'':'s'):'No sessions yet';$('sesnote').hidden=n>0;
+  $('sesl').innerHTML=sessions.slice(0,10).map((x,i)=>'<button type="button" class="ses" data-i="'+i+'"><span><b>'+sname(x.sport)+' · '+fmtM(x.add)+'</b><small>'+sesDay(x.t)+(x.avg?' · avg '+x.avg+' bpm':'')+(x.li?' · '+LVL[x.li-1]:'')+'</small></span><span class="x">+'+x.xp+' XP</span></button>').join('');
+}
+function showSummary(x){
+  const d=new Date(x.t);$('sumwhen').textContent=sesDay(x.t)+' · '+pad(d.getHours())+':'+pad(d.getMinutes());
+  $('sumh').textContent=sname(x.sport)+' · '+fmtM(x.add);
+  const f=(l,v)=>'<div><p class="lb">'+l+'</p><b>'+v+'</b></div>';
+  $('sumfacts').innerHTML=f('Time',fmtT(x.ms))+f('Calories',x.kc!=null?x.kc.toLocaleString('en'):'—')+f('XP','+'+x.xp);
+  const pts=hrPts(x.hr||[],300,110,10),zt=(x.z||[]).reduce((a,b)=>a+b,0);let h='';
+  if(pts){const ok=x.hr.filter(Boolean),lo=Math.min(...ok)-3,hi=Math.max(...ok)+3,ay=x.avg?(110-10-(x.avg-lo)/(hi-lo)*90).toFixed(1):null;
+    h+='<svg class="hrg" viewBox="0 0 300 110" preserveAspectRatio="none" role="img" aria-label="Heart rate during the session">'+(ay?'<line x1="0" x2="300" y1="'+ay+'" y2="'+ay+'"/>':'')+'<polyline points="'+pts+'"/></svg><p class="lb" style="margin-top:6px">Heart rate · dashed line is your average</p>'}
+  if(zt>0)h+='<div class="zones">'+ZN.map((z,i)=>ZN.length-1-i).map(i=>'<div class="zr"><span class="lb">'+ZN[i][0]+'</span><div class="bar"><i style="width:'+(x.z[i]/zt*100).toFixed(1)+'%;background:'+ZN[i][2]+'"></i></div><span class="lb t">'+fmtZ(x.z[i])+'</span></div>').join('')+'</div><p class="lb" style="margin-top:8px">Time in heart rate zones</p>';
+  if(!pts&&!zt)h='';
+  else if(!zt)h+='<p class="note">Add your age on the Workout tab to see time in zones.</p>';
+  $('sumhr').innerHTML=h;if(!$('sum').open)$('sum').showModal();
+}
+$('sesl').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b&&sessions[+b.dataset.i])showSummary(sessions[+b.dataset.i])});
+$('sumok').addEventListener('click',()=>$('sum').close());
+$('help').addEventListener('click',()=>$('guide').showModal());
+// ---------- activities ----------
+const WK='berry.welcome.v1';
+function openActs(first){
+  [0,1,2].forEach(i=>{$('act'+i).innerHTML=Object.keys(ACTS).map(k=>'<option value="'+k+'"'+(acts[i]===k?' selected':'')+'>'+ACTS[k][0]+'</option>').join('')});
+  $('acth').textContent=first?'Welcome to Berry Streak':'Your activities';
+  $('actp').textContent=first?'Pick the three activities you do most. You can change them later.':'Pick the three activities you do most.';
+  $('actnote').hidden=first;$('actclose').hidden=first;$('actsave').textContent=first?'Start':'Save';$('actdlg').showModal();
+}
+$('actopen').addEventListener('click',()=>openActs(false));
+$('actclose').addEventListener('click',()=>$('actdlg').close());
+$('actdlg').addEventListener('close',()=>{try{localStorage.setItem(WK,'1')}catch(e){}});
+$('actsave').addEventListener('click',()=>{
+  const a=[0,1,2].map(i=>$('act'+i).value);if(!okActs(a)){$('actnote').hidden=false;$('actnote').textContent='Pick three different activities.';return}
+  const ch=a.join()!==acts.join();acts=a;mirror();try{localStorage.setItem(WK,'1')}catch(e){}$('actdlg').close();if(ch)location.reload();
+});
+$('guideclose').addEventListener('click',()=>$('guide').close());
+
+// ---------- live heart rate in the Android app (native Bluetooth) ----------
+// The Android web view has no Web Bluetooth, so the app's HeartRate plugin talks to the device instead.
+const HRK='berry.hrdev.v1',HRP=NATIVE&&window.Capacitor&&Capacitor.registerPlugin?Capacitor.registerPlugin('HeartRate'):null;
+let hrLast=null,hrFound={},hrRetry=0,hrFixAct=null;
+try{hrLast=JSON.parse(localStorage.getItem(HRK)||'null')}catch(e){}
+function hrCall(m,o){if(HRP&&typeof HRP[m]==='function')return HRP[m](o||{});return window.Capacitor.nativePromise('HeartRate',m,o||{})}
+const esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const hrNote=m=>{$('hrpnote').textContent=m};
+const hrName=d=>d.name||'Unnamed device';
+function hrFix(label,act){const b=$('hrfix');b.hidden=!act;b.textContent=label||'Open settings';hrFixAct=act}
+function hrErr(e,dev){
+  const c=e&&e.code,m=e&&e.message||'unknown error',where=dev?hrName(dev):null;
+  if(dev&&(c==='TIMEOUT'||c==='CONNECT')){
+    hrNote(dev.hr?where+' was found but didn’t connect. Keep it close, close other apps that use it for heart rate, and try again.'
+      :where+' didn’t answer. It isn’t sharing heart rate over Bluetooth right now, so Berry Streak can’t reach it. Turn on heart rate broadcast on the device (some watches only do this during a workout started on the watch). It then shows up at the top, marked “heart rate”. Tap Search again.');
+    hrFix();return}
+  if(c==='BT_OFF'){hrNote('Bluetooth is off. Turn it on, then tap Search again.');hrFix('Bluetooth settings','openBluetoothSettings');return}
+  if(c==='DENIED'){hrNote('Berry Streak needs the Nearby devices permission to find your watch or strap. Allow it in the app’s settings.');hrFix('App settings','openAppSettings');return}
+  if(c==='NO_BT'){hrNote('This phone has no Bluetooth.');hrFix();return}
+  if(c==='NO_HR'){hrNote((where||'This device')+' doesn’t share heart rate over Bluetooth. Turn on heart rate broadcast on it, or pick another device.');hrFix();return}
+  hrNote(m);hrFix();
+}
+function hrList(){
+  const ds=Object.values(hrFound),rank=d=>(d.hr?0:2)+(hrLast&&d.id===hrLast.id?-1:0)+(d.source==='paired'?1:0);
+  ds.sort((a,b)=>rank(a)-rank(b)||(b.rssi??-999)-(a.rssi??-999));
+  const nHr=ds.filter(d=>d.hr).length;let shown=0;
+  $('hrlist').innerHTML=ds.map(d=>{const head=!d.hr&&shown++===0?'<p class="lb hrsub">'+(nHr?'Not seen sharing heart rate':'Not seen sharing heart rate · may not work')+'</p>':'';
+    const tags=[d.hr?'heart rate':null,hrLast&&d.id===hrLast.id?'last used':null,d.connected?'connected to this phone':d.paired?'paired':null].filter(Boolean).join(' · ');
+    const sig=d.rssi!=null?(d.rssi>-60?'strong':d.rssi>-80?'good':'weak'):'';
+    return head+'<button type="button" class="hrdev'+(d.hr?' hr':'')+'" data-id="'+esc(d.id)+'"><span><b>'+esc(hrName(d))+'</b><small>'+tags+'</small></span><span class="sig">'+sig+'</span></button>'}).join('');
+}
+function hrAdd(d,src){const o=hrFound[d.id]||{id:d.id};o.name=d.name||o.name||'';if(src==='nearby'){o.hr=true;o.rssi=d.rssi}if(src==='connected')o.connected=true;if(src==='paired')o.paired=true;hrFound[d.id]=o}
+async function hrSearch(){
+  hrFix();hrNote('Looking for devices…');
+  try{
+    const r=await hrCall('devices');hrFound={};if(hrLast)hrAdd(hrLast,'last');(r.devices||[]).forEach(d=>hrAdd(d,d.source));hrList();
+    await hrCall('scan');$('hrscan').disabled=true;
+    hrNote(Object.keys(hrFound).length?'Searching for devices sharing heart rate… or pick one below.':'Searching for devices sharing heart rate…');
+  }catch(e){hrList();hrErr(e)}
+}
+if(HRP){
+  HRP.addListener('device',d=>{hrAdd(d,'nearby');if($('hrpick').open)hrList()});
+  HRP.addListener('scan',x=>{$('hrscan').disabled=false;if(!$('hrpick').open||HRS.state==='wait')return;if(x.state!=='failed'&&Object.values(hrFound).some(d=>d.hr))hrNote('Tap a device to connect.');else if(x.state!=='failed')hrNote(Object.keys(hrFound).length?'No device sharing heart rate found nearby. Pick one below to check it, or turn on heart rate broadcast and search again.':'Nothing found. Turn on heart rate broadcast on your watch or wear your strap, then search again.');if(x.state==='failed')hrNote('Searching failed. Try turning Bluetooth off and on.')});
+  HRP.addListener('hr',x=>{if(x.contact===false&&HRS.state==='on'&&Date.now()-(HRS.noContact||0)>15000){HRS.noContact=Date.now();lnote('No skin contact. Wear the strap or watch snugly.')}gotHR(Math.round(+x.bpm))});
+  HRP.addListener('state',x=>{if(x.state==='connected'){HRS.state='on';hrRetry=0;renderLive();return}
+    if(HRS.manual){HRS.manual=false;return}
+    HRS.state='lost';HRS.bpm=null;renderLive();
+    if(hrLast&&hrRetry<3){hrRetry++;lnote('Lost '+hrName(hrLast)+'. Reconnecting…');setTimeout(()=>{if(HRS.state==='lost')hrConnect(hrLast,true)},2000*hrRetry)}
+    else lnote('Lost the connection to '+(hrLast?hrName(hrLast):'your device')+'. Tap Reconnect.');
+  });
+}
+async function hrConnect(d,quiet){
+  HRS.state='wait';renderLive();if(!quiet)hrNote('Connecting to '+hrName(d)+'…');
+  document.querySelectorAll('.hrdev').forEach(b=>b.classList.toggle('try',b.dataset.id!==d.id));
+  try{
+    const r=await hrCall('connect',{id:d.id});hrLast={id:d.id,name:r.name||d.name||''};localStorage.setItem(HRK,JSON.stringify(hrLast));
+    HRS.state='on';hrRetry=0;renderLive();if($('hrpick').open)$('hrpick').close();
+    lnote('Connected to '+hrName(hrLast)+'. Heart rate shows once it sends it.');
+  }catch(e){
+    HRS.state=quiet?'lost':'off';renderLive();document.querySelectorAll('.hrdev.try').forEach(b=>b.classList.remove('try'));
+    if(quiet){lnote('Couldn’t reconnect to '+hrName(d)+'. Tap Reconnect.');return}
+    hrErr(e,d);
+  }
+}
+async function nativeHrTap(){
+  if(HRS.state==='wait')return;
+  if(HRS.state==='on'){HRS.manual=true;await hrCall('disconnect').catch(()=>{});HRS.state='off';HRS.bpm=null;renderLive();lnote('Disconnected');return}
+  if(HRS.state==='lost'&&hrLast){hrRetry=3;await hrConnect(hrLast,true);if(HRS.state==='on')return}
+  hrFound={};$('hrlist').innerHTML='';$('hrpick').showModal();hrSearch();
+}
+$('hrlist').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b||HRS.state==='wait')return;const d=hrFound[b.dataset.id];if(d)hrConnect(d)});
+$('hrscan').addEventListener('click',()=>hrSearch());
+$('hrfix').addEventListener('click',()=>{if(hrFixAct)hrCall(hrFixAct).catch(()=>{})});
+$('hrclose').addEventListener('click',()=>$('hrpick').close());
+$('hrpick').addEventListener('close',()=>{hrCall('stopScan').catch(()=>{});$('hrscan').disabled=false});
+// Coming back from settings: search again so a newly allowed permission or Bluetooth shows up.
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&$('hrpick').open&&hrFixAct)hrSearch()});
+
+// ---------- Health Connect (Android app only) ----------
+let hcS={status:NATIVE?'checking':'web',granted:[]},hcBusy=false;
+const hcNote=m=>{$('hcnote').textContent=m};
+function hcCall(m,o){const C=window.Capacitor,P=C&&C.Plugins&&C.Plugins.HealthConnect;if(P&&typeof P[m]==='function')return P[m](o||{});return C.nativePromise('HealthConnect',m,o||{})}
+function renderHC(){
+  if(!NATIVE)return;
+  const b=$('hcbtn'),set=$('hcset'),g=hcS.granted.length>0;b.hidden=false;set.hidden=hcS.status!=='available';
+  if(hcS.status==='unavailable'){b.textContent='Install Health Connect';hcNote('Health Connect isn’t on this phone yet. Install it from the Play Store, then come back.')}
+  else if(hcS.status==='update'){b.textContent='Update Health Connect';hcNote('Health Connect needs an update before Berry Streak can use it.')}
+  else if(hcS.status==='error'){b.textContent='Try again';hcNote('Couldn’t reach Health Connect.')}
+  else if(hcS.status==='checking'){b.textContent='Checking…';hcNote('Checking Health Connect…')}
+  else if(!g){b.textContent='Connect';hcNote('Connect to read steps and workouts from your watch. In Mi Fitness, turn on sharing with Health Connect first (look for Health Connect or third-party data in its settings).')}
+  else{b.textContent=hcBusy?'Syncing…':'Sync now';
+    const miss=['steps','exercise','heartRate','weight'].filter(x=>!hcS.granted.includes(x));
+    hcNote('Runs, gym sessions and swims from your watch are added to your days automatically, so don’t log them again.'+(miss.length?' Not allowed yet: '+miss.map(x=>({steps:'steps',exercise:'workouts',heartRate:'heart rate',weight:'weight'})[x]).join(', ')+'. Change it in Health Connect settings.':''))}
+  b.disabled=hcBusy||hcS.status==='checking';
+}
+async function hcRefresh(){
+  try{const r=await hcCall('status');hcS={status:r.status,granted:Array.isArray(r.granted)?r.granted.filter(x=>typeof x==='string'):[]}}
+  catch(e){hcS={status:'error',granted:[]}}
+  renderHC();return hcS;
+}
+async function hcSync(manual){
+  if(hcBusy||!hcS.granted.length)return;hcBusy=true;renderHC();
+  const t=today(),from=key(add(t,H.last?-BACK:-29)),to=key(t),snap=JSON.stringify({days,wlog,weight});
+  let changed=false,added=0,addM=0,other=0,wAdd=0;
+  try{
+    if(hcS.granted.includes('steps')){const r=await hcCall('readSteps',{from,to});for(const d of r.days||[]){const n=Math.round(Number(d.steps));if(isKey(d.date)&&n>=0)H.steps[d.date]=n}}
+    if(hcS.granted.includes('exercise')){
+      const r=await hcCall('readWorkouts',{from,to});
+      for(const w of r.workouts||[]){
+        if(typeof w.id!=='string'||!w.id||H.imp[w.id]||!isKey(w.date)||w.date>to)continue;
+        if(!SPORTS.some(q=>q[0]===w.sport)){other++;continue}
+        const a=toAdd(Number(w.end)-Number(w.start));if(!a)continue;
+        const li=lvlFromHR(Number(w.bpmAvg)||null),o=days[w.date]?{...days[w.date]}:clean({});
+        const om=o[w.sport],oi=lvl(o[w.sport+'I']),ni=li??oi;
+        o[w.sport]=clampM(om+a);o[w.sport+'I']=lvl(om?Math.round((oi*om+ni*a)/(om+a)):ni);days[w.date]=clean(o);
+        H.imp[w.id]={d:w.date,s:w.sport,m:a};added++;addM+=a;changed=true;
+      }
+    }
+    if(hcS.granted.includes('weight')){
+      const r=await hcCall('readWeight',{from,to}),byDay={};
+      for(const x of r.entries||[]){const v=clampW(x.kg);if(isKey(x.date)&&v)byDay[x.date]=v}
+      for(const k in byDay)if(wlog[k]==null){wlog[k]=byDay[k];wAdd++;changed=true}
+      if(wAdd){WL=null;const L=wl();weight=L[L.length-1][1]}
+    }
+    for(const id in H.imp)if(H.imp[id].d<key(add(t,-90)))delete H.imp[id];
+    if(changed){undoStack.push({all:snap});if(undoStack.length>40)undoStack.shift()}
+    H.last=Date.now();saveH();mirror();
+    const bits=[];if(added)bits.push(added+' workout'+(added===1?'':'s')+' added ('+fmtM(addM)+')');if(wAdd)bits.push(wAdd+' weight entr'+(wAdd===1?'y':'ies'));
+    if(manual||bits.length)toast('Synced · '+(bits.join(' · ')||'nothing new'));
+    if(other&&manual)setTimeout(()=>toast(other+' other workout'+(other===1?'':'s')+' (like walks or rides) not counted'),2800);
+  }catch(e){hcNote('Sync failed: '+(e&&e.message?e.message:'unknown error'))}
+  hcBusy=false;render();renderHC();
+}
+$('hcbtn').addEventListener('click',async()=>{
+  if(!NATIVE||hcBusy)return;
+  if(hcS.status==='unavailable'||hcS.status==='update'){try{await hcCall('openSettings')}catch(e){hcNote('Couldn’t open the Play Store.')}return}
+  if(hcS.status==='error'){await hcRefresh();return}
+  if(!hcS.granted.length){
+    try{const r=await hcCall('authorize');hcS.granted=Array.isArray(r.granted)?r.granted:[]}catch(e){hcNote('Couldn’t open Health Connect: '+(e&&e.message?e.message:'unknown error'))}
+    renderHC();if(hcS.granted.length)hcSync(true);else hcNote('Nothing was allowed yet. If no permission screen appeared, tap Open permissions, choose Berry Streak if you see a list of apps, and turn on Steps, Exercise, Heart rate and Weight. Then come back here.');return;
+  }
+  hcSync(true);
+});
+$('hcset').addEventListener('click',()=>{hcCall('openPermissions').catch(()=>hcCall('openSettings')).catch(()=>hcNote('Couldn’t open Health Connect. Open it from your phone’s Settings instead: search for Health Connect, then App permissions, then Berry Streak.'))});
+document.addEventListener('visibilitychange',async()=>{if(!NATIVE||document.visibilityState!=='visible')return;await hcRefresh();if(hcS.granted.length&&Date.now()-H.last>10*60000)hcSync(false)});
+
+// ---------- boot ----------
+$('age').value=age??'';
+render();renderLive();
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),ALONE=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+if(IOS&&!ALONE){$('inst').hidden=false;$('inst').addEventListener('click',()=>{$('guide').showModal();$('ginst').open=true;$('ginst').scrollIntoView()})}
+try{if(!localStorage.getItem(WK)&&!Object.keys(days).length)openActs(true)}catch(e){}
+showTab(location.hash.slice(1)||(S?'workout':'today'),true);
+if(NATIVE)hcRefresh().then(s=>{if(s.granted.length)hcSync(false)});
+if(S){runTimer();lockScreen();lnote('Your '+sname(S.sport).toLowerCase()+' session is still running.')}
+}
+</script>
+</body>
+</html>
