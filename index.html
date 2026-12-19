@@ -198,6 +198,24 @@ dialog input[type=file]{width:100%;padding:8px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--o);color:#0B0B0B;font:800 17px Archivo,sans-serif;padding:12px 20px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .25s}
 #toast.show{opacity:1}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
+section[hidden]{display:none}
+main{padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px)))}
+#toast{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px)))}
+#tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#121211;border-top:1px solid #33332F;padding:0 max(4px,env(safe-area-inset-right,0px)) max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-left,0px))}
+#tabs button{position:relative;background:none;border:0;border-top:3px solid transparent;min-height:56px;font:700 14px Archivo,sans-serif;color:var(--dim);padding:0 2px}
+#tabs button[aria-current=page]{color:var(--o);border-top-color:var(--o)}
+#tabs button.live::after{content:'';position:absolute;top:9px;right:calc(50% - 34px);width:8px;height:8px;border-radius:50%;background:var(--o)}
+@media(min-width:880px){
+main{padding-bottom:48px}
+#toast{bottom:24px}
+#tabs{position:static;display:flex;gap:6px;max-width:1180px;margin:14px auto 0;padding:0 max(16px,4vw);background:none;border:0}
+#tabs button{border:1px solid #33332F;border-radius:10px;min-height:44px;padding:0 18px;font-size:15px}
+#tabs button[aria-current=page]{background:var(--ink);color:#0B0B0B;border-color:var(--ink)}
+#tabs button.live::after{top:6px;right:6px}
+section[data-tab=stats]{display:flex;flex-direction:column}
+section[data-tab=stats][hidden]{display:none}
+.hist{flex:1;height:auto;min-height:150px}
+}
 </style>
 </head>
 <body>
@@ -207,9 +225,16 @@ dialog input[type=file]{width:100%;padding:8px}
   <button class="ghost" id="inst" type="button" hidden>Install</button>
   <button class="ghost" id="bkopen" type="button">Backup</button>
 </header>
+<nav id="tabs" aria-label="Sections">
+  <button type="button" data-t="today" aria-current="page">Today</button>
+  <button type="button" data-t="workout">Workout</button>
+  <button type="button" data-t="stats">Stats</button>
+  <button type="button" data-t="weight">Weight</button>
+  <button type="button" data-t="records">Records</button>
+</nav>
 
 <main>
-  <section class="hero" aria-label="Streak">
+  <section class="hero" aria-label="Streak" data-tab="today">
     <div class="stage" id="stage"><canvas id="ember" aria-label="Ember mascot"></canvas><p class="lb" id="formname">Spark</p></div>
     <div class="big">
       <div class="num" id="streak">0</div>
@@ -226,7 +251,7 @@ dialog input[type=file]{width:100%;padding:8px}
     </div>
   </section>
 
-  <section aria-label="Week">
+  <section aria-label="Week" data-tab="today">
     <div class="row weekhead">
       <div><p class="lb" id="weeklb">This week</p><h2 id="weekrange">Mon 14 – Sun 20 Dec</h2></div>
       <div class="nav"><button id="prev" type="button" aria-label="Previous week">‹</button><button id="nextw" type="button" aria-label="Next week">›</button></div>
@@ -243,7 +268,7 @@ dialog input[type=file]{width:100%;padding:8px}
     <p class="note">Calories = intensity × weight × hours. Intensity for light / moderate / hard: Run 6 / 9 / 11.5, Gym 3.5 / 5 / 6, Swim 5 / 7 / 10. Each day uses the weight you logged on or before it. A rough estimate, not a measurement.</p>
   </section>
 
-  <section class="plate" aria-label="Day">
+  <section class="plate" aria-label="Day" data-tab="today">
     <div class="row dayhead">
       <div><p class="lb" id="daylb">Today</p><h2 id="dayname">Saturday 19 December</h2></div>
     </div>
@@ -253,7 +278,7 @@ dialog input[type=file]{width:100%;padding:8px}
     <p class="lb" id="dayimp"></p>
   </section>
 
-  <section aria-label="Live session" id="live">
+  <section aria-label="Live session" id="live" data-tab="workout" hidden>
     <div class="row"><div><p class="lb">Live session</p><h2 id="lvtitle">Track a workout</h2></div><button class="ghost" id="hrbtn" type="button">Connect watch</button></div>
     <div class="seg lvs" id="lvsport" role="group" aria-label="Sport"></div>
     <div class="lvbig">
@@ -272,7 +297,7 @@ dialog input[type=file]{width:100%;padding:8px}
     <div class="agerow"><label class="lb" for="age">Age</label><input id="age" type="number" inputmode="numeric" min="10" max="100" step="1" autocomplete="off"><span class="lb" id="maxhr">Sets your max heart rate</span></div>
   </section>
 
-  <section aria-label="Steps and Health Connect" id="hc">
+  <section aria-label="Steps and Health Connect" id="hc" data-tab="workout" hidden>
     <div class="row"><div><p class="lb">Steps today</p><h2 class="wnow" id="stoday">—</h2><p class="lb" id="ssub">From Health Connect</p></div>
       <button class="ghost" id="hcbtn" type="button" hidden>Connect</button></div>
     <div class="sbars" id="sbars" aria-label="Steps, last 14 days"></div>
@@ -285,7 +310,7 @@ dialog input[type=file]{width:100%;padding:8px}
     <div class="bkrow"><button class="ghost" id="hcset" type="button" hidden>Health Connect settings</button></div>
   </section>
 
-  <section aria-label="Monthly totals">
+  <section aria-label="Monthly totals" data-tab="stats" hidden>
     <div class="row"><div><p class="lb" id="mlb">This month</p><h2 id="mname">December</h2></div>
       <div class="nav"><button id="mprev" type="button" aria-label="Previous month">‹</button><button id="mnext" type="button" aria-label="Next month">›</button></div></div>
     <div class="mchart" id="mchart"></div>
@@ -294,7 +319,7 @@ dialog input[type=file]{width:100%;padding:8px}
     <p class="lb cmp" id="mcmp"></p>
   </section>
 
-  <section aria-label="Weight" id="wsec">
+  <section class="wide" aria-label="Weight" id="wsec" data-tab="weight" hidden>
     <div class="row"><div><p class="lb">Weight</p><h2 class="wnow" id="wnow">—</h2><p class="lb" id="wchg">No entries yet</p></div>
       <div class="seg" id="wrange" role="group" aria-label="Chart range"></div></div>
     <div class="wbox"><svg id="wchart" role="img" aria-label="Weight over time"></svg><p class="empty" id="wempty">Log your weight to start the chart</p></div>
@@ -306,21 +331,21 @@ dialog input[type=file]{width:100%;padding:8px}
     <div id="wlist"></div>
   </section>
 
-  <section class="wide" aria-label="Personal records">
+  <section class="wide" aria-label="Personal records" data-tab="records" hidden>
     <div class="row"><div><p class="lb">Personal records</p><h2 id="rectitle">Your best so far</h2></div></div>
     <div class="recs" id="recs"></div>
   </section>
 
-  <section class="wide" aria-label="History">
+  <section aria-label="History" data-tab="stats" hidden>
     <div class="row"><div><p class="lb">Last 16 weeks</p><h2 id="histtitle">Weeks that hit the goal</h2></div></div>
     <div class="hist" id="hist"></div>
   </section>
 
-  <section class="wide" aria-label="Forms">
+  <section class="wide" aria-label="Forms" data-tab="records" hidden>
     <div class="row"><div><p class="lb">Ember grows with your streak</p><h2>Six forms</h2></div></div>
     <div class="forms" id="forms"></div>
-    <p class="status" id="status">Saved on this phone</p>
   </section>
+  <p class="status wide" id="status">Saved on this phone</p>
 </main>
 <dialog id="bk">
   <h2>Backup</h2>
@@ -660,11 +685,22 @@ $('wform').addEventListener('submit',e=>{e.preventDefault();const k=$('wdate').v
   const had=wlog[k];setW(k,kg);$('wkg').value='';toast((had?'Updated ':'Saved ')+fmtKg(kg)+' for '+dlabel(k))});
 $('wlist').addEventListener('click',e=>{const b=e.target.closest('button[data-del]');if(!b||!isKey(b.dataset.del))return;setW(b.dataset.del,null);toast('Entry removed · Undo to bring it back')});
 $('wrange').addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(!b)return;wr=b.dataset.r;renderWeight()});
-$('wjump').addEventListener('click',()=>{$('wsec').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});setTimeout(()=>$('wkg').focus({preventScroll:true}),reduce?0:400)});
+$('wjump').addEventListener('click',()=>{showTab('weight');setTimeout(()=>$('wkg').focus(),50)});
 $('mchart').addEventListener('click',e=>{const b=e.target.closest('.mc');if(!b)return;mOff=+b.dataset.m;renderMonth(today())});
 $('mprev').addEventListener('click',()=>{mOff=Math.max(-11,mOff-1);renderMonth(today())});
 $('mnext').addEventListener('click',()=>{mOff=Math.min(0,mOff+1);renderMonth(today())});
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='z'&&!e.shiftKey){e.preventDefault();undo()}});
+// ---------- tabs ----------
+const TABS=['today','workout','stats','weight','records'];
+function showTab(t,quiet){
+  if(!TABS.includes(t))t='today';
+  document.querySelectorAll('main section[data-tab]').forEach(x=>{x.hidden=x.dataset.tab!==t});
+  document.querySelectorAll('#tabs button').forEach(b=>{if(b.dataset.t===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  if(!quiet){try{history.replaceState(null,'','#'+t)}catch(e){}scrollTo(0,0)}
+}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(b)showTab(b.dataset.t)});
+addEventListener('hashchange',()=>showTab(location.hash.slice(1),true));
+
 // ---------- backup ----------
 const backup=()=>JSON.stringify({app:'ember-streak',version:2,goal:GOAL,weightKg:curW(),weightLog:wlog,age,days},null,1);
 const bmsg=m=>{$('bkmsg').textContent=m};
@@ -721,6 +757,7 @@ function renderLive(){
   const a=run?toAdd(now-S.start):0,g=$('lvgo');
   g.textContent=run?(a?'Stop · add '+fmtM(a):'Stop'):'Start '+sname(lvSport);g.classList.toggle('stop',run);
   $('lvcancel').hidden=!run;if(!run)discardArm=0;$('lvcancel').textContent=discardArm>Date.now()?'Tap again':'Discard';
+  document.querySelector('#tabs [data-t=workout]').classList.toggle('live',run);
   $('lvtitle').textContent=run?sname(S.sport)+' in progress':'Track a workout';
   const hb=$('hrbtn');hb.textContent=HRS.state==='on'?'Watch connected':HRS.state==='wait'?'Connecting…':HRS.state==='lost'?'Reconnect watch':'Connect watch';hb.classList.toggle('on',HRS.state==='on');
   $('maxhr').textContent=mh?'Max heart rate '+mh+' bpm':'Sets your max heart rate';
@@ -836,6 +873,7 @@ document.addEventListener('visibilitychange',async()=>{if(!NATIVE||document.visi
 // ---------- boot ----------
 $('age').value=age??'';
 render();renderLive();
+showTab(location.hash.slice(1)||(S?'workout':'today'),true);
 if(NATIVE)hcRefresh().then(s=>{if(s.granted.length)hcSync(false)});
 if(S){runTimer();lockScreen();lnote('Your '+sname(S.sport).toLowerCase()+' session is still running.')}
 }

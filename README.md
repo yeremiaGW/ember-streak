@@ -7,6 +7,8 @@ A weekly sport streak tracker with a pixel-art ember mascot. It installs on your
 - See estimated calories, monthly totals, your weight history and personal records.
 - **Live session:** times a workout and reads live heart rate from your watch over Bluetooth. When you stop, the minutes go to today, with an intensity worked out from your heart rate.
 
+The app has five tabs: **Today** (streak, week, day editor), **Workout** (live session, steps), **Stats** (monthly totals, last 16 weeks), **Weight** and **Records** (personal records, ember forms).
+
 It's plain HTML, CSS and JavaScript, with no build step.
 
 ## Install it on your phone
