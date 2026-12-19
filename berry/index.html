@@ -221,6 +221,18 @@ dialog input[type=file]{width:100%;padding:8px}
 .chips button.lock{color:var(--dim);border-style:dashed}
 .chips button.try{border:1px solid var(--o);color:var(--ink)}
 .chips button[aria-pressed=true]{background:var(--o);border-color:var(--o);color:#FFFFFF}
+.coin{display:inline-block;width:.62em;height:.62em;margin-right:.34em;background:#FF6B9A;border-radius:70% 0 70% 0;box-shadow:inset .1em .1em 0 #FFC1D6;transform:rotate(-8deg)}
+.shopg{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:6px}
+.it{display:flex;flex-direction:column;gap:6px;border-radius:16px;background:#FFF0F3;padding:6px;border:2px solid transparent}
+.it.try{border-color:#F5B93A}.it.on{border-color:var(--o)}
+.it .th{background:none;border:0;padding:0;text-align:center;color:var(--ink)}
+.it canvas{display:block;width:100%;aspect-ratio:1;image-rendering:pixelated;border-radius:12px;background:#FFFFFF}
+.it b{display:block;margin-top:6px;font:700 14px/1.15 Nunito,sans-serif}
+.it .buy{min-height:40px;border-radius:12px;border:1px solid #F3CBD3;background:#FFFFFF;font:800 14px Nunito,sans-serif;color:var(--dim);margin-top:auto}
+.it .buy.can{border-color:#FF6B9A;color:var(--ink)}
+.it .buy.arm{background:#F5B93A;border-color:#F5B93A;color:#3B0F1C}
+.it.own .buy{color:var(--ink)}
+.it .buy[aria-pressed=true]{background:var(--o);border-color:var(--o);color:#FFFFFF}
 .mixbar{display:flex;height:12px;border-radius:3px;overflow:hidden;background:#FFF0F3;margin-top:14px}
 .mixbar i{display:block;height:100%}
 #evmix{margin-top:8px}
@@ -391,7 +403,7 @@ dialog{border-radius:22px}
       <p class="lb" id="nextform">Flicker at level 2</p>
     </div>
     <button type="button" class="go" id="feed" disabled>Nothing to pour yet</button>
-    <div class="links"><button type="button" class="link" id="help">How Berry Streak works</button><button type="button" class="link" id="actopen">Change activities</button></div>
+    <div class="links"><button type="button" class="link" id="help">How Berry Streak works</button><button type="button" class="link" id="actopen">Change activities</button><button type="button" class="link" id="shoplink">Shop</button></div>
     <div class="big">
       <div class="num" id="streak">0</div>
       <div class="unit" id="streakunit">week streak<small id="streaknote">Hit 4 active days this week</small></div>
@@ -518,7 +530,13 @@ dialog{border-radius:22px}
     <div class="row"><div><p class="lb">Berry’s look</p><h2>Dress Berry</h2></div><p class="lb" id="lookcount"></p></div>
     <div class="stage look" id="lookstage"><canvas id="lookcv" aria-label="Berry preview"></canvas><p class="lb" id="lookname">Spark</p></div>
     <div id="looks"></div>
-    <p class="note">Looks unlock with achievements. Tap a locked one to try it on and see what it needs.</p>
+    <p class="note">Looks unlock with achievements. Tap a locked one to try it on and see what it needs. More looks are in the shop.</p>
+  </section>
+
+  <section aria-label="Shop" data-tab="ember" id="shopsec" hidden>
+    <div class="row"><div><p class="lb">Shop</p><h2 id="coinh">0 petals</h2></div><p class="lb" id="shopcount"></p></div>
+    <p class="note">Earn 5 petals for every 15 minutes, 50 for a week on goal and 20 for each achievement tier. Tap a picture to try a look on, tap its price twice to buy it.</p>
+    <div id="shop"></div>
   </section>
 
   <section aria-label="Evolution" data-tab="ember" hidden>
@@ -572,6 +590,11 @@ dialog{border-radius:22px}
   <details><summary>Looks</summary>
     <ul><li>On the <b>Berry</b> tab, dress Berry with a bow, shades, sparkle colours, auras and scenes.</li>
     <li>Each look unlocks with an achievement. Tap a locked one to try it on and see what it needs.</li></ul></details>
+  <details><summary>Petals and the shop</summary>
+    <ul><li>Workouts also earn <b>petals</b>: 5 for every 15 minutes (or a ticked day), 50 for each week on goal and 20 for each achievement tier. Everything you logged before counts too.</li>
+    <li>Spend them in the <b>shop</b> on the Berry tab: hats, sparkle colours, auras, scenes and a buddy to keep Berry company.</li>
+    <li>Tap a picture to try a look on. Tap its price, then <b>Buy?</b>, to buy it. Bought looks are yours for good and are saved in backups.</li>
+    <li>Petals are separate from XP: spending them never slows Berry’s levels.</li></ul></details>
   <details><summary>Timing a workout</summary>
     <ul><li>On <b>Workout</b>, pick an activity and tap <b>Start</b>. Stopping adds the time, rounded to 15 minutes, and saves a summary.</li></ul></details>
   <details><summary>Your activities</summary>
@@ -659,7 +682,7 @@ const isKey=k=>typeof k==='string'&&/^\d{4}-\d\d-\d\d$/.test(k);
 const fmtM=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'');
 
 let days={},undoStack=[],weight=null,wlog={},WL=null;
-let mOff=0,wr='3M',age=null,fed=0,shown=null,feeding=false,paths={},LOOK={wear:'none',spark:'none',aura:'none',bg:'none'},UNL={},MX=null;
+let mOff=0,wr='3M',age=null,fed=0,shown=null,feeding=false,paths={},LOOK={wear:'none',spark:'none',aura:'none',bg:'none',pet:'none'},UNL={},OWN={},ARM=null,MX=null;
 const LSH='berry.health.v1';
 const NATIVE=!!(window.Capacitor&&((Capacitor.isNativePlatform&&Capacitor.isNativePlatform())||(Capacitor.getPlatform&&Capacitor.getPlatform()==='android')));
 let H={steps:{},imp:{},last:0};
@@ -680,11 +703,11 @@ const kcal=(o,w)=>w&&o?SPORTS.reduce((a,[id])=>a+kc(id,o,w),0):null;
 const fmtK=n=>'≈ '+n.toLocaleString('en')+' kcal';
 let sel=null,off=0,lastDay=key(today());
 
-function loadLook(o){if(o&&o.paths)for(const f of [2,3,4,5])if(!paths[f]&&LINES[o.paths[f]])paths[f]=o.paths[f];if(o&&o.look)for(const c in LOOK)if(typeof o.look[c]==='string')LOOK[c]=o.look[c]}
+function loadLook(o){if(o&&o.paths)for(const f of [2,3,4,5])if(!paths[f]&&LINES[o.paths[f]])paths[f]=o.paths[f];if(o&&o.look)for(const c in LOOK)if(typeof o.look[c]==='string')LOOK[c]=o.look[c];if(o&&Array.isArray(o.own))o.own.forEach(k=>{if(typeof k==='string'&&/^[a-z]+:[a-z0-9]+$/.test(k))OWN[k]=1})}
 // ---------- local copy ----------
 try{const raw=JSON.parse(localStorage.getItem(LS)||'{}');for(const k in raw)if(isKey(k))days[k]=clean(raw[k])}catch(e){}
 try{const pr=JSON.parse(localStorage.getItem(LSW)||'{}')||{};weight=clampW(pr.weight);age=clampAge(pr.age);fed=Math.max(0,Math.round(Number(pr.fed)||0));loadLook(pr);const lg=pr.log||{};for(const k in lg){const v=clampW(lg[k]);if(isKey(k)&&v)wlog[k]=v}}catch(e){}
-function mirror(){try{localStorage.setItem(LS,JSON.stringify(days));localStorage.setItem(LSW,JSON.stringify({weight,log:wlog,age,fed,paths,look:LOOK,acts}))}catch(e){}}
+function mirror(){try{localStorage.setItem(LS,JSON.stringify(days));localStorage.setItem(LSW,JSON.stringify({weight,log:wlog,age,fed,paths,look:LOOK,own:Object.keys(OWN),acts}))}catch(e){}}
 
 // ---------- stats ----------
 function stats(){
@@ -723,10 +746,31 @@ const SCENES={
   // Berry sits on top of a strawberry shortcake
   cake(cell){for(let x=2;x<=11;x++)cell(x,11,'#FFFFFF');[3,6,9].forEach(x=>cell(x,11,'#FFE3E9'));for(let x=2;x<=11;x++)cell(x,12,x%3?'#F5D08A':'#EFC377');cell(1,11,'#FFFFFF');cell(12,11,'#FFFFFF')},
   night(cell,t){for(let y=0;y<14;y++)for(let x=0;x<14;x++)cell(x,y,y>10?'#3A2A66':'#2B2147');stars(cell,t);[[11,1],[12,1],[11,2],[12,2]].forEach(([x,y])=>cell(x,y,'#FFF1DC'));cell(12,1,'#D9CFB8')},
+  // Shop scenes
+  snow(cell,t){for(let y=0;y<11;y++)for(let x=0;x<14;x++)cell(x,y,'#DCEBFA');for(let i=0;i<10;i++)cell((i*5+3)%14,((t>>1)+i*4)%11,'#FFFFFF',.45);for(let x=0;x<14;x++){cell(x,11,'#FFFFFF');cell(x,12,'#CFE0F0')}},
+  podium(cell,t){for(let i=0;i<9;i++)cell((i*3+1)%14,((t>>1)+i*5)%10,RB[i%6],.4);for(let x=3;x<=10;x++)cell(x,11,GOLD);for(let x=1;x<=12;x++)cell(x,12,x<3||x>10?'#C9BFC2':'#D99A1E')},
+  beach(cell,t){for(let y=0;y<9;y++)for(let x=0;x<14;x++)cell(x,y,'#DFF3FF');[[11,1],[12,1],[11,2],[12,2]].forEach(([x,y])=>cell(x,y,'#F9C74F'));for(let x=0;x<14;x++){cell(x,9,(x+(t>>3))&1?'#4FAEF0':'#9AD4FF');cell(x,10,'#4FAEF0');cell(x,11,'#F2D9A0');cell(x,12,'#E0BE7A')}},
+  // cherry blossom: a branch across the top and petals drifting down
+  sakura(cell,t){for(let x=0;x<14;x++)if(x<5||x>8)cell(x,0,'#8B5A3C');[[1,1],[3,1],[0,2],[10,1],[12,1],[13,2],[4,0],[9,0],[2,0],[11,0]].forEach(([x,y],i)=>cell(x,y,i%3?'#FFB3CD':'#FF8FB1'));
+    for(let i=0;i<7;i++)cell((i*4+1+((t>>3)+i)%2)%14,((t>>2)+i*3)%10+1,i%2?'#FFB3CD':'#FF8FB1',.4);for(let x=0;x<14;x++){cell(x,11,x%2?'#7CCB8F':'#63BD7A');cell(x,12,'#4FB36B')}},
+  moon(cell,t){for(let y=0;y<14;y++)for(let x=0;x<14;x++)cell(x,y,'#1E1B3A');stars(cell,t);[[1,1],[2,1],[1,2],[2,2],[1,3],[2,3]].forEach(([x,y])=>cell(x,y,'#B48CFF'));cell(0,2,'#F2E9FF');cell(3,2,'#F2E9FF');const q=(t>>1)%40;if(q<6)cell(13-q,q,'#FFFFFF',.5);
+    for(let x=0;x<14;x++){cell(x,11,x===4||x===9?'#8E8AA8':'#B9B5CF');cell(x,12,'#8E8AA8')}},
+  // a fairy-tale castle behind Berry
+  castle(cell,t){for(let y=0;y<11;y++)for(let x=0;x<14;x++)cell(x,y,'#F3E8FF');[[0,5],[1,3],[2,5],[11,5],[12,3],[13,5]].forEach(([x,y0])=>{for(let y=y0;y<=10;y++)cell(x,y,'#C9B3F2')});
+    [[1,2],[12,2]].forEach(([x,y])=>{cell(x,y,'#F0437A');cell(x,y-1,'#F0437A',.5)});[[1,6],[12,6]].forEach(([x,y])=>cell(x,y,'#FFF1A8',.5));[0,2,11,13].forEach(x=>cell(x,4,'#C9B3F2',.5));
+    for(let x=0;x<14;x++){cell(x,11,x%2?'#7CCB8F':'#63BD7A');cell(x,12,'#4FB36B')}},
+};
+const RB=['#F0437A','#FF9A3C','#F5B93A','#3FBF9A','#4FAEF0','#A77BFF'];
+// Buddies stand at the right of the scene (columns 11 to 13, rows 8 to 10); the bee hovers a little higher.
+const PETS={
+  mini:{g:[".g.","ooo",".o."],c:{g:'#4FB36B',o:'#E11D48'}},
+  bee:{g:["w.w","yky",".y."],c:{w:'#9AD4FF',y:'#F5B93A',k:'#3B0F1C'},fly:1},
+  bunny:{g:["t.t","ktk","ttw"],c:{t:'#C9A98C',k:'#3B0F1C',w:'#FFFFFF'}},
+  cat:{g:["c.c","kck","ccc"],c:{c:'#F29A3C',k:'#3B0F1C'}},
 };
 const VIEWS=[{cv:$('ember'),sparks:[]},{cv:$('lookcv'),sparks:[],preview:true}];
 let TRY=null; // a locked look being tried on in the Berry tab preview
-const EYES=['shades'],tryItem=()=>TRY&&COS[TRY.c][1].find(q=>q[0]===TRY.id);
+const EYES=['shades','specs'],HATS=['beret','party','sunhat','santa','chef','tophat','wizard'],tryItem=()=>TRY&&COS[TRY.c][1].find(q=>q[0]===TRY.id);
 let E={grid:FORMS[0],pal:LINES.sun.pal,f:0,heat:2,boost:0},tk=0;
 // What Berry is wearing right now: an equipped look only shows while its achievement is unlocked.
 const looks=()=>{const o={};for(const c in COS){const it=COS[c][1].find(q=>q[0]===LOOK[c]);o[c]=it&&(it.length<3||UNL[c+':'+it[0]])?it:COS[c][1][0]}return o};
@@ -734,20 +778,27 @@ function paint(v){
   const cv=v.cv,cx=v.cx,W=cv.width,H=cv.height;if(W<8)return;
   const u=Math.max(1,Math.floor(Math.min(W,H)/14)),gx=Math.round((W-14*u)/2),gy=Math.round((H-14*u)/2),ox=gx+3*u,oy=gy+3*u;
   cx.clearRect(0,0,W,H);
-  const hot=E.boost>Date.now();let hs=hot?3:E.heat,g=E.grid,pal=E.pal,f=E.f,L=looks();
-  // Trying on: shown blazing so spark colours show, and on the first evolved form for looks that sit on the eyes.
-  if(v.preview&&TRY){L=Object.assign({},L,{[TRY.c]:tryItem()});hs=3;if(EYES.includes(TRY.id)&&f<2){const F=formAt(2);g=F.grid;pal=F.pal;f=2}}
-  const top=g.findIndex(r=>/[^.]/.test(r)),t=reduce?0:tk;
+  const hot=E.boost>Date.now(),still=reduce||v.still;let hs=hot?3:E.heat,g=E.grid,pal=E.pal,f=E.f,L=looks();
+  // Trying on: shown juicy so sparkle colours show, and on the first grown form for looks that sit on the eyes.
+  // Shop thumbnails (v.item) show one look on its own, without motion.
+  const X=v.item||(v.preview&&TRY?{c:TRY.c,it:tryItem()}:null);
+  if(X){if(v.item){L={};for(const c in COS)L[c]=COS[c][1][0]}else L=Object.assign({},L);L[X.c]=X.it;hs=3;if(EYES.includes(X.it[0])&&f<2){const F=formAt(2);g=F.grid;pal=F.pal;f=2}}
+  const top=g.findIndex(r=>/[^.]/.test(r)),t=still?0:tk,rain=L.spark[0]==='rainbow';
   const cell=(x,y,c,k)=>{cx.fillStyle=c;const z=k?Math.max(1,Math.round(u*k)):u,o=(u-z)>>1;cx.fillRect(gx+x*u+o,gy+y*u+o,z,z)};
   if(SCENES[L.bg[0]])SCENES[L.bg[0]](cell,t);
-  const bob=reduce?0:Math.round(Math.sin(tk/[9,7,5,4][hs])*u*[.18,.25,.4,.5][hs]);
+  const bob=still?0:Math.round(Math.sin(tk/[9,7,5,4][hs])*u*[.18,.25,.4,.5][hs]);
   // A wilting Berry fades towards grey; it never loses its shape.
-  const tone=c=>hs>1?c:blend(c,'#D9CCCF',hs?.25:.5),sc=L.spark[4]||'#FF7A9C';
+  const tone=c=>hs>1?c:blend(c,'#D9CCCF',hs?.25:.5),sc=rain?RB[(t>>2)%6]:L.spark[4]||'#FF7A9C';
   cx.fillStyle='rgba(120,30,50,.16)';cx.fillRect(ox+u,oy+8*u+Math.round(u*.6),6*u,Math.max(1,Math.round(u*.4)));
-  if(L.aura[0]==='ring')for(let i=0;i<16;i++){if((i+(t>>2))%2)continue;const a=i*Math.PI/8;cell(Math.round(6.5+6*Math.cos(a)),Math.round(6.5+6*Math.sin(a)),mixw(sc,.35))}
-  if(L.aura[0]==='orbit')for(let i=0;i<3;i++){const a=t/7+i*2.094;cell(Math.round(6.5+6*Math.cos(a)),Math.round(6.5+5*Math.sin(a)),sc)}
+  if(L.aura[0]==='ring')for(let i=0;i<16;i++){if((i+(t>>2))%2)continue;const a=i*Math.PI/8;cell(Math.round(6.5+6*Math.cos(a)),Math.round(6.5+6*Math.sin(a)),rain?RB[i%6]:mixw(sc,.35))}
+  if(L.aura[0]==='orbit')for(let i=0;i<3;i++){const a=t/7+i*2.094;cell(Math.round(6.5+6*Math.cos(a)),Math.round(6.5+5*Math.sin(a)),rain?RB[i*2]:sc)}
+  if(L.aura[0]==='twinkle')[[1,2],[12,2],[1,8],[12,6]].forEach(([x,y],i)=>{const q=((t>>2)+i*2)%6;if(q>3)return;cell(x,y,q<2?'#FFD86B':GOLD,q<2?1:.5);if(q<2)[[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,b])=>cell(x+a,y+b,GOLD,.4))});
+  if(L.aura[0]==='hearts')[[0,1,0],[11,3,1]].forEach(([x,y,i])=>{const up=((t>>3)+i)%2;[[0,0],[2,0],[0,1],[1,1],[2,1],[1,2]].forEach(([a,b])=>cell(x+a,y+b-up,a===0&&b===0?'#FFB3CD':'#FF5C93'))});
+  if(L.aura[0]==='flutter')[[1,3,'#A77BFF'],[12,2,'#4FAEF0'],[2,8,'#FF8FB1']].forEach(([x,y,c],i)=>{const q=((t>>2)+i)%4,yy=y-(((t>>4)+i)&1),up=q<2?0:-1;cell(x,yy,'#3B0F1C',.5);cell(x-1,yy+up,c);cell(x+1,yy+up,c)});
+  const pet=L.pet&&PETS[L.pet[0]];if(pet){const hop=still?0:pet.fly?((t>>2)&1):(t>>2)%6===0?1:0;pet.g.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch!=='.')cell(11+x,(pet.fly?6:8)+y-hop,pet.c[ch])}))}
   const px=(x,y,c)=>{cx.fillStyle=c;cx.fillRect(ox+x*u,oy+y*u+bob,u,u)};
-  for(let y=0;y<8;y++)for(let x=0;x<8;x++){
+  const hat=f>1&&HATS.includes(L.wear[0]); // a hat hides the leaves it sits on
+  for(let y=hat?2:0;y<8;y++)for(let x=0;x<8;x++){
     const ch=g[y][x];if(ch==='.')continue;
     px(x,y,tone(pcol(ch,pal)));
   }
@@ -756,13 +807,26 @@ function paint(v){
   if(w==='halo'){[[2,top-2],[1,top-1],[3,top-1],[2,top]].forEach(([x,y])=>px(x,y,'#FFFFFF'));px(2,top-1,GOLD)}   // a little flower
   if(w==='band'){[[4,top-1],[6,top-1],[4,top],[6,top]].forEach(([x,y])=>px(x,y,'#FF6B9A'));px(5,top,'#C2185B');px(5,top-1,'#FF6B9A')}   // a bow
   if(f>1&&w==='shades'){for(let x=1;x<=6;x++)px(x,4,'#2A0A14');px(2,4,'#8A5A66')}
-  if(reduce){v.sparks=[];return}
+  // Shop headwear sits on the brim row B: the top of the berry once it has a face, else just above the seedling.
+  const B=f>1?1:top-1,row=(y,a,b,c)=>{for(let x=a;x<=b;x++)px(x,y,c)};
+  if(w==='beret'){row(B,1,6,'#3A4A8C');row(B-1,2,5,'#3A4A8C');px(4,B-2,'#3A4A8C');px(2,B-1,'#6C7CC4')}
+  if(w==='party'){for(let x=2;x<=5;x++)px(x,B,x%2?'#F5B93A':'#4FAEF0');px(3,B-1,'#4FAEF0');px(4,B-1,'#F5B93A');px(3,B-2,'#A77BFF');px(4,B-2,'#A77BFF')}
+  if(w==='bunny'){[[1,B],[1,B-1],[1,B-2],[6,B],[6,B-1],[6,B-2]].forEach(([x,y])=>px(x,y,'#FFB3CD'));px(1,B-1,'#FF5C93');px(6,B-1,'#FF5C93')}
+  if(w==='sunhat'){row(B,0,7,'#F2D08A');row(B-1,2,5,'#F2D08A');row(B-2,2,5,'#E8BE6A');row(B-1,2,5,'#FF6B9A');px(0,B,'#E8BE6A');px(7,B,'#E8BE6A')}
+  if(w==='santa'){row(B,1,6,'#FFD9E1');row(B,2,5,'#FFF5F7');row(B-1,2,5,'#C2185B');row(B-2,3,6,'#C2185B');px(7,B-1,'#FFD9E1')}
+  if(w==='chef'){row(B,2,5,'#A9BEDB');row(B-1,1,6,'#DCE8F7');row(B-2,1,6,'#DCE8F7');row(B-3,2,5,'#DCE8F7');px(1,B-1,'#C3D4EC');px(6,B-1,'#C3D4EC');px(2,B-2,'#FFFFFF');px(3,B-3,'#FFFFFF')}
+  if(w==='tophat'){row(B,1,6,'#3B0F1C');row(B-1,2,5,'#FF6B9A');row(B-2,2,5,'#3B0F1C');row(B-3,2,5,'#3B0F1C');px(2,B-3,'#6E3A49')}
+  if(w==='wizard'){row(B,1,6,'#7A4FE0');row(B-1,2,5,'#7A4FE0');row(B-2,3,4,'#7A4FE0');px(4,B-3,'#7A4FE0');px(3,B-1,GOLD)}
+  if(f>1&&w==='specs'){row(4,1,6,GOLD);px(2,4,'#3B0F1C');px(5,4,'#3B0F1C')}
+  if(still){v.sparks=[];
+    if(v.item&&v.item.c==='spark'){const z=Math.max(1,Math.round(u*.5));[[2,1],[4,2],[5.5,1],[3,3.2],[6,2.6],[1,2.4]].forEach(([x,y],i)=>{cx.fillStyle=rain?RB[i]:i%2?mixw(sc,.35):sc;cx.fillRect(Math.round(ox+x*u),Math.round(oy+(top-y)*u),z,z)})}
+    return}
   let n=hot?4:hs&&Math.random()<[0,.06,.22,.45][hs]?1:0;
-  while(n--)v.sparks.push({x:ox+(1.5+Math.random()*5)*u,y:oy+top*u+bob,v:u*(hs?.18+Math.random()*.22:.07+Math.random()*.06),l:1,smoke:!hs});
+  while(n--)v.sparks.push({x:ox+(1.5+Math.random()*5)*u,y:oy+top*u+bob,v:u*(hs?.18+Math.random()*.22:.07+Math.random()*.06),l:1,smoke:!hs,c:rain?RB[(v.rb=(v.rb||0)+1)%6]:null});
   v.sparks.forEach(p=>{p.y-=p.v;p.l-=p.smoke?.02:.035;p.x+=(Math.random()-.5)*u*.25});
   v.sparks=v.sparks.filter(p=>p.l>0&&p.y>0);
   const z=Math.max(1,Math.round(u*.45));
-  v.sparks.forEach(p=>{cx.globalAlpha=Math.max(0,p.l);cx.fillStyle=p.l>.65?mixw(sc,.35):sc;cx.fillRect(Math.round(p.x),Math.round(p.y),z,z)});
+  v.sparks.forEach(p=>{cx.globalAlpha=Math.max(0,p.l);cx.fillStyle=p.c&&rain?p.c:p.l>.65?mixw(sc,.35):sc;cx.fillRect(Math.round(p.x),Math.round(p.y),z,z)});
   cx.globalAlpha=1;
 }
 function drawEmber(){VIEWS.forEach(paint)}
@@ -778,11 +842,11 @@ function levelOf(xp){let L=1;while(xp>=need(L)){xp-=need(L);L++}return{L,into:xp
 const formOf=L=>{let f=0;FORM_LV.forEach((v,i)=>{if(L>=v)f=i});return f};
 const dayXP=o=>{if(!active(o))return 0;let x=0;SPORTS.forEach(([id])=>{x+=o[id]/STEP*XPB[lvl(o[id+'I'])-1]});return x||10};
 function gstats(st){
-  const g={act:0,run:0,gym:0,swim:0,day:0,tot:0,hard:0,tri:0,triw:0,row:0,wdays:0,mdays:0,kc:0,xp:0};
+  const g={act:0,run:0,gym:0,swim:0,day:0,tot:0,hard:0,tri:0,triw:0,row:0,wdays:0,mdays:0,kc:0,xp:0,tk:0};
   const wk={},mo={},ks=Object.keys(days).filter(k=>active(days[k])).sort();let run=0,prev=null;
   for(const k of ks){
     const o=days[k],w=key(monday(parse(k))),m=k.slice(0,7);
-    g.act++;g.xp+=dayXP(o);g.tot+=mins(o);g.day=Math.max(g.day,mins(o));
+    g.act++;g.xp+=dayXP(o);g.tot+=mins(o);if(!mins(o))g.tk++;g.day=Math.max(g.day,mins(o));
     SPORTS.forEach(([id])=>{g[id]=Math.max(g[id],o[id]);if(o[id]&&lvl(o[id+'I'])===3)g.hard++});
     if(o.run&&o.gym&&o.swim)g.tri=1;
     const W=wk[w]=wk[w]||{c:0,s:{}};W.c++;SPORTS.forEach(([id])=>{if(o[id])W.s[id]=1});
@@ -833,15 +897,26 @@ function formAt(f){
 function ensurePaths(L){let ch=false;for(let f=2;f<=formOf(L);f++)if(!paths[f]){paths[f]=(MX||mix()).line;ch=true}if(ch)mirror()}
 // Looks: [id, name, achievement id, tier needed, colour]. The first of each kind is free.
 const COS={
-  wear:['Wear',[['none','None'],['band','Bow','act',2],['shades','Shades','hard',2],['halo','Flower','wdays',1],['crown','Crown','best',2]]],
-  spark:['Sparkles',[['none','Pink'],['gold','Gold','hits',1,'#F5B93A'],['mint','Mint','swim',1,'#3FBF9A'],['lilac','Lilac','row',1,'#A77BFF'],['sky','Sky','tot',2,'#4FAEF0']]],
-  aura:['Aura',[['none','None'],['orbit','Orbit','triw',1],['ring','Ring','mdays',1]]],
-  bg:['Scene',[['none','Plain'],['garden','Garden','act',1],['picnic','Picnic','day',1],['cake','Shortcake','gym',1],['night','Starry night','hits',2]]],
+  // Shop looks have '$' in place of the achievement and a price in petals in place of the tier.
+  wear:['Wear',[['none','None'],['band','Bow','act',2],['shades','Shades','hard',2],['halo','Flower','wdays',1],['crown','Crown','best',2],
+    ['beret','Beret','$',120],['party','Party hat','$',180],['bunny','Bunny ears','$',250],['sunhat','Sun hat','$',250],['specs','Star glasses','$',300],['santa','Santa hat','$',300],['chef','Chef hat','$',350],['tophat','Top hat','$',450],['wizard','Wizard hat','$',600]]],
+  spark:['Sparkles',[['none','Pink'],['gold','Gold','hits',1,'#F5B93A'],['mint','Mint','swim',1,'#3FBF9A'],['lilac','Lilac','row',1,'#A77BFF'],['sky','Sky','tot',2,'#4FAEF0'],
+    ['peach','Peach','$',120,'#FF9A5C'],['cocoa','Cocoa','$',120,'#8B5A3C'],['rainbow','Rainbow','$',500,'#F0437A']]],
+  aura:['Aura',[['none','None'],['orbit','Orbit','triw',1],['ring','Ring','mdays',1],['twinkle','Twinkle','$',250],['hearts','Hearts','$',300],['flutter','Butterflies','$',350]]],
+  bg:['Scene',[['none','Plain'],['garden','Garden','act',1],['picnic','Picnic','day',1],['cake','Shortcake','gym',1],['night','Starry night','hits',2],
+    ['snow','Snow day','$',300],['podium','Podium','$',350],['beach','Beach','$',400],['sakura','Cherry blossom','$',500],['moon','Moon','$',600],['castle','Castle','$',800]]],
+  pet:['Buddy',[['none','None'],['mini','Baby berry','$',300],['bee','Bee','$',350],['bunny','Bunny','$',400],['cat','Cat','$',500]]],
 };
-const REW={};for(const c in COS)COS[c][1].forEach(it=>{if(it.length>2)REW[it[2]+':'+it[3]]=it[1]+({bg:' scene',spark:' sparkles',aura:' aura'}[c]||'')});
+// Petals (the shop currency, 'coins' in the code): 5 for every 15 minutes (or a ticked day), 50 for a week on goal, 20 for each achievement tier.
+// The balance is worked out from the log, minus what the owned shop looks cost, so it survives backups and edits.
+const COIN={blk:5,week:50,ach:20},SHOP=[];for(const c in COS)COS[c][1].forEach(it=>{if(it[2]==='$')SHOP.push({c,it,k:c+':'+it[0]})});
+const coinsOf=(g,A)=>(Math.floor(g.tot/STEP)+g.tk)*COIN.blk+g.hits*COIN.week+A.n*COIN.ach;
+const spentCoins=()=>SHOP.reduce((a,x)=>a+(OWN[x.k]?x.it[3]:0),0);
+const coinTxt=n=>n.toLocaleString('en')+' petal'+(n===1?'':'s');
+const REW={};for(const c in COS)COS[c][1].forEach(it=>{if(it.length>2&&it[2]!=='$')REW[it[2]+':'+it[3]]=it[1]+({bg:' scene',spark:' sparkles',aura:' aura'}[c]||'')});
 const tierName=(a,n)=>a[1]+(a[3].length>1?' '+ROMAN[n-1]:'');
 function achieve(g){let xp=0,n=0,tot=0;const list=ACH.map(a=>{const v=g[a[0]]||0;let d=0;a[3].forEach(([t,x])=>{tot++;if(v>=t){d++;n++;xp+=x}});return{a,v,d}});return{list,xp,n,tot}}
-function game(st){const g=gstats(st),A=achieve(g),earned=g.xp+A.xp;return{g,A,earned,fuel:Math.max(0,earned-fed)}}
+function game(st){const g=gstats(st),A=achieve(g),earned=g.xp+A.xp,coins=coinsOf(g,A);return{g,A,earned,fuel:Math.max(0,earned-fed),coins,bal:Math.max(0,coins-spentCoins())}}
 function renderXP(GM){
   const lv=levelOf(shown??fed),f=formOf(lv.L),F=formAt(f);E.f=f;E.grid=F.grid;E.pal=F.pal;
   $('formname').textContent=F.name+' · '+HEAT[E.heat];
@@ -977,7 +1052,7 @@ function render(){
   const t=today(),tkey=key(t),st=stats();
   if(!sel)sel=tkey;
   const GM=game(st),heat=heatNow();MX=mix();ensurePaths(levelOf(fed).L);E.heat=heatState(heat);
-  UNL={};const AD={};GM.A.list.forEach(x=>{AD[x.a[0]]=x.d});for(const c in COS)COS[c][1].forEach(it=>{if(it.length>2&&AD[it[2]]>=it[3])UNL[c+':'+it[0]]=1});
+  UNL={};const AD={};GM.A.list.forEach(x=>{AD[x.a[0]]=x.d});for(const c in COS)COS[c][1].forEach(it=>{if(it.length>2&&(it[2]==='$'?OWN[c+':'+it[0]]:AD[it[2]]>=it[3]))UNL[c+':'+it[0]]=1});
   renderXP(GM);const form=E.f,hcls=E.heat<2?' dim':E.heat>2?' hot':'';drawEmber();
   $('stage').className='stage'+hcls;$('lookstage').className='stage look'+hcls;
   sprite($('logo'),E.grid,E.pal,E.heat>1);
@@ -985,12 +1060,21 @@ function render(){
   $('heathint').textContent=active(days[tkey])?'Refreshed today':heat?'Fades 12 a day':'Work out to perk Berry up';
   // looks
   const LK=looks();let ln=0,lt=0;
-  $('looks').innerHTML=Object.keys(COS).map(c=>'<div class="lk"><p class="lb">'+COS[c][0]+'</p><div class="chips">'+COS[c][1].map(it=>{
-    const free=it.length<3,ok=free||!!UNL[c+':'+it[0]];if(!free){lt++;if(ok)ln++}
-    return'<button type="button" data-c="'+c+'" data-i="'+it[0]+'" aria-pressed="'+(LK[c]===it)+'"'+(ok?'':' class="lock"')+'>'+it[1]+(ok?'':'<small>'+tierName(ACH.find(q=>q[0]===it[2]),it[3])+'</small>')+'</button>'}).join('')+'</div></div>').join('');
+  $('looks').innerHTML=Object.keys(COS).map(c=>{const its=COS[c][1].filter(it=>it[2]!=='$'||OWN[c+':'+it[0]]);return its.length<2?'':'<div class="lk"><p class="lb">'+COS[c][0]+'</p><div class="chips">'+its.map(it=>{
+    const shop=it[2]==='$',free=it.length<3,ok=free||!!UNL[c+':'+it[0]];if(!free&&!shop){lt++;if(ok)ln++}
+    return'<button type="button" data-c="'+c+'" data-i="'+it[0]+'" aria-pressed="'+(LK[c]===it)+'"'+(ok?'':' class="lock"')+'>'+it[1]+(ok?'':'<small>'+tierName(ACH.find(q=>q[0]===it[2]),it[3])+'</small>')+'</button>'}).join('')+'</div></div>'}).join('');
   $('lookcount').textContent=ln+' of '+lt+' unlocked';const ti=tryItem();
-  $('lookname').textContent=ti?'Trying on '+ti[1]+(EYES.includes(ti[0])&&form<2?' · on '+formAt(2).name:'')+' · locked':$('formname').textContent+(EYES.includes(LK.wear[0])&&form<2?' · '+LK.wear[1].toLowerCase()+' shows from level 5':'');
-  if(ti)document.querySelector('#looks button[data-c="'+TRY.c+'"][data-i="'+TRY.id+'"]').classList.add('try');
+  // shop
+  if(ARM&&ARM.t<=Date.now())ARM=null;
+  $('coinh').innerHTML='<i class="coin"></i>'+coinTxt(GM.bal);$('shoplink').innerHTML='Shop · <i class="coin"></i>'+GM.bal.toLocaleString('en');
+  $('shopcount').textContent=SHOP.filter(x=>OWN[x.k]).length+' of '+SHOP.length+' owned';
+  $('shop').innerHTML=Object.keys(COS).map(c=>{const its=SHOP.filter(x=>x.c===c);return!its.length?'':'<div class="lk"><p class="lb">'+COS[c][0]+'</p><div class="shopg">'+its.map(x=>{
+    const own=!!OWN[x.k],on=LK[c]===x.it,can=GM.bal>=x.it[3],arm=ARM&&ARM.k===x.k,tr=TRY&&TRY.c===c&&TRY.id===x.it[0];
+    return'<div class="it'+(own?' own':'')+(tr?' try':'')+(on?' on':'')+'"><button type="button" class="th" data-c="'+c+'" data-i="'+x.it[0]+'" aria-label="'+(own?'Wear ':'Try on ')+x.it[1]+'"><canvas width="56" height="56" aria-hidden="true"></canvas><b>'+x.it[1]+'</b></button>'+
+      '<button type="button" class="buy'+(arm?' arm':!own&&can?' can':'')+'" data-k="'+x.k+'"'+(own?' aria-pressed="'+on+'"':'')+'>'+(own?(on?'Wearing':'Wear'):arm?'Buy?':'<i class="coin"></i>'+x.it[3])+'</button></div>'}).join('')+'</div></div>'}).join('');
+  document.querySelectorAll('#shop canvas').forEach(cv=>{const b=cv.parentElement,c=b.dataset.c;paint({cv,cx:cv.getContext('2d'),sparks:[],still:true,item:{c,it:COS[c][1].find(q=>q[0]===b.dataset.i)}})});
+  $('lookname').textContent=ti?'Trying on '+ti[1]+(EYES.includes(ti[0])&&form<2?' · on '+formAt(2).name:'')+(ti[2]==='$'?' · '+coinTxt(ti[3]):' · locked'):$('formname').textContent+(EYES.includes(LK.wear[0])&&form<2?' · '+LK.wear[1].toLowerCase()+' shows from level 5':'');
+  if(ti&&ti[2]!=='$')document.querySelector('#looks button[data-c="'+TRY.c+'"][data-i="'+TRY.id+'"]').classList.add('try');
   // evolution
   const mt=MX.tot,tcell=(k,f,cls,lit)=>'<div class="form'+cls+'"><canvas data-k="'+k+'" data-f="'+f+'" data-lit="'+(lit?1:0)+'" width="8" height="8" aria-hidden="true"></canvas><b>'+(k?LINES[k].names[f-2]:NAMES[f])+'</b><p class="lb">Level '+FORM_LV[f]+'</p></div>';
   $('evtitle').textContent=form<2?'Not branched yet':LINES[paths[form]].name+' path';
@@ -1059,8 +1143,8 @@ function change(k,fn){
   save(k);
   const st=render();
   const won=[],rws=[];let wxp=0;achieve(gstats(st)).list.forEach((x,i)=>{for(let d=a0[i];d<x.d;d++){won.push(tierName(x.a,d+1));wxp+=x.a[3][d][1];if(REW[x.a[0]+':'+(d+1)])rws.push(REW[x.a[0]+':'+(d+1)])}});
-  const am=won.length?(won.length===1?'Achievement: '+won[0]:won.length+' achievements unlocked')+' · +'+wxp+' XP'+(rws.length?' · '+rws[0]+' unlocked':''):'';
-  if(!before&&st.hitNow){toast('Week hit! Streak '+st.s+' · +'+WEEKXP+' XP');if(am)setTimeout(()=>toast(am),2700)}
+  const am=won.length?(won.length===1?'Achievement: '+won[0]:won.length+' achievements unlocked')+' · +'+wxp+' XP · +'+won.length*COIN.ach+' petals'+(rws.length?' · '+rws[0]+' unlocked':''):'';
+  if(!before&&st.hitNow){toast('Week hit! Streak '+st.s+' · +'+WEEKXP+' XP · +'+COIN.week+' petals');if(am)setTimeout(()=>toast(am),2700)}
   else if(am)toast(am);
 }
 function save(k){mirror()}
@@ -1099,6 +1183,20 @@ $('looks').addEventListener('click',e=>{
     render();if(TRY&&innerWidth<880)$('lookstage').scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});return}
   TRY=null;LOOK[c]=it[0];mirror();render();
 });
+function wear(c,id){TRY=null;LOOK[c]=LOOK[c]===id?'none':id;mirror();render()}
+$('shop').addEventListener('click',e=>{
+  const th=e.target.closest('button.th'),by=e.target.closest('button.buy');if(!th&&!by)return;
+  const x=th?SHOP.find(q=>q.c===th.dataset.c&&q.it[0]===th.dataset.i):SHOP.find(q=>q.k===by.dataset.k);if(!x)return;
+  const show=()=>{if(innerWidth<880)$('lookstage').scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})};
+  if(OWN[x.k]){wear(x.c,x.it[0]);return}
+  if(th){const same=TRY&&TRY.c===x.c&&TRY.id===x.it[0];TRY=same?null:{c:x.c,id:x.it[0]};ARM=null;render();if(TRY)show();return}
+  const bal=game(stats()).bal;
+  if(bal<x.it[3]){TRY={c:x.c,id:x.it[0]};ARM=null;render();toast('Need '+coinTxt(x.it[3]-bal).replace(' petal',' more petal'));return}
+  if(!ARM||ARM.k!==x.k){ARM={k:x.k,t:Date.now()+3000};TRY={c:x.c,id:x.it[0]};render();setTimeout(render,3100);return}
+  ARM=null;OWN[x.k]=1;TRY=null;LOOK[x.c]=x.it[0];mirror();render();show();try{navigator.vibrate&&navigator.vibrate([20,40,60])}catch(e){}
+  toast('Bought '+x.it[1]+' · Berry has it on');
+});
+$('shoplink').addEventListener('click',()=>{showTab('ember');$('shopsec').scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'})});
 $('lvok').addEventListener('click',()=>$('lvup').close());
 
 // ---------- tabs ----------
@@ -1126,7 +1224,7 @@ $('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t]'
 addEventListener('hashchange',()=>showTab(location.hash.slice(1),true));
 
 // ---------- backup ----------
-const backup=()=>JSON.stringify({app:'berry-streak',version:2,acts,goal:GOAL,weightKg:curW(),weightLog:wlog,age,fed,paths,look:LOOK,sessions,days},null,1);
+const backup=()=>JSON.stringify({app:'berry-streak',version:2,acts,goal:GOAL,weightKg:curW(),weightLog:wlog,age,fed,paths,look:LOOK,own:Object.keys(OWN),sessions,days},null,1);
 const bmsg=m=>{$('bkmsg').textContent=m};
 $('bkopen').addEventListener('click',()=>{bmsg('');$('bk').showModal()});
 $('bkclose').addEventListener('click',()=>$('bk').close());
