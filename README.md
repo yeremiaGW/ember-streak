@@ -32,6 +32,7 @@ It's plain HTML, CSS and JavaScript, with no build step.
   The path is picked each time Ember evolves, from your minutes over the last 8 weeks, and that form is then kept. So Ember can change path between stages if your training changes.
 - **Heat:** a 0 to 100 meter. Each day cools Ember by 12. A day with a workout adds 30, plus up to 20 more for long sessions (1 per 3 minutes). Heat sets Ember's mood: Smouldering (under 15), Glowing coals, Steady (40 and up) and Blazing (70 and up). Heat only changes how Ember looks and moves. Levels and forms are never lost.
 - **Looks:** headwear, spark colours, auras and scenes for Ember, on the Ember tab. Each one unlocks with an achievement tier, for example the Crown with Streak keeper II.
+- **Coins and shop:** workouts also earn coins: 5 for every 15 minutes (or a ticked day), 50 for a week on goal and 20 for each achievement tier. Spend them in the shop on the Ember tab on 24 more looks: hats, spark colours, auras, scenes and a buddy for Ember. Coins are separate from XP, and bought looks are kept in backups.
 - **Achievements:** 17 achievements with 54 tiers in total, such as Long run, Streak keeper and Perfect week. Each tier pays 25 to 1,500 XP. The old streak milestones (4, 12, 26 and 52 weeks) are tiers of Streak keeper.
 
 ## Install it on your phone

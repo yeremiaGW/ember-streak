@@ -39,7 +39,7 @@ section{background:var(--p);border-radius:14px;padding:clamp(16px,2.4vw,24px)}
 .stage.look{max-width:260px;margin-top:14px}
 .stage.dim{background:radial-gradient(circle at 50% 58%,#1d1410 0,var(--p) 60%)}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
-.stage .lb{position:absolute;left:0;right:0;bottom:12px;text-align:center}
+.stage .lb{position:absolute;left:50%;transform:translateX(-50%);width:max-content;max-width:94%;bottom:10px;text-align:center;background:rgba(11,11,11,.7);padding:3px 10px;border-radius:99px}
 .big{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
 .num{font:900 clamp(76px,13vw,128px)/.85 Archivo,sans-serif;letter-spacing:-.04em}
 .num.zero{color:var(--dim)}
@@ -217,6 +217,19 @@ dialog input[type=file]{width:100%;padding:8px}
 .chips button.lock{color:var(--dim);border-style:dashed}
 .chips button.try{border:1px solid var(--o);color:var(--ink)}
 .chips button[aria-pressed=true]{background:var(--o);border-color:var(--o);color:#0B0B0B}
+.links{display:flex;gap:0 18px;flex-wrap:wrap}
+.coin{display:inline-block;width:.66em;height:.66em;margin-right:.32em;background:#F2C94C;box-shadow:inset -.12em -.12em 0 #B8902F,inset .12em .12em 0 #FFE9A6}
+.shopg{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;margin-top:6px}
+.it{display:flex;flex-direction:column;gap:6px;border-radius:10px;background:#121211;padding:6px;border:1px solid transparent}
+.it.try{border-color:#F2C94C}.it.on{border-color:var(--o)}
+.it .th{background:none;border:0;padding:0;text-align:center;color:var(--ink)}
+.it canvas{display:block;width:100%;aspect-ratio:1;image-rendering:pixelated;border-radius:6px;background:var(--p)}
+.it b{display:block;margin-top:6px;font:700 14px/1.15 Archivo,sans-serif}
+.it .buy{min-height:40px;border-radius:8px;border:1px solid #33332F;background:none;font:700 14px Archivo,sans-serif;color:var(--dim);margin-top:auto}
+.it .buy.can{border-color:#F2C94C;color:var(--ink)}
+.it .buy.arm{background:#F2C94C;border-color:#F2C94C;color:#0B0B0B}
+.it.own .buy{color:var(--ink)}
+.it .buy[aria-pressed=true]{background:var(--o);border-color:var(--o);color:#0B0B0B}
 .mixbar{display:flex;height:12px;border-radius:3px;overflow:hidden;background:#121211;margin-top:14px}
 .mixbar i{display:block;height:100%}
 #evmix{margin-top:8px}
@@ -357,7 +370,7 @@ section{border:1px solid #232322}
       <p class="lb" id="nextform">Flicker at level 2</p>
     </div>
     <button type="button" class="go" id="feed" disabled>Nothing to feed yet</button>
-    <button type="button" class="link" id="help">How Ember Streak works</button>
+    <div class="links"><button type="button" class="link" id="help">How Ember Streak works</button><button type="button" class="link" id="shoplink">Shop</button></div>
     <div class="big">
       <div class="num" id="streak">0</div>
       <div class="unit" id="streakunit">week streak<small id="streaknote">Hit 4 active days this week</small></div>
@@ -484,7 +497,13 @@ section{border:1px solid #232322}
     <div class="row"><div><p class="lb">Ember’s look</p><h2>Dress Ember</h2></div><p class="lb" id="lookcount"></p></div>
     <div class="stage look" id="lookstage"><canvas id="lookcv" aria-label="Ember preview"></canvas><p class="lb" id="lookname">Spark</p></div>
     <div id="looks"></div>
-    <p class="note">Looks unlock with achievements. Tap a locked one to try it on and see what it needs.</p>
+    <p class="note">Looks unlock with achievements. Tap a locked one to try it on and see what it needs. More looks are in the shop.</p>
+  </section>
+
+  <section aria-label="Shop" data-tab="ember" id="shopsec" hidden>
+    <div class="row"><div><p class="lb">Shop</p><h2 id="coinh">0 coins</h2></div><p class="lb" id="shopcount"></p></div>
+    <p class="note">Earn 5 coins for every 15 minutes, 50 for a week on goal and 20 for each achievement tier. Tap a picture to try a look on, tap its price twice to buy it.</p>
+    <div id="shop"></div>
   </section>
 
   <section aria-label="Evolution" data-tab="ember" hidden>
@@ -538,6 +557,11 @@ section{border:1px solid #232322}
   <details><summary>Looks</summary>
     <ul><li>On the <b>Ember</b> tab, dress Ember with headwear, spark colours, auras and scenes.</li>
     <li>Each look unlocks with an achievement. Tap a locked one to try it on and see what it needs.</li></ul></details>
+  <details><summary>Coins and the shop</summary>
+    <ul><li>Workouts also earn <b>coins</b>: 5 for every 15 minutes (or a ticked day), 50 for each week on goal and 20 for each achievement tier. Everything you logged before counts too.</li>
+    <li>Spend them in the <b>shop</b> on the Ember tab: hats, spark colours, auras, scenes and a buddy to keep Ember company.</li>
+    <li>Tap a picture to try a look on. Tap its price, then <b>Buy?</b>, to buy it. Bought looks are yours for good and are saved in backups.</li>
+    <li>Coins are separate from XP: spending them never slows Ember’s levels.</li></ul></details>
   <details><summary>Live session and heart rate</summary>
     <ul><li>On <b>Workout</b>, pick a sport and tap <b>Start</b>. Stopping adds the time, rounded to 15 minutes.</li>
     <li>Tap <b>Connect device</b> to read heart rate from a Bluetooth strap, armband or a watch that broadcasts heart rate.</li>
@@ -613,7 +637,7 @@ const isKey=k=>typeof k==='string'&&/^\d{4}-\d\d-\d\d$/.test(k);
 const fmtM=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'');
 
 let days={},undoStack=[],weight=null,wlog={},WL=null;
-let mOff=0,wr='3M',age=null,fed=0,shown=null,feeding=false,paths={},LOOK={wear:'none',spark:'none',aura:'none',bg:'none'},UNL={},MX=null;
+let mOff=0,wr='3M',age=null,fed=0,shown=null,feeding=false,paths={},LOOK={wear:'none',spark:'none',aura:'none',bg:'none',pet:'none'},UNL={},OWN={},ARM=null,MX=null;
 const LSH='ember.health.v1';
 const NATIVE=!!(window.Capacitor&&((Capacitor.isNativePlatform&&Capacitor.isNativePlatform())||(Capacitor.getPlatform&&Capacitor.getPlatform()==='android')));
 let H={steps:{},imp:{},last:0};
@@ -634,11 +658,11 @@ const kcal=(o,w)=>w&&o?SPORTS.reduce((a,[id])=>a+kc(id,o,w),0):null;
 const fmtK=n=>'≈ '+n.toLocaleString('en')+' kcal';
 let sel=null,off=0,lastDay=key(today());
 
-function loadLook(o){if(o&&o.paths)for(const f of [2,3,4,5])if(!paths[f]&&LINES[o.paths[f]])paths[f]=o.paths[f];if(o&&o.look)for(const c in LOOK)if(typeof o.look[c]==='string')LOOK[c]=o.look[c]}
+function loadLook(o){if(o&&o.paths)for(const f of [2,3,4,5])if(!paths[f]&&LINES[o.paths[f]])paths[f]=o.paths[f];if(o&&o.look)for(const c in LOOK)if(typeof o.look[c]==='string')LOOK[c]=o.look[c];if(o&&Array.isArray(o.own))o.own.forEach(k=>{if(typeof k==='string'&&/^[a-z]+:[a-z0-9]+$/.test(k))OWN[k]=1})}
 // ---------- local copy ----------
 try{const raw=JSON.parse(localStorage.getItem(LS)||'{}');for(const k in raw)if(isKey(k))days[k]=clean(raw[k])}catch(e){}
 try{const pr=JSON.parse(localStorage.getItem(LSW)||'{}')||{};weight=clampW(pr.weight);age=clampAge(pr.age);fed=Math.max(0,Math.round(Number(pr.fed)||0));loadLook(pr);const lg=pr.log||{};for(const k in lg){const v=clampW(lg[k]);if(isKey(k)&&v)wlog[k]=v}}catch(e){}
-function mirror(){try{localStorage.setItem(LS,JSON.stringify(days));localStorage.setItem(LSW,JSON.stringify({weight,log:wlog,age,fed,paths,look:LOOK}))}catch(e){}}
+function mirror(){try{localStorage.setItem(LS,JSON.stringify(days));localStorage.setItem(LSW,JSON.stringify({weight,log:wlog,age,fed,paths,look:LOOK,own:Object.keys(OWN)}))}catch(e){}}
 
 // ---------- stats ----------
 function stats(){
@@ -672,10 +696,26 @@ const SCENES={
   light(cell,t){stars(cell,t);const k=(t>>3)&3,side=k<2?0:1,b='rgba(242,201,76,.5)',ray=[[2,6,6],[1,5,7],[0,4,8]];
     if(k%2===0)ray.forEach(([x,y0,y1])=>{for(let y=y0;y<=y1;y++)cell(side?13-x:x,y,b)});
     for(let x=4;x<=9;x++)cell(x,11,'#E4E4E2');for(let x=5;x<=8;x++)cell(x,12,x%2?'#B33A2A':'#E4E4E2');for(let x=0;x<14;x++)if(x<4||x>9)cell(x,11+((x+(t>>3))&1),'#1B4767')},
+  // Shop scenes
+  snow(cell,t){for(let i=0;i<10;i++)cell((i*5+3)%14,((t>>1)+i*4)%11,'#E4E4E2',.4);for(let x=0;x<14;x++){cell(x,11,'#E4E4E2');if(x>0&&x<13)cell(x,12,'#A3A39E')}},
+  podium(cell,t){for(let i=0;i<9;i++)cell((i*3+1)%14,((t>>1)+i*5)%10,RB[i%6],.4);for(let x=3;x<=10;x++)cell(x,11,GOLD);for(let x=1;x<=12;x++)cell(x,12,x<3||x>10?'#A3A39E':'#B8902F')},
+  beach(cell,t){[[11,1],[12,1],[11,2],[12,2]].forEach(([x,y])=>cell(x,y,GOLD));for(let x=0;x<14;x++){if(x<3||x>10){cell(x,9,(x+(t>>3))&1?'#2F8FD8':'#7FD4FF');cell(x,10,'#2F8FD8')}cell(x,11,'#E0BE7A');cell(x,12,'#C29A52')}},
+  city(cell,t){stars(cell,t);[[0,5],[1,7],[2,6],[11,6],[12,4],[13,7]].forEach(([x,y0])=>{for(let y=y0;y<=10;y++){cell(x,y,'#34344F');if(hash(x,y,t>>5)<.4)cell(x,y,GOLD,.4)}});for(let x=0;x<14;x++){cell(x,11,'#45453F');if(x%3===1)cell(x,12,'#A3A39E',.4)}},
+  space(cell,t){stars(cell,t);[[1,1],[2,1],[1,2],[2,2],[1,3],[2,3]].forEach(([x,y])=>cell(x,y,'#B48CFF'));cell(0,2,'#E4E4E2');cell(3,2,'#E4E4E2');const q=(t>>1)%40;if(q<6)cell(13-q,q,'#F2F2EF',.5);
+    for(let x=1;x<=12;x++)cell(x,11,x===4||x===9?'#6B6B65':'#8C8C86');for(let x=2;x<=11;x++)cell(x,12,'#6B6B65')},
+  volcano(cell,t){for(let x=0;x<14;x++){const d=Math.min(x,13-x);if(d<2)cell(x,9,'#4A2A22');if(d<3)cell(x,10,'#4A2A22');cell(x,11,d>=3?((x+(t>>2))%3?'#EB5A1E':GOLD):'#4A2A22');cell(x,12,d>=4?'#B8481A':'#331C17')}
+    [1,12,0,13].forEach((x,i)=>cell(x,8-(((t>>2)+i*3)%7),'#EB5A1E',.35))},
+};
+const RB=['#FF5A5A','#FFB03B','#F2E14C','#6BE06B','#4CC3FF','#B48CFF'];
+// Buddies stand at the right of the scene (columns 11 to 13, rows 8 to 10).
+const PETS={
+  mini:{g:[".o.","owo","ooo"],c:{o:'#EB5A1E',w:'#FFE9A6'}},
+  chick:{g:[".yy","bky",".yy"],c:{y:'#F2E14C',k:'#0B0B0B',b:'#F29A1E'}},
+  cat:{g:["c.c","gcg","ccc"],c:{c:'#CFCFCC',g:'#3DBE5C'}},
 };
 const VIEWS=[{cv:$('ember'),sparks:[]},{cv:$('lookcv'),sparks:[],preview:true}];
 let TRY=null; // a locked look being tried on in the Ember tab preview
-const EYES=['band','shades'],tryItem=()=>TRY&&COS[TRY.c][1].find(q=>q[0]===TRY.id);
+const EYES=['band','shades','specs','phones'],HATS=['cap','party','tophat','santa','wizard'],tryItem=()=>TRY&&COS[TRY.c][1].find(q=>q[0]===TRY.id);
 let E={grid:FORMS[0],pal:LINES.sun.pal,f:0,heat:2,boost:0},tk=0;
 // What Ember is wearing right now: an equipped look only shows while its achievement is unlocked.
 const looks=()=>{const o={};for(const c in COS){const it=COS[c][1].find(q=>q[0]===LOOK[c]);o[c]=it&&(it.length<3||UNL[c+':'+it[0]])?it:COS[c][1][0]}return o};
@@ -683,21 +723,28 @@ function paint(v){
   const cv=v.cv,cx=v.cx,W=cv.width,H=cv.height;if(W<8)return;
   const u=Math.max(1,Math.floor(Math.min(W,H)/14)),gx=Math.round((W-14*u)/2),gy=Math.round((H-14*u)/2),ox=gx+3*u,oy=gy+3*u;
   cx.clearRect(0,0,W,H);
-  const hot=E.boost>Date.now();let hs=hot?3:E.heat,g=E.grid,pal=E.pal,f=E.f,L=looks();
+  const hot=E.boost>Date.now(),still=reduce||v.still;let hs=hot?3:E.heat,g=E.grid,pal=E.pal,f=E.f,L=looks();
   // Trying on: shown blazing so spark colours show, and on the first evolved form for looks that sit on the eyes.
-  if(v.preview&&TRY){L=Object.assign({},L,{[TRY.c]:tryItem()});hs=3;if(EYES.includes(TRY.id)&&f<2){const F=formAt(2);g=F.grid;pal=F.pal;f=2}}
-  const top=g.findIndex(r=>/[ow]/.test(r)),t=reduce?0:tk;
+  // Shop thumbnails (v.item) show one look on its own, without motion.
+  const X=v.item||(v.preview&&TRY?{c:TRY.c,it:tryItem()}:null);
+  if(X){if(v.item){L={};for(const c in COS)L[c]=COS[c][1][0]}else L=Object.assign({},L);L[X.c]=X.it;hs=3;if(EYES.includes(X.it[0])&&f<2){const F=formAt(2);g=F.grid;pal=F.pal;f=2}}
+  const top=g.findIndex(r=>/[ow]/.test(r)),t=still?0:tk,rain=L.spark[0]==='rainbow';
   const cell=(x,y,c,k)=>{cx.fillStyle=c;const z=k?Math.max(1,Math.round(u*k)):u,o=(u-z)>>1;cx.fillRect(gx+x*u+o,gy+y*u+o,z,z)};
   if(SCENES[L.bg[0]])SCENES[L.bg[0]](cell,t);
-  const bob=reduce?0:Math.round(Math.sin(tk/[9,7,5,4][hs])*u*[.18,.25,.4,.5][hs]);
-  const body=hs>1?pal.body:shade(pal.body,hs?.85:.69),hi=hs>1?pal.hi:hs?shade(pal.hi,.85):body,sc=L.spark[4]||pal.body;
+  const bob=still?0:Math.round(Math.sin(tk/[9,7,5,4][hs])*u*[.18,.25,.4,.5][hs]);
+  const body=hs>1?pal.body:shade(pal.body,hs?.85:.69),hi=hs>1?pal.hi:hs?shade(pal.hi,.85):body,sc=rain?RB[(t>>2)%6]:L.spark[4]||pal.body;
   cx.fillStyle='rgba(0,0,0,.45)';cx.fillRect(ox+u,oy+8*u+Math.round(u*.6),6*u,Math.max(1,Math.round(u*.4)));
-  if(L.aura[0]==='ring')for(let i=0;i<16;i++){if((i+(t>>2))%2)continue;const a=i*Math.PI/8;cell(Math.round(6.5+6*Math.cos(a)),Math.round(6.5+6*Math.sin(a)),shade(sc,.6))}
-  if(L.aura[0]==='orbit')for(let i=0;i<3;i++){const a=t/7+i*2.094;cell(Math.round(6.5+6*Math.cos(a)),Math.round(6.5+5*Math.sin(a)),sc)}
+  if(L.aura[0]==='ring')for(let i=0;i<16;i++){if((i+(t>>2))%2)continue;const a=i*Math.PI/8;cell(Math.round(6.5+6*Math.cos(a)),Math.round(6.5+6*Math.sin(a)),rain?RB[i%6]:shade(sc,.6))}
+  if(L.aura[0]==='orbit')for(let i=0;i<3;i++){const a=t/7+i*2.094;cell(Math.round(6.5+6*Math.cos(a)),Math.round(6.5+5*Math.sin(a)),rain?RB[i*2]:sc)}
+  if(L.aura[0]==='bubble'){const seen={};for(let i=0;i<40;i++){const a=i*Math.PI/20,x=Math.round(6.5+6.3*Math.cos(a)),y=Math.round(6.5+6.3*Math.sin(a));if(seen[x+','+y])continue;seen[x+','+y]=1;cell(x,y,(x+y+(t>>3))%5?'rgba(127,212,255,.45)':'rgba(230,246,255,.8)')}}
+  if(L.aura[0]==='twinkle')[[1,2],[12,2],[1,8],[12,6]].forEach(([x,y],i)=>{const q=((t>>2)+i*2)%6;if(q>3)return;cell(x,y,q<2?'#FFF3D6':GOLD,q<2?1:.5);if(q<2)[[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,b])=>cell(x+a,y+b,GOLD,.4))});
+  if(L.aura[0]==='hearts')[[0,1,0],[11,3,1]].forEach(([x,y,i])=>{const up=((t>>3)+i)%2;[[0,0],[2,0],[0,1],[1,1],[2,1],[1,2]].forEach(([a,b])=>cell(x+a,y+b-up,a===0&&b===0?'#FFB3CD':'#FF7AA8'))});
+  const pet=L.pet&&PETS[L.pet[0]];if(pet){const hop=still?0:(t>>2)%6===0?1:0;pet.g.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch!=='.'&&!(L.pet[0]==='mini'&&y===0&&!still&&(t>>2)%3===0))cell(11+x,8+y-hop,pet.c[ch])}))}
   const px=(x,y,c)=>{cx.fillStyle=c;cx.fillRect(ox+x*u,oy+y*u+bob,u,u)};
-  for(let y=0;y<8;y++)for(let x=0;x<8;x++){
+  const hat=f>1&&HATS.includes(L.wear[0]); // a hat hides the flame tips it sits on
+  for(let y=hat?3:0;y<8;y++)for(let x=0;x<8;x++){
     const ch=g[y][x];if(ch==='.')continue;let dx=0;
-    if(hs>1&&!reduce&&y<top+2){const r=hash(x,y,Math.floor(tk/2));if(r<.14)continue;if(r>.86)dx=r>.93?1:-1}
+    if(hs>1&&!still&&y<top+2){const r=hash(x,y,Math.floor(tk/2));if(r<.14)continue;if(r>.86)dx=r>.93?1:-1}
     px(x+dx,y,ch==='w'?hi:body);
   }
   const w=L.wear[0];
@@ -705,13 +752,26 @@ function paint(v){
   if(w==='halo')for(let x=2;x<=5;x++)px(x,top-2,GOLD);
   if(f>1&&w==='band'){let last=0;for(let x=0;x<8;x++)if(g[3][x]!=='.'){px(x,3,'#F2F2EF');last=x}px(Math.min(7,last+1),4,'#F2F2EF')}
   if(f>1&&w==='shades'){for(let x=1;x<=6;x++)px(x,4,'#0B0B0B');px(2,4,'#55554F')}
-  if(reduce){v.sparks=[];return}
+  // Shop headwear sits on the brim row B: the top of the head once Ember has a face, else just above the spark.
+  const B=f>1?2:top-1,row=(y,a,b,c)=>{for(let x=a;x<=b;x++)px(x,y,c)};
+  if(w==='cap'){row(B-1,2,5,'#3E7BFA');row(B,2,5,'#3E7BFA');px(3,B-1,'#8FB2FF');px(6,B,'#2A56B8');px(7,B,'#2A56B8')}
+  if(w==='party'){for(let x=2;x<=5;x++)px(x,B,x%2?'#F2E14C':'#FF5FA2');px(3,B-1,'#FF5FA2');px(4,B-1,'#F2E14C');px(3,B-2,'#F2F2EF');px(4,B-2,'#F2F2EF')}
+  if(w==='tophat'){row(B,1,6,'#CFCFCC');row(B-1,2,5,'#D8341E');row(B-2,2,5,'#CFCFCC');row(B-3,2,5,'#CFCFCC');px(2,B-3,'#F2F2EF')}
+  if(w==='santa'){row(B,1,6,'#F2F2EF');row(B-1,2,5,'#D8262B');row(B-2,3,6,'#D8262B');px(7,B-1,'#F2F2EF')}
+  if(w==='wizard'){row(B,1,6,'#7A4FE0');row(B-1,2,5,'#7A4FE0');row(B-2,3,4,'#7A4FE0');px(4,B-3,'#7A4FE0');px(3,B-1,GOLD)}
+  if(w==='cat'){[[1,B-1],[1,B],[2,B],[6,B-1],[6,B],[5,B]].forEach(([x,y])=>px(x,y,'#F2F2EF'));px(2,B,'#FF9EC0');px(5,B,'#FF9EC0')}
+  if(w==='horns'){[[1,B],[0,B-1],[0,B-2],[6,B],[7,B-1],[7,B-2]].forEach(([x,y])=>px(x,y,'#E4E4E2'))}
+  if(f>1&&w==='specs'){row(4,1,6,'#F2F2EF');px(2,4,'#FF4D4D');px(5,4,'#39C6FF')}
+  if(f>1&&w==='phones'){let a=-1,b=0;for(let x=0;x<8;x++)if(g[4][x]!=='.'){if(a<0)a=x;b=x}row(B-1,2,5,'#A3A39E');px(1,B,'#A3A39E');px(6,B,'#A3A39E');[3,4].forEach(y=>{px(a,y,'#2EC4B6');px(b,y,'#2EC4B6')})}
+  if(still){v.sparks=[];
+    if(v.item&&v.item.c==='spark'){const z=Math.max(1,Math.round(u*.5));[[2,1],[4,2],[5.5,1],[3,3.2],[6,2.6],[1,2.4]].forEach(([x,y],i)=>{cx.fillStyle=rain?RB[i]:i%2?mixw(sc,.45):sc;cx.fillRect(Math.round(ox+x*u),Math.round(oy+(top-y)*u),z,z)})}
+    return}
   let n=hot?4:Math.random()<[.07,.08,.3,.6][hs]?1:0;
-  while(n--)v.sparks.push({x:ox+(1.5+Math.random()*5)*u,y:oy+top*u+bob,v:u*(hs?.18+Math.random()*.22:.07+Math.random()*.06),l:1,smoke:!hs});
+  while(n--)v.sparks.push({x:ox+(1.5+Math.random()*5)*u,y:oy+top*u+bob,v:u*(hs?.18+Math.random()*.22:.07+Math.random()*.06),l:1,smoke:!hs,c:rain?RB[(v.rb=(v.rb||0)+1)%6]:null});
   v.sparks.forEach(p=>{p.y-=p.v;p.l-=p.smoke?.02:.035;p.x+=(Math.random()-.5)*u*.25});
   v.sparks=v.sparks.filter(p=>p.l>0&&p.y>0);
   const z=Math.max(1,Math.round(u*.45));
-  v.sparks.forEach(p=>{cx.globalAlpha=Math.max(0,p.l);cx.fillStyle=p.smoke?'#55554F':L.spark[4]?(p.l>.65?mixw(sc,.45):sc):p.l>.65?pal.hi:sc;cx.fillRect(Math.round(p.x),Math.round(p.y),z,z)});
+  v.sparks.forEach(p=>{cx.globalAlpha=Math.max(0,p.l);cx.fillStyle=p.smoke?'#55554F':p.c&&rain?p.c:L.spark[4]?(p.l>.65?mixw(sc,.45):sc):p.l>.65?pal.hi:sc;cx.fillRect(Math.round(p.x),Math.round(p.y),z,z)});
   cx.globalAlpha=1;
 }
 function drawEmber(){VIEWS.forEach(paint)}
@@ -727,11 +787,11 @@ function levelOf(xp){let L=1;while(xp>=need(L)){xp-=need(L);L++}return{L,into:xp
 const formOf=L=>{let f=0;FORM_LV.forEach((v,i)=>{if(L>=v)f=i});return f};
 const dayXP=o=>{if(!active(o))return 0;let x=0;SPORTS.forEach(([id])=>{x+=o[id]/STEP*XPB[lvl(o[id+'I'])-1]});return x||10};
 function gstats(st){
-  const g={act:0,run:0,gym:0,swim:0,day:0,tot:0,hard:0,tri:0,triw:0,row:0,wdays:0,mdays:0,kc:0,xp:0};
+  const g={act:0,run:0,gym:0,swim:0,day:0,tot:0,hard:0,tri:0,triw:0,row:0,wdays:0,mdays:0,kc:0,xp:0,tk:0};
   const wk={},mo={},ks=Object.keys(days).filter(k=>active(days[k])).sort();let run=0,prev=null;
   for(const k of ks){
     const o=days[k],w=key(monday(parse(k))),m=k.slice(0,7);
-    g.act++;g.xp+=dayXP(o);g.tot+=mins(o);g.day=Math.max(g.day,mins(o));
+    g.act++;g.xp+=dayXP(o);g.tot+=mins(o);if(!mins(o))g.tk++;g.day=Math.max(g.day,mins(o));
     SPORTS.forEach(([id])=>{g[id]=Math.max(g[id],o[id]);if(o[id]&&lvl(o[id+'I'])===3)g.hard++});
     if(o.run&&o.gym&&o.swim)g.tri=1;
     const W=wk[w]=wk[w]||{c:0,s:{}};W.c++;SPORTS.forEach(([id])=>{if(o[id])W.s[id]=1});
@@ -782,16 +842,27 @@ function formAt(f){
 }
 function ensurePaths(L){let ch=false;for(let f=2;f<=formOf(L);f++)if(!paths[f]){paths[f]=(MX||mix()).line;ch=true}if(ch)mirror()}
 // Looks: [id, name, achievement id, tier needed, colour]. The first of each kind is free.
+// Shop looks have '$' in place of the achievement and a price in coins in place of the tier.
 const COS={
-  wear:['Wear',[['none','None'],['band','Headband','act',2],['shades','Shades','hard',2],['halo','Halo','wdays',1],['crown','Crown','best',2]]],
-  spark:['Sparks',[['none','Natural'],['gold','Gold','hits',1,'#F2C94C'],['ice','Ice','swim',1,'#7FD4FF'],['rose','Rose','row',1,'#FF7AA8'],['ghost','Ghost','tot',2,'#F2F2EF']]],
-  aura:['Aura',[['none','None'],['orbit','Orbit','triw',1],['ring','Ring','mdays',1]]],
-  bg:['Scene',[['none','Plain'],['night','Night sky','act',1],['camp','Campfire','day',1],['forge','Forge','gym',1],['light','Lighthouse','hits',2]]],
+  wear:['Wear',[['none','None'],['band','Headband','act',2],['shades','Shades','hard',2],['halo','Halo','wdays',1],['crown','Crown','best',2],
+    ['cap','Cap','$',120],['party','Party hat','$',180],['cat','Cat ears','$',250],['horns','Horns','$',250],['specs','3D glasses','$',300],['santa','Santa hat','$',300],['phones','Headphones','$',350],['tophat','Top hat','$',450],['wizard','Wizard hat','$',600]]],
+  spark:['Sparks',[['none','Natural'],['gold','Gold','hits',1,'#F2C94C'],['ice','Ice','swim',1,'#7FD4FF'],['rose','Rose','row',1,'#FF7AA8'],['ghost','Ghost','tot',2,'#F2F2EF'],
+    ['lime','Lime','$',120,'#9BE564'],['violet','Violet','$',120,'#B48CFF'],['rainbow','Rainbow','$',500,'#FF5A5A']]],
+  aura:['Aura',[['none','None'],['orbit','Orbit','triw',1],['ring','Ring','mdays',1],['twinkle','Twinkle','$',250],['hearts','Hearts','$',300],['bubble','Bubble','$',350]]],
+  bg:['Scene',[['none','Plain'],['night','Night sky','act',1],['camp','Campfire','day',1],['forge','Forge','gym',1],['light','Lighthouse','hits',2],
+    ['snow','Snowfall','$',300],['podium','Podium','$',350],['beach','Beach','$',400],['city','City night','$',500],['space','Moon','$',600],['volcano','Volcano','$',800]]],
+  pet:['Buddy',[['none','None'],['mini','Mini spark','$',300],['chick','Chick','$',400],['cat','Cat','$',500]]],
 };
-const REW={};for(const c in COS)COS[c][1].forEach(it=>{if(it.length>2)REW[it[2]+':'+it[3]]=it[1]+({bg:' scene',spark:' sparks',aura:' aura'}[c]||'')});
+const REW={};for(const c in COS)COS[c][1].forEach(it=>{if(it.length>2&&it[2]!=='$')REW[it[2]+':'+it[3]]=it[1]+({bg:' scene',spark:' sparks',aura:' aura'}[c]||'')});
+// Coins: 5 for every 15 minutes (or a ticked day), 50 for a week on goal, 20 for each achievement tier.
+// The balance is worked out from the log, minus what the owned shop looks cost, so it survives backups and edits.
+const COIN={blk:5,week:50,ach:20},SHOP=[];for(const c in COS)COS[c][1].forEach(it=>{if(it[2]==='$')SHOP.push({c,it,k:c+':'+it[0]})});
+const coinsOf=(g,A)=>(Math.floor(g.tot/STEP)+g.tk)*COIN.blk+g.hits*COIN.week+A.n*COIN.ach;
+const spentCoins=()=>SHOP.reduce((a,x)=>a+(OWN[x.k]?x.it[3]:0),0);
+const coinTxt=n=>n.toLocaleString('en')+' coin'+(n===1?'':'s');
 const tierName=(a,n)=>a[1]+(a[3].length>1?' '+ROMAN[n-1]:'');
 function achieve(g){let xp=0,n=0,tot=0;const list=ACH.map(a=>{const v=g[a[0]]||0;let d=0;a[3].forEach(([t,x])=>{tot++;if(v>=t){d++;n++;xp+=x}});return{a,v,d}});return{list,xp,n,tot}}
-function game(st){const g=gstats(st),A=achieve(g),earned=g.xp+A.xp;return{g,A,earned,fuel:Math.max(0,earned-fed)}}
+function game(st){const g=gstats(st),A=achieve(g),earned=g.xp+A.xp,coins=coinsOf(g,A);return{g,A,earned,fuel:Math.max(0,earned-fed),coins,bal:Math.max(0,coins-spentCoins())}}
 function renderXP(GM){
   const lv=levelOf(shown??fed),f=formOf(lv.L),F=formAt(f);E.f=f;E.grid=F.grid;E.pal=F.pal;
   $('formname').textContent=F.name+' · '+HEAT[E.heat];
@@ -927,7 +998,7 @@ function render(){
   const t=today(),tkey=key(t),st=stats();
   if(!sel)sel=tkey;
   const GM=game(st),heat=heatNow();MX=mix();ensurePaths(levelOf(fed).L);E.heat=heatState(heat);
-  UNL={};const AD={};GM.A.list.forEach(x=>{AD[x.a[0]]=x.d});for(const c in COS)COS[c][1].forEach(it=>{if(it.length>2&&AD[it[2]]>=it[3])UNL[c+':'+it[0]]=1});
+  UNL={};const AD={};GM.A.list.forEach(x=>{AD[x.a[0]]=x.d});for(const c in COS)COS[c][1].forEach(it=>{if(it.length>2&&(it[2]==='$'?OWN[c+':'+it[0]]:AD[it[2]]>=it[3]))UNL[c+':'+it[0]]=1});
   renderXP(GM);const form=E.f,hcls=E.heat<2?' dim':E.heat>2?' hot':'';drawEmber();
   $('stage').className='stage'+hcls;$('lookstage').className='stage look'+hcls;
   sprite($('logo'),E.grid,E.pal,E.heat>1);
@@ -935,12 +1006,21 @@ function render(){
   $('heathint').textContent=active(days[tkey])?'Stoked today':heat?'Cools 12 a day':'Work out to light it';
   // looks
   const LK=looks();let ln=0,lt=0;
-  $('looks').innerHTML=Object.keys(COS).map(c=>'<div class="lk"><p class="lb">'+COS[c][0]+'</p><div class="chips">'+COS[c][1].map(it=>{
-    const free=it.length<3,ok=free||!!UNL[c+':'+it[0]];if(!free){lt++;if(ok)ln++}
-    return'<button type="button" data-c="'+c+'" data-i="'+it[0]+'" aria-pressed="'+(LK[c]===it)+'"'+(ok?'':' class="lock"')+'>'+it[1]+(ok?'':'<small>'+tierName(ACH.find(q=>q[0]===it[2]),it[3])+'</small>')+'</button>'}).join('')+'</div></div>').join('');
+  $('looks').innerHTML=Object.keys(COS).map(c=>{const its=COS[c][1].filter(it=>it[2]!=='$'||OWN[c+':'+it[0]]);return its.length<2?'':'<div class="lk"><p class="lb">'+COS[c][0]+'</p><div class="chips">'+its.map(it=>{
+    const shop=it[2]==='$',free=it.length<3,ok=free||!!UNL[c+':'+it[0]];if(!free&&!shop){lt++;if(ok)ln++}
+    return'<button type="button" data-c="'+c+'" data-i="'+it[0]+'" aria-pressed="'+(LK[c]===it)+'"'+(ok?'':' class="lock"')+'>'+it[1]+(ok?'':'<small>'+tierName(ACH.find(q=>q[0]===it[2]),it[3])+'</small>')+'</button>'}).join('')+'</div></div>'}).join('');
   $('lookcount').textContent=ln+' of '+lt+' unlocked';const ti=tryItem();
-  $('lookname').textContent=ti?'Trying on '+ti[1]+(EYES.includes(ti[0])&&form<2?' · on '+formAt(2).name:'')+' · locked':$('formname').textContent+(EYES.includes(LK.wear[0])&&form<2?' · '+LK.wear[1].toLowerCase()+' shows from level 5':'');
-  if(ti)document.querySelector('#looks button[data-c="'+TRY.c+'"][data-i="'+TRY.id+'"]').classList.add('try');
+  // shop
+  if(ARM&&ARM.t<=Date.now())ARM=null;
+  $('coinh').innerHTML='<i class="coin"></i>'+coinTxt(GM.bal);$('shoplink').innerHTML='Shop · <i class="coin"></i>'+GM.bal.toLocaleString('en');
+  $('shopcount').textContent=SHOP.filter(x=>OWN[x.k]).length+' of '+SHOP.length+' owned';
+  $('shop').innerHTML=Object.keys(COS).map(c=>{const its=SHOP.filter(x=>x.c===c);return!its.length?'':'<div class="lk"><p class="lb">'+COS[c][0]+'</p><div class="shopg">'+its.map(x=>{
+    const own=!!OWN[x.k],on=LK[c]===x.it,can=GM.bal>=x.it[3],arm=ARM&&ARM.k===x.k,tr=TRY&&TRY.c===c&&TRY.id===x.it[0];
+    return'<div class="it'+(own?' own':'')+(tr?' try':'')+(on?' on':'')+'"><button type="button" class="th" data-c="'+c+'" data-i="'+x.it[0]+'" aria-label="'+(own?'Wear ':'Try on ')+x.it[1]+'"><canvas width="56" height="56" aria-hidden="true"></canvas><b>'+x.it[1]+'</b></button>'+
+      '<button type="button" class="buy'+(arm?' arm':!own&&can?' can':'')+'" data-k="'+x.k+'"'+(own?' aria-pressed="'+on+'"':'')+'>'+(own?(on?'Wearing':'Wear'):arm?'Buy?':'<i class="coin"></i>'+x.it[3])+'</button></div>'}).join('')+'</div></div>'}).join('');
+  document.querySelectorAll('#shop canvas').forEach(cv=>{const b=cv.parentElement,c=b.dataset.c;paint({cv,cx:cv.getContext('2d'),sparks:[],still:true,item:{c,it:COS[c][1].find(q=>q[0]===b.dataset.i)}})});
+  $('lookname').textContent=ti?'Trying on '+ti[1]+(EYES.includes(ti[0])&&form<2?' · on '+formAt(2).name:'')+(ti[2]==='$'?' · '+coinTxt(ti[3]):' · locked'):$('formname').textContent+(EYES.includes(LK.wear[0])&&form<2?' · '+LK.wear[1].toLowerCase()+' shows from level 5':'');
+  if(ti&&ti[2]!=='$')document.querySelector('#looks button[data-c="'+TRY.c+'"][data-i="'+TRY.id+'"]').classList.add('try');
   // evolution
   const mt=MX.tot,tcell=(k,f,cls,lit)=>'<div class="form'+cls+'"><canvas data-k="'+k+'" data-f="'+f+'" data-lit="'+(lit?1:0)+'" width="8" height="8" aria-hidden="true"></canvas><b>'+(k?LINES[k].names[f-2]:NAMES[f])+'</b><p class="lb">Level '+FORM_LV[f]+'</p></div>';
   $('evtitle').textContent=form<2?'Not branched yet':LINES[paths[form]].name+' path';
@@ -1009,8 +1089,8 @@ function change(k,fn){
   save(k);
   const st=render();
   const won=[],rws=[];let wxp=0;achieve(gstats(st)).list.forEach((x,i)=>{for(let d=a0[i];d<x.d;d++){won.push(tierName(x.a,d+1));wxp+=x.a[3][d][1];if(REW[x.a[0]+':'+(d+1)])rws.push(REW[x.a[0]+':'+(d+1)])}});
-  const am=won.length?(won.length===1?'Achievement: '+won[0]:won.length+' achievements unlocked')+' · +'+wxp+' XP'+(rws.length?' · '+rws[0]+' unlocked':''):'';
-  if(!before&&st.hitNow){toast('Week hit! Streak '+st.s+' · +'+WEEKXP+' XP');if(am)setTimeout(()=>toast(am),2700)}
+  const am=won.length?(won.length===1?'Achievement: '+won[0]:won.length+' achievements unlocked')+' · +'+wxp+' XP · +'+won.length*COIN.ach+' coins'+(rws.length?' · '+rws[0]+' unlocked':''):'';
+  if(!before&&st.hitNow){toast('Week hit! Streak '+st.s+' · +'+WEEKXP+' XP · +'+COIN.week+' coins');if(am)setTimeout(()=>toast(am),2700)}
   else if(am)toast(am);
 }
 function save(k){mirror()}
@@ -1049,6 +1129,20 @@ $('looks').addEventListener('click',e=>{
     render();if(TRY&&innerWidth<880)$('lookstage').scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});return}
   TRY=null;LOOK[c]=it[0];mirror();render();
 });
+function wear(c,id){TRY=null;LOOK[c]=LOOK[c]===id?'none':id;mirror();render()}
+$('shop').addEventListener('click',e=>{
+  const th=e.target.closest('button.th'),by=e.target.closest('button.buy');if(!th&&!by)return;
+  const x=th?SHOP.find(q=>q.c===th.dataset.c&&q.it[0]===th.dataset.i):SHOP.find(q=>q.k===by.dataset.k);if(!x)return;
+  const show=()=>{if(innerWidth<880)$('lookstage').scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})};
+  if(OWN[x.k]){wear(x.c,x.it[0]);return}
+  if(th){const same=TRY&&TRY.c===x.c&&TRY.id===x.it[0];TRY=same?null:{c:x.c,id:x.it[0]};ARM=null;render();if(TRY)show();return}
+  const bal=game(stats()).bal;
+  if(bal<x.it[3]){TRY={c:x.c,id:x.it[0]};ARM=null;render();toast('Need '+coinTxt(x.it[3]-bal).replace(' coin',' more coin'));return}
+  if(!ARM||ARM.k!==x.k){ARM={k:x.k,t:Date.now()+3000};TRY={c:x.c,id:x.it[0]};render();setTimeout(render,3100);return}
+  ARM=null;OWN[x.k]=1;TRY=null;LOOK[x.c]=x.it[0];mirror();render();show();try{navigator.vibrate&&navigator.vibrate([20,40,60])}catch(e){}
+  toast('Bought '+x.it[1]+' · Ember is wearing it');
+});
+$('shoplink').addEventListener('click',()=>{showTab('ember');$('shopsec').scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'})});
 $('lvok').addEventListener('click',()=>$('lvup').close());
 
 // ---------- tabs ----------
@@ -1076,7 +1170,7 @@ $('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t]'
 addEventListener('hashchange',()=>showTab(location.hash.slice(1),true));
 
 // ---------- backup ----------
-const backup=()=>JSON.stringify({app:'ember-streak',version:2,goal:GOAL,weightKg:curW(),weightLog:wlog,age,fed,paths,look:LOOK,sessions,days},null,1);
+const backup=()=>JSON.stringify({app:'ember-streak',version:2,goal:GOAL,weightKg:curW(),weightLog:wlog,age,fed,paths,look:LOOK,own:Object.keys(OWN),sessions,days},null,1);
 const bmsg=m=>{$('bkmsg').textContent=m};
 $('bkopen').addEventListener('click',()=>{bmsg('');$('bk').showModal()});
 $('bkclose').addEventListener('click',()=>$('bk').close());
