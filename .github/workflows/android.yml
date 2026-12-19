@@ -5,6 +5,8 @@ name: Android app
 on:
   push:
     branches: [draft]
+    # Berry Streak (berry/) is web-only, so changes to it alone don't build the Android app.
+    paths-ignore: ['berry/**']
   workflow_dispatch:
 
 permissions:
