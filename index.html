@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ember Streak</title>
 
 <meta name="theme-color" content="#0B0B0B">
@@ -25,12 +25,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible{outline:2px solid var(--o);outline-offset:2px}
 button:disabled{opacity:.35;cursor:default}
 .lb{font:500 13px/1.25 'JetBrains Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin:0}
-header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:1180px;margin:0 auto;padding:14px max(16px,4vw) 0}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:1180px;margin:0 auto;padding:max(14px,calc(env(safe-area-inset-top,0px) + 8px),calc(var(--safe-area-inset-top,0px) + 8px)) max(16px,4vw,env(safe-area-inset-right,0px)) 0 max(16px,4vw,env(safe-area-inset-left,0px))}
 .brand{display:flex;align-items:center;gap:10px;margin-right:auto}
 .brand h1{font:900 22px/1.05 Archivo,sans-serif;margin:0;letter-spacing:-.01em}
 .brand canvas{width:24px;height:24px;image-rendering:pixelated}
 .ghost{background:none;border:1px solid #33332F;border-radius:8px;min-height:44px;padding:0 14px;font:500 13px 'JetBrains Mono',monospace;text-transform:uppercase;color:var(--dim)}
-main{max-width:1180px;margin:0 auto;padding:14px max(16px,4vw) 48px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+main{max-width:1180px;margin:0 auto;padding:14px max(16px,4vw,env(safe-area-inset-right,0px)) max(48px,calc(env(safe-area-inset-bottom,0px) + 32px),calc(var(--safe-area-inset-bottom,0px) + 32px)) max(16px,4vw,env(safe-area-inset-left,0px));display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:880px){main{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.hero{grid-row:span 2}.wide{grid-column:1/-1}}
 section{background:var(--p);border-radius:14px;padding:clamp(16px,2.4vw,24px)}
 .hero{display:flex;flex-direction:column;gap:18px;overflow:hidden}
@@ -141,6 +141,15 @@ dialog textarea{width:100%;height:auto;min-height:96px;padding:10px;font:500 14p
 dialog input[type=file]{width:100%;padding:8px}
 .bkrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .bkrow .go{min-height:48px;font-size:17px}
+.sbars{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;height:130px;margin-top:14px}
+.sb{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;height:100%}
+.sb i{display:block;background:#55554F;border-radius:3px 3px 0 0;min-height:2px}
+.sb.now i{background:var(--o)}
+.sb span{font:500 13px 'JetBrains Mono',monospace;color:var(--dim);text-align:center}
+.sb.now span{color:var(--o)}
+#hc .note a{color:var(--o)}
+#dayimp{margin-top:8px}
+#dayimp:empty{display:none}
 .recs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
 @media(max-width:640px){.recs{grid-template-columns:repeat(2,minmax(0,1fr))}.rec{padding:12px}.rec b{font-size:22px}}
 .rec{border-radius:10px;background:#121211;padding:14px;border:1px solid transparent;position:relative}
@@ -241,6 +250,7 @@ dialog input[type=file]{width:100%;padding:8px}
     <button class="tick" id="tick" type="button" aria-pressed="false"><span class="box" id="tickbox"></span><span>Active day</span><span class="lb" id="ticknote">Tap to tick</span></button>
     <div id="sports"></div>
     <div class="row tot"><p class="lb">Total</p><b id="total">0 min</b></div>
+    <p class="lb" id="dayimp"></p>
   </section>
 
   <section aria-label="Live session" id="live">
@@ -260,6 +270,19 @@ dialog input[type=file]{width:100%;padding:8px}
     <div class="lvact"><button type="button" class="go" id="lvgo">Start Run</button><button type="button" class="ghost" id="lvcancel" hidden>Discard</button></div>
     <p class="note" id="lvnote">Heart rate needs Chrome on Android and a watch with heart rate broadcast turned on. Without it, this works as a timer.</p>
     <div class="agerow"><label class="lb" for="age">Age</label><input id="age" type="number" inputmode="numeric" min="10" max="100" step="1" autocomplete="off"><span class="lb" id="maxhr">Sets your max heart rate</span></div>
+  </section>
+
+  <section aria-label="Steps and Health Connect" id="hc">
+    <div class="row"><div><p class="lb">Steps today</p><h2 class="wnow" id="stoday">—</h2><p class="lb" id="ssub">From Health Connect</p></div>
+      <button class="ghost" id="hcbtn" type="button" hidden>Connect</button></div>
+    <div class="sbars" id="sbars" aria-label="Steps, last 14 days"></div>
+    <div class="facts" style="margin-top:14px">
+      <div><p class="lb">7-day average</p><b id="savg">—</b></div>
+      <div><p class="lb">This month</p><b id="smonth">—</b></div>
+      <div><p class="lb">Best day</p><b id="sbest">—</b></div>
+    </div>
+    <p class="note" id="hcnote">Steps and workouts from your watch come in through Health Connect in the Ember Streak Android app. <a href="https://github.com/yeremiaGW/ember-streak/releases/latest">Get the Android app</a></p>
+    <div class="bkrow"><button class="ghost" id="hcset" type="button" hidden>Health Connect settings</button></div>
   </section>
 
   <section aria-label="Monthly totals">
@@ -354,6 +377,11 @@ const fmtM=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'');
 
 let days={},undoStack=[],weight=null,wlog={},WL=null;
 let mOff=0,wr='3M',age=null;
+const LSH='ember.health.v1';
+const NATIVE=!!(window.Capacitor&&((Capacitor.isNativePlatform&&Capacitor.isNativePlatform())||(Capacitor.getPlatform&&Capacitor.getPlatform()==='android')));
+let H={steps:{},imp:{},last:0};
+try{const h=JSON.parse(localStorage.getItem(LSH)||'{}')||{};for(const k in h.steps||{}){const n=Math.round(Number(h.steps[k]));if(isKey(k)&&n>=0)H.steps[k]=n}for(const k in h.imp||{}){const v=h.imp[k];if(v&&isKey(v.d))H.imp[k]=v}H.last=Number(h.last)||0}catch(e){}
+const saveH=()=>{try{localStorage.setItem(LSH,JSON.stringify(H))}catch(e){}};
 const clampAge=v=>{v=Math.round(Number(v));return v>=10&&v<=100?v:null};
 const WR=[['1M',30],['3M',91],['6M',182],['1Y',365],['All',0]];
 const SC={run:BODY,gym:DIM,swim:HI};
@@ -510,6 +538,22 @@ function drawW(){
 }
 const wro=new ResizeObserver(()=>drawW());wro.observe($('wchart'));
 
+// ---------- steps ----------
+function renderSteps(t){
+  const ks=Array.from({length:14},(_,i)=>key(add(t,i-13))),vals=ks.map(k=>H.steps[k]);
+  const max=Math.max(1000,...vals.map(v=>v||0)),tk=key(t),has=Object.keys(H.steps).length>0;
+  $('sbars').innerHTML=ks.map((k,i)=>{const v=vals[i]||0,d=parse(k);return'<div class="sb'+(k===tk?' now':'')+'" title="'+dlabel(k)+': '+v.toLocaleString('en')+' steps"><i style="height:'+(v/max*100).toFixed(1)+'%"></i><span>'+DAY[d.getDay()][0]+'</span></div>'}).join('');
+  const st=$('stoday');st.textContent=H.steps[tk]!=null?H.steps[tk].toLocaleString('en'):'—';
+  const last7=ks.slice(-7).map(k=>H.steps[k]).filter(v=>v!=null);
+  $('savg').textContent=last7.length?Math.round(last7.reduce((a,b)=>a+b,0)/last7.length).toLocaleString('en'):'—';
+  const pre=key(t).slice(0,8);let mt=0,mn=0;for(const k in H.steps)if(k.startsWith(pre)){mt+=H.steps[k];mn++}
+  $('smonth').textContent=mn?mt.toLocaleString('en'):'—';
+  let b=null;for(const k in H.steps)if(!b||H.steps[k]>H.steps[b])b=k;
+  $('sbest').textContent=b&&H.steps[b]?H.steps[b].toLocaleString('en'):'—';
+  $('ssub').textContent=has?(H.last?'Synced '+ago(H.last):'From Health Connect'):'From Health Connect';
+}
+const ago=ms=>{const m=Math.round((Date.now()-ms)/60000);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':dlabel(key(new Date(ms)))};
+
 // ---------- render ----------
 function render(){
   const t=today(),tkey=key(t),st=stats();
@@ -562,7 +606,9 @@ function render(){
     const when=!r?(id==='kcal'&&!hasW?'Log your weight':'Not yet'):kind==='w'?'Week of '+dlabel(r.k):kind==='s'?(st.s===st.best?'Current streak':'Earlier streak'):kind==='e'?'Ending '+dlabel(r.k):dlabel(r.k);
     return'<div class="rec'+(isNew?' new':'')+'"><p class="lb">'+label+'</p><b class="'+(r?'':'none')+'">'+(r?f(r.v):'—')+'</b><p class="lb">'+when+'</p></div>'}).join('');
   $('rectitle').textContent=nrec?'Your best so far':'Log a session to set your first record';
-  renderMonth(t);renderWeight();
+  let im=0;for(const id in H.imp)if(H.imp[id].d===sel)im+=H.imp[id].m;
+  $('dayimp').textContent=im?'Includes '+fmtM(im)+' from your watch':'';
+  renderMonth(t);renderWeight();renderSteps(t);
   // history
   const cw=monday(t);let hits=0;
   const weeks=Array.from({length:16},(_,i)=>add(cw,(i-15)*7));
@@ -641,10 +687,10 @@ $('bkgo').addEventListener('click',async()=>{const f=$('bkfile').files[0];let t=
 
 // ---------- install + offline ----------
 let dp=null;
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('inst').hidden=false});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();if(NATIVE)return;dp=e;$('inst').hidden=false});
 $('inst').addEventListener('click',async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(e){}dp=null;$('inst').hidden=true});
 addEventListener('appinstalled',()=>{$('inst').hidden=true;toast('Ember Streak installed')});
-if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if(!NATIVE&&'serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().then(ok=>status(ok?'Saved on this phone · protected from cleanup':'Saved on this phone · download a backup now and then'))}catch(e){}
 
 setInterval(()=>{const k=key(today());if(k!==lastDay){if(sel===lastDay)sel=k;if($('wdate').value===lastDay)$('wdate').value=k;lastDay=k;off=0;mOff=0;render()}},30000);
@@ -708,7 +754,7 @@ function onDrop(){if(HRS.manual){HRS.manual=false;return}HRS.state='lost';HRS.bp
   if(retry<3&&HRS.dev){const d=HRS.dev;retry++;setTimeout(()=>{if(HRS.state==='lost')gattUp(d).catch(()=>{})},2000*retry)}}
 $('hrbtn').addEventListener('click',async()=>{
   if(HRS.state==='on'&&HRS.dev){HRS.manual=true;HRS.dev.gatt.disconnect();HRS.state='off';HRS.bpm=null;renderLive();lnote('Watch disconnected');return}
-  if(!navigator.bluetooth){lnote('This browser can’t use Bluetooth. Open Ember Streak in Chrome on Android. You can still use the timer.');return}
+  if(!navigator.bluetooth){lnote(NATIVE?'Live heart rate isn’t available inside the Android app. Start the workout on your watch instead: Mi Fitness sends it to Health Connect and it’s added here when you sync. You can still use the timer.':'This browser can’t use Bluetooth. Open Ember Streak in Chrome on Android. You can still use the timer.');return}
   if(HRS.state==='wait')return;
   const was=HRS.state;HRS.state='wait';renderLive();
   try{
@@ -719,9 +765,78 @@ $('hrbtn').addEventListener('click',async()=>{
     lnote(e&&e.name==='NotFoundError'?'No watch chosen. Turn on heart rate broadcast on the watch, then try again.':'Couldn’t connect: '+(e&&e.message?e.message:'unknown error')+'. Check that heart rate broadcast is on.')}
 });
 
+// ---------- Health Connect (Android app only) ----------
+let hcS={status:NATIVE?'checking':'web',granted:[]},hcBusy=false;
+const hcNote=m=>{$('hcnote').textContent=m};
+function hcCall(m,o){const C=window.Capacitor,P=C&&C.Plugins&&C.Plugins.HealthConnect;if(P&&typeof P[m]==='function')return P[m](o||{});return C.nativePromise('HealthConnect',m,o||{})}
+function renderHC(){
+  if(!NATIVE)return;
+  const b=$('hcbtn'),set=$('hcset'),g=hcS.granted.length>0;b.hidden=false;set.hidden=!g;
+  if(hcS.status==='unavailable'){b.textContent='Install Health Connect';hcNote('Health Connect isn’t on this phone yet. Install it from the Play Store, then come back.')}
+  else if(hcS.status==='update'){b.textContent='Update Health Connect';hcNote('Health Connect needs an update before Ember Streak can use it.')}
+  else if(hcS.status==='error'){b.textContent='Try again';hcNote('Couldn’t reach Health Connect.')}
+  else if(hcS.status==='checking'){b.textContent='Checking…';hcNote('Checking Health Connect…')}
+  else if(!g){b.textContent='Connect';hcNote('Connect to read steps and workouts from your watch. In Mi Fitness, turn on sharing with Health Connect first (look for Health Connect or third-party data in its settings).')}
+  else{b.textContent=hcBusy?'Syncing…':'Sync now';
+    const miss=['steps','exercise','heartRate','weight'].filter(x=>!hcS.granted.includes(x));
+    hcNote('Runs, gym sessions and swims from your watch are added to your days automatically, so don’t log them again.'+(miss.length?' Not allowed yet: '+miss.map(x=>({steps:'steps',exercise:'workouts',heartRate:'heart rate',weight:'weight'})[x]).join(', ')+'. Change it in Health Connect settings.':''))}
+  b.disabled=hcBusy||hcS.status==='checking';
+}
+async function hcRefresh(){
+  try{const r=await hcCall('status');hcS={status:r.status,granted:Array.isArray(r.granted)?r.granted.filter(x=>typeof x==='string'):[]}}
+  catch(e){hcS={status:'error',granted:[]}}
+  renderHC();return hcS;
+}
+async function hcSync(manual){
+  if(hcBusy||!hcS.granted.length)return;hcBusy=true;renderHC();
+  const t=today(),from=key(add(t,H.last?-BACK:-29)),to=key(t),snap=JSON.stringify({days,wlog,weight});
+  let changed=false,added=0,addM=0,other=0,wAdd=0;
+  try{
+    if(hcS.granted.includes('steps')){const r=await hcCall('readSteps',{from,to});for(const d of r.days||[]){const n=Math.round(Number(d.steps));if(isKey(d.date)&&n>=0)H.steps[d.date]=n}}
+    if(hcS.granted.includes('exercise')){
+      const r=await hcCall('readWorkouts',{from,to});
+      for(const w of r.workouts||[]){
+        if(typeof w.id!=='string'||!w.id||H.imp[w.id]||!isKey(w.date)||w.date>to)continue;
+        if(!SPORTS.some(q=>q[0]===w.sport)){other++;continue}
+        const a=toAdd(Number(w.end)-Number(w.start));if(!a)continue;
+        const li=lvlFromHR(Number(w.bpmAvg)||null),o=days[w.date]?{...days[w.date]}:clean({});
+        const om=o[w.sport],oi=lvl(o[w.sport+'I']),ni=li??oi;
+        o[w.sport]=clampM(om+a);o[w.sport+'I']=lvl(om?Math.round((oi*om+ni*a)/(om+a)):ni);days[w.date]=clean(o);
+        H.imp[w.id]={d:w.date,s:w.sport,m:a};added++;addM+=a;changed=true;
+      }
+    }
+    if(hcS.granted.includes('weight')){
+      const r=await hcCall('readWeight',{from,to}),byDay={};
+      for(const x of r.entries||[]){const v=clampW(x.kg);if(isKey(x.date)&&v)byDay[x.date]=v}
+      for(const k in byDay)if(wlog[k]==null){wlog[k]=byDay[k];wAdd++;changed=true}
+      if(wAdd){WL=null;const L=wl();weight=L[L.length-1][1]}
+    }
+    for(const id in H.imp)if(H.imp[id].d<key(add(t,-90)))delete H.imp[id];
+    if(changed){undoStack.push({all:snap});if(undoStack.length>40)undoStack.shift()}
+    H.last=Date.now();saveH();mirror();
+    const bits=[];if(added)bits.push(added+' workout'+(added===1?'':'s')+' added ('+fmtM(addM)+')');if(wAdd)bits.push(wAdd+' weight entr'+(wAdd===1?'y':'ies'));
+    if(manual||bits.length)toast('Synced · '+(bits.join(' · ')||'nothing new'));
+    if(other&&manual)setTimeout(()=>toast(other+' other workout'+(other===1?'':'s')+' (like walks or rides) not counted'),2800);
+  }catch(e){hcNote('Sync failed: '+(e&&e.message?e.message:'unknown error'))}
+  hcBusy=false;render();renderHC();
+}
+$('hcbtn').addEventListener('click',async()=>{
+  if(!NATIVE||hcBusy)return;
+  if(hcS.status==='unavailable'||hcS.status==='update'){try{await hcCall('openSettings')}catch(e){hcNote('Couldn’t open the Play Store.')}return}
+  if(hcS.status==='error'){await hcRefresh();return}
+  if(!hcS.granted.length){
+    try{const r=await hcCall('authorize');hcS.granted=Array.isArray(r.granted)?r.granted:[]}catch(e){hcNote('Couldn’t open Health Connect: '+(e&&e.message?e.message:'unknown error'))}
+    renderHC();if(hcS.granted.length)hcSync(true);else hcNote('No access given. Tap Connect to try again, and allow steps and workouts.');return;
+  }
+  hcSync(true);
+});
+$('hcset').addEventListener('click',()=>{hcCall('openSettings').catch(()=>hcNote('Couldn’t open Health Connect.'))});
+document.addEventListener('visibilitychange',async()=>{if(!NATIVE||document.visibilityState!=='visible')return;await hcRefresh();if(hcS.granted.length&&Date.now()-H.last>10*60000)hcSync(false)});
+
 // ---------- boot ----------
 $('age').value=age??'';
 render();renderLive();
+if(NATIVE)hcRefresh().then(s=>{if(s.granted.length)hcSync(false)});
 if(S){runTimer();lockScreen();lnote('Your '+sname(S.sport).toLowerCase()+' session is still running.')}
 }
 </script>

@@ -1,0 +1,306 @@
+package app.emberstreak
+
+import android.content.Intent
+import android.net.Uri
+import androidx.activity.result.ActivityResult
+import androidx.health.connect.client.HealthConnectClient
+import androidx.health.connect.client.PermissionController
+import androidx.health.connect.client.permission.HealthPermission
+import androidx.health.connect.client.records.ExerciseSessionRecord
+import androidx.health.connect.client.records.HeartRateRecord
+import androidx.health.connect.client.records.StepsRecord
+import androidx.health.connect.client.records.WeightRecord
+import androidx.health.connect.client.request.AggregateGroupByPeriodRequest
+import androidx.health.connect.client.request.AggregateRequest
+import androidx.health.connect.client.request.ReadRecordsRequest
+import androidx.health.connect.client.time.TimeRangeFilter
+import com.getcapacitor.JSArray
+import com.getcapacitor.JSObject
+import com.getcapacitor.Plugin
+import com.getcapacitor.PluginCall
+import com.getcapacitor.PluginMethod
+import com.getcapacitor.annotation.ActivityCallback
+import com.getcapacitor.annotation.CapacitorPlugin
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
+import java.time.LocalDate
+import java.time.Period
+import java.time.ZoneId
+
+/**
+ * Reads steps, workouts, heart rate and weight from Android Health Connect for the web app.
+ * Apps such as Mi Fitness write the watch's data into Health Connect; this plugin only reads.
+ */
+@CapacitorPlugin(name = "HealthConnect")
+class HealthConnectPlugin : Plugin() {
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+    private val contract = PermissionController.createRequestPermissionResultContract()
+    private val perms = linkedMapOf(
+        "steps" to HealthPermission.getReadPermission(StepsRecord::class),
+        "exercise" to HealthPermission.getReadPermission(ExerciseSessionRecord::class),
+        "heartRate" to HealthPermission.getReadPermission(HeartRateRecord::class),
+        "weight" to HealthPermission.getReadPermission(WeightRecord::class),
+    )
+
+    private fun sdk(): Int = HealthConnectClient.getSdkStatus(context, PROVIDER)
+    private fun client(): HealthConnectClient = HealthConnectClient.getOrCreate(context)
+
+    private suspend fun granted(): Set<String> = client().permissionController.getGrantedPermissions()
+
+    private fun names(g: Set<String>): JSArray {
+        val a = JSArray()
+        perms.forEach { (n, p) -> if (p in g) a.put(n) }
+        return a
+    }
+
+    private fun fail(call: PluginCall, e: Exception) {
+        call.reject(e.message ?: e.javaClass.simpleName, e.javaClass.simpleName)
+    }
+
+    /** Parses {from, to} as local dates (YYYY-MM-DD), inclusive. */
+    private fun range(call: PluginCall): Pair<LocalDate, LocalDate>? {
+        return try {
+            val from = LocalDate.parse(call.getString("from"))
+            val to = LocalDate.parse(call.getString("to"))
+            if (to.isBefore(from)) throw IllegalArgumentException("to is before from")
+            Pair(from, to)
+        } catch (e: Exception) {
+            call.reject("from and to must be dates like 2026-12-19", "BAD_RANGE")
+            null
+        }
+    }
+
+    private fun ready(call: PluginCall): Boolean {
+        if (sdk() != HealthConnectClient.SDK_AVAILABLE) {
+            call.reject("Health Connect is not available", "UNAVAILABLE")
+            return false
+        }
+        return true
+    }
+
+    @PluginMethod
+    fun status(call: PluginCall) {
+        val s = sdk()
+        val r = JSObject()
+        r.put(
+            "status",
+            when (s) {
+                HealthConnectClient.SDK_AVAILABLE -> "available"
+                HealthConnectClient.SDK_UNAVAILABLE_PROVIDER_UPDATE_REQUIRED -> "update"
+                else -> "unavailable"
+            }
+        )
+        if (s != HealthConnectClient.SDK_AVAILABLE) {
+            r.put("granted", JSArray())
+            call.resolve(r)
+            return
+        }
+        scope.launch {
+            try {
+                r.put("granted", names(granted()))
+                call.resolve(r)
+            } catch (e: Exception) {
+                fail(call, e)
+            }
+        }
+    }
+
+    /** Shows Health Connect's permission screen. */
+    @PluginMethod
+    fun authorize(call: PluginCall) {
+        if (!ready(call)) return
+        val intent = contract.createIntent(context, perms.values.toSet())
+        startActivityForResult(call, intent, "authorizeResult")
+    }
+
+    @ActivityCallback
+    private fun authorizeResult(call: PluginCall?, result: ActivityResult) {
+        if (call == null) return
+        scope.launch {
+            try {
+                val r = JSObject()
+                r.put("granted", names(granted()))
+                call.resolve(r)
+            } catch (e: Exception) {
+                fail(call, e)
+            }
+        }
+    }
+
+    /** Opens Health Connect, or its Play Store page when it must be installed or updated. */
+    @PluginMethod
+    fun openSettings(call: PluginCall) {
+        val act = activity
+        try {
+            if (sdk() == HealthConnectClient.SDK_AVAILABLE) {
+                act.startActivity(Intent(HealthConnectClient.ACTION_HEALTH_CONNECT_SETTINGS))
+            } else {
+                val market = Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$PROVIDER&url=healthconnect%3A%2F%2Fonboarding"))
+                market.setPackage("com.android.vending")
+                try {
+                    act.startActivity(market)
+                } catch (e: Exception) {
+                    act.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=$PROVIDER")))
+                }
+            }
+            call.resolve()
+        } catch (e: Exception) {
+            fail(call, e)
+        }
+    }
+
+    /** Total steps per local day, de-duplicated across apps by Health Connect. */
+    @PluginMethod
+    fun readSteps(call: PluginCall) {
+        if (!ready(call)) return
+        val (from, to) = range(call) ?: return
+        scope.launch {
+            try {
+                val res = client().aggregateGroupByPeriod(
+                    AggregateGroupByPeriodRequest(
+                        metrics = setOf(StepsRecord.COUNT_TOTAL),
+                        timeRangeFilter = TimeRangeFilter.between(from.atStartOfDay(), to.plusDays(1).atStartOfDay()),
+                        timeRangeSlicer = Period.ofDays(1),
+                    )
+                )
+                val days = JSArray()
+                for (b in res) {
+                    val n = b.result[StepsRecord.COUNT_TOTAL] ?: continue
+                    val o = JSObject()
+                    o.put("date", b.startTime.toLocalDate().toString())
+                    o.put("steps", n)
+                    days.put(o)
+                }
+                val r = JSObject()
+                r.put("days", days)
+                call.resolve(r)
+            } catch (e: Exception) {
+                fail(call, e)
+            }
+        }
+    }
+
+    /** Workouts (exercise sessions), with average heart rate when that permission is granted. */
+    @PluginMethod
+    fun readWorkouts(call: PluginCall) {
+        if (!ready(call)) return
+        val (from, to) = range(call) ?: return
+        scope.launch {
+            try {
+                val zone = ZoneId.systemDefault()
+                val start = from.atStartOfDay(zone).toInstant()
+                val end = to.plusDays(1).atStartOfDay(zone).toInstant()
+                val c = client()
+                val hrOk = perms.getValue("heartRate") in granted()
+                val list = JSArray()
+                var token: String? = null
+                do {
+                    val res = c.readRecords(
+                        ReadRecordsRequest(
+                            recordType = ExerciseSessionRecord::class,
+                            timeRangeFilter = TimeRangeFilter.between(start, end),
+                            pageToken = token,
+                        )
+                    )
+                    for (r in res.records) {
+                        val offset = r.startZoneOffset ?: zone.rules.getOffset(r.startTime)
+                        val o = JSObject()
+                        o.put("id", r.metadata.id)
+                        o.put("type", r.exerciseType)
+                        o.put("sport", sportOf(r.exerciseType))
+                        o.put("title", r.title ?: "")
+                        o.put("date", r.startTime.atOffset(offset).toLocalDate().toString())
+                        o.put("start", r.startTime.toEpochMilli())
+                        o.put("end", r.endTime.toEpochMilli())
+                        o.put("source", r.metadata.dataOrigin.packageName)
+                        if (hrOk) {
+                            try {
+                                val ag = c.aggregate(
+                                    AggregateRequest(
+                                        metrics = setOf(HeartRateRecord.BPM_AVG),
+                                        timeRangeFilter = TimeRangeFilter.between(r.startTime, r.endTime),
+                                    )
+                                )
+                                ag[HeartRateRecord.BPM_AVG]?.let { o.put("bpmAvg", it) }
+                            } catch (e: Exception) {
+                                // Heart rate is optional; keep the workout without it.
+                            }
+                        }
+                        list.put(o)
+                    }
+                    token = res.pageToken?.takeIf { it.isNotEmpty() }
+                } while (token != null)
+                val r = JSObject()
+                r.put("workouts", list)
+                call.resolve(r)
+            } catch (e: Exception) {
+                fail(call, e)
+            }
+        }
+    }
+
+    /** Weight readings in kg, oldest first. */
+    @PluginMethod
+    fun readWeight(call: PluginCall) {
+        if (!ready(call)) return
+        val (from, to) = range(call) ?: return
+        scope.launch {
+            try {
+                val zone = ZoneId.systemDefault()
+                val c = client()
+                val list = JSArray()
+                var token: String? = null
+                do {
+                    val res = c.readRecords(
+                        ReadRecordsRequest(
+                            recordType = WeightRecord::class,
+                            timeRangeFilter = TimeRangeFilter.between(from.atStartOfDay(zone).toInstant(), to.plusDays(1).atStartOfDay(zone).toInstant()),
+                            pageToken = token,
+                        )
+                    )
+                    for (w in res.records) {
+                        val offset = w.zoneOffset ?: zone.rules.getOffset(w.time)
+                        val o = JSObject()
+                        o.put("date", w.time.atOffset(offset).toLocalDate().toString())
+                        o.put("time", w.time.toEpochMilli())
+                        o.put("kg", w.weight.inKilograms)
+                        list.put(o)
+                    }
+                    token = res.pageToken?.takeIf { it.isNotEmpty() }
+                } while (token != null)
+                val r = JSObject()
+                r.put("entries", list)
+                call.resolve(r)
+            } catch (e: Exception) {
+                fail(call, e)
+            }
+        }
+    }
+
+    private fun sportOf(t: Int): String = when (t) {
+        ExerciseSessionRecord.EXERCISE_TYPE_RUNNING,
+        ExerciseSessionRecord.EXERCISE_TYPE_RUNNING_TREADMILL -> "run"
+        ExerciseSessionRecord.EXERCISE_TYPE_SWIMMING_POOL,
+        ExerciseSessionRecord.EXERCISE_TYPE_SWIMMING_OPEN_WATER -> "swim"
+        ExerciseSessionRecord.EXERCISE_TYPE_STRENGTH_TRAINING,
+        ExerciseSessionRecord.EXERCISE_TYPE_WEIGHTLIFTING,
+        ExerciseSessionRecord.EXERCISE_TYPE_CALISTHENICS,
+        ExerciseSessionRecord.EXERCISE_TYPE_HIGH_INTENSITY_INTERVAL_TRAINING,
+        ExerciseSessionRecord.EXERCISE_TYPE_ROWING_MACHINE,
+        ExerciseSessionRecord.EXERCISE_TYPE_ELLIPTICAL,
+        ExerciseSessionRecord.EXERCISE_TYPE_STAIR_CLIMBING_MACHINE -> "gym"
+        else -> "other"
+    }
+
+    override fun handleOnDestroy() {
+        scope.cancel()
+        super.handleOnDestroy()
+    }
+
+    companion object {
+        const val PROVIDER = "com.google.android.apps.healthdata"
+    }
+}

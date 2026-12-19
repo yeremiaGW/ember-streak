@@ -1,0 +1,8 @@
+{
+  "appId": "app.emberstreak",
+  "appName": "Ember Streak",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#0B0B0B"
+  }
+}

@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Ember Streak</string>
+    <string name="title_activity_main">Ember Streak</string>
+    <string name="package_name">app.emberstreak</string>
+    <string name="custom_url_scheme">app.emberstreak</string>
+    <string name="health_rationale_title">Ember Streak and your health data</string>
+    <string name="health_rationale">Ember Streak reads steps, workouts, heart rate and weight from Health Connect so your watch\'s activity counts toward your weekly streak.\n\nWhat it reads:\n• Steps: shown as daily totals.\n• Workouts: runs, gym sessions and swims are added to your days. Other workouts are skipped.\n• Heart rate: only the average during a workout, to rate its intensity.\n• Weight: added to your weight history.\n\nWhat it does with it:\n• Everything stays on this phone, inside the app. Nothing is uploaded or shared.\n• Ember Streak never writes to Health Connect.\n• You can remove access at any time in Health Connect.</string>
+</resources>

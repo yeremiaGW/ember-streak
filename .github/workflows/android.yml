@@ -1,0 +1,75 @@
+name: Android app
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install packages
+        run: npm ci
+
+      - name: Copy the web app into the Android project
+        run: npm run www && npx cap sync android
+
+      - name: Unpack the signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.EMBER_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/ember.keystore"
+            echo "EMBER_KEYSTORE=$RUNNER_TEMP/ember.keystore" >> "$GITHUB_ENV"
+          else
+            echo "::warning::EMBER_KEYSTORE_B64 is not set, so this APK uses a temporary key and won't install over earlier builds."
+          fi
+
+      - name: Build the APK
+        working-directory: android
+        env:
+          EMBER_KEYSTORE_PASSWORD: ${{ secrets.EMBER_KEYSTORE_PASSWORD }}
+        run: ./gradlew assembleRelease --no-daemon --stacktrace
+
+      - name: Name the APK
+        run: cp android/app/build/outputs/apk/release/app-release.apk ember-streak.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ember-streak-apk
+          path: ember-streak.apk
+
+      - name: Publish it as a release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-v${{ github.run_number }}
+          name: Ember Streak for Android (build ${{ github.run_number }})
+          make_latest: true
+          files: ember-streak.apk
+          body: |
+            Download **ember-streak.apk** below on your Android phone and open it to install.
+            Each new build installs over the previous one and keeps your data.
+            Built from ${{ github.sha }}.
