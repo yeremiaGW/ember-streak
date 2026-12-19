@@ -7,7 +7,9 @@ A weekly sport streak tracker with a pixel-art ember mascot. It installs on your
 - Workouts earn XP. Tap **Feed Ember** to give it to your ember, which levels up and evolves. How you train decides which of four paths it takes.
 - Achievements track your bests and pay bonus XP.
 - See estimated calories, monthly totals and your weight history.
-- **Live session:** times a workout and reads live heart rate over Bluetooth from a watch, chest strap or armband. When you stop, the minutes go to today, with an intensity worked out from your heart rate.
+- **Live session:** times a workout and reads live heart rate over Bluetooth from a watch, chest strap or armband. Each session is saved with a summary: calories, XP, a heart rate graph and time in five heart rate zones.
+- **Insights:** a 12-month activity map, your most active weekday, average days a week and top sport.
+- **Guide:** tap **How Ember Streak works** on the Today tab for a walkthrough of every feature. When you stop, the minutes go to today, with an intensity worked out from your heart rate.
 
 The app has five tabs: **Today** (streak, week, day editor), **Workout** (live session, steps), **Stats** (monthly totals, weight, last 16 weeks), **Ember** (looks, evolution paths) and **Awards** (achievements).
 

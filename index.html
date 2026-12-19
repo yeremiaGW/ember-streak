@@ -264,6 +264,69 @@ section[data-tab=stats]{display:flex;flex-direction:column}
 section[data-tab=stats][hidden]{display:none}
 .hist{flex:1;height:auto;min-height:150px}
 }
+/* ---- polish ---- */
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+main section[data-tab]:not([hidden]){animation:rise .3s cubic-bezier(.2,.7,.2,1) both}
+button{transition:transform .08s}
+button:active:not(:disabled){transform:scale(.97)}
+dialog[open]{animation:rise .22s ease both}
+}
+/* LED-style meters, to match the dot-matrix charts */
+.bar{border-radius:0;-webkit-mask:repeating-linear-gradient(90deg,#000 0 6px,transparent 6px 8px);mask:repeating-linear-gradient(90deg,#000 0 6px,transparent 6px 8px)}
+.stage::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.08) 1px,transparent 1.5px) 0 0/12px 12px;-webkit-mask:radial-gradient(circle at 50% 56%,#000 22%,transparent 70%);mask:radial-gradient(circle at 50% 56%,#000 22%,transparent 70%)}
+section{border:1px solid #232322}
+.link{background:none;border:0;padding:0;min-height:44px;font:500 13px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);text-decoration:underline;text-underline-offset:4px;text-align:left}
+#tabs button{display:flex;align-items:center;justify-content:center;gap:8px}
+#tabs svg{width:16px;height:16px;flex:none}
+@media(max-width:879px){
+#tabs button{flex-direction:column;gap:4px;font-size:12px;min-height:60px}
+#tabs svg{width:20px;height:20px}
+#tabs button.live::after,#tabs button.dot::after{top:7px;right:calc(50% - 20px)}
+}
+/* live heart rate trace and session summary */
+#lvspark{display:block;width:100%;height:44px;margin-top:10px}
+#lvspark polyline,.hrg polyline{fill:none;stroke:var(--o);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.hrg{display:block;width:100%;height:110px;margin-top:14px;background:#121211;border-radius:10px}
+.hrg line{stroke:#55554F;stroke-width:1;stroke-dasharray:3 4;vector-effect:non-scaling-stroke}
+.sumf{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px}
+.sumf b{font-size:clamp(20px,6vw,28px)}
+.zones{display:grid;gap:6px;margin-top:14px}
+.zr{display:grid;grid-template-columns:104px minmax(0,1fr) 52px;gap:8px;align-items:center}
+.zr .lb{white-space:nowrap}
+.zr .t{text-align:right;color:var(--ink)}
+.zr .bar{margin:0}
+.sesl{display:grid;gap:6px;margin-top:14px}
+.ses{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:56px;padding:8px 12px;border-radius:10px;border:1px solid #33332F;background:#121211;text-align:left}
+.ses b{font:700 17px/1.2 Archivo,sans-serif}
+.ses small{display:block;font:500 12px 'JetBrains Mono',monospace;text-transform:uppercase;color:var(--dim);margin-top:2px}
+.ses .x{font:800 20px Archivo,sans-serif;color:var(--o);white-space:nowrap}
+/* year heatmap */
+.yrm{display:grid;grid-template-columns:repeat(53,minmax(0,1fr));gap:2px;margin-top:16px;height:16px}
+.yrm span{font:500 11px 'JetBrains Mono',monospace;color:var(--dim);text-transform:uppercase;white-space:nowrap;overflow:visible}
+.yr{display:grid;grid-template-rows:repeat(7,auto);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px}
+.yr i{display:block;aspect-ratio:1;border-radius:50%;background:var(--off)}
+.yr i.l1{background:#6E3214}.yr i.l2{background:#B8481A}.yr i.l3{background:var(--o)}.yr i.fu{background:none}
+.yr i.td{outline:1px solid var(--ink);outline-offset:1px}
+.yrk{display:flex;align-items:center;gap:5px;justify-content:flex-end;margin-top:10px}
+.yrk i{width:9px;height:9px;border-radius:50%;background:var(--off)}
+.yrk i.l1{background:#6E3214}.yrk i.l2{background:#B8481A}.yrk i.l3{background:var(--o)}
+/* weekday pattern */
+.wdc{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:16px}
+.wdc div{display:flex;flex-direction:column-reverse;align-items:center;gap:3px}
+.wdc i{width:min(14px,60%);aspect-ratio:1;border-radius:50%;background:var(--off)}
+.wdc i.f{background:#55554F}.wdc .top i.f{background:var(--o)}
+.wdc span{font:500 13px 'JetBrains Mono',monospace;color:var(--dim);order:-1;margin-top:4px}
+.wdc .top span{color:var(--ink)}
+/* guide */
+#guide details{border-top:1px solid #33332F}
+#guide summary{font:800 17px Archivo,sans-serif;padding:13px 0;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+#guide summary::-webkit-details-marker{display:none}
+#guide summary::after{content:'+';color:var(--o);font-weight:900}
+#guide details[open] summary::after{content:'–'}
+#guide details p,#guide details li{color:var(--dim);font-size:15px}
+#guide ul{margin:0 0 12px;padding-left:18px}
+#guide{max-height:min(86vh,760px);overflow:auto}
 </style>
 </head>
 <body>
@@ -294,7 +357,7 @@ section[data-tab=stats][hidden]{display:none}
       <p class="lb" id="nextform">Flicker at level 2</p>
     </div>
     <button type="button" class="go" id="feed" disabled>Nothing to feed yet</button>
-    <p class="note">Every 15 minutes earns 10, 15 or 20 XP by intensity. Workouts also add heat, which cools on rest days.</p>
+    <button type="button" class="link" id="help">How Ember Streak works</button>
     <div class="big">
       <div class="num" id="streak">0</div>
       <div class="unit" id="streakunit">week streak<small id="streaknote">Hit 4 active days this week</small></div>
@@ -342,6 +405,7 @@ section[data-tab=stats][hidden]{display:none}
     </div>
     <div class="bar zb"><i id="lvzone" style="width:0"></i></div>
     <p class="lb" id="lvzl"></p>
+    <svg id="lvspark" viewBox="0 0 300 44" preserveAspectRatio="none" aria-hidden="true" hidden><polyline points=""/></svg>
     <div class="facts" style="margin-top:14px">
       <div><p class="lb">Average</p><b id="lvavg">—</b></div>
       <div><p class="lb">Max</p><b id="lvmax">—</b></div>
@@ -350,6 +414,12 @@ section[data-tab=stats][hidden]{display:none}
     <div class="lvact"><button type="button" class="go" id="lvgo">Start Run</button><button type="button" class="ghost" id="lvcancel" hidden>Discard</button></div>
     <p class="note" id="lvnote">Connect a Bluetooth chest strap, armband or watch with heart rate broadcast turned on. Without one, this works as a timer.</p>
     <div class="agerow"><label class="lb" for="age">Age</label><input id="age" type="number" inputmode="numeric" min="10" max="100" step="1" autocomplete="off"><span class="lb" id="maxhr">Sets your max heart rate</span></div>
+  </section>
+
+  <section aria-label="Recent sessions" data-tab="workout" hidden>
+    <div class="row"><div><p class="lb">Recent sessions</p><h2 id="sestitle">No sessions yet</h2></div></div>
+    <div class="sesl" id="sesl"></div>
+    <p class="note" id="sesnote">Workouts you track with the live session are kept here with their heart rate details.</p>
   </section>
 
   <section aria-label="Steps and Health Connect" id="hc" data-tab="workout" hidden>
@@ -374,6 +444,13 @@ section[data-tab=stats][hidden]{display:none}
     <p class="lb cmp" id="mcmp"></p>
   </section>
 
+  <section aria-label="Year" data-tab="stats" hidden>
+    <div class="row"><div><p class="lb">Last 12 months</p><h2 id="yrtitle">0 active days</h2></div><p class="lb" id="yrsub"></p></div>
+    <div class="yrm" id="yrm" aria-hidden="true"></div>
+    <div class="yr" id="yr" role="img" aria-label="Activity over the last 12 months"></div>
+    <div class="yrk"><span class="lb">Less</span><i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><span class="lb">More</span></div>
+  </section>
+
   <section class="wide" aria-label="Weight" id="wsec" data-tab="stats" hidden>
     <div class="row"><div><p class="lb">Weight</p><h2 class="wnow" id="wnow">—</h2><p class="lb" id="wchg">No entries yet</p></div>
       <div class="seg" id="wrange" role="group" aria-label="Chart range"></div></div>
@@ -394,6 +471,13 @@ section[data-tab=stats][hidden]{display:none}
   <section aria-label="History" data-tab="stats" hidden>
     <div class="row"><div><p class="lb">Last 16 weeks</p><h2 id="histtitle">Weeks that hit the goal</h2></div></div>
     <div class="hist" id="hist"></div>
+  </section>
+
+  <section aria-label="Patterns" data-tab="stats" hidden>
+    <div class="row"><div><p class="lb">Patterns</p><h2 id="pttitle">How you train</h2></div></div>
+    <div class="wdc" id="wdc" role="img" aria-label="Active days by weekday"></div>
+    <div class="facts" id="ptfacts" style="margin-top:16px"></div>
+    <div class="facts" id="ptfacts2" style="margin-top:12px"></div>
   </section>
 
   <section aria-label="Looks" data-tab="ember" hidden>
@@ -422,6 +506,50 @@ section[data-tab=stats][hidden]{display:none}
   <textarea id="bktext" rows="4" placeholder="Paste backup text here"></textarea>
   <div class="bkrow"><button type="button" id="bkgo" class="go">Restore</button><button type="button" id="bkclose" class="ghost">Close</button></div>
   <p class="lb" id="bkmsg" style="margin-top:12px"></p>
+</dialog>
+<dialog id="sum">
+  <p class="lb" id="sumwhen"></p>
+  <h2 id="sumh"></h2>
+  <div class="facts sumf" id="sumfacts"></div>
+  <div id="sumhr"></div>
+  <div class="bkrow"><button type="button" class="go" id="sumok">Done</button></div>
+</dialog>
+<dialog id="guide">
+  <h2>How Ember Streak works</h2>
+  <p>The short version: move on 4 days a week, feed Ember, keep the streak.</p>
+  <details open><summary>Logging a day</summary>
+    <ul><li>On <b>Today</b>, tap <b>+</b> under Run, Gym or Swim. Each tap adds 15 minutes.</li>
+    <li>Pick Light, Moderate or Hard for each sport. It sets calories and XP.</li>
+    <li>Did something else? Tick the day as active without minutes.</li>
+    <li>Tap a day in the week chart to edit it. You can go back 14 days. <b>Undo</b> reverses your last change.</li></ul></details>
+  <details><summary>Streak and weekly goal</summary>
+    <ul><li>A week runs Monday to Sunday. It <b>hits</b> when 4 days are active.</li>
+    <li>Your streak is the number of weeks in a row that hit. The current week only counts once it hits, and never breaks the streak before Sunday ends.</li></ul></details>
+  <details><summary>XP, levels and feeding</summary>
+    <ul><li>Every 15 minutes earns 10 XP (light), 15 (moderate) or 20 (hard). A ticked day earns 10. A week on goal adds 50.</li>
+    <li>Achievements pay bonus XP for each tier.</li>
+    <li>Earned XP waits until you tap <b>Feed Ember</b>. Fed XP is never lost.</li></ul></details>
+  <details><summary>Heat</summary>
+    <ul><li>Heat runs from 0 to 100. A workout day adds 30 to 50. Every day cools it by 12.</li>
+    <li>It only changes how Ember looks: Smouldering, Glowing coals, Steady or Blazing. You never lose levels.</li></ul></details>
+  <details><summary>Evolution paths</summary>
+    <ul><li>Ember evolves at levels 5, 10, 18 and 25.</li>
+    <li>Your last 8 weeks decide the form. Half or more of your minutes in one sport picks its path: Wildfire (run), Forge (gym) or Tide (swim). A balanced mix follows the Sun path.</li></ul></details>
+  <details><summary>Looks</summary>
+    <ul><li>On the <b>Ember</b> tab, dress Ember with headwear, spark colours, auras and scenes.</li>
+    <li>Each look unlocks with an achievement. Tap a locked one to try it on and see what it needs.</li></ul></details>
+  <details><summary>Live session and heart rate</summary>
+    <ul><li>On <b>Workout</b>, pick a sport and tap <b>Start</b>. Stopping adds the time, rounded to 15 minutes.</li>
+    <li>Tap <b>Connect device</b> to read heart rate from a Bluetooth strap, armband or a watch that broadcasts heart rate.</li>
+    <li>Enter your age so the app can work out zones and intensity. Each session is saved with its heart rate graph and time in zones.</li></ul></details>
+  <details><summary>Watch sync (Android app)</summary>
+    <ul><li>Your watch sends workouts to Mi Fitness. Mi Fitness shares them with Health Connect. Ember Streak reads them from there.</li>
+    <li>On <b>Workout</b>, tap <b>Connect</b> in the steps panel, then <b>Sync now</b>. Workouts are added once and never twice.</li></ul></details>
+  <details><summary>Calories and weight</summary>
+    <ul><li>Log your weight on <b>Stats</b>. Calories are estimated from the sport, intensity, minutes and your weight.</li></ul></details>
+  <details><summary>Backup and moving phones</summary>
+    <ul><li>Everything is saved on this phone only. Tap <b>Backup</b> to download a file, and use <b>Restore</b> on the new phone.</li></ul></details>
+  <div class="bkrow"><button type="button" class="ghost" id="guideclose">Close</button></div>
 </dialog>
 <dialog id="hrpick">
   <h2>Heart rate device</h2>
@@ -699,6 +827,30 @@ function month(y,m){
     const w=weightOn(k);if(w)r.kc+=kcal(o,w);SPORTS.forEach(([id])=>{if(o[id]){r[id].m+=o[id];r[id].s++;r.ses++}})}
   return r;
 }
+// ---------- insights: year heatmap and patterns ----------
+function renderYear(t){
+  const m0=add(monday(t),-52*7),tk=key(t);let cells='',n=0,cur=0,best=0,labels='',lastM=-1;
+  for(let w=0;w<53;w++){
+    const ws=add(m0,w*7),fm=add(ws,6).getMonth();if(fm!==lastM){const first=lastM<0;lastM=fm;if(!first&&w<51)labels+='<span style="grid-column:'+(w+1)+'">'+MON[lastM]+'</span>'}
+    for(let d=0;d<7;d++){const dt=add(ws,d),k=key(dt),o=days[k],fu=k>tk,a=!fu&&active(o),mm=mins(o);
+      if(a){n++;cur++;best=Math.max(best,cur)}else if(!fu)cur=0;
+      cells+='<i class="'+(fu?'fu':a?(mm>=60?'l3':mm>=30?'l2':'l1'):'')+(k===tk?' td':'')+'"></i>'}
+  }
+  $('yr').innerHTML=cells;$('yrm').innerHTML=labels;
+  $('yrtitle').textContent=n+' active day'+(n===1?'':'s');$('yrsub').textContent=best>1?'Longest run '+best+' days':'';
+}
+function renderPatterns(t){
+  const wd=[0,0,0,0,0,0,0],tot={run:0,gym:0,swim:0};let n=0,all=0;
+  for(const k in days){const o=days[k];if(!active(o))continue;n++;wd[(parse(k).getDay()+6)%7]++;all+=mins(o);SPORTS.forEach(([id])=>{tot[id]+=o[id]})}
+  const mx=Math.max(1,...wd),top=n?wd.indexOf(Math.max(...wd)):-1,L=['M','T','W','T','F','S','S'],LN=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+  $('wdc').innerHTML=wd.map((v,i)=>{const f=Math.round(v/mx*6);return'<div'+(i===top?' class="top"':'')+'><span>'+L[i]+'</span>'+[0,1,2,3,4,5].map(j=>'<i'+(j<f?' class="f"':'')+'></i>').join('')+'</div>'}).join('');
+  $('pttitle').textContent=top<0?'How you train':'You train most on '+LN[top]+'s';
+  // average active days over the last 8 finished weeks
+  const m=monday(t);let a8=0;for(let w=1;w<=8;w++)for(let d=0;d<7;d++)if(active(days[key(add(m,-w*7+d))]))a8++;
+  const fav=SPORTS.map(([id,l])=>[l,tot[id]]).sort((x,y)=>y[1]-x[1])[0],f=(l,v,sub)=>'<div><p class="lb">'+l+'</p><b>'+v+'</b>'+(sub?'<p class="lb">'+sub+'</p>':'')+'</div>';
+  $('ptfacts').innerHTML=f('Days a week',(a8/8).toFixed(1),'last 8 weeks')+f('Per active day',n?fmtM(Math.round(all/n)):'—')+f('Top sport',all&&fav[1]?fav[0]:'—',all&&fav[1]?Math.round(fav[1]/all*100)+'% of time':'');
+  $('ptfacts2').innerHTML=f('Active days',n.toLocaleString('en'),'all time')+f('Total time',all?Math.round(all/60).toLocaleString('en')+' h':'—')+f('Sessions',sessions.length?sessions.length:'—',sessions.length?'tracked live':'');
+}
 function renderMonth(t){
   const ms=Array.from({length:12},(_,i)=>{const d=new Date(t.getFullYear(),t.getMonth()+i-11,1,12);return{d,r:month(d.getFullYear(),d.getMonth())}});
   const max=Math.max(60,...ms.map(x=>x.r.min)),si=11+mOff,cur=ms[si];
@@ -834,7 +986,7 @@ function render(){
   $('achtitle').textContent=GM.A.n+' of '+GM.A.tot+' unlocked';$('achxp').textContent=GM.A.xp.toLocaleString('en')+' XP from achievements';
   let im=0;for(const id in H.imp)if(H.imp[id].d===sel)im+=H.imp[id].m;
   $('dayimp').textContent=im?'Includes '+fmtM(im)+' from your watch':'';
-  renderMonth(t);renderWeight();renderSteps(t);
+  renderMonth(t);renderWeight();renderSteps(t);renderYear(t);renderPatterns(t);renderSessions();
   // history
   const cw=monday(t);let hits=0;
   const weeks=Array.from({length:16},(_,i)=>add(cw,(i-15)*7));
@@ -901,6 +1053,16 @@ $('lvok').addEventListener('click',()=>$('lvup').close());
 
 // ---------- tabs ----------
 const TABS=['today','workout','stats','ember','awards'];
+// Pixel icons for the tabs, drawn on the same 8×8 grid as Ember.
+const ICON={
+  today:["....o...","...oo...","..ooo.o.",".oooooo.",".oooooo.",".oo..oo.",".oo..oo.","..oooo.."],
+  workout:["........",".oo..oo.","oooooooo","oooooooo","oooooooo",".oooooo.","..oooo..","...oo..."],
+  stats:["........","......oo","......oo","...oo.oo","...oo.oo","oo.oo.oo","oo.oo.oo","oo.oo.oo"],
+  ember:["...oo...","..oooo..",".oooooo.",".o.oo.o.",".oooooo.",".oo..oo.","..oooo..","........"],
+  awards:["oooooooo","o.oooo.o","o.oooo.o",".oooooo.","..oooo..","...oo...","...oo...","..oooo.."],
+};
+document.querySelectorAll('#tabs button').forEach(b=>{const g=ICON[b.dataset.t];if(!g)return;let d='';g.forEach((r,y)=>[...r].forEach((c,x)=>{if(c==='o')d+='M'+x+' '+y+'h1v1h-1z'}));
+  b.innerHTML='<svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="'+d+'"/></svg><span>'+b.textContent+'</span>'});
 function showTab(t,quiet){
   if(t==='records')t='awards';
   if(t==='weight')t='stats';
@@ -914,7 +1076,7 @@ $('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t]'
 addEventListener('hashchange',()=>showTab(location.hash.slice(1),true));
 
 // ---------- backup ----------
-const backup=()=>JSON.stringify({app:'ember-streak',version:2,goal:GOAL,weightKg:curW(),weightLog:wlog,age,fed,paths,look:LOOK,days},null,1);
+const backup=()=>JSON.stringify({app:'ember-streak',version:2,goal:GOAL,weightKg:curW(),weightLog:wlog,age,fed,paths,look:LOOK,sessions,days},null,1);
 const bmsg=m=>{$('bkmsg').textContent=m};
 $('bkopen').addEventListener('click',()=>{bmsg('');$('bk').showModal()});
 $('bkclose').addEventListener('click',()=>$('bk').close());
@@ -929,6 +1091,7 @@ function restore(txt){
   WL=null;const L=wl();weight=L.length?L[L.length-1][1]:(clampW(j.weightKg)??weight);
   if(clampAge(j.age)&&!age)age=clampAge(j.age);
   if(Number(j.fed)>fed)fed=Math.round(Number(j.fed));
+  if(Array.isArray(j.sessions)){const have=new Set(sessions.map(x=>x.t));j.sessions.filter(okSes).forEach(x=>{if(!have.has(x.t))sessions.push(x)});sessions.sort((a,b)=>b.t-a.t);sessions=sessions.slice(0,40);saveSessions()}
   loadLook(j);
   mirror();render();$('age').value=age??'';
   return'Restored '+n+' day'+(n===1?'':'s')+(w?' and '+w+' weight entr'+(w===1?'y':'ies'):'')+'. Undo reverses it.';
@@ -948,8 +1111,10 @@ setInterval(()=>{const k=key(today());if(k!==lastDay){if(sel===lastDay)sel=k;if(
 // ---------- live session ----------
 const LSL='ember.live.v1';
 let S=null,lvSport='run',wake=null,lvTimer=null,lvSaveT=0,retry=0,discardArm=0;
+// Heart rate zones as a share of max heart rate, and the saved log of tracked sessions.
+const ZN=[['Z1 Warm-up',0,'#55554F'],['Z2 Easy',.6,'#A3A39E'],['Z3 Aerobic',.7,'#F2C94C'],['Z4 Hard',.8,'#EB5A1E'],['Z5 Max',.9,'#D8341E']],zoneOf=q=>q>=.9?4:q>=.8?3:q>=.7?2:q>=.6?1:0;
 const HRS={dev:null,bpm:null,last:0,state:'off',manual:false};
-try{const x=JSON.parse(localStorage.getItem(LSL)||'null');if(x&&SPORTS.some(q=>q[0]===x.sport)&&Number.isFinite(x.start)&&x.start<=Date.now()&&Date.now()-x.start<12*36e5)S={sport:x.sport,start:x.start,sum:+x.sum||0,n:+x.n||0,max:+x.max||0}}catch(e){}
+try{const x=JSON.parse(localStorage.getItem(LSL)||'null');if(x&&SPORTS.some(q=>q[0]===x.sport)&&Number.isFinite(x.start)&&x.start<=Date.now()&&Date.now()-x.start<12*36e5)S={sport:x.sport,start:x.start,sum:+x.sum||0,n:+x.n||0,max:+x.max||0,z:Array.isArray(x.z)&&x.z.length===5?x.z.map(v=>+v||0):[0,0,0,0,0],hr:Array.isArray(x.hr)?x.hr.slice(0,1080):[],lt:0}}catch(e){}
 if(S)lvSport=S.sport;
 const sname=id=>SPORTS.find(q=>q[0]===id)[1];
 const maxHR=()=>age?Math.round(208-0.7*age):null;
@@ -966,6 +1131,7 @@ function renderLive(){
   $('lvhr').textContent=bpm??'—';
   const pc=bpm&&mh?Math.min(100,bpm/mh*100):0;$('lvzone').style.width=pc+'%';
   $('lvzl').textContent=bpm&&mh?Math.round(pc)+'% of max · '+LVL[lvlFromHR(bpm)-1]:mh?'Max heart rate '+mh+' bpm':'Add your age below to rate intensity';
+  const sp=$('lvspark'),tr=S?hrPts(S.hr.slice(-60),300,44,4):'';sp.hidden=!tr;if(tr)sp.firstElementChild.setAttribute('points',tr);
   const avg=S&&S.n?Math.round(S.sum/S.n):null,li=lvlFromHR(avg);
   $('lvavg').textContent=avg??'—';$('lvmax').textContent=S&&S.max?S.max:'—';$('lvint').textContent=li?LVL[li-1]:'—';
   const a=run?toAdd(now-S.start):0,g=$('lvgo');
@@ -979,7 +1145,7 @@ function renderLive(){
 async function lockScreen(){if(NATIVE&&S)hrCall('keepAwake',{on:true}).catch(()=>{});try{if(S&&navigator.wakeLock&&!wake){wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',()=>{wake=null})}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S){lockScreen();renderLive()}});
 function runTimer(){clearInterval(lvTimer);lvTimer=setInterval(renderLive,1000)}
-function startS(){S={sport:lvSport,start:Date.now(),sum:0,n:0,max:0};saveS();lockScreen();runTimer();renderLive();toast(sname(S.sport)+' started')}
+function startS(){S={sport:lvSport,start:Date.now(),sum:0,n:0,max:0,z:[0,0,0,0,0],hr:[],lt:0};saveS();lockScreen();runTimer();renderLive();toast(sname(S.sport)+' started')}
 function stopS(keep){
   const q=S;S=null;saveS();clearInterval(lvTimer);try{wake&&wake.release()}catch(e){}wake=null;if(NATIVE)hrCall('keepAwake',{on:false}).catch(()=>{});
   if(!keep||!q){renderLive();toast('Session discarded');return}
@@ -988,6 +1154,8 @@ function stopS(keep){
   sel=k;off=Math.max(-2,Math.round((monday(parse(k))-monday(today()))/(7*864e5)));
   change(k,o=>{const om=o[q.sport],oi=lvl(o[q.sport+'I']),ni=li??oi,wi=om?Math.round((oi*om+ni*a)/(om+a)):ni;return{...o,[q.sport]:clampM(om+a),[q.sport+'I']:lvl(wi)}});
   const t0=$('toast').textContent;if(!/^(Week hit|New record)/.test(t0)||!$('toast').classList.contains('show'))toast('Added '+fmtM(a)+' of '+sname(q.sport).toLowerCase()+(li?' · '+LVL[li-1].toLowerCase():''));
+  const use=li??2,rec={t:q.start,ms:Date.now()-q.start,sport:q.sport,add:a,avg:avg?Math.round(avg):null,max:q.max||null,li:li||null,kc:weight?Math.round(MET[q.sport][use-1]*weight*a/60):null,xp:XPB[use-1]*a/STEP,z:(q.z||[]).map(v=>Math.round(v/1000)),hr:shrink(q.hr||[],240)};
+  sessions.unshift(rec);sessions=sessions.slice(0,40);saveSessions();renderSessions();renderPatterns(today());showSummary(rec);
 }
 $('lvsport').addEventListener('click',e=>{const b=e.target.closest('button[data-ls]');if(!b||S)return;lvSport=b.dataset.ls;renderLive()});
 $('lvgo').addEventListener('click',()=>S?stopS(true):startS());
@@ -1001,7 +1169,11 @@ function onHR(e){
 function gotHR(b){
   if(!(b>20&&b<250))return;
   HRS.bpm=b;HRS.last=Date.now();HRS.state='on';
-  if(S){S.sum+=b;S.n++;S.max=Math.max(S.max,b);if(Date.now()-lvSaveT>5000){lvSaveT=Date.now();saveS()}}
+  if(S){S.sum+=b;S.n++;S.max=Math.max(S.max,b);
+    const now=Date.now(),mh=maxHR(),bk=Math.floor((now-S.start)/10000);
+    if(S.lt&&mh)S.z[zoneOf(b/mh)]+=Math.min(5000,now-S.lt);S.lt=now;
+    if(bk>=0&&bk<1080)S.hr[bk]=b;   // one reading every 10 seconds, up to 3 hours
+    if(now-lvSaveT>5000){lvSaveT=now;saveS()}}
   renderLive();
 }
 async function gattUp(dev){const srv=await dev.gatt.connect(),svc=await srv.getPrimaryService('heart_rate'),ch=await svc.getCharacteristic('heart_rate_measurement');ch.addEventListener('characteristicvaluechanged',onHR);await ch.startNotifications();HRS.state='on';retry=0;renderLive()}
@@ -1020,6 +1192,41 @@ $('hrbtn').addEventListener('click',async()=>{
   }catch(e){HRS.state=HRS.dev&&HRS.dev.gatt&&HRS.dev.gatt.connected?'on':(was==='lost'?'lost':'off');renderLive();
     lnote(e&&e.name==='NotFoundError'?'No watch chosen. Turn on heart rate broadcast on the watch, then try again.':'Couldn’t connect: '+(e&&e.message?e.message:'unknown error')+'. Check that heart rate broadcast is on.')}
 });
+
+// ---------- session log and summary ----------
+const SSK='ember.sessions.v1';
+let sessions=[];
+const okSes=x=>x&&Number.isFinite(x.t)&&SPORTS.some(q=>q[0]===x.sport)&&Number.isFinite(x.ms);
+try{const x=JSON.parse(localStorage.getItem(SSK)||'[]');if(Array.isArray(x))sessions=x.filter(okSes).slice(0,40)}catch(e){}
+const saveSessions=()=>{try{localStorage.setItem(SSK,JSON.stringify(sessions))}catch(e){}};
+// Averages a long list of readings down to at most n points; gaps stay as null.
+function shrink(a,n){const L=a.length;if(L<=n)return Array.from(a,v=>v||null);const out=[];for(let i=0;i<n;i++){let s2=0,c=0;for(let j=Math.floor(i*L/n);j<Math.floor((i+1)*L/n);j++)if(a[j]){s2+=a[j];c++}out.push(c?Math.round(s2/c):null)}return out}
+// Polyline points for a heart rate trace inside a w×h box.
+function hrPts(a,w,h,pad){const v=Array.from(a,x=>x||null),ok=v.filter(Boolean);if(ok.length<2)return'';const lo=Math.min(...ok)-3,hi=Math.max(...ok)+3,n=v.length;
+  return v.map((x,i)=>x?(n>1?i/(n-1)*w:0).toFixed(1)+','+(h-pad-(x-lo)/(hi-lo)*(h-2*pad)).toFixed(1):null).filter(Boolean).join(' ')}
+const fmtZ=sec=>sec>=3600?Math.floor(sec/3600)+':'+pad(Math.floor(sec%3600/60))+':'+pad(sec%60):Math.floor(sec/60)+':'+pad(sec%60);
+const sesDay=t=>{const d=new Date(t);return['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()]};
+function renderSessions(){
+  const n=sessions.length;$('sestitle').textContent=n?n+' tracked session'+(n===1?'':'s'):'No sessions yet';$('sesnote').hidden=n>0;
+  $('sesl').innerHTML=sessions.slice(0,10).map((x,i)=>'<button type="button" class="ses" data-i="'+i+'"><span><b>'+sname(x.sport)+' · '+fmtM(x.add)+'</b><small>'+sesDay(x.t)+(x.avg?' · avg '+x.avg+' bpm':'')+(x.li?' · '+LVL[x.li-1]:'')+'</small></span><span class="x">+'+x.xp+' XP</span></button>').join('');
+}
+function showSummary(x){
+  const d=new Date(x.t);$('sumwhen').textContent=sesDay(x.t)+' · '+pad(d.getHours())+':'+pad(d.getMinutes());
+  $('sumh').textContent=sname(x.sport)+' · '+fmtM(x.add);
+  const f=(l,v)=>'<div><p class="lb">'+l+'</p><b>'+v+'</b></div>';
+  $('sumfacts').innerHTML=f('Time',fmtT(x.ms))+f('Calories',x.kc!=null?x.kc.toLocaleString('en'):'—')+f('XP','+'+x.xp)+f('Avg bpm',x.avg||'—')+f('Max bpm',x.max||'—')+f('Intensity',x.li?LVL[x.li-1]:'—');
+  const pts=hrPts(x.hr||[],300,110,10),zt=(x.z||[]).reduce((a,b)=>a+b,0);let h='';
+  if(pts){const ok=x.hr.filter(Boolean),lo=Math.min(...ok)-3,hi=Math.max(...ok)+3,ay=x.avg?(110-10-(x.avg-lo)/(hi-lo)*90).toFixed(1):null;
+    h+='<svg class="hrg" viewBox="0 0 300 110" preserveAspectRatio="none" role="img" aria-label="Heart rate during the session">'+(ay?'<line x1="0" x2="300" y1="'+ay+'" y2="'+ay+'"/>':'')+'<polyline points="'+pts+'"/></svg><p class="lb" style="margin-top:6px">Heart rate · dashed line is your average</p>'}
+  if(zt>0)h+='<div class="zones">'+ZN.map((z,i)=>ZN.length-1-i).map(i=>'<div class="zr"><span class="lb">'+ZN[i][0]+'</span><div class="bar"><i style="width:'+(x.z[i]/zt*100).toFixed(1)+'%;background:'+ZN[i][2]+'"></i></div><span class="lb t">'+fmtZ(x.z[i])+'</span></div>').join('')+'</div><p class="lb" style="margin-top:8px">Time in heart rate zones</p>';
+  if(!pts&&!zt)h='<p class="note">No heart rate was recorded'+(x.avg&&!age?'. Add your age to see zones.':'. Connect a device before you start to see your heart rate graph and zones.')+'</p>';
+  else if(!zt)h+='<p class="note">Add your age on the Workout tab to see time in zones.</p>';
+  $('sumhr').innerHTML=h;if(!$('sum').open)$('sum').showModal();
+}
+$('sesl').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b&&sessions[+b.dataset.i])showSummary(sessions[+b.dataset.i])});
+$('sumok').addEventListener('click',()=>$('sum').close());
+$('help').addEventListener('click',()=>$('guide').showModal());
+$('guideclose').addEventListener('click',()=>$('guide').close());
 
 // ---------- live heart rate in the Android app (native Bluetooth) ----------
 // The Android web view has no Web Bluetooth, so the app's HeartRate plugin talks to the device instead.
