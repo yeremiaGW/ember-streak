@@ -2,7 +2,7 @@
 
 A weekly workout streak tracker with a pixel-art strawberry that grows as you move. Made for iPhone as an installable web app: open it in Safari, tap Share, then "Add to Home Screen".
 
-- Pick three activities (Run, Gym, Yoga, Pilates, Walk, Swim, Cycle, Dance, Hike, Tennis, Badminton, HIIT).
+- Pick three activities (Run, Gym, Yoga, Pilates, Walk, Swim, Cycle, Dance, Hike, Tennis, Badminton, HIIT, Skipping).
 - Log minutes in 15-minute taps, or run the timer in the Workout tab.
 - A week counts when it has 4 active days. Consecutive weeks make the streak.
 - Workouts earn XP. Water Berry with it to level up; Berry changes form at levels 2, 5, 10, 18 and 25 and takes the Classic, Wild, Choco or Cream path depending on the activity mix.

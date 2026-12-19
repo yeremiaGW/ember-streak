@@ -1,5 +1,5 @@
 // Berry Streak offline cache. Bump VERSION whenever any file below changes.
-const VERSION = 'berry-v1';
+const VERSION = 'berry-v2';
 const FILES = [
   './', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png',
