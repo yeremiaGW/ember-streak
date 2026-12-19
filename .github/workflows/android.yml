@@ -1,8 +1,10 @@
 name: Android app
 
+# Builds come from the draft branch and become draft releases, which only the repo owner can see.
+# Nothing is public until the owner opens the draft on GitHub and taps Publish release.
 on:
   push:
-    branches: [main]
+    branches: [draft]
   workflow_dispatch:
 
 permissions:
@@ -67,8 +69,9 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: android-v${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
           name: Ember Streak for Android (build ${{ github.run_number }})
-          make_latest: true
+          draft: true
           files: ember-streak.apk
           body: |
             Download **ember-streak.apk** below on your Android phone and open it to install.

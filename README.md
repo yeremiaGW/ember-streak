@@ -96,7 +96,9 @@ The Android app is the same app, plus steps and watch workouts from **Health Con
 
 **Updates and the signing key**
 
-GitHub builds a new APK on every push to `main`. For each build to install over the previous one and keep your data, the builds must share one signing key. Add it as repository secrets under **Settings → Secrets and variables → Actions**:
+Updates are drafted first. Changes go to the `draft` branch, where GitHub builds the APK as a **draft release** that only you can see. Nothing goes live until you approve: publish the draft release on GitHub (Releases → the draft → **Publish release**) for Android, and the website updates when `draft` is merged into `main`.
+
+For each build to install over the previous one and keep your data, the builds must share one signing key. Add it as repository secrets under **Settings → Secrets and variables → Actions**:
 - `EMBER_KEYSTORE_B64`: the keystore file, base64-encoded
 - `EMBER_KEYSTORE_PASSWORD`: its password (the key alias is `ember-streak`)
 
