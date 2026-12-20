@@ -29,6 +29,7 @@ header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:1180px;
 .brand{display:flex;align-items:center;gap:10px;margin-right:auto}
 .brand h1{font:900 22px/1.05 Archivo,sans-serif;margin:0;letter-spacing:-.01em}
 .brand canvas{width:24px;height:24px;image-rendering:pixelated}
+#upd{flex:1 0 100%;min-height:44px;border:1px solid var(--o);border-radius:8px;background:rgba(235,90,30,.12);color:var(--o);font:700 13px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.02em}
 .ghost{background:none;border:1px solid #33332F;border-radius:8px;min-height:44px;padding:0 14px;font:500 13px 'JetBrains Mono',monospace;text-transform:uppercase;color:var(--dim)}
 main{max-width:1180px;margin:0 auto;padding:14px max(16px,4vw,env(safe-area-inset-right,0px)) max(48px,calc(env(safe-area-inset-bottom,0px) + 32px),calc(var(--safe-area-inset-bottom,0px) + 32px)) max(16px,4vw,env(safe-area-inset-left,0px));display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:880px){main{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.hero{grid-row:span 2}.wide{grid-column:1/-1}}
@@ -348,6 +349,7 @@ section{border:1px solid #232322}
   <button class="ghost" id="undo" type="button" disabled>Undo</button>
   <button class="ghost" id="inst" type="button" hidden>Install</button>
   <button class="ghost" id="bkopen" type="button">Backup</button>
+  <button id="upd" type="button" hidden>New version ready · Tap to update</button>
 </header>
 <nav id="tabs" aria-label="Sections">
   <button type="button" data-t="today" aria-current="page">Today</button>
@@ -573,6 +575,12 @@ section{border:1px solid #232322}
     <ul><li>Log your weight on <b>Stats</b>. Calories are estimated from the sport, intensity, minutes and your weight.</li></ul></details>
   <details><summary>Backup and moving phones</summary>
     <ul><li>Everything is saved on this phone only. Tap <b>Backup</b> to download a file, and use <b>Restore</b> on the new phone.</li></ul></details>
+  <details><summary>Updates</summary>
+    <ul><li>The Android app checks the website each time you open it and downloads new versions by itself. Nothing to install, and your data stays on the phone.</li>
+    <li>If you were already busy in the app, a <b>New version ready</b> bar shows at the top instead: tap it when you're ready.</li>
+    <li>A new app file (APK) is only needed when the watch or Bluetooth parts change.</li>
+    <li>The website and the installed web app update themselves whenever you open them online.</li>
+    <li id="verline" hidden></li></ul></details>
   <div class="bkrow"><button type="button" class="ghost" id="guideclose">Close</button></div>
 </dialog>
 <dialog id="hrpick">
@@ -1474,6 +1482,42 @@ render();renderLive();
 showTab(location.hash.slice(1)||(S?'workout':'today'),true);
 if(NATIVE)hcRefresh().then(s=>{if(s.granted.length)hcSync(false)});
 if(S){runTimer();lockScreen();lnote('Your '+sname(S.sport).toLowerCase()+' session is still running.')}
+
+// ---------- updates ----------
+// The Android app downloads newer website files by itself (LiveUpdate plugin) and shows them after a reload.
+// The page address stays the same, so everything saved on the phone stays too.
+const LUP=NATIVE&&window.Capacitor&&Capacitor.registerPlugin?Capacitor.registerPlugin('LiveUpdate'):null,VERK='ember.ver.v1';
+let luNew='',luTouched=false;
+const vnum=v=>(/(\d+)$/.exec(v||'')||[])[1]||'';
+function verLine(v,more){if(!vnum(v))return;const el=$('verline');el.textContent='This is version '+vnum(v)+'.'+(more||'');el.hidden=false}
+function luShow(st){
+  if(!st||!st.version)return;
+  luNew=st.pending||'';$('upd').hidden=!luNew;
+  verLine(st.version,luNew?' Version '+vnum(luNew)+' is ready: tap the bar at the top.':'');
+}
+function luApply(){
+  if(!LUP||!luNew)return;
+  if(S){toast('Finish your session first, then update');return}
+  LUP.reload().catch(()=>{});
+}
+// A fresh version is loaded straight away only if you haven't touched anything yet; otherwise the bar at the top waits for you.
+function luReady(){
+  LUP.status().then(st=>{luShow(st);if(!luNew)return;
+    if(!luTouched&&!S&&!document.querySelector('dialog[open]'))luApply()}).catch(()=>{});
+}
+if(LUP){
+  addEventListener('pointerdown',()=>{luTouched=true},{capture:true,once:true});
+  addEventListener('keydown',()=>{luTouched=true},{capture:true,once:true});
+  $('upd').addEventListener('click',luApply);
+  try{const l=LUP.addListener('ready',luReady);l&&l.catch&&l.catch(()=>{})}catch(e){}
+  LUP.status().then(st=>{luShow(st);
+    if(!st||!st.version)return;
+    let was='';try{was=localStorage.getItem(VERK)||'';localStorage.setItem(VERK,st.version)}catch(e){}
+    if(was&&was!==st.version&&+vnum(st.version)>+vnum(was))toast('Updated to version '+vnum(st.version));
+  }).catch(()=>{});
+}else if(location.protocol!=='file:'){
+  fetch('sw.js').then(r=>r.ok?r.text():'').then(t=>{const m=/VERSION\s*=\s*'([^']+)'/.exec(t);if(m)verLine(m[1])}).catch(()=>{});
+}
 }
 </script>
 </body>

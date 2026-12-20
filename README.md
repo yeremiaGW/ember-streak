@@ -101,6 +101,8 @@ The Android app is the same app, plus steps and watch workouts from **Health Con
 
 Updates are drafted first. Changes go to the `draft` branch, where GitHub builds the APK as a **draft release** that only you can see. Nothing goes live until you approve: publish the draft release on GitHub (Releases → the draft → **Publish release**) for Android, and the website updates when `draft` is merged into `main`.
 
+The Android app also updates itself. Each time it opens, it checks the published website and, if there's a newer version, downloads it and shows it in place of the copy inside the APK (your data stays put). If you're already busy in the app, a "New version ready" bar waits at the top until you tap it. So once this app is installed, publishing the website is enough for most updates. A new APK is only needed when the native parts change (Health Connect, Bluetooth heart rate, or the updater itself).
+
 For each build to install over the previous one and keep your data, the builds must share one signing key. Add it as repository secrets under **Settings → Secrets and variables → Actions**:
 - `EMBER_KEYSTORE_B64`: the keystore file, base64-encoded
 - `EMBER_KEYSTORE_PASSWORD`: its password (the key alias is `ember-streak`)

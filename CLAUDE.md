@@ -14,6 +14,13 @@ Workflow and docs-only changes that don't change the app can go to `main` with `
 ## Berry Streak (berry/)
 A separate strawberry-themed app for iPhone, served at /ember-streak/berry/. It started as a copy of the Ember page and is now edited on its own in `berry/index.html`. Same approval rules. It has its own `berry/sw.js` (bump its `VERSION`, `berry-vN`), stores data under `berry.` keys, and only clears `berry-` caches; Ember's `sw.js` ignores everything under `berry/` and only clears `ember-` caches. Keep it that way, since both apps share one origin. `scripts/build-www.mjs` doesn't copy `berry/` into the Android app. The Android workflow ignores pushes that only change `berry/`, so Berry drafts make no draft release: show the owner screenshots instead.
 
+## The Android app updates itself from the website
+`LiveUpdatePlugin.kt` reads `sw.js` from the published site (GitHub Pages, `main`). When its `VERSION` number is higher than the one the app shows, it downloads the files listed in `FILES` and serves them in place of the copy bundled in the APK. So:
+- Publishing the website (after approval) also updates every installed Android app that has this plugin (APKs built after it was added). A new APK is only needed when native code under `android/` changes.
+- `VERSION` must stay `ember-vN` with N going up, and every web file the page needs must be in `FILES`. A change without a bump never reaches the Android app.
+- The draft APK bundles the draft page. Its number is higher than the live site's, so the app keeps the draft until the site catches up.
+- New web code must keep working inside older APKs: check that a native plugin or method exists before relying on it.
+
 ## Other notes
 - Bump `VERSION` in `sw.js` whenever a web file changes.
 - Test over a local HTTP server (`python3 -m http.server`), not `file://`.

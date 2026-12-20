@@ -78,4 +78,5 @@ jobs:
           body: |
             Download **ember-streak.apk** below on your Android phone and open it to install.
             Each new build installs over the previous one and keeps your data.
+            Once installed, the app also picks up website updates by itself, so a new APK is only needed when the watch or Bluetooth parts change.
             Built from ${{ github.sha }}.
