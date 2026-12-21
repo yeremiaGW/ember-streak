@@ -26,6 +26,7 @@ A separate strawberry-themed app for iPhone, served at /ember-streak/berry/. It 
 - Reminders use `@capacitor/local-notifications`. The page plans them (`remPlan`) and schedules them as inexact alarms (`isExactNotification:false`), so no exact-alarm permission is needed.
 - The home screen widget (`StreakWidget.kt`, `WidgetState.kt`) shows a snapshot the page saves through `WidgetPlugin`. `android/app/src/test` checks it with Robolectric; the Android workflow runs those tests.
 - Quests and streak freezes are in both `index.html` and `berry/index.html`: keep the two in step.
+- The share card (the "share card" block) is in both pages too. It draws a 1080×1350 canvas and sends it with the Web Share API. Inside the Android app that API doesn't exist, so the page calls `ShareCardPlugin.kt` (`plug('ShareCard').image`), which writes the PNG to the app's cache and opens the share sheet. APKs older than the plugin show a message asking to install the newest app.
 
 ## Ember's art
 - Ember is drawn in code in `index.html` (the "pixel drawing" and "animation" blocks). Each form is still an 8×8 grid in `FORMS` and `LINES`; `build` turns it into a 32×32 flame. Everything is laid out on a 56×56 stage: Ember's box is x and y 12 to 43, the ground starts at y 44.

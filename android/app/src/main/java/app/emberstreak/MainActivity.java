@@ -13,6 +13,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(HealthConnectPlugin.class);
         registerPlugin(HeartRatePlugin.class);
         registerPlugin(LiveUpdatePlugin.class);
+        registerPlugin(ShareCardPlugin.class);
         registerPlugin(WidgetPlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);

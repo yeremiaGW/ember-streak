@@ -60,6 +60,10 @@ section{background:var(--p);border-radius:14px;padding:clamp(16px,2.4vw,24px)}
 .goal b{color:var(--o)}
 .nav{display:flex;gap:6px}
 .nav button{width:44px;height:44px;border-radius:10px;background:#FFE3E9;border:0;font-size:20px}
+#shkind button{padding:0 12px}
+#shcv{display:block;width:min(100%,300px);height:auto;margin:14px auto 10px;border-radius:12px}
+#shmsg:empty{display:none}
+.link.new{color:var(--o)}
 .chart{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:16px}
 .col{background:none;border:1px solid transparent;border-radius:10px;padding:8px 2px 6px;display:flex;flex-direction:column;align-items:center;gap:4px}
 .col.sel{border-color:var(--o);background:#FFE9EE}
@@ -420,7 +424,7 @@ dialog{border-radius:22px}
       <p class="lb" id="nextform">Flicker at level 2</p>
     </div>
     <button type="button" class="go" id="feed" disabled>Nothing to pour yet</button>
-    <div class="links"><button type="button" class="link" id="help">How Berry Streak works</button><button type="button" class="link" id="actopen">Change activities</button><button type="button" class="link" id="qlink">Quests</button><button type="button" class="link" id="shoplink">Shop</button></div>
+    <div class="links"><button type="button" class="link" id="help">How Berry Streak works</button><button type="button" class="link" id="actopen">Change activities</button><button type="button" class="link" id="qlink">Quests</button><button type="button" class="link" id="shoplink">Shop</button><button type="button" class="link" id="sharelink">Share</button></div>
     <div class="big">
       <div class="num" id="streak">0</div>
       <div class="unit" id="streakunit">week streak<small id="streaknote">Hit 4 active days this week</small><small id="fznote" class="ice" hidden></small></div>
@@ -510,6 +514,7 @@ dialog{border-radius:22px}
     <div class="mfig" id="mfig"></div>
     <div id="msport"></div>
     <p class="lb cmp" id="mcmp"></p>
+    <button type="button" class="link" id="mshare">Share this month</button>
   </section>
 
   <section aria-label="Year" data-tab="stats" hidden>
@@ -581,6 +586,13 @@ dialog{border-radius:22px}
   <textarea id="bktext" rows="4" placeholder="Paste backup text here"></textarea>
   <div class="bkrow"><button type="button" id="bkgo" class="go">Restore</button><button type="button" id="bkclose" class="ghost">Close</button></div>
   <p class="lb" id="bkmsg" style="margin-top:12px"></p>
+</dialog>
+<dialog id="share" aria-labelledby="shh">
+  <h2 id="shh">Share card</h2>
+  <div class="seg" id="shkind" role="group" aria-label="What the card covers"><button type="button" data-k="w" data-o="0">This week</button><button type="button" data-k="w" data-o="-1">Last week</button><button type="button" data-k="m" data-o="0">This month</button><button type="button" data-k="m" data-o="-1">Last month</button></div>
+  <canvas id="shcv" width="1080" height="1350" role="img" aria-label="Share card"></canvas>
+  <p class="lb" id="shmsg" aria-live="polite"></p>
+  <div class="bkrow"><button type="button" id="shgo" class="go">Share</button><button type="button" id="shsave" class="ghost">Save picture</button><button type="button" id="shx" class="ghost">Close</button></div>
 </dialog>
 <dialog id="sum">
   <p class="lb" id="sumwhen"></p>
@@ -1217,6 +1229,7 @@ function render(){
   $('lookcount').textContent=ln+' of '+lt+' unlocked';const ti=tryItem();
   // shop
   if(ARM&&ARM.t<=Date.now())ARM=null;
+  {const r=recapDue();$('sharelink').textContent=r?r.name+' recap':'Share';$('sharelink').classList.toggle('new',!!r)}
   $('coinh').innerHTML='<i class="coin"></i>'+coinTxt(GM.bal);$('shoplink').innerHTML='Shop · <i class="coin"></i>'+GM.bal.toLocaleString('en');
   $('shopcount').textContent=SHOP.filter(x=>OWN[x.k]).length+' of '+SHOP.length+' owned';
   const fzn=FZ.have.length,fzb=$('fzbuy'),fza=ARM&&ARM.k==='fz',fzfull=fzn>=FZMAX;
@@ -1702,6 +1715,94 @@ $('hcbtn').addEventListener('click',async()=>{
 });
 $('hcset').addEventListener('click',()=>{hcCall('openPermissions').catch(()=>hcCall('openSettings')).catch(()=>hcNote('Couldn’t open Health Connect. Open it from your phone’s Settings instead: search for Health Connect, then App permissions, then Berry Streak.'))});
 document.addEventListener('visibilitychange',async()=>{if(!NATIVE||document.visibilityState!=='visible')return;await hcRefresh();if(hcS.granted.length&&Date.now()-H.last>10*60000)hcSync(false)});
+
+// ---------- share card ----------
+// A 1080×1350 picture of one week or one month, with the berry in its current look, to send from the phone's share sheet.
+const CARDF=['700 64px Fredoka','600 40px Fredoka','500 30px Fredoka','700 22px Nunito','800 24px Nunito'];
+let SH={kind:'w',off:0,D:null};
+// Everything the card shows. kind is 'w' or 'm'; off counts back from the current week or month.
+function cardData(kind,off){
+  const t=today(),tk0=key(t),st=stats(),D={kind,streak:st.s,best:st.best,cells:[],sport:{run:0,gym:0,swim:0},min:0,act:0,kc:0,ses:0};
+  const one=k=>{const o=days[k],a=active(o);if(a){D.act++;D.min+=mins(o);D.kc+=kcal(o,weightOn(k))||0;SPORTS.forEach(([id])=>{if(o[id]){D.sport[id]+=o[id];D.ses++}})}D.cells.push({m:mins(o),a,fut:k>tk0})};
+  if(kind==='w'){
+    const m0=add(monday(t),off*7),m6=add(m0,6);for(let i=0;i<7;i++)one(key(add(m0,i)));
+    D.range=m0.getDate()+(m0.getMonth()!==m6.getMonth()?' '+MON[m0.getMonth()]:'')+' – '+m6.getDate()+' '+MON[m6.getMonth()]+' '+m6.getFullYear();
+    D.prev=0;for(let i=1;i<=7;i++)D.prev+=mins(days[key(add(m0,-i))]);D.prevName='the week before';D.hit=D.act>=GOAL;D.file='berry-week-'+key(m0);D.what=off?'week':'week so far';
+  }else{
+    const d=new Date(t.getFullYear(),t.getMonth()+off,1,12),y=d.getFullYear(),m=d.getMonth(),n=new Date(y,m+1,0).getDate(),pre=y+'-'+pad(m+1)+'-',pd=new Date(y,m-1,1,12);
+    D.lead=(d.getDay()+6)%7;for(let i=1;i<=n;i++)one(pre+pad(i));
+    D.range=MONL[m]+' '+y;D.prev=month(pd.getFullYear(),pd.getMonth()).min;D.prevName=MONL[pd.getMonth()];D.file='berry-'+y+'-'+pad(m+1);D.what=MONL[m];
+    D.weeks=Object.keys(st.counts).filter(k=>k.startsWith(pre)&&st.hit(k)).length; // weeks on goal that started in this month
+  }
+  return D;
+}
+const cardText=D=>'My '+D.what+' on Berry Streak: '+D.act+' active day'+(D.act===1?'':'s')+', '+fmtM(D.min)+(D.streak?', '+D.streak+'-week streak':'')+'.';
+const rbox=(c,x,y,w,h,r)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
+function drawCard(cv,D){
+  const c=cv.getContext('2d'),W=1080,H=1350,MONO=' Nunito,sans-serif',AR=' Fredoka,sans-serif',INK='#3B0F1C',DM='#8A5A66',OFF='#F8DFE4',OR='#E11D48';
+  // Writes s at x,y; with max, the font shrinks until the text fits that width.
+  const tx=(s,x,y,wt,px,fam,col,al,max)=>{c.font=wt+' '+px+'px'+fam;while(max&&px>16&&c.measureText(s).width>max){px-=2;c.font=wt+' '+px+'px'+fam}c.fillStyle=col;c.textAlign=al||'left';c.fillText(s,x,y)};
+  const box=(x,y,w,h,r,col)=>{rbox(c,x,y,w,h,r);c.fillStyle=col;c.fill()};
+  cv.width=W;cv.height=H;c.fillStyle='#FFE3E9';c.fillRect(0,0,W,H);
+  rbox(c,36,36,W-72,H-72,36);c.fillStyle='#FFFFFF';c.fill();c.strokeStyle='#F3CBD3';c.lineWidth=2;c.stroke();
+  // header
+  const lg=document.createElement('canvas');sprite(lg,E.grid,E.pal);c.imageSmoothingEnabled=false;c.drawImage(lg,84,82,52,52);
+  tx('Berry Streak',150,124,500,40,AR,INK);
+  tx(D.kind==='w'?'WEEK RECAP':'MONTH RECAP',996,102,700,22,MONO,DM,'right');tx(D.range.toUpperCase(),996,134,800,24,MONO,INK,'right');
+  // the berry on its stage, as it looks in the app right now
+  const sx=84,sy=172,ss=504,g=c.createRadialGradient(sx+ss/2,sy+ss*.58,0,sx+ss/2,sy+ss*.58,ss*.72),gs=E.heat<2?['#F1E4E6','#FFFFFF','#FFFFFF']:E.heat>2?['#FFB3C4','#FFE1E8','#FFFFFF']:['#FFD0DA','#FFECF0','#FFFFFF'];
+  g.addColorStop(0,gs[0]);g.addColorStop(.5,gs[1]);g.addColorStop(1,gs[2]);
+  const oc=document.createElement('canvas');oc.width=oc.height=ss;paint({cv:oc,cx:oc.getContext('2d'),sparks:[],still:true});
+  c.save();rbox(c,sx,sy,ss,ss,24);c.clip();c.fillStyle=g;c.fillRect(sx,sy,ss,ss);c.drawImage(oc,sx,sy);c.restore();
+  rbox(c,sx,sy,ss,ss,24);c.strokeStyle='#F3CBD3';c.stroke();
+  // streak, level and mood
+  const rx=628,rw=368,lv=levelOf(fed).L,F=formAt(E.f);
+  tx(String(D.streak),rx-8,372,700,236,AR,D.streak?OR:'#D9B5BE','left',rw);
+  tx('week streak',rx,430,600,40,AR,INK);
+  tx('BEST '+D.best+(D.kind==='w'?D.hit?' · GOAL HIT':'':D.weeks?' · '+D.weeks+' WEEK'+(D.weeks===1?'':'S')+' ON GOAL':''),rx,470,700,22,MONO,DM,'left',rw);
+  c.fillStyle='#F3CBD3';c.fillRect(rx,506,rw,2);
+  tx('LEVEL '+lv,rx,560,700,22,MONO,DM);tx(F.name,rx,614,600,46,AR,INK,'left',rw);
+  tx(HEAT[E.heat].toUpperCase()+' · FRESHNESS '+heatNow(),rx,654,700,22,MONO,E.heat>1?OR:DM,'left',rw);
+  // three figures
+  const n=D.cells.length,tiles=[['TIME',D.min?fmtM(D.min):'0 min',D.ses+' session'+(D.ses===1?'':'s')],
+    ['ACTIVE DAYS',D.kind==='w'?D.act+' / 7':String(D.act),D.kind==='w'?'goal '+GOAL+' a week':'of '+n+' days'],
+    D.kc?['CALORIES','≈ '+Math.round(D.kc).toLocaleString('en'),'kcal, estimated']:['PER ACTIVE DAY',D.act?fmtM(Math.round(D.min/D.act)):'—','on average']];
+  tiles.forEach(([l,v,sub],i)=>{const x=84+i*310,y=712,w=292;box(x,y,w,172,20,'#FFF0F3');tx(l,x+24,y+44,700,22,MONO,DM);tx(v,x+24,y+110,700,60,AR,INK,'left',w-48);tx(sub.toUpperCase(),x+24,y+146,700,20,MONO,DM,'left',w-48)});
+  // day by day
+  const y0=924;tx(D.kind==='w'?'DAY BY DAY':'EVERY DAY',84,y0+22,700,22,MONO,DM);
+  const tone=q=>q.a?q.m>=60?OR:q.m>=30?'#F0527A':q.m?DIM:HI:OFF;
+  if(D.kind==='w'){const mx=Math.max(60,...D.cells.map(q=>q.m)),bh=196,by=y0+50;
+    D.cells.forEach((q,i)=>{const x=84+i*72,h=q.a?Math.max(14,Math.round(q.m/mx*bh)):14;box(x,by,48,bh,12,'#FFF0F3');if(!q.fut||q.a)box(x,by+bh-h,48,h,12,tone(q));tx('MTWTFSS'[i],x+24,by+bh+38,800,24,MONO,q.a?INK:DM,'center')})}
+  else D.cells.forEach((q,i)=>{const j=i+D.lead,x=84+(j%7)*66,y=y0+44+Math.floor(j/7)*44;if(q.fut&&!q.a){rbox(c,x+1,y+1,56,34,9);c.strokeStyle=OFF;c.stroke()}else box(x,y,58,36,10,tone(q))});
+  // by sport
+  const sm=Math.max(1,...SPORTS.map(([id])=>D.sport[id]));tx('BY ACTIVITY',rx,y0+22,700,22,MONO,DM);
+  SPORTS.forEach(([id,l],i)=>{const y=y0+50+i*86;tx(l,rx,y+30,500,30,AR,INK,'left',rw-150);tx(D.sport[id]?fmtM(D.sport[id]):'—',rx+rw,y+30,700,24,MONO,DM,'right');box(rx,y+46,rw,12,6,'#FFF0F3');if(D.sport[id])box(rx,y+46,Math.max(12,Math.round(D.sport[id]/sm*rw)),12,6,SC[id])});
+  // how it compares
+  const df=D.min-D.prev;tx((D.min||D.prev?df>0?'+'+fmtM(df)+' vs '+D.prevName:df<0?'−'+fmtM(-df)+' vs '+D.prevName:'Same time as '+D.prevName:GOAL+' active days a week keeps the streak alive').toUpperCase(),84,1272,700,22,MONO,df>0&&(D.min||D.prev)?OR:DM,'left',912);
+}
+async function shareDraw(){
+  $('shkind').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===SH.kind&&+b.dataset.o===SH.off));
+  try{await Promise.all(CARDF.map(f=>document.fonts.load(f)))}catch(e){}
+  const D=SH.D=cardData(SH.kind,SH.off);drawCard($('shcv'),D);
+  $('shcv').setAttribute('aria-label','Share card: '+cardText(D));$('shmsg').textContent=D.act?'':'Nothing logged in this '+(SH.kind==='w'?'week':'month')+' yet.';
+}
+function shareOpen(kind,off){SH.kind=kind;SH.off=off;if(!$('share').open)$('share').showModal();return shareDraw()}
+function cardSave(blob,name){const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);$('shmsg').textContent='Picture saved to your downloads.'}
+const cardBlob=()=>new Promise(r=>$('shcv').toBlob(r,'image/png'));
+async function shareSend(){
+  const D=SH.D;if(!D)return;const name=D.file+'.png',text=cardText(D);
+  const blob=await cardBlob();
+  try{const f=new File([blob],name,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text});return}}catch(e){if(e&&e.name==='AbortError')return}
+  cardSave(blob,name);
+}
+// In the first week of a month, last month's recap is offered once from the Today tab.
+function recapDue(){const t=today();if(t.getDate()>7)return null;const d=new Date(t.getFullYear(),t.getMonth()-1,1,12),id=d.getFullYear()+'-'+pad(d.getMonth()+1);let seen='';try{seen=localStorage.getItem('berry.recap.v1')}catch(e){}return seen!==id&&month(d.getFullYear(),d.getMonth()).act?{id,name:MONL[d.getMonth()]}:null}
+$('sharelink').addEventListener('click',()=>{const r=recapDue();if(r){try{localStorage.setItem('berry.recap.v1',r.id)}catch(e){}shareOpen('m',-1);render()}else shareOpen('w',0)});
+$('mshare').addEventListener('click',()=>shareOpen('m',mOff));
+$('shkind').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;SH.kind=b.dataset.k;SH.off=+b.dataset.o;shareDraw()});
+$('shgo').addEventListener('click',shareSend);
+$('shsave').addEventListener('click',async()=>{if(SH.D)cardSave(await cardBlob(),SH.D.file+'.png')});
+$('shx').addEventListener('click',()=>$('share').close());
 
 // ---------- boot ----------
 {const c=$('fzcv').getContext('2d');FZG.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch==='.')return;c.fillStyle=ch==='w'?'#BFE3FF':'#4CA8F0';c.fillRect(x,y,1,1)}))}
