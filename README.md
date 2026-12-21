@@ -32,6 +32,8 @@ It's plain HTML, CSS and JavaScript, with no build step.
   The path is picked each time Ember evolves, from your minutes over the last 8 weeks, and that form is then kept. So Ember can change path between stages if your training changes.
 - **Heat:** a 0 to 100 meter. Each day cools Ember by 12. A day with a workout adds 30, plus up to 20 more for long sessions (1 per 3 minutes). Heat sets Ember's mood: Smouldering (under 15), Glowing coals, Steady (40 and up) and Blazing (70 and up). Heat only changes how Ember looks and moves. Levels and forms are never lost.
 - **Looks:** headwear, spark colours, auras and scenes for Ember, on the Ember tab. Each one unlocks with an achievement tier, for example the Crown with Streak keeper II.
+- **Weekly quests:** three quests every Monday, sized to your last four weeks (for example "Run on 2 days" or "Log 2 h 30 min in total"). Each pays cinders and XP when you finish it, with a bonus for all three.
+- **Streak freeze:** bought in the shop for 400 cinders (hold up to two). If a week ends below the goal, a freeze is used by itself and the streak carries on. Log the missing days later and the freeze comes back.
 - **Cinders and shop:** workouts also earn cinders, Ember's shop currency: 5 for every 15 minutes (or a ticked day), 50 for a week on goal and 20 for each achievement tier. Spend them in the shop on the Ember tab on 24 more looks: hats, spark colours, auras, scenes and a buddy for Ember. Cinders are separate from XP, and bought looks are kept in backups.
 - **Achievements:** 17 achievements with 54 tiers in total, such as Long run, Streak keeper and Perfect week. Each tier pays 25 to 1,500 XP. The old streak milestones (4, 12, 26 and 52 weeks) are tiers of Streak keeper.
 
@@ -100,6 +102,8 @@ The Android app is the same app, plus steps and watch workouts from **Health Con
 **Updates and the signing key**
 
 Updates are drafted first. Changes go to the `draft` branch, where GitHub builds the APK as a **draft release** that only you can see. Nothing goes live until you approve: publish the draft release on GitHub (Releases → the draft → **Publish release**) for Android, and the website updates when `draft` is merged into `main`.
+
+The Android app also has **reminders** (a notification on days when the week is at risk; turn them on and pick the time on the Today tab) and a **home screen widget** with your streak and this week's days (Today → Add widget, or long-press the home screen and choose Widgets).
 
 The Android app also updates itself. Each time it opens, it checks the published website and, if there's a newer version, downloads it and shows it in place of the copy inside the APK (your data stays put). If you're already busy in the app, a "New version ready" bar waits at the top until you tap it. So once this app is installed, publishing the website is enough for most updates. A new APK is only needed when the native parts change (Health Connect, Bluetooth heart rate, or the updater itself).
 

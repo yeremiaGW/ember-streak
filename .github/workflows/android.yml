@@ -53,6 +53,13 @@ jobs:
             echo "::warning::EMBER_KEYSTORE_B64 is not set, so this APK uses a temporary key and won't install over earlier builds."
           fi
 
+      # The widget is checked on the JVM. A failure is reported at the end, so the APK is still built for a look.
+      - name: Run the tests
+        id: tests
+        continue-on-error: true
+        working-directory: android
+        run: ./gradlew testReleaseUnitTest --no-daemon --console=plain
+
       - name: Build the APK
         working-directory: android
         env:
@@ -80,3 +87,9 @@ jobs:
             Each new build installs over the previous one and keeps your data.
             Once installed, the app also picks up website updates by itself, so a new APK is only needed when the watch or Bluetooth parts change.
             Built from ${{ github.sha }}.
+
+      - name: Fail if the tests failed
+        if: steps.tests.outcome == 'failure'
+        run: |
+          echo "::error::Unit tests failed. See the 'Run the tests' step."
+          exit 1

@@ -221,6 +221,23 @@ dialog input[type=file]{width:100%;padding:8px}
 .chips button.lock{color:var(--dim);border-style:dashed}
 .chips button.try{border:1px solid var(--o);color:var(--ink)}
 .chips button[aria-pressed=true]{background:var(--o);border-color:var(--o);color:#FFFFFF}
+.q{border-radius:16px;background:#FFF0F3;padding:12px 14px;margin-top:10px;border:2px solid transparent}
+.q b{font:800 16px/1.25 Nunito,sans-serif;flex:1;min-width:0}
+.q .bar{margin:8px 0;background:#FFFFFF}
+.q.done{border-color:#F3CBD3}
+.q.done b{color:var(--dim)}
+.q.done .row .lb,.qs.done{color:var(--o)}
+.qs{margin-top:12px}
+.unit small.ice,.ice{color:#2F8FD8}
+.fz{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:8px 12px;align-items:center;border-radius:16px;background:#FFF0F3;padding:10px;margin-top:14px}
+.fz canvas{display:block;width:56px;height:56px;image-rendering:pixelated;border-radius:10px;background:#FFFFFF}
+.fz b{display:block;font:800 16px/1.2 Nunito,sans-serif;margin-bottom:4px}
+.fz .note{grid-column:1/-1;margin:0}
+.fz .buy{min-height:44px;min-width:84px;padding:0 12px;border-radius:12px;border:1px solid #F3CBD3;background:#FFFFFF;font:800 14px Nunito,sans-serif;color:var(--dim)}
+.fz .buy.can{border-color:#FF6B9A;color:var(--ink)}
+.fz .buy.arm{background:#F5B93A;border-color:#F5B93A;color:#3B0F1C}
+.hist .w.fz i{background:#DCEBFA}
+.hist .w.fz i.f{background:#6FB6F2}
 .coin{display:inline-block;width:.62em;height:.62em;margin-right:.34em;background:#FF6B9A;border-radius:70% 0 70% 0;box-shadow:inset .1em .1em 0 #FFC1D6;transform:rotate(-8deg)}
 .shopg{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:6px}
 .it{display:flex;flex-direction:column;gap:6px;border-radius:16px;background:#FFF0F3;padding:6px;border:2px solid transparent}
@@ -403,10 +420,10 @@ dialog{border-radius:22px}
       <p class="lb" id="nextform">Flicker at level 2</p>
     </div>
     <button type="button" class="go" id="feed" disabled>Nothing to pour yet</button>
-    <div class="links"><button type="button" class="link" id="help">How Berry Streak works</button><button type="button" class="link" id="actopen">Change activities</button><button type="button" class="link" id="shoplink">Shop</button></div>
+    <div class="links"><button type="button" class="link" id="help">How Berry Streak works</button><button type="button" class="link" id="actopen">Change activities</button><button type="button" class="link" id="qlink">Quests</button><button type="button" class="link" id="shoplink">Shop</button></div>
     <div class="big">
       <div class="num" id="streak">0</div>
-      <div class="unit" id="streakunit">week streak<small id="streaknote">Hit 4 active days this week</small></div>
+      <div class="unit" id="streakunit">week streak<small id="streaknote">Hit 4 active days this week</small><small id="fznote" class="ice" hidden></small></div>
     </div>
     <div class="facts">
       <div><p class="lb">Best</p><b id="best">0</b></div>
@@ -440,6 +457,11 @@ dialog{border-radius:22px}
     <div id="sports"></div>
     <div class="row tot"><p class="lb" id="totlb">Total</p><b id="total">0 min</b></div>
     <p class="lb" id="dayimp"></p>
+  </section>
+
+  <section aria-label="Quests" id="questsec" data-tab="today">
+    <div class="row"><div><p class="lb">This week’s quests</p><h2 id="qtitle">0 of 3 done</h2></div><p class="lb" id="qsub"></p></div>
+    <div id="quests"></div>
   </section>
 
   <section aria-label="Live session" id="live" data-tab="workout" hidden>
@@ -535,7 +557,8 @@ dialog{border-radius:22px}
 
   <section aria-label="Shop" data-tab="ember" id="shopsec" hidden>
     <div class="row"><div><p class="lb">Shop</p><h2 id="coinh">0 petals</h2></div><p class="lb" id="shopcount"></p></div>
-    <p class="note">Earn 5 petals for every 15 minutes, 50 for a week on goal and 20 for each achievement tier. Tap a picture to try a look on, tap its price twice to buy it.</p>
+    <p class="note">Earn 5 petals for every 15 minutes, 50 for a week on goal, 20 for each achievement tier, and more from weekly quests. Tap a picture to try a look on, tap its price twice to buy it.</p>
+    <div class="fz" id="fzcard"><canvas id="fzcv" width="8" height="8" aria-hidden="true"></canvas><div><b>Streak freeze</b><p class="lb" id="fzhave">Holding 0 of 2</p></div><button type="button" class="buy" id="fzbuy"></button><p class="note">If you miss a week, a freeze is used by itself and your streak carries on. You can hold two.</p></div>
     <div id="shop"></div>
   </section>
 
@@ -595,6 +618,14 @@ dialog{border-radius:22px}
     <li>Spend them in the <b>shop</b> on the Berry tab: hats, sparkle colours, auras, scenes and a buddy to keep Berry company.</li>
     <li>Tap a picture to try a look on. Tap its price, then <b>Buy?</b>, to buy it. Bought looks are yours for good and are saved in backups.</li>
     <li>Petals are separate from XP: spending them never slows Berry’s levels.</li></ul></details>
+  <details><summary>Weekly quests</summary>
+    <ul><li>Every Monday you get three quests on <b>Today</b>, sized to how you’ve trained in the last four weeks.</li>
+    <li>Finishing one pays petals and XP straight away: 30 and 20 for an easy one, 50 and 30 for a medium one, 80 and 50 for a hard one.</li>
+    <li>Finish all three for a bonus of 60 petals and 40 XP. Unfinished quests are replaced on Monday.</li></ul></details>
+  <details><summary>Streak freeze</summary>
+    <ul><li>Buy a <b>streak freeze</b> in the shop for 400 petals. You can hold two.</li>
+    <li>If a week ends below 4 active days, a freeze is used by itself and your streak carries on. The frozen week doesn’t add to the streak.</li>
+    <li>A freeze has to be bought before the missed week ends. If you later log the missing days, the freeze comes back.</li></ul></details>
   <details><summary>Timing a workout</summary>
     <ul><li>On <b>Workout</b>, pick an activity and tap <b>Start</b>. Stopping adds the time, rounded to 15 minutes, and saves a summary.</li></ul></details>
   <details><summary>Your activities</summary>
@@ -683,6 +714,11 @@ const fmtM=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'');
 
 let days={},undoStack=[],weight=null,wlog={},WL=null;
 let mOff=0,wr='3M',age=null,fed=0,shown=null,feeding=false,paths={},LOOK={wear:'none',spark:'none',aura:'none',bg:'none',pet:'none'},UNL={},OWN={},ARM=null,MX=null;
+// Weekly quests and streak freezes. QST: this week's three quests, which are done, and the petals (c) and XP (x) quests have paid so far.
+// FZ: weeks each held freeze was bought in, how many were ever bought, and the missed weeks a freeze covered.
+const QR={1:[30,20],2:[50,30],3:[80,50]},SWEEP=[60,40],FZP=400,FZMAX=2;
+let QST={w:'',list:[],done:{},sw:0,c:0,x:0},FZ={have:[],n:0,used:{}},QN=[];
+const FZG=["...o....",".o.o.o..","..owo...","oowwwoo.","..owo...",".o.o.o..","...o....","........"];
 const LSH='berry.health.v1';
 const NATIVE=!!(window.Capacitor&&((Capacitor.isNativePlatform&&Capacitor.isNativePlatform())||(Capacitor.getPlatform&&Capacitor.getPlatform()==='android')));
 let H={steps:{},imp:{},last:0};
@@ -704,22 +740,41 @@ const fmtK=n=>'≈ '+n.toLocaleString('en')+' kcal';
 let sel=null,off=0,lastDay=key(today());
 
 function loadLook(o){if(o&&o.paths)for(const f of [2,3,4,5])if(!paths[f]&&LINES[o.paths[f]])paths[f]=o.paths[f];if(o&&o.look)for(const c in LOOK)if(typeof o.look[c]==='string')LOOK[c]=o.look[c];if(o&&Array.isArray(o.own))o.own.forEach(k=>{if(typeof k==='string'&&/^[a-z]+:[a-z0-9]+$/.test(k))OWN[k]=1})}
+const posInt=v=>Math.max(0,Math.round(Number(v)||0));
+const okQ=q=>Array.isArray(q)&&['days','mins','sport','hard','long','mix','early','weekend','row','kcal'].includes(q[0])&&Number.isFinite(q[1])&&q[1]>0&&(q[0]!=='sport'||SPORTS.some(x=>x[0]===q[2]));
+function loadQF(o){
+  const q=o&&o.quest,f=o&&o.freeze;
+  if(q&&typeof q==='object'){
+    const list=Array.isArray(q.list)?q.list.filter(okQ).slice(0,3):[],done=(Array.isArray(q.done)?q.done:[]).filter(i=>[0,1,2].includes(i));
+    if(isKey(q.w)&&list.length===3&&q.w>QST.w){QST.w=q.w;QST.list=list;QST.done={};QST.sw=0}
+    if(q.w===QST.w&&JSON.stringify(list)===JSON.stringify(QST.list)){done.forEach(i=>{QST.done[i]=1});if(q.sw)QST.sw=1}
+    QST.c=Math.max(QST.c,posInt(q.c));QST.x=Math.max(QST.x,posInt(q.x));
+  }
+  if(f&&typeof f==='object'){
+    const have=(Array.isArray(f.have)?f.have:[]).filter(isKey).slice(0,FZMAX);
+    if(have.length>FZ.have.length)FZ.have=have;
+    FZ.n=Math.max(FZ.n,posInt(f.n),FZ.have.length);
+    (Array.isArray(f.used)?f.used:[]).forEach(k=>{if(isKey(k))FZ.used[k]=1});
+  }
+}
+const qfOut=()=>({quest:{w:QST.w,list:QST.list,done:Object.keys(QST.done).map(Number),sw:QST.sw,c:QST.c,x:QST.x},freeze:{have:FZ.have,n:FZ.n,used:Object.keys(FZ.used).sort()}});
 // ---------- local copy ----------
 try{const raw=JSON.parse(localStorage.getItem(LS)||'{}');for(const k in raw)if(isKey(k))days[k]=clean(raw[k])}catch(e){}
-try{const pr=JSON.parse(localStorage.getItem(LSW)||'{}')||{};weight=clampW(pr.weight);age=clampAge(pr.age);fed=Math.max(0,Math.round(Number(pr.fed)||0));loadLook(pr);const lg=pr.log||{};for(const k in lg){const v=clampW(lg[k]);if(isKey(k)&&v)wlog[k]=v}}catch(e){}
-function mirror(){try{localStorage.setItem(LS,JSON.stringify(days));localStorage.setItem(LSW,JSON.stringify({weight,log:wlog,age,fed,paths,look:LOOK,own:Object.keys(OWN),acts}))}catch(e){}}
+try{const pr=JSON.parse(localStorage.getItem(LSW)||'{}')||{};weight=clampW(pr.weight);age=clampAge(pr.age);fed=Math.max(0,Math.round(Number(pr.fed)||0));loadLook(pr);loadQF(pr);const lg=pr.log||{};for(const k in lg){const v=clampW(lg[k]);if(isKey(k)&&v)wlog[k]=v}}catch(e){}
+function mirror(){try{localStorage.setItem(LS,JSON.stringify(days));localStorage.setItem(LSW,JSON.stringify({weight,log:wlog,age,fed,paths,look:LOOK,own:Object.keys(OWN),acts,...qfOut()}))}catch(e){}}
 
 // ---------- stats ----------
 function stats(){
   const t=today(),cw=key(monday(t)),counts={};
   for(const k in days)if(active(days[k])){const w=key(monday(parse(k)));counts[w]=(counts[w]||0)+1}
-  const hit=w=>(counts[w]||0)>=GOAL;
+  // A week covered by a streak freeze doesn't break the streak and doesn't add to it.
+  const hit=w=>(counts[w]||0)>=GOAL,frz=w=>!!FZ.used[w]&&!hit(w);
   let s=0,w=monday(t);
   if(!hit(key(w)))w=add(w,-7);
-  while(hit(key(w))){s++;w=add(w,-7)}
+  for(;;){const k=key(w);if(hit(k))s++;else if(!frz(k))break;w=add(w,-7)}
   let best=0,run=0,prev=null;
-  for(const k of Object.keys(counts).filter(hit).sort()){run=prev&&key(add(parse(prev),7))===k?run+1:1;best=Math.max(best,run);prev=k}
-  return{s,best,counts,cw,week:counts[cw]||0,hitNow:hit(cw),lit:active(days[key(t)])};
+  for(const k of Object.keys(counts).filter(hit).sort()){let p=prev?key(add(parse(prev),7)):'';while(p&&p<k&&frz(p))p=key(add(parse(p),7));run=p===k?run+1:1;best=Math.max(best,run);prev=k}
+  return{s,best,counts,cw,week:counts[cw]||0,hitNow:hit(cw),lit:active(days[key(t)]),hit,frz};
 }
 
 // ---------- pixel drawing ----------
@@ -914,9 +969,104 @@ const coinsOf=(g,A)=>(Math.floor(g.tot/STEP)+g.tk)*COIN.blk+g.hits*COIN.week+A.n
 const spentCoins=()=>SHOP.reduce((a,x)=>a+(OWN[x.k]?x.it[3]:0),0);
 const coinTxt=n=>n.toLocaleString('en')+' petal'+(n===1?'':'s');
 const REW={};for(const c in COS)COS[c][1].forEach(it=>{if(it.length>2&&it[2]!=='$')REW[it[2]+':'+it[3]]=it[1]+({bg:' scene',spark:' sparkles',aura:' aura'}[c]||'')});
+// ---------- weekly quests ----------
+// Quest kinds: tier (1 easy, 2 medium, 3 hard), wording, and how far the week has got.
+const spLabel=s=>(SPORTS.find(q=>q[0]===s)||['',''])[1];
+const QT={
+  days:{tier:t=>t>=6?3:2,txt:t=>'Be active on '+t+' days',val:W=>W.c},
+  mins:{tier:()=>2,txt:t=>'Log '+fmtM(t)+' in total',val:W=>W.m,fmt:fmtM},
+  sport:{tier:()=>1,txt:(t,s)=>spLabel(s)+' on '+t+' days',val:(W,t,s)=>W.sd[s]||0},
+  hard:{tier:t=>t>1?2:1,txt:t=>t>1?'Do '+t+' hard sessions':'Do one hard session',val:W=>W.hard},
+  long:{tier:t=>t>=60?2:1,txt:t=>'Train '+fmtM(t)+' in one day',val:W=>W.max,fmt:fmtM},
+  mix:{tier:t=>t>2?3:1,txt:t=>{const l=SPORTS.map(q=>q[1].toLowerCase()).join(', ').replace(/, ([^,]*)$/,' and $1');return t>2?l[0].toUpperCase()+l.slice(1)+' this week':'Do 2 different activities'},val:W=>W.kinds},
+  early:{tier:()=>1,txt:t=>'Be active on '+t+' days by Wednesday',val:W=>W.early},
+  weekend:{tier:()=>1,txt:()=>'Work out on Saturday or Sunday',val:W=>W.wkend},
+  row:{tier:()=>2,txt:t=>'Be active '+t+' days in a row',val:W=>W.row},
+  kcal:{tier:()=>2,txt:t=>'Burn '+t.toLocaleString('en')+' kcal',val:W=>W.kc,fmt:v=>v.toLocaleString('en')},
+};
+const qTier=q=>QT[q[0]].tier(q[1],q[2]),qTxt=q=>QT[q[0]].txt(q[1],q[2]);
+function weekInfo(wk){
+  const m0=parse(wk),W={c:0,m:0,sd:{},hard:0,max:0,kinds:0,early:0,wkend:0,row:0,kc:0},seen={};let run=0;
+  for(let i=0;i<7;i++){
+    const k=key(add(m0,i)),o=days[k];
+    if(!active(o)){run=0;continue}
+    const mm=mins(o);W.c++;run++;W.row=Math.max(W.row,run);W.m+=mm;W.max=Math.max(W.max,mm);if(i<3)W.early++;if(i>4)W.wkend=1;
+    SPORTS.forEach(([id])=>{if(o[id]){W.sd[id]=(W.sd[id]||0)+1;seen[id]=1;if(lvl(o[id+'I'])===3)W.hard++}});
+    W.kc+=kcal(o,weightOn(k))||0;
+  }
+  W.kinds=Object.keys(seen).length;W.kc=Math.round(W.kc);return W;
+}
+// Three quests for the week: sized from the four weeks before it, and never something that can no longer be done.
+function newQuests(wk){
+  const m0=parse(wk),t=today(),di=Math.max(0,Math.min(6,Math.round((t-m0)/864e5))),W=weekInfo(wk),used={};
+  let n=0,am=0,ac=0,ak=0,ah=0,amax=0;
+  for(let j=1;j<=4;j++){const P=weekInfo(key(add(m0,-7*j)));if(!P.c)continue;n++;am+=P.m;ac+=P.c;ak+=P.kc;ah+=P.hard;amax=Math.max(amax,P.max);for(const id in P.sd)used[id]=1}
+  if(n){am/=n;ac/=n;ak/=n;ah/=n}
+  const can=W.c+(7-di)-(active(days[key(t)])?1:0),C=[],ids=SPORTS.map(q=>q[0]),mine=ids.filter(id=>used[id]);
+  const dT=ac>=5.5?7:ac>=4.5?6:5;if(dT<=can)C.push(['days',dT]);
+  C.push(['mins',Math.max(90,Math.min(600,Math.round((am||110)*1.1/15)*15))]);
+  if(can>=2)(mine.length?mine:ids).forEach(id=>C.push(['sport',2,id]));
+  C.push(['hard',ah>=1.5?2:1]);
+  C.push(['long',amax>=60?60:45]);
+  C.push(['mix',mine.length>=2&&ids.length>=3?3:2]);
+  if(di<=1)C.push(['early',2]);
+  C.push(['weekend',1]);
+  if(W.row>=3||7-di>=3)C.push(['row',3]);
+  if(curW()&&ak>=300)C.push(['kcal',Math.max(500,Math.round(ak*1.1/100)*100)]);
+  const sd=Math.round(m0/6048e5),order=C.map((q,i)=>[hash(sd,i,C.length),q]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  const pick=[],grp=k=>['days','row','early'].includes(k)?'d':k,take=f=>{const q=order.find(q=>!pick.some(p=>grp(p[0])===grp(q[0]))&&f(q));if(q)pick.push(q)};
+  take(q=>qTier(q)===1);take(q=>qTier(q)>1);take(()=>true);
+  return pick.sort((a,b)=>qTier(a)-qTier(b));
+}
+function qflush(){
+  if(!QN.length)return;
+  if($('toast').classList.contains('show')){setTimeout(qflush,900);return}
+  toast(QN.shift());if(QN.length)setTimeout(qflush,2700);
+}
+// Starts a new set on a new week, and pays for quests as they are finished.
+function questCheck(){
+  const wk=key(monday(today()));let ch=false;
+  if(QST.w!==wk||QST.list.length!==3){QST.w=wk;QST.list=newQuests(wk);QST.done={};QST.sw=0;ch=true}
+  const W=weekInfo(wk);
+  QST.list.forEach((q,i)=>{
+    if(QST.done[i]||QT[q[0]].val(W,q[1],q[2])<q[1])return;
+    const r=QR[qTier(q)];QST.done[i]=1;QST.c+=r[0];QST.x+=r[1];ch=true;
+    QN.push('Quest done: '+qTxt(q)+' · +'+r[0]+' petals · +'+r[1]+' XP');
+  });
+  if(!QST.sw&&QST.list.length===3&&QST.list.every((q,i)=>QST.done[i])){QST.sw=1;QST.c+=SWEEP[0];QST.x+=SWEEP[1];ch=true;QN.push('All three quests done! Bonus +'+SWEEP[0]+' petals · +'+SWEEP[1]+' XP')}
+  if(ch)mirror();
+  if(QN.length)setTimeout(qflush,80);
+  return W;
+}
+function renderQuests(W){
+  const n=QST.list.filter((q,i)=>QST.done[i]).length,left=7-((today().getDay()+6)%7);
+  $('qtitle').textContent=n+' of 3 done';$('qsub').textContent=left===1?'Resets tomorrow':'Resets Monday';
+  $('qlink').textContent='Quests · '+n+'/3';
+  $('quests').innerHTML=QST.list.map((q,i)=>{
+    const T=QT[q[0]],d=!!QST.done[i],v=Math.min(q[1],T.val(W,q[1],q[2])),r=QR[qTier(q)],f=T.fmt||(x=>x);
+    return'<div class="q'+(d?' done':'')+'"><div class="row"><b>'+qTxt(q)+'</b><span class="lb">'+(d?'Done':f(v)+' / '+f(q[1]))+'</span></div><div class="bar"><i style="width:'+(d?100:v/q[1]*100).toFixed(1)+'%"></i></div><p class="lb"><i class="coin"></i>'+(d?'Paid ':'+')+r[0]+' · '+(d?'':'+')+r[1]+' XP</p></div>'}).join('')+
+    '<p class="lb qs'+(QST.sw?' done':'')+'">'+(QST.sw?'All three done · bonus paid':'Finish all three: +'+SWEEP[0]+' petals · +'+SWEEP[1]+' XP')+'</p>';
+}
+// ---------- streak freeze ----------
+// A held freeze covers a finished week that missed the goal, as long as it was bought before that week ended.
+// If the missing days are logged later, the freeze comes back.
+function freezeCheck(){
+  let st=stats(),ch=false;
+  for(const k of Object.keys(FZ.used))if(st.hit(k)){delete FZ.used[k];if(FZ.have.length<FZMAX)FZ.have.push(k);else FZ.n=Math.max(0,FZ.n-1);ch=true;QN.push('Streak freeze returned · that week hit the goal after all')}
+  if(FZ.have.length){
+    const gap=[];let w=add(monday(today()),-7);
+    while(!st.hit(key(w))&&!FZ.used[key(w)]&&gap.length<=FZ.have.length){gap.unshift(key(w));w=add(w,-7)}
+    if(gap.length&&gap.length<=FZ.have.length){
+      const have=[...FZ.have].sort();let ok=true;
+      for(const g of gap){const i=have.findIndex(b=>b<=g);if(i<0){ok=false;break}have.splice(i,1)}
+      if(ok){FZ.have=have;gap.forEach(g=>{FZ.used[g]=1});ch=true;QN.push(gap.length>1?gap.length+' streak freezes used · your streak is safe':'Streak freeze used for last week · your streak is safe')}
+    }
+  }
+  if(ch)mirror();
+}
 const tierName=(a,n)=>a[1]+(a[3].length>1?' '+ROMAN[n-1]:'');
 function achieve(g){let xp=0,n=0,tot=0;const list=ACH.map(a=>{const v=g[a[0]]||0;let d=0;a[3].forEach(([t,x])=>{tot++;if(v>=t){d++;n++;xp+=x}});return{a,v,d}});return{list,xp,n,tot}}
-function game(st){const g=gstats(st),A=achieve(g),earned=g.xp+A.xp,coins=coinsOf(g,A);return{g,A,earned,fuel:Math.max(0,earned-fed),coins,bal:Math.max(0,coins-spentCoins())}}
+function game(st){const g=gstats(st),A=achieve(g),earned=g.xp+A.xp+QST.x,coins=coinsOf(g,A)+QST.c;return{g,A,earned,fuel:Math.max(0,earned-fed),coins,bal:Math.max(0,coins-spentCoins()-FZ.n*FZP)}}
 function renderXP(GM){
   const lv=levelOf(shown??fed),f=formOf(lv.L),F=formAt(f);E.f=f;E.grid=F.grid;E.pal=F.pal;
   $('formname').textContent=F.name+' · '+HEAT[E.heat];
@@ -1049,7 +1199,8 @@ const ago=ms=>{const m=Math.round((Date.now()-ms)/60000);return m<1?'just now':m
 
 // ---------- render ----------
 function render(){
-  const t=today(),tkey=key(t),st=stats();
+  freezeCheck();
+  const t=today(),tkey=key(t),st=stats(),QW=questCheck();
   if(!sel)sel=tkey;
   const GM=game(st),heat=heatNow();MX=mix();ensurePaths(levelOf(fed).L);E.heat=heatState(heat);
   UNL={};const AD={};GM.A.list.forEach(x=>{AD[x.a[0]]=x.d});for(const c in COS)COS[c][1].forEach(it=>{if(it.length>2&&(it[2]==='$'?OWN[c+':'+it[0]]:AD[it[2]]>=it[3]))UNL[c+':'+it[0]]=1});
@@ -1068,6 +1219,11 @@ function render(){
   if(ARM&&ARM.t<=Date.now())ARM=null;
   $('coinh').innerHTML='<i class="coin"></i>'+coinTxt(GM.bal);$('shoplink').innerHTML='Shop · <i class="coin"></i>'+GM.bal.toLocaleString('en');
   $('shopcount').textContent=SHOP.filter(x=>OWN[x.k]).length+' of '+SHOP.length+' owned';
+  const fzn=FZ.have.length,fzb=$('fzbuy'),fza=ARM&&ARM.k==='fz',fzfull=fzn>=FZMAX;
+  $('fzhave').textContent='Holding '+fzn+' of '+FZMAX;$('fzhave').classList.toggle('ice',fzn>0);
+  fzb.className='buy'+(fza?' arm':!fzfull&&GM.bal>=FZP?' can':'');fzb.innerHTML=fzfull?'Full':fza?'Buy?':'<i class="coin"></i>'+FZP;
+  const fzo=$('fznote');fzo.hidden=!fzn;fzo.textContent=fzn+' streak freeze'+(fzn===1?'':'s')+' ready';
+  renderQuests(QW);
   $('shop').innerHTML=Object.keys(COS).map(c=>{const its=SHOP.filter(x=>x.c===c);return!its.length?'':'<div class="lk"><p class="lb">'+COS[c][0]+'</p><div class="shopg">'+its.map(x=>{
     const own=!!OWN[x.k],on=LK[c]===x.it,can=GM.bal>=x.it[3],arm=ARM&&ARM.k===x.k,tr=TRY&&TRY.c===c&&TRY.id===x.it[0];
     return'<div class="it'+(own?' own':'')+(tr?' try':'')+(on?' on':'')+'"><button type="button" class="th" data-c="'+c+'" data-i="'+x.it[0]+'" aria-label="'+(own?'Wear ':'Try on ')+x.it[1]+'"><canvas width="56" height="56" aria-hidden="true"></canvas><b>'+x.it[1]+'</b></button>'+
@@ -1124,8 +1280,8 @@ function render(){
   // history
   const cw=monday(t);let hits=0;
   const weeks=Array.from({length:16},(_,i)=>add(cw,(i-15)*7));
-  $('hist').innerHTML=weeks.map(w=>{const k=key(w),c=Math.min(7,st.counts[k]||0),h=c>=GOAL;if(h)hits++;
-    return'<div class="w'+(h?' hit':'')+(k===st.cw?' now':'')+'" title="Week of '+w.getDate()+' '+MON[w.getMonth()]+': '+c+' active days">'+Array.from({length:7},(_,j)=>'<i class="'+(6-j<c?'f':'')+'"></i>').join('')+'<span>'+(w.getDate()<=7?MON[w.getMonth()]:w.getDate())+'</span></div>'}).join('')+'<div class="goal" style="bottom:calc(18px + (100% - 18px) * 4 / 7)"></div>';
+  $('hist').innerHTML=weeks.map(w=>{const k=key(w),c=Math.min(7,st.counts[k]||0),h=c>=GOAL;if(h)hits++;const fzw=st.frz(k);
+    return'<div class="w'+(h?' hit':'')+(fzw?' fz':'')+(k===st.cw?' now':'')+'" title="Week of '+w.getDate()+' '+MON[w.getMonth()]+': '+c+' active days'+(fzw?', streak freeze used':'')+'">'+Array.from({length:7},(_,j)=>'<i class="'+(6-j<c?'f':'')+'"></i>').join('')+'<span>'+(w.getDate()<=7?MON[w.getMonth()]:w.getDate())+'</span></div>'}).join('')+'<div class="goal" style="bottom:calc(18px + (100% - 18px) * 4 / 7)"></div>';
   $('histtitle').textContent=hits+' of 16 weeks hit the goal';
   $('undo').disabled=!undoStack.length;
   return st;
@@ -1196,6 +1352,15 @@ $('shop').addEventListener('click',e=>{
   ARM=null;OWN[x.k]=1;TRY=null;LOOK[x.c]=x.it[0];mirror();render();show();try{navigator.vibrate&&navigator.vibrate([20,40,60])}catch(e){}
   toast('Bought '+x.it[1]+' · Berry has it on');
 });
+$('fzbuy').addEventListener('click',()=>{
+  if(FZ.have.length>=FZMAX){toast('You can hold '+FZMAX+' freezes at most');return}
+  const bal=game(stats()).bal;
+  if(bal<FZP){toast('Need '+coinTxt(FZP-bal).replace(' petal',' more petal'));return}
+  if(!ARM||ARM.k!=='fz'){ARM={k:'fz',t:Date.now()+3000};render();setTimeout(render,3100);return}
+  ARM=null;FZ.have.push(key(monday(today())));FZ.n++;mirror();render();try{navigator.vibrate&&navigator.vibrate([20,40,60])}catch(e){}
+  toast('Streak freeze bought · it covers one missed week');
+});
+$('qlink').addEventListener('click',()=>{showTab('today');$('questsec').scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'})});
 $('shoplink').addEventListener('click',()=>{showTab('ember');$('shopsec').scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'})});
 $('lvok').addEventListener('click',()=>$('lvup').close());
 
@@ -1224,7 +1389,7 @@ $('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t]'
 addEventListener('hashchange',()=>showTab(location.hash.slice(1),true));
 
 // ---------- backup ----------
-const backup=()=>JSON.stringify({app:'berry-streak',version:2,acts,goal:GOAL,weightKg:curW(),weightLog:wlog,age,fed,paths,look:LOOK,own:Object.keys(OWN),sessions,days},null,1);
+const backup=()=>JSON.stringify({app:'berry-streak',version:2,acts,goal:GOAL,weightKg:curW(),weightLog:wlog,age,fed,paths,look:LOOK,own:Object.keys(OWN),...qfOut(),sessions,days},null,1);
 const bmsg=m=>{$('bkmsg').textContent=m};
 $('bkopen').addEventListener('click',()=>{bmsg('');$('bk').showModal()});
 $('bkclose').addEventListener('click',()=>$('bk').close());
@@ -1241,7 +1406,7 @@ function restore(txt){
   if(Number(j.fed)>fed)fed=Math.round(Number(j.fed));
   if(okActs(j.acts)&&j.acts.join()!==acts.join()){acts=j.acts.slice();setTimeout(()=>{mirror();location.reload()},500)}
   if(Array.isArray(j.sessions)){const have=new Set(sessions.map(x=>x.t));j.sessions.filter(okSes).forEach(x=>{if(!have.has(x.t))sessions.push(x)});sessions.sort((a,b)=>b.t-a.t);sessions=sessions.slice(0,40);saveSessions()}
-  loadLook(j);
+  loadLook(j);loadQF(j);
   mirror();render();$('age').value=age??'';
   return'Restored '+n+' day'+(n===1?'':'s')+(w?' and '+w+' weight entr'+(w===1?'y':'ies'):'')+'. Undo reverses it.';
 }
@@ -1539,6 +1704,7 @@ $('hcset').addEventListener('click',()=>{hcCall('openPermissions').catch(()=>hcC
 document.addEventListener('visibilitychange',async()=>{if(!NATIVE||document.visibilityState!=='visible')return;await hcRefresh();if(hcS.granted.length&&Date.now()-H.last>10*60000)hcSync(false)});
 
 // ---------- boot ----------
+{const c=$('fzcv').getContext('2d');FZG.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch==='.')return;c.fillStyle=ch==='w'?'#BFE3FF':'#4CA8F0';c.fillRect(x,y,1,1)}))}
 $('age').value=age??'';
 render();renderLive();
 const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),ALONE=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;

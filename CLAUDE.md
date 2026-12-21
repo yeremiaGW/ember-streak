@@ -21,6 +21,12 @@ A separate strawberry-themed app for iPhone, served at /ember-streak/berry/. It 
 - The draft APK bundles the draft page. Its number is higher than the live site's, so the app keeps the draft until the site catches up.
 - New web code must keep working inside older APKs: check that a native plugin or method exists before relying on it.
 
+## Native features in the page
+- Inside the Android app the page reaches a native plugin through `plug('Name')`, which reads `Capacitor.Plugins.Name`. `Capacitor.registerPlugin` does not exist there, because `@capacitor/core` is not bundled into the page. `plug()` returns null on the web and in APKs that lack the plugin, so always check before use.
+- Reminders use `@capacitor/local-notifications`. The page plans them (`remPlan`) and schedules them as inexact alarms (`isExactNotification:false`), so no exact-alarm permission is needed.
+- The home screen widget (`StreakWidget.kt`, `WidgetState.kt`) shows a snapshot the page saves through `WidgetPlugin`. `android/app/src/test` checks it with Robolectric; the Android workflow runs those tests.
+- Quests and streak freezes are in both `index.html` and `berry/index.html`: keep the two in step.
+
 ## Other notes
 - Bump `VERSION` in `sw.js` whenever a web file changes.
 - Test over a local HTTP server (`python3 -m http.server`), not `file://`.

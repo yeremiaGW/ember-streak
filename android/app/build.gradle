@@ -35,6 +35,18 @@ android {
             }
         }
     }
+    testOptions {
+        unitTests {
+            // The widget tests run on the JVM (Robolectric) and need the app's layouts and drawables.
+            includeAndroidResources = true
+            all {
+                testLogging {
+                    events "passed", "failed", "skipped"
+                    exceptionFormat "full"
+                }
+            }
+        }
+    }
     buildTypes {
         release {
             // Without the secret (for example on a fork), fall back to the debug key so the build still works.
@@ -54,6 +66,7 @@ dependencies {
     implementation "androidx.health.connect:connect-client:1.1.0"
     implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2"
     testImplementation "junit:junit:$junitVersion"
+    testImplementation "org.robolectric:robolectric:4.18.1"
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
 }
