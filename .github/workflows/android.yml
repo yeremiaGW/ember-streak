@@ -58,7 +58,7 @@ jobs:
         id: tests
         continue-on-error: true
         working-directory: android
-        run: ./gradlew testReleaseUnitTest --no-daemon --console=plain
+        run: ./gradlew testDebugUnitTest --no-daemon --console=plain
 
       - name: Build the APK
         working-directory: android
