@@ -28,7 +28,7 @@ button:disabled{opacity:.35;cursor:default}
 header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:1180px;margin:0 auto;padding:max(14px,calc(env(safe-area-inset-top,0px) + 8px),calc(var(--safe-area-inset-top,0px) + 8px)) max(16px,4vw,env(safe-area-inset-right,0px)) 0 max(16px,4vw,env(safe-area-inset-left,0px))}
 .brand{display:flex;align-items:center;gap:10px;margin-right:auto}
 .brand h1{font:900 22px/1.05 Archivo,sans-serif;margin:0;letter-spacing:-.01em}
-.brand canvas{width:24px;height:24px;image-rendering:pixelated}
+.brand canvas{width:24px;height:24px}
 #upd{flex:1 0 100%;min-height:44px;border:1px solid var(--o);border-radius:8px;background:rgba(235,90,30,.12);color:var(--o);font:700 13px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.02em}
 .ghost{background:none;border:1px solid #33332F;border-radius:8px;min-height:44px;padding:0 14px;font:500 13px 'JetBrains Mono',monospace;text-transform:uppercase;color:var(--dim)}
 main{max-width:1180px;margin:0 auto;padding:14px max(16px,4vw,env(safe-area-inset-right,0px)) max(48px,calc(env(safe-area-inset-bottom,0px) + 32px),calc(var(--safe-area-inset-bottom,0px) + 32px)) max(16px,4vw,env(safe-area-inset-left,0px));display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
@@ -39,7 +39,7 @@ section{background:var(--p);border-radius:14px;padding:clamp(16px,2.4vw,24px)}
 .stage.hot{background:radial-gradient(circle at 50% 58%,#3d1a08 0,#1c0e06 44%,var(--p) 76%)}
 .stage.look{max-width:260px;margin-top:14px}
 .stage.dim{background:radial-gradient(circle at 50% 58%,#1d1410 0,var(--p) 60%)}
-.stage canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;image-rendering:pixelated}
 .stage .lb{position:absolute;left:50%;transform:translateX(-50%);width:max-content;max-width:94%;bottom:10px;text-align:center;background:rgba(11,11,11,.7);padding:3px 10px;border-radius:99px}
 .big{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
 .num{font:900 clamp(76px,13vw,128px)/.85 Archivo,sans-serif;letter-spacing:-.04em}
@@ -202,7 +202,7 @@ dialog input[type=file]{width:100%;padding:8px}
 .forms{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:18px}
 @media(max-width:720px){.forms{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .form{border-radius:10px;background:#121211;padding:12px 8px;text-align:center;border:1px solid transparent}
-.form canvas{width:min(80px,100%);aspect-ratio:1;image-rendering:pixelated;display:block;margin:0 auto 8px}
+.form canvas{width:min(80px,100%);aspect-ratio:1;display:block;margin:0 auto 8px}
 .form b{display:block;font:800 16px/1.15 Archivo,sans-serif}
 .form.no{opacity:.45}
 .form.cur{border-color:var(--o)}
@@ -228,7 +228,7 @@ dialog input[type=file]{width:100%;padding:8px}
 .qs{margin-top:12px}
 .unit small.ice,.ice{color:#7FD4FF}
 .fz{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:8px 12px;align-items:center;border-radius:10px;background:#121211;padding:10px;margin-top:14px}
-.fz canvas{display:block;width:56px;height:56px;image-rendering:pixelated;border-radius:6px;background:var(--p)}
+.fz canvas{display:block;width:56px;height:56px;border-radius:6px;background:var(--p)}
 .fz b{display:block;font:700 16px/1.2 Archivo,sans-serif;margin-bottom:4px}
 .fz .note{grid-column:1/-1;margin:0}
 .fz .buy{min-height:44px;min-width:84px;padding:0 12px;border-radius:8px;border:1px solid #33332F;background:none;font:700 14px Archivo,sans-serif;color:var(--dim)}
@@ -247,7 +247,7 @@ body.andro section.andro:not([hidden]){display:block}
 .it{display:flex;flex-direction:column;gap:6px;border-radius:10px;background:#121211;padding:6px;border:1px solid transparent}
 .it.try{border-color:#F2C94C}.it.on{border-color:var(--o)}
 .it .th{background:none;border:0;padding:0;text-align:center;color:var(--ink)}
-.it canvas{display:block;width:100%;aspect-ratio:1;image-rendering:pixelated;border-radius:6px;background:var(--p)}
+.it canvas{display:block;width:100%;aspect-ratio:1;border-radius:6px;background:var(--p)}
 .it b{display:block;margin-top:6px;font:700 14px/1.15 Archivo,sans-serif}
 .it .buy{min-height:40px;border-radius:8px;border:1px solid #33332F;background:none;font:700 14px Archivo,sans-serif;color:var(--dim);margin-top:auto}
 .it .buy.can{border-color:#F2C94C;color:var(--ink)}
@@ -280,7 +280,7 @@ body.andro section.andro:not([hidden]){display:block}
 .ach.done b{color:var(--o)}
 .ach .nx{color:var(--dim)}
 #lvup{text-align:center}
-#lvup canvas{width:128px;height:128px;image-rendering:pixelated;display:block;margin:10px auto}
+#lvup canvas{width:168px;height:168px;border-radius:10px;image-rendering:pixelated;display:block;margin:10px auto}
 #lvup h2{font-size:40px;margin-bottom:6px}
 #lvup .go{width:100%}
 section[hidden]{display:none}
@@ -699,7 +699,6 @@ let mOff=0,wr='3M',age=null,fed=0,shown=null,feeding=false,paths={},LOOK={wear:'
 // FZ: weeks each held freeze was bought in, how many were ever bought, and the missed weeks a freeze covered.
 const QR={1:[30,20],2:[50,30],3:[80,50]},SWEEP=[60,40],FZP=400,FZMAX=2;
 let QST={w:'',list:[],done:{},sw:0,c:0,x:0},FZ={have:[],n:0,used:{}},QN=[],andT=0;
-const FZG=["...o....",".o.o.o..","..owo...","oowwwoo.","..owo...",".o.o.o..","...o....","........"];
 const LSH='ember.health.v1';
 const NATIVE=!!(window.Capacitor&&((Capacitor.isNativePlatform&&Capacitor.isNativePlatform())||(Capacitor.getPlatform&&Capacitor.getPlatform()==='android')));
 // A native plugin, or null on the web and in older Android builds without it. The Android app injects each plugin as Capacitor.Plugins.<Name>.
@@ -761,100 +760,426 @@ function stats(){
 }
 
 // ---------- pixel drawing ----------
+// Ember and everything around it are drawn on a 56×56 stage. Ember's own box is 32×32 (x and y 12 to 43) and the ground starts at y 44.
 function hash(x,y,n){let h=Math.imul(x+1,73856093)^Math.imul(y+1,19349663)^Math.imul(n+1,83492791);h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967296}
-const shade=(hex,k)=>'#'+[1,3,5].map(i=>Math.round(parseInt(hex.slice(i,i+2),16)*k).toString(16).padStart(2,'0')).join('');
-function sprite(cv,grid,pal,lit=true){
-  const c=cv.getContext('2d');cv.width=8;cv.height=8;c.clearRect(0,0,8,8);const dim=shade(pal.body,.69);
-  grid.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch==='.')return;c.fillStyle=lit?(ch==='w'?pal.hi:pal.body):dim;c.fillRect(x,y,1,1)}));
+const GOLD='#F2C94C',BG0='#1A1A19',RB=['#FF5A5A','#FFB03B','#F2E14C','#6BE06B','#4CC3FF','#B48CFF'];
+const mixc=(a,b,k)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-k)+parseInt(b.slice(i,i+2),16)*k).toString(16).padStart(2,'0')).join('');
+const mixw=(hex,k)=>mixc(hex,'#FFFFFF',k),dark=(c,k=.3)=>mixc(c,'#000000',k),lite=(c,k=.3)=>mixc(c,'#FFFFFF',k);
+// Heat colours of each path, from the dark outline to the white-hot core.
+const RAMP={
+  sun:{out:'#7A1F08',rim:'#B5380F',base:'#EB5A1E',glow:'#F58A1E',core:'#FFC24A',hi:'#FFF1D0',eye:'#2A0E05'},
+  run:{out:'#8A4506',rim:'#C2690C',base:'#F29A1E',glow:'#F8B93A',core:'#FFE08A',hi:'#FFF7DE',eye:'#3A1C03'},
+  gym:{out:'#5E0D0A',rim:'#941B12',base:'#D8341E',glow:'#EC5A1E',core:'#F2A03C',hi:'#F2C94C',eye:'#2A0705'},
+  swim:{out:'#12508C',rim:'#2074C0',base:'#3EA6F2',glow:'#6CC3FF',core:'#B8E6FF',hi:'#F0FAFF',eye:'#0B2A45'},
+};
+const N=32,ST=56,TP=10,SP=5; // sprite box, stage, and the room above and beside the box for flame tongues
+function scale2x(g){
+  const n=g.length,at=(x,y)=>x<0||y<0||x>=n||y>=n?'.':g[y][x],o=[];
+  for(let y=0;y<2*n;y++)o.push(Array(2*n).fill('.'));
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+    const P=at(x,y),A=at(x,y-1),B=at(x+1,y),C=at(x-1,y),D=at(x,y+1);
+    let p1=P,p2=P,p3=P,p4=P;
+    if(C===A&&C!==D&&A!==B)p1=A;if(A===B&&A!==C&&B!==D)p2=B;if(D===C&&D!==B&&C!==A)p3=C;if(B===D&&B!==A&&D!==C)p4=D;
+    o[2*y][2*x]=p1;o[2*y][2*x+1]=p2;o[2*y+1][2*x]=p3;o[2*y+1][2*x+1]=p4;
+  }
+  return o;
 }
-// Scenes are drawn on the same 14×14 pixel grid as Ember (who sits at columns and rows 3 to 10).
-const GOLD='#F2C94C',STARS=[[1,1],[5,0],[9,1],[2,4],[12,5],[0,8],[13,9],[6,2]];
-const mixw=(hex,k)=>'#'+[1,3,5].map(i=>{const v=parseInt(hex.slice(i,i+2),16);return Math.round(v+(255-v)*k).toString(16).padStart(2,'0')}).join('');
-const stars=(cell,t)=>STARS.forEach(([x,y],i)=>cell(x,y,((t>>3)+i)%4?'#6B6B65':'#E4E4E2',.4));
+function taper(c,loose){
+  const n=c.length,body=(x,y)=>x>=0&&y>=0&&x<n&&y<n&&c[y][x]!=='.',kill=[];
+  for(let y=0;y<n-2;y++)for(let x=0;x<n-1;x++){
+    if(!(body(x,y)&&body(x+1,y)&&!body(x-1,y)&&!body(x+2,y)&&!body(x,y-1)&&!body(x+1,y-1)&&body(x,y+1)&&body(x+1,y+1)))continue;
+    let L=body(x-1,y+1),Rr=body(x+2,y+1);
+    if(!L&&!Rr){if(!loose)continue;L=body(x-1,y+2);Rr=body(x+2,y+2)}
+    kill.push([(L&&!Rr?false:Rr&&!L?true:x+1<n/2)?x+1:x,y]);
+  }
+  kill.forEach(([x,y])=>c[y][x]='.');
+}
+// Turns one of the 8×8 form grids into a 32×32 flame: the grid sets the shape, the rest is drawn here.
+function build(grid,line,f){
+  const R=RAMP[line],g8=grid.map(r=>[...r]);
+  if(f>=2){g8[4][2]='o';g8[4][5]='o'}
+  let c=scale2x(g8);taper(c,false);c=scale2x(c);taper(c,true);
+  const W=N+2*SP,H=N+TP,m=[];for(let y=0;y<H;y++)m.push(Array(W).fill(''));
+  const hs=(a,b)=>{let t=(a*374761393+b*668265263+f*2147483647)>>>0;t=(t^t>>>13)*1274126177>>>0;return(t^t>>>16)>>>0};
+  // tips bend to the right as they rise
+  for(let y=0;y<N;y++){const h=(N-y)/N,sh=Math.round(3*Math.pow(Math.max(0,(h-.5)/.5),1.6));for(let x=0;x<N;x++)if(c[y][x]!=='.'){const X=x+SP+sh;if(X<W)m[y+TP][X]=c[y][x]}}
+  const on=(x,y)=>x>=0&&y>=0&&x<W&&y<H&&m[y][x]!=='';
+  // a pointed, curling tongue on every peak
+  const top=[];for(let x=0;x<W;x++){let t=H;for(let y=0;y<H;y++)if(m[y][x]){t=y;break}top.push(t)}
+  const tp=x=>x<0||x>=W?H:top[x];let pk=0;
+  for(let x=0;x<W;x++){if(top[x]>=H)continue;let e=x;while(e+1<W&&top[e+1]===top[x])e++;
+    if(tp(x-1)>top[x]&&tp(e+1)>top[x]&&top[x]<TP+N*.62){
+      const w=e-x+1,ch=m[top[x]][x],Ht=Math.min(top[x]-1,Math.max(3,Math.min(8,Math.round(w*.9)+2+hs(x,pk)%3)));
+      for(let j=1;j<=Ht;j++){const ww=Math.max(j<Ht*.65?2:1,Math.round(w*Math.pow(1-j/(Ht+1),.9))),cx=(x+e+1)/2+j*j/Ht*.22,x0=Math.round(cx-ww/2);
+        for(let i=0;i<ww;i++)if(x0+i>=0&&x0+i<W)m[top[x]-j][x0+i]=ch}
+      pk++}
+    x=e}
+  // small licks along both sides
+  let lastL=-9,lastR=-9;
+  for(let y=TP+4;y<TP+N*.7;y++){let l=-1,r=-1;for(let x=0;x<W;x++)if(m[y][x]){if(l<0)l=x;r=x}if(l<0)continue;
+    const put=(x,yy,ch)=>{if(x>=0&&x<W&&yy>=0&&yy<H&&!m[yy][x])m[yy][x]=ch};
+    if(hs(y,1)%4===0&&y-lastL>=6&&l>=3&&!on(l-1,y-1)){const ch=m[y][l];[[1,1],[1,0],[2,0],[1,-1],[2,-1],[2,-2],[3,-2],[3,-3]].forEach(([i,j])=>put(l-i,y+j,ch));lastL=y}
+    if(hs(y,2)%4===0&&y-lastR>=6&&r<W-3&&!on(r+1,y-1)){const ch=m[y][r];[[1,1],[1,0],[2,0],[1,-1],[2,-1],[2,-2],[3,-2],[3,-3],[3,-4]].forEach(([i,j])=>put(r+i,y+j,ch));lastR=y}}
+  // Depth into the flame. What is above counts far less than what is beside or below, so the inner bands echo the tongues.
+  const up=[],dn=[];
+  for(let y=0;y<H;y++){up.push([]);for(let x=0;x<W;x++)up[y].push(on(x,y)?(y?up[y-1][x]:0)+1:0)}
+  for(let y=H-1;y>=0;y--){dn[y]=[];for(let x=0;x<W;x++)dn[y].push(on(x,y)?(y<H-1?dn[y+1][x]:0)+1:0)}
+  const D=[];let dm=0;
+  for(let y=0;y<H;y++){D.push(Array(W).fill(0));for(let x=0;x<W;x++){if(!on(x,y))continue;let best=99;
+    for(let dx=-16;dx<=16;dx++){const X=x+dx,u=X<0||X>=W?0:up[y][X],d=X<0||X>=W?0:dn[y][X],v=Math.min(Math.hypot(dx,u/2.7),Math.hypot(dx,d/.85));if(v<best)best=v}
+    D[y][x]=best;if(best>dm)dm=best}}
+  const px=[];let first=H;
+  for(let y=0;y<H;y++){px.push([]);for(let x=0;x<W;x++){
+    if(!on(x,y)){px[y].push(null);continue}
+    if(y<first)first=y;
+    const edge=!on(x-1,y)||!on(x+1,y)||!on(x,y-1)||!on(x,y+1),w=m[y][x]==='w',t=D[y][x]/dm;let col;
+    if(w&&y<TP+N/2)col=edge?R.glow:t<.2?R.hi:'#FFFFFF';
+    else if(edge)col=R.out;
+    else{const u=w?Math.max(t,.7):t;col=u<.2?R.rim:u<.38?R.base:u<.56?R.glow:u<.8?R.core:R.hi}
+    px[y].push(col);
+  }}
+  const E1=f===0?[[5,8,1,2],[8,8,1,2]]:f===1?[[5,10,2,2],[9,10,2,2]]:[[4,8,2,3],[10,8,2,3]];
+  let bw=0;c.forEach(r=>{const a=r.findIndex(q=>q!=='.');if(a>=0)bw=Math.max(bw,r.length-[...r].reverse().findIndex(q=>q!=='.')-a)});
+  return{px,eyes:E1.map(e=>({x:e[0]*2,y:e[1]*2,w:e[2]*2,h:e[3]*2})),R,f,top:first-TP,bw,fc:{}};
+}
+const SPR={},spr=(line,f)=>{const k=f<2?'sun':line||'sun';return SPR[k+f]||(SPR[k+f]=build(f<2?FORMS[f]:LINES[k].forms[f-2],k,f))};
+// Eye shapes, drawn for the left eye (outer edge on the left) and mirrored for the right. Columns start one pixel outside the eye box.
+// # dark, W white, w glint. Level lids and a slight brow: confident, not angry.
+const EYEMAP={
+ big:{fierce:['......','.###..','.w####','.####.','.####.','..##..'],glare:['......','......','.#####','.####.','..##..','......'],
+  burn:['......','.###..','.WW###','.WW##.','.####.','..##..'],closed:['......','......','......','.####.','......','......']},
+ mid:{fierce:['.###..','.w####','.####.','..##..'],glare:['......','.#####','.####.','..##..'],burn:['.###..','.W####','.W###.','..##..'],closed:['......','......','.####.','......']},
+ small:{fierce:['....','.#..','.##.','.##.'],glare:['....','....','.##.','..#.'],burn:['....','.W#.','.##.','.##.'],closed:['....','....','.##.','....']}};
+// A copy of the sprite with its face and heat tint. What it wears goes on a layer of its own (p.wl), so a hat keeps its shape while the flame bends.
+// Kept per sprite, since most frames reuse one.
+function face(s,expr,mouth,wear,wdy,dim){
+  const key=expr+mouth+(wear||'')+(wdy||0)+(dim||0);if(s.fc[key])return s.fc[key];
+  const p=s.px.map(r=>r.slice()),E=s.R.eye,R=s.R,set=(x,y,c)=>{if(p[y+TP]&&p[y+TP][x+SP])p[y+TP][x+SP]=c},big=s.f>=2;
+  s.eyes.forEach((e,i)=>{
+    const size=e.w>=4?(e.h>=6?'big':'mid'):'small',map=EYEMAP[size][expr]||EYEMAP[size].fierce;
+    map.forEach((row,j)=>[...row].forEach((ch,k)=>{if(ch!=='.')set(i===0?e.x+k-1:e.x+e.w-k,e.y+j,ch==='#'?E:'#FFFFFF')}));
+  });
+  const my=22,cx=15;
+  if(big&&mouth==='roar'){for(let j=0;j<5;j++)for(let k=-2;k<=3;k++){if((j===0||j===4)&&(k===-2||k===3))continue;set(cx+k,my-1+j,E)}
+    for(let k=-1;k<=2;k++)set(cx+k,my,'#FFFFFF');set(cx,my+2,R.base);set(cx+1,my+2,R.base)}
+  if(big&&mouth==='grit'){for(let k=-2;k<=3;k++)set(cx+k,my+1,E);set(cx-2,my+2,E);set(cx+3,my+2,E)}
+  if(big&&mouth==='smirk'){for(let k=-1;k<=2;k++)set(cx+k,my+1,E);set(cx+3,my,E);set(cx+4,my-1,E)}
+  if(big&&mouth==='flat'){for(let k=-1;k<=2;k++)set(cx+k,my+1,E)}
+  if(wear){p.wl=p.map(r=>Array(r.length).fill(null));drawWear(wear,p,p.wl,wdy||0)}
+  if(dim)[p,p.wl].forEach(m=>{if(m)for(let y=0;y<m.length;y++)for(let x=0;x<m[y].length;x++)if(m[y][x])m[y][x]=mixc(m[y][x],'#3A2A22',dim)});
+  return s.fc[key]=p;
+}
+function rnd(seed){let t=seed>>>0;return()=>{t+=0x6D2B79F5;let r=Math.imul(t^t>>>15,1|t);r^=r+Math.imul(r^r>>>7,61|r);return((r^r>>>14)>>>0)/4294967296}}
+const blank=()=>Array.from({length:ST},()=>Array(ST).fill(null));
+// One frame of the stage. A pose is written in half-size units (the stage is 28 of them wide):
+// sx, sy squash and stretch about Ember's feet, dx, dy move it, lean and wave/ph bend the tongues, flash whitens it,
+// smear draws streaks behind a fast move, aura wraps it in flames, shock is a ring along the ground, speed draws lines rushing past,
+// impact turns the whole stage into a black and white frame, shake moves the stage, fx are loose particles, back is the scene behind.
+function frame(s,pose){
+  const {sx=1,sy=1,flash=0,expr='fierce',mouth='none',ph=0,impact}=pose,R=s.R;
+  const dx=(pose.dx||0)*2,dy=(pose.dy||0)*2,lean=(pose.lean||0)*2,wave=(pose.wave||0)*2,OX=12,OY=12,CX=16,BY=32;
+  const FG=impact==='white'?'#0B0B0B':'#FFFFFF',IBG=impact==='white'?'#FFFFFF':'#0B0B0B';
+  const p=face(s,expr,impact?'none':mouth,pose.wear,pose.wdy,pose.dim),wl=p.wl,wo=lean*.59+wave*Math.sin(ph+3.6)*.52;let buf=blank();const rr=rnd((pose.seed||7)*977+13);
+  for(let Y=0;Y<ST;Y++)for(let X=0;X<ST;X++){
+    const sv=BY-(BY-(Y+.5-OY-dy))/sy;if(sv<-TP||sv>=N)continue;
+    const h=(BY-sv)/N,xo=lean*Math.pow(h,1.6)+wave*Math.sin(ph+h*5)*h*h,su=CX+(X+.5-OX-dx-xo-CX)/sx,sw=CX+(X+.5-OX-dx-wo-CX)/sx;
+    let c=(wl&&sw>=-SP&&sw<N+SP&&wl[Math.floor(sv)+TP][Math.floor(sw)+SP])||(su>=-SP&&su<N+SP&&p[Math.floor(sv)+TP][Math.floor(su)+SP]);if(!c)continue;
+    if(impact)c=c===R.eye?IBG:FG;else if(flash)c=mixc(c,'#FFFFFF',flash);
+    buf[Y][X]=c;
+  }
+  const body=buf.map(r=>r.map(c=>!!c));
+  if(pose.aura&&!impact){
+    const A=pose.aura,rad=A.r*2,ap=A.ph||0,side=Math.max(1,Math.round(rad*.3)),c1=A.hot?R.hi:R.glow,c2=A.hot?R.core:R.base,c3=mixc(A.hot?R.glow:R.rim,BG0,.35);
+    for(let X=0;X<ST;X++){
+      const u=X/2,Hc=Math.max(1,rad*(.55+.45*Math.sin(u*1.7+ap*2.3)*Math.sin(u*.6-ap*1.1)));
+      for(let Y=0;Y<48;Y++){
+        if(body[Y][X])continue;let t=-1;
+        for(let j=1;j<=Hc;j++)if(Y+j<ST&&body[Y+j][X]){t=j/Hc;break}
+        if(t<0)for(let i=1;i<=side;i++)if((X-i>=0&&body[Y][X-i])||(X+i<ST&&body[Y][X+i])){t=.45+.5*i/side;break}
+        if(t<0||(t>.82&&(X+Y+Math.round(ap*3))%2))continue;
+        buf[Y][X]=t<.4?c1:t<.74?c2:c3;
+      }
+    }
+  }
+  const sm=pose.smear;
+  if(sm){
+    const tc=impact?FG:flash?mixc(R.glow,'#FFFFFF',flash):R.glow,c2=impact?FG:R.rim,c3=impact?FG:R.out,L=sm.len*2;
+    if(sm.dir==='up'||sm.dir==='down')for(let X=0;X<ST;X++){
+      let y0=-1;if(sm.dir==='up'){for(let Y=ST-1;Y>=0;Y--)if(body[Y][X]){y0=Y;break}}else{for(let Y=0;Y<ST;Y++)if(body[Y][X]){y0=Y;break}}
+      if(y0<0)continue;const len=L-[0,5,2,7,3,1,6,4][X%8];
+      for(let j=1;j<=len;j++){const Y=sm.dir==='up'?y0+j:y0-j;if(Y>=0&&Y<48&&(j<len-2||(X+j)%2===0))buf[Y][X]=j>len*.66?c3:j>len*.33?c2:tc}
+    }
+    if(sm.dir==='spin')[[15,-1],[18,1],[21,-1],[23,-1],[25,1],[28,-1],[30,1],[33,-1],[35,1],[38,-1],[40,1]].forEach(([Y,d],i)=>{const n=L-(i%3)*4;
+      for(let j=0;j<n;j++){const X=28+dx+d*(6+j);if(X>=0&&X<ST&&buf[Y+dy]&&(j<n-6||j%2===0))buf[Y+dy][X]=impact?FG:j>n*.7?R.rim:j%3===2?R.core:tc}});
+  }
+  if(pose.speed){const n=pose.speed.n||10,c=impact?FG:mixc(R.glow,BG0,.45);
+    for(let i=0;i<n;i++){const X=Math.floor(rr()*ST),Y0=Math.floor(rr()*44),len=Math.round((4+rr()*9)*2);
+      for(let j=0;j<len;j++){const Y=Y0+j;if(Y<46&&!buf[Y][X])buf[Y][X]=j<2||j>=len-2?mixc(c,BG0,.5):c}}}
+  if(impact){ // speed lines pointing at Ember
+    const n=pose.lines||18,cx=28+dx,cy=30+dy,L=[];
+    for(let i=0;i<n;i++)L.push([(i+rr()*.7)/n*6.2832,(8+rr()*5)*2,.035+rr()*.075]);
+    for(let Y=0;Y<ST;Y++)for(let X=0;X<ST;X++){
+      if(buf[Y][X])continue;const ax=X+.5-cx,ay=Y+.5-cy,r=Math.hypot(ax,ay),th=Math.atan2(ay,ax);
+      for(const[a,r0,w]of L){if(r<=r0)continue;let d=Math.abs(th-a)%6.2832;if(d>3.1416)d=6.2832-d;if(d<w*(1-r0/r)*1.7){buf[Y][X]=FG;break}}
+    }
+  }
+  if(pose.shock){const r=pose.shock.r*2,ry=Math.max(1,r*.2),c=impact?FG:pose.shock.r<6?'#FFFFFF':pose.shock.r<10?R.core:R.glow;
+    for(let a=0;a<6.2832;a+=.02){const X=Math.round(28+Math.cos(a)*r),Y=Math.round(45+Math.sin(a)*ry);
+      if(X>=0&&X<ST&&Y>=0&&Y<ST&&!body[Y][X]&&(Math.sin(a)>-.2||Math.floor(a*9)%2))buf[Y][X]=c}}
+  if(!impact){const w=Math.max(4,Math.round((s.bw*.21+11*(sx-1))*(1+(pose.dy||0)/26)*2)); // shadow: as wide as the form, smaller in the air, wider when squashed
+    for(let r=0;r<2;r++){const ww=w-(r?0:2);for(let X=28-ww;X<28+ww;X++)if(X>=0&&X<ST&&!buf[46+r][X])buf[46+r][X]='shadow'}}
+  (pose.fx||[]).forEach(q=>{const X=Math.round(q.x*2),Y=Math.round(q.y*2),col=impact?FG:q.c,dot=(x,y,c)=>{if(x>=0&&x<ST&&y>=0&&y<ST)buf[y][x]=c};
+    dot(X,Y,col);dot(X+1,Y,col);dot(X,Y+1,col);dot(X+1,Y+1,col);if(!impact&&!q.dull){const t=mixc(q.c,BG0,.55);dot(X-1,Y,t);dot(X+2,Y+1,t);dot(X,Y-1,t);dot(X+1,Y+2,t)}});
+  if(pose.back&&!impact){const L=pose.back;for(let Y=0;Y<ST;Y++)for(let X=0;X<ST;X++){const c=buf[Y][X];if(!c)buf[Y][X]=L[Y][X];else if(c==='shadow'&&L[Y][X])buf[Y][X]=mixc(L[Y][X],'#000000',.45)}}
+  if(pose.shake){const ox=Math.round(pose.shake.x*2),oy=Math.round((pose.shake.y||0)*2),o=blank();
+    for(let Y=0;Y<ST;Y++)for(let X=0;X<ST;X++){const y=Y-oy,x=X-ox;if(y>=0&&y<ST&&x>=0&&x<ST)o[Y][X]=buf[y][x]}buf=o}
+  if(impact)buf.bg=IBG;
+  return buf;
+}
+// Draws a stage frame at u screen pixels per stage pixel, joining runs of one colour.
+function blit(cx,buf,gx,gy,u){
+  if(buf.bg){cx.fillStyle=buf.bg;cx.fillRect(0,0,cx.canvas.width,cx.canvas.height)}
+  for(let Y=0;Y<ST;Y++){const row=buf[Y];let X=0;while(X<ST){const c=row[X];if(!c){X++;continue}let e=X+1;while(e<ST&&row[e]===c)e++;
+    cx.fillStyle=c==='shadow'?'rgba(0,0,0,.45)':c;cx.fillRect(gx+X*u,gy+Y*u,(e-X)*u,u);X=e}}
+}
+// A shape collects pixels in flat colours, then is drawn with a lit edge, a shaded edge and a dark outline.
+function Shape(){
+  const m=new Map(),S0={
+    set(x,y,c){x=Math.round(x);y=Math.round(y);m.set(x+','+y,[x,y,c])},
+    del(x,y){m.delete(Math.round(x)+','+Math.round(y))},
+    rect(x0,y0,x1,y1,c){for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)S0.set(x,y,c)},
+    disc(cx,cy,rx,ry,c){for(let y=Math.floor(cy-ry);y<=Math.ceil(cy+ry);y++)for(let x=Math.floor(cx-rx);x<=Math.ceil(cx+rx);x++)if(((x-cx)/rx)**2+((y-cy)/ry)**2<=1)S0.set(x,y,c)},
+    cut(cx,cy,rx,ry){for(let y=Math.floor(cy-ry);y<=Math.ceil(cy+ry);y++)for(let x=Math.floor(cx-rx);x<=Math.ceil(cx+rx);x++)if(((x-cx)/rx)**2+((y-cy)/ry)**2<=1)S0.del(x,y)},
+    ring(cx,cy,rx,ry,th,c,half){for(let y=Math.floor(cy-ry);y<=Math.ceil(cy+ry);y++)for(let x=Math.floor(cx-rx);x<=Math.ceil(cx+rx);x++){if(half&&y>cy)continue;if(((x-cx)/rx)**2+((y-cy)/ry)**2<=1&&((x-cx)/(rx-th))**2+((y-cy)/(ry-th))**2>1)S0.set(x,y,c)}},
+    tri(ax,ay,bx,by,cx,cy,c){const e=(px,py,qx,qy,x,y)=>(qx-px)*(y-py)-(qy-py)*(x-px);
+      for(let y=Math.floor(Math.min(ay,by,cy));y<=Math.ceil(Math.max(ay,by,cy));y++)for(let x=Math.floor(Math.min(ax,bx,cx));x<=Math.ceil(Math.max(ax,bx,cx));x++){
+        const a=e(ax,ay,bx,by,x,y),b=e(bx,by,cx,cy,x,y),d=e(cx,cy,ax,ay,x,y);if((a>=0&&b>=0&&d>=0)||(a<=0&&b<=0&&d<=0))S0.set(x,y,c)}},
+    line(x0,y0,x1,y1,c,w=1){const n=Math.ceil(Math.max(Math.abs(x1-x0),Math.abs(y1-y0)))*2||1;for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n,y=y0+(y1-y0)*i/n;for(let a=0;a<w;a++)for(let b=0;b<w;b++)S0.set(x+a,y+b,c)}},
+    has:(x,y)=>m.has(x+','+y),each(f){m.forEach(v=>f(v[0],v[1],v[2]))},
+    flush(put,o={}){
+      if(o.outline!==false)m.forEach(([x,y,c])=>[[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,b])=>{if(!S0.has(x+a,y+b))put(x+a,y+b,o.oc||dark(c,.72))}));
+      m.forEach(([x,y,c])=>{let col=c;if(!o.flat){if(!S0.has(x-1,y)||!S0.has(x,y-1))col=lite(c,.3);else if(!S0.has(x+1,y)||!S0.has(x,y+1))col=dark(c,.28)}put(x,y,col)});
+    }};
+  return S0;
+}
+const putOn=L=>(x,y,c)=>{if(L[y]&&x>=0&&x<ST)L[y][x]=c};
+const blend=(L,x,y,c,a)=>{if(L[y]&&x>=0&&x<ST)L[y][x]=mixc(L[y][x]||BG0,c,a)};
+const fillL=(L,x0,y0,x1,y1,c)=>{for(let y=Math.max(0,y0);y<=Math.min(ST-1,y1);y++)for(let x=Math.max(0,x0);x<=Math.min(ST-1,x1);x++)L[y][x]=c};
+// Scenes fill the stage behind Ember. t is the animation tick.
+const STARS=[[3,3],[9,14],[17,5],[23,11],[31,3],[38,8],[51,4],[48,17],[5,25],[53,27],[13,33],[44,31],[27,1],[35,19],[2,38],[21,22],[50,37],[41,2]];
+function stars(L,t,n=18){STARS.slice(0,n).forEach(([x,y],i)=>{const q=((t>>3)+i)%5;L[y][x]=q?'#6B6B65':'#F2F2EF';if(i%4===0&&q===0)[[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,b])=>blend(L,x+a,y+b,'#F2F2EF',.45))})}
+function sky(L,cols,to=43){const n=cols.length;for(let y=0;y<=to;y++){const f=y/(to+1)*n,i=Math.min(n-1,Math.floor(f)),d=f-i>.72&&i<n-1;for(let x=0;x<ST;x++)L[y][x]=d&&(x+y)%2?cols[i+1]:cols[i]}}
 const SCENES={
-  night(cell,t){stars(cell,t);[[11,1],[12,1],[11,2],[12,2]].forEach(([x,y])=>cell(x,y,'#E4E4E2'));cell(12,1,'#A3A39E')},
-  camp(cell,t){stars(cell,t);for(let x=3;x<=10;x++)cell(x,11,(x+(t>>2))%3?'#6B4423':'#C2551B');for(let x=2;x<=11;x++)if(x<5||x>8)cell(x,12,'#4A2E18')},
-  forge(cell){for(let y=0;y<11;y++)for(let x=0;x<14;x++)if((x+(y&1)*2)%4)cell(x,y,'#21130F');for(let x=2;x<=11;x++)cell(x,11,'#6B6B65');for(let x=5;x<=8;x++)cell(x,12,'#45453F')},
+  night(L,t){sky(L,['#0E1228','#111530','#141831','#17192A',BG0]);stars(L,t);
+    const s=Shape();s.disc(45,9,6,6,'#E4E4E2');s.cut(42,7,5,5);s.flush(putOn(L),{oc:'#3A3F5C'});
+    for(let x=0;x<ST;x++){const h=Math.round(41-3*Math.sin(x*.11+1)-2*Math.sin(x*.29));for(let y=h;y<ST;y++)L[y][x]=y===h?'#1B2038':y<46?'#12162A':'#0D1020'}},
+  camp(L,t){sky(L,['#0E1228','#12152B','#16182A',BG0]);stars(L,t,12);
+    fillL(L,0,44,55,55,'#241A12');for(let x=0;x<ST;x++){L[44][x]=(x*7)%5?'#33261A':'#3E2E1F';if(hash(x,3,1)<.25)L[47+Math.floor(hash(x,1,2)*7)][x]='#1A120C'}
+    const g=(t>>2)%3;for(let x=8;x<48;x++){const d=Math.abs(x-28);if(d<20-g*2)blend(L,x,44,'#EB5A1E',.5-d*.02);if(d<14-g)blend(L,x,45,'#F58A1E',.3)}
+    const s=Shape();s.rect(13,45,42,49,'#6B4423');s.flush(putOn(L));for(let x=16;x<41;x+=5)L[46+(x%2)][x]='#4A2E18';
+    const e=Shape();e.disc(13,47,2.4,2.6,'#C29A6B');e.disc(42,47,2.4,2.6,'#C29A6B');e.flush(putOn(L),{oc:'#3A2412'});L[47][13]='#8A6A45';L[47][42]='#8A6A45';
+    const k=Shape();[[6,50,3,2.2],[11,53,2.6,1.8],[45,53,2.6,1.8],[50,50,3,2.2],[28,54,3,1.6]].forEach(([x,y,a,b])=>k.disc(x,y,a,b,'#6B6B65'));k.flush(putOn(L))},
+  forge(L,t){for(let y=0;y<44;y++)for(let x=0;x<ST;x++){const r=Math.floor(y/5),o=r%2?5:0,bx=Math.floor((x+o)/10);L[y][x]=y%5===4||(x+o)%10===9?'#120A08':hash(bx,r,5)<.3?'#33201A':hash(bx,r,9)<.5?'#2A1712':'#24130F'}
+    for(let y=30;y<44;y++)for(let x=0;x<ST;x++)blend(L,x,y,'#EB5A1E',(y-30)*.012);
+    fillL(L,0,44,55,55,'#17100D');const s=Shape();s.rect(11,44,44,48,'#8C8C86');s.tri(11,44,11,48,3,45,'#8C8C86');s.rect(20,49,35,51,'#6B6B65');s.rect(15,52,40,55,'#55554F');s.flush(putOn(L));
+    for(let x=12;x<44;x++)L[44][x]='#C9C9C4';[[6,40],[49,38],[9,33]].forEach(([x,y],i)=>{const q=((t>>1)+i*5)%12;if(q<8)L[y-q][x+((q>>1)&1)]=q<4?'#FFC24A':'#B5380F'})},
   // Ember is the lamp on top of a lighthouse; its beam sweeps left and right.
-  light(cell,t){stars(cell,t);const k=(t>>3)&3,side=k<2?0:1,b='rgba(242,201,76,.5)',ray=[[2,6,6],[1,5,7],[0,4,8]];
-    if(k%2===0)ray.forEach(([x,y0,y1])=>{for(let y=y0;y<=y1;y++)cell(side?13-x:x,y,b)});
-    for(let x=4;x<=9;x++)cell(x,11,'#E4E4E2');for(let x=5;x<=8;x++)cell(x,12,x%2?'#B33A2A':'#E4E4E2');for(let x=0;x<14;x++)if(x<4||x>9)cell(x,11+((x+(t>>3))&1),'#1B4767')},
+  light(L,t){sky(L,['#0C1226','#0F1630','#121A36','#141C36']);stars(L,t);
+    const k=(t>>3)&3,side=k<2?-1:1;if(k%2===0)for(let i=4;i<30;i++){const x=28+side*i,hw=Math.round(i*.42);for(let y=24-hw;y<=24+hw;y++)blend(L,x,y,GOLD,.34-i*.007)}
+    for(let y=44;y<ST;y++)for(let x=0;x<ST;x++){const w=(x+(y%4<2?(t>>2):-(t>>2))+y*3+800)%8;L[y][x]=w===0?'#7FB6E0':w===1?'#2E6FA0':y%4===0?'#17405F':'#1B4767'}
+    const s=Shape();s.rect(13,44,42,45,'#E4E4E2');for(let x=14;x<=42;x+=4)s.rect(x,41,x,43,'#CFCFCC');s.rect(13,40,42,40,'#CFCFCC');s.flush(putOn(L),{oc:'#1B2440'});
+    const tw=Shape();for(let y=46;y<ST;y++){const w=10+Math.floor((y-46)/4);tw.rect(28-w,y,27+w,y,Math.floor((y-46)/3)%2?'#C8402E':'#E4E4E2')}tw.flush(putOn(L),{oc:'#1B2440'})},
   // Shop scenes
-  snow(cell,t){for(let i=0;i<10;i++)cell((i*5+3)%14,((t>>1)+i*4)%11,'#E4E4E2',.4);for(let x=0;x<14;x++){cell(x,11,'#E4E4E2');if(x>0&&x<13)cell(x,12,'#A3A39E')}},
-  podium(cell,t){for(let i=0;i<9;i++)cell((i*3+1)%14,((t>>1)+i*5)%10,RB[i%6],.4);for(let x=3;x<=10;x++)cell(x,11,GOLD);for(let x=1;x<=12;x++)cell(x,12,x<3||x>10?'#A3A39E':'#B8902F')},
-  beach(cell,t){[[11,1],[12,1],[11,2],[12,2]].forEach(([x,y])=>cell(x,y,GOLD));for(let x=0;x<14;x++){if(x<3||x>10){cell(x,9,(x+(t>>3))&1?'#2F8FD8':'#7FD4FF');cell(x,10,'#2F8FD8')}cell(x,11,'#E0BE7A');cell(x,12,'#C29A52')}},
-  city(cell,t){stars(cell,t);[[0,5],[1,7],[2,6],[11,6],[12,4],[13,7]].forEach(([x,y0])=>{for(let y=y0;y<=10;y++){cell(x,y,'#34344F');if(hash(x,y,t>>5)<.4)cell(x,y,GOLD,.4)}});for(let x=0;x<14;x++){cell(x,11,'#45453F');if(x%3===1)cell(x,12,'#A3A39E',.4)}},
-  space(cell,t){stars(cell,t);[[1,1],[2,1],[1,2],[2,2],[1,3],[2,3]].forEach(([x,y])=>cell(x,y,'#B48CFF'));cell(0,2,'#E4E4E2');cell(3,2,'#E4E4E2');const q=(t>>1)%40;if(q<6)cell(13-q,q,'#F2F2EF',.5);
-    for(let x=1;x<=12;x++)cell(x,11,x===4||x===9?'#6B6B65':'#8C8C86');for(let x=2;x<=11;x++)cell(x,12,'#6B6B65')},
-  volcano(cell,t){for(let x=0;x<14;x++){const d=Math.min(x,13-x);if(d<2)cell(x,9,'#4A2A22');if(d<3)cell(x,10,'#4A2A22');cell(x,11,d>=3?((x+(t>>2))%3?'#EB5A1E':GOLD):'#4A2A22');cell(x,12,d>=4?'#B8481A':'#331C17')}
-    [1,12,0,13].forEach((x,i)=>cell(x,8-(((t>>2)+i*3)%7),'#EB5A1E',.35))},
+  snow(L,t){sky(L,['#141C2B','#18212F','#1B2431','#1D2630']);
+    [[6,43,1],[49,43,1.15]].forEach(([x,b,k])=>{const s=Shape();s.rect(x-1,b-3,x,b,'#4A2E18');[[0,9],[5,8],[10,6]].forEach(([o,w],i)=>s.tri(x-w*k,b-4-o,x+w*k,b-4-o,x,b-13-o-i*2,'#1E4A35'));s.flush(putOn(L));
+      [[0,9],[5,8],[10,6]].forEach(([o,w],i)=>{for(let j=-2;j<=2;j++)L[Math.round(b-11-o-i*2+Math.abs(j)*1.6)][x+j]='#E4E4E2'})});
+    for(let x=0;x<ST;x++){const h=Math.round(45-1.5*Math.sin(x*.2)-Math.sin(x*.07+2));for(let y=h;y<ST;y++)L[y][x]=y===h?'#FFFFFF':y<h+4?'#E4E8EE':(x+y)%7===0?'#A9B6C9':'#C9D3E0'}
+    for(let i=0;i<22;i++){const sp=1+(i%3),x=(i*13+5+Math.round(Math.sin((t+i*9)*.15)*1.5)+ST)%ST,y=((t*sp>>1)+i*17)%44;L[y][x]='#FFFFFF';if(i%5===0)[[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,b])=>blend(L,x+a,y+b,'#FFFFFF',.5))}},
+  podium(L,t){for(let i=0;i<2;i++)for(let y=0;y<44;y++){const cx=i?55-y*.55:y*.55,hw=3+y*.2;for(let x=Math.round(cx-hw);x<=cx+hw;x++)blend(L,x,y,'#FFF1D0',.07)}
+    for(let i=0;i<20;i++){const x=(i*11+3)%ST,y=((t>>1)*(1+i%2)+i*13)%44,c=RB[i%6];L[y][x]=c;if(i%2)L[y][(x+1)%ST]=dark(c,.25);else if(y<43)L[y+1][x]=dark(c,.25)}
+    fillL(L,0,54,55,55,'#141413');
+    const s=Shape();s.rect(14,44,41,53,GOLD);s.rect(2,48,13,53,'#A3A39E');s.rect(42,50,53,53,'#B8752F');s.flush(putOn(L));
+    for(let x=14;x<=41;x++)L[44][x]='#FFE9A6';[[27,46],[28,46],[28,47],[28,48],[28,49],[28,50],[27,51],[28,51],[29,51],[27,47]].forEach(([x,y])=>L[y][x]='#8A6A16');
+    [[7,50],[8,50],[8,51],[7,52],[8,52],[7,51]].forEach(([x,y])=>L[y][x]='#55554F');[[47,51],[48,51],[48,52],[47,52]].forEach(([x,y])=>L[y][x]='#6B4423')},
+  beach(L,t){sky(L,['#10283F','#143550','#1A4663','#215873','#2B6C80'],35);
+    const s=Shape();s.disc(45,9,5,5,GOLD);s.flush(putOn(L),{oc:'#8A6A16'});for(let i=0;i<8;i++){const a=i*.785+(t>>4)*.39;blend(L,Math.round(45+Math.cos(a)*8),Math.round(9+Math.sin(a)*8),GOLD,.7)}
+    for(let y=36;y<44;y++)for(let x=0;x<ST;x++){const w=(x+(y%2?(t>>2):-(t>>3))+y*5+900)%9;L[y][x]=w===0?'#BFE9FF':w<2?'#7FD4FF':y<38?'#3C9BD8':'#2F8FD8'}
+    for(let x=0;x<ST;x++){L[44][x]=(x+(t>>3))%6<2?'#F2F2EF':'#EBD193';for(let y=45;y<ST;y++)L[y][x]=hash(x,y,3)<.12?'#C29A52':hash(x,y,7)<.08?'#F0D9A3':'#E0BE7A'}
+    const p=Shape();p.line(5,44,7,34,'#6B4423',2);p.line(7,34,10,25,'#6B4423',2);p.flush(putOn(L));
+    const f=Shape();[[-9,3],[-6,-5],[2,-7],[8,-3],[10,4]].forEach(([a,b])=>f.tri(11,24,11+a,24+b,11+a*.5+b*.25,24+b*.5-a*.25-1,'#2E8B4A'));f.flush(putOn(L));
+    const st=Shape();st.rect(47,49,51,49,'#FF7AA8');st.rect(49,47,49,51,'#FF7AA8');[[48,48],[50,48],[48,50],[50,50]].forEach(([x,y])=>st.set(x,y,'#FF7AA8'));st.flush(putOn(L),{flat:1})},
+  city(L,t){sky(L,['#0E1228','#12152E','#171833','#1D1A35','#241C36']);stars(L,t,9);
+    [[14,5,30],[20,6,26],[30,7,29],[38,5,24]].forEach(([x,w,y0])=>fillL(L,x,y0,x+w-1,43,'#1B1B2C'));
+    [[0,6,18,'#2B2B45'],[6,5,27,'#34344F'],[11,4,22,'#26263D'],[42,5,25,'#34344F'],[47,5,14,'#2B2B45'],[52,4,29,'#26263D']].forEach(([x,w,y0,c],i)=>{
+      fillL(L,x,y0,x+w-1,43,c);for(let yy=y0;yy<=43;yy++)L[yy][x]=lite(c,.12);for(let wy=y0+2;wy<42;wy+=4)for(let wx=x+1;wx<x+w-1;wx+=2)if(hash(wx,wy,(t>>5)+i)<.45){L[wy][wx]=GOLD;L[wy+1][wx]='#B8902F'}});
+    for(let y=8;y<14;y++)L[y][49]='#6B6B65';L[7][49]=(t>>3)%2?'#FF5A5A':'#7A2020';
+    fillL(L,0,44,55,55,'#26262A');for(let x=0;x<ST;x++){L[44][x]='#55554F';L[45][x]='#3A3A3F';if((x+(t>>1))%10<5)L[50][x]='#CFCFCC'}},
+  space(L,t){sky(L,['#07080F','#090A14','#0B0C18','#0D0E1B']);stars(L,t);[[15,9],[33,13],[46,24],[7,18],[25,27],[52,10]].forEach(([x,y])=>L[y][x]='#A3A39E');
+    const p=Shape();p.disc(10,10,6,6,'#B48CFF');p.flush(putOn(L),{oc:'#2A1F4A'});for(let x=5;x<=15;x++){if(p.has(x,8))L[8][x]='#9A72E6';if(p.has(x,12))L[12][x]='#8A62D6'}
+    for(let i=-10;i<=10;i++){const x=10+i,y=Math.round(10-i*.28);if(Math.abs(i)>5||i>0)L[y][x]='#E4E4E2'}
+    const q=(t>>1)%44;if(q<10)for(let j=0;j<5;j++)blend(L,52-q*2+j,2+q-Math.round(j*.5),'#FFFFFF',1-j*.2);
+    for(let x=0;x<ST;x++){const h=Math.round(44+((x-28)/28)**2*2.4);for(let y=h;y<ST;y++)L[y][x]=y===h?'#C9C9C4':hash(x,y,4)<.1?'#7A7A74':'#8C8C86'}
+    [[8,50,4,1.6],[24,53,3,1.2],[40,49,5,1.8],[50,53,2.5,1]].forEach(([x,y,a,b])=>{const c=Shape();c.disc(x,y,a,b,'#6B6B65');c.flush(putOn(L),{oc:'#A9A9A3'});for(let i=Math.ceil(x-a)+1;i<x+a-1;i++)L[Math.round(y+b)][i]='#55554F'})},
+  volcano(L,t){sky(L,['#1A0C0B','#210F0D','#29120E','#33160F','#40190F']);
+    for(let i=0;i<3;i++){const x=(i?46:6)+i*3-(i===2?40:0),y=6+i*4-((t>>3)%3),s=Shape();s.disc(x,y,4-i*.5,2.5,'#3A2E2C');s.flush(putOn(L),{oc:'#241A18'})}
+    [[0,1],[55,-1]].forEach(([x0,d])=>{for(let i=0;i<16;i++){const x=x0+d*i,top=Math.round(20+i*1.6);for(let y=top;y<44;y++)L[y][x]=y===top?'#5A3229':hash(x,y,2)<.12?'#2A1712':'#3A211B'}
+      for(let j=0;j<12;j++){const x=x0+d*Math.round(1+j*.55),y=22+j*2+((t>>2)+j)%2;if(L[y])L[y][x]=j%3?'#EB5A1E':GOLD}});
+    for(let y=44;y<ST;y++)for(let x=0;x<ST;x++){const v=hash(Math.floor((x+(t>>3))/5),Math.floor(y/3),1),w=(x+y*3+(t>>2))%14;L[y][x]=v<.22?'#3A1F18':w<1?'#FFE08A':w<4?'#F58A1E':y>50?'#C2440F':'#EB5A1E'}
+    for(let x=0;x<ST;x++)L[44][x]=(x+(t>>2))%4?'#FFC24A':'#FFF1D0';
+    [[5,0],[50,3],[9,6],[46,9]].forEach(([x,o])=>{const q=((t>>1)+o)%14,y=Math.round(20-q*2.2+q*q*.16);if(L[y]){L[y][x]='#FFC24A';blend(L,x,y+1,'#EB5A1E',.8);blend(L,x,y+2,'#B5380F',.5)}})},
 };
-const RB=['#FF5A5A','#FFB03B','#F2E14C','#6BE06B','#4CC3FF','#B48CFF'];
-// Buddies stand at the right of the scene (columns 11 to 13, rows 8 to 10).
+// Auras are drawn behind Ember in the spark colour c; rain is the rainbow look.
+const AURAS={
+  orbit(L,t,c,rain){for(let i=0;i<3;i++){const a=t/7+i*2.094,k=rain?RB[i*2]:c;for(let j=6;j>=1;j--){const b=a-j*.09;blend(L,Math.round(28+Math.cos(b)*25),Math.round(27+Math.sin(b)*21),k,.6-j*.09)}
+    const x=Math.round(28+Math.cos(a)*25),y=Math.round(27+Math.sin(a)*21);[[0,0,'#FFFFFF'],[1,0,k],[-1,0,k],[0,1,k],[0,-1,k],[1,1,dark(k,.3)],[-1,-1,lite(k,.3)],[1,-1,k],[-1,1,dark(k,.3)]].forEach(([p,q,col])=>putOn(L)(x+p,y+q,col))}},
+  ring(L,t,c,rain){for(let i=0;i<120;i++){if(Math.floor(i/6)%2)continue;const a=i/120*6.2832+t*.035,x=Math.round(28+Math.cos(a)*26),y=Math.round(27+Math.sin(a)*25),k=rain?RB[Math.floor(i/12)%6]:c;if(L[y]&&x>=0&&x<ST){L[y][x]=k;blend(L,x,y+1,dark(k,.4),.7)}}},
+  twinkle(L,t){[[5,8],[49,6],[4,34],[51,27],[44,40]].forEach(([x,y],i)=>{const q=((t>>2)+i*2)%7;if(q>4)return;const big=q===1||q===2,mid=q===0||q===3;L[y][x]='#FFFFFF';
+    if(big||mid)[[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,b])=>{L[y+b][x+a]='#FFF3D6';if(big){blend(L,x+a*2,y+b*2,GOLD,.9);blend(L,x+a*3,y+b*3,GOLD,.5)}});
+    if(big)[[1,1],[-1,-1],[1,-1],[-1,1]].forEach(([a,b])=>blend(L,x+a,y+b,GOLD,.6))})},
+  hearts(L,t){[[3,5,0],[46,12,1],[49,34,2]].forEach(([x,y,i])=>{const up=Math.round(Math.sin((t+i*9)/6)*1.5),s=Shape();
+    [".##.##.","#######","#######",".#####.","..###..","...#..."].forEach((r,j)=>[...r].forEach((ch,k)=>{if(ch==='#')s.set(x+k,y+j+up,'#FF7AA8')}));s.flush(putOn(L),{oc:'#8A2F52'});L[y+1+up][x+1]='#FFD3E2'})},
+  bubble(L,t){for(let y=0;y<ST;y++)for(let x=0;x<ST;x++){const d=Math.hypot(x-27.5,y-27);if(d<26.5&&d>=25.2)blend(L,x,y,'#7FD4FF',.6);else if(d<25.2&&d>23.6)blend(L,x,y,'#7FD4FF',.18);else if(d<=23.6)blend(L,x,y,'#7FD4FF',.05)}
+    for(let i=0;i<14;i++){const a=3.6+i*.06+Math.sin(t/9)*.08;L[Math.round(27+Math.sin(a)*22)][Math.round(27.5+Math.cos(a)*22)]='#F0FAFF'}
+    for(let i=0;i<4;i++){const a=.7+i*.07;blend(L,Math.round(27.5+Math.cos(a)*22),Math.round(27+Math.sin(a)*22),'#F0FAFF',.6)}},
+};
+// Buddies stand on the ground at Ember's right.
 const PETS={
-  mini:{g:[".o.","owo","ooo"],c:{o:'#EB5A1E',w:'#FFE9A6'}},
-  chick:{g:[".yy","bky",".yy"],c:{y:'#F2E14C',k:'#0B0B0B',b:'#F29A1E'}},
-  cat:{g:["c.c","gcg","ccc"],c:{c:'#CFCFCC',g:'#3DBE5C'}},
+  mini(L,t,still){const b=frame(spr('sun',0),still?{dx:11.5,dy:2}:{dx:11.5,dy:2,sy:1+.07*Math.sin(t/3),wave:.8,ph:t*.5});for(let y=0;y<ST;y++)for(let x=0;x<ST;x++){const c=b[y][x];if(c)L[y][x]=c==='shadow'?mixc(L[y][x]||BG0,'#000000',.45):c}},
+  chick(L,t){const y=(t>>2)%6===0&&t?-2:0,s=Shape();s.rect(47,43+y,47,44+y,'#F29A1E');s.rect(51,43+y,51,44+y,'#F29A1E');s.disc(49.5,38.5+y,5,4.5,'#F2E14C');s.disc(47,32.5+y,3.6,3.4,'#F2E14C');s.tri(43.4,32+y,43.4,34.5+y,40.6,33.4+y,'#F29A1E');s.flush(putOn(L));
+    const w=Shape();w.disc(51.5,39+y,2.6,2,'#D9C23A');w.flush(putOn(L),{outline:false});L[32+y][46]='#0B0B0B';L[31+y][46]='#0B0B0B';L[31+y][45]='#FFFFFF';L[34+y][48]='#FFB3A0'},
+  cat(L,t){const s=Shape();s.line(53,42,54,36+((t>>3)%2),'#CFCFCC',2);s.disc(49,39.5,4.6,4.6,'#CFCFCC');s.disc(47.5,33,4.2,3.6,'#CFCFCC');s.tri(43.6,31.5,44.6,26.5,47.4,30,'#CFCFCC');s.tri(48.4,30,50.6,26.5,51.6,31.5,'#CFCFCC');s.flush(putOn(L));
+    [[46,33],[46,32],[49,33],[49,32]].forEach(([x,y])=>L[y][x]='#3DBE5C');[[47,35],[48,35],[45,29],[50,29]].forEach(([x,y])=>L[y][x]='#FF9EC0');[[45,41],[47,42],[49,41]].forEach(([x,y])=>L[y][x]='#A3A39E');for(let x=45;x<=52;x++)L[44][x]='#8C8C86'},
 };
-const VIEWS=[{cv:$('ember'),sparks:[]},{cv:$('lookcv'),sparks:[],preview:true}];
+// Wear is drawn on the sprite: x 0 to 31, eyes at y 16 to 21, top of the head near y 9.
+const WEAR={
+  crown(s){s.rect(8,4,23,9,GOLD);[[8,10],[13,18],[21,23]].forEach(([a,b])=>s.tri(a,4,b,4,(a+b)/2,-2,GOLD));s.set(15,7,'#D8341E');s.set(16,7,'#D8341E');s.set(10,7,'#4CC3FF');s.set(21,7,'#4CC3FF')},
+  halo(s){s.ring(15.5,0,9,3.2,1.6,GOLD)},
+  band(s,row){row(12,14,'#F2F2EF');s.line(26,14,29,19,'#F2F2EF',2);s.line(26,14,30,16,'#F2F2EF',2)},
+  shades(s){s.rect(5,15,13,21,'#141414');s.rect(18,15,26,21,'#141414');s.rect(14,16,17,17,'#141414');s.rect(2,16,4,16,'#141414');s.rect(27,16,29,16,'#141414');[[5,21],[13,21],[18,21],[26,21]].forEach(([x,y])=>s.del(x,y))},
+  specs(s){s.rect(4,14,27,22,'#F2F2EF');s.rect(6,16,13,20,'#FF4D4D');s.rect(18,16,25,20,'#39C6FF');for(let x=14;x<=17;x++){s.del(x,21);s.del(x,22)}},
+  cap(s){s.disc(15.5,9,9.5,7,'#3E7BFA');for(let y=10;y<=17;y++)for(let x=0;x<32;x++)s.del(x,y);s.rect(6,8,25,9,'#3E7BFA');s.rect(22,8,31,9,'#2A56B8');s.rect(24,10,31,10,'#2A56B8');s.rect(15,1,16,1,'#8FB2FF')},
+  party(s){s.tri(9,9,22,9,15.5,-8,'#FF5FA2');s.each((x,y)=>{if((x+y*2+64)%6<3)s.set(x,y,'#F2E14C')});s.rect(9,9,22,9,'#39C6FF');s.disc(15.5,-8,2,2,'#F2F2EF')},
+  tophat(s){s.rect(8,-6,23,7,'#2B2B2F');s.rect(8,4,23,6,'#D8341E');s.rect(4,8,27,9,'#2B2B2F')},
+  santa(s){s.tri(7,7,24,7,23,-5,'#D8262B');s.tri(20,-4,24,-5,28,3,'#D8262B');s.rect(6,7,25,10,'#F2F2EF');s.disc(28,3,2.3,2.3,'#F2F2EF')},
+  wizard(s){s.tri(7,8,24,8,19,-9,'#7A4FE0');s.rect(8,5,23,6,GOLD);s.disc(15.5,8.5,13,1.6,'#7A4FE0');[[14,1],[13,1],[15,1],[14,0],[14,2]].forEach(([x,y])=>s.set(x,y,GOLD))},
+  cat(s){s.tri(3,10,11,9,5,0,'#F2F2EF');s.tri(20,9,28,10,26,0,'#F2F2EF');s.tri(5,8,9,8,6,3,'#FF9EC0');s.tri(22,8,26,8,25,3,'#FF9EC0')},
+  horns(s){s.tri(4,11,10,9,1,-1,'#E4E4E2');s.tri(21,9,27,11,30,-1,'#E4E4E2');s.set(1,-1,'#FFFFFF');s.set(30,-1,'#FFFFFF')},
+  phones(s){s.ring(15.5,13,14.5,13.5,2.2,'#A3A39E',true);s.rect(0,12,4,22,'#2EC4B6');s.rect(27,12,31,22,'#2EC4B6');s.rect(1,14,3,20,'#1E9488');s.rect(28,14,30,20,'#1E9488')},
+};
+const EYES=['band','shades','specs','phones'],HATS=['cap','party','tophat','santa','wizard'];
+// p is a copy of the sprite's pixels and wl the layer the item is drawn on; dy moves it down to sit on the smaller forms. A hat hides the flame tips it sits on.
+function drawWear(name,p,wl,dy){
+  const fn=WEAR[name];if(!fn)return;const W=p[0].length,put=(x,y,c)=>{const X=x+SP,Y=y+dy+TP;if(Y>=0&&Y<p.length&&X>=0&&X<W)wl[Y][X]=c};
+  if(HATS.includes(name)||name==='crown')for(let y=0;y<(name==='crown'?4:8)+dy+TP;y++)for(let x=6+SP;x<=25+SP;x++)p[y][x]=null;
+  const s=Shape();fn(s,(y0,y1,c)=>{for(let y=y0;y<=y1;y++)for(let x=-SP;x<N+SP;x++)if(p[y+dy+TP]&&p[y+dy+TP][x+SP])s.set(x,y,c)});
+  s.flush(put,name==='band'?{oc:'#8C8C86'}:{});
+  if(name==='shades')[[7,17],[8,16],[20,17],[21,16]].forEach(([x,y])=>put(x,y,'#6B6B65'));
+  if(name==='specs')[[7,17],[8,17],[19,17],[20,17]].forEach(([x,y])=>put(x,y,'#FFFFFF'));
+}
+// The streak-freeze snowflake, 32×32.
+// Small pictures are drawn a whole number of times larger than they show, so the browser only ever scales them down.
+const fit=(cv,size,css)=>{const u=Math.max(1,Math.ceil((devicePixelRatio||1)*css/size));cv.width=cv.height=size*u;return u};
+function snowflake(cv){const s=Shape(),C='#7FD4FF';for(let k=0;k<6;k++){const a=Math.PI/2+k*Math.PI/3,ca=Math.cos(a),sa=Math.sin(a);s.line(15,15,15+ca*13,15+sa*13,C,2);
+    [[.5,4.5],[.8,3.2]].forEach(([f,l])=>[-1,1].forEach(d=>{const b=a+d*Math.PI/3,x=15+ca*13*f,y=15+sa*13*f;s.line(x,y,x+Math.cos(b)*l,y+Math.sin(b)*l,C,2)}))}
+  s.disc(15.5,15.5,2.6,2.6,'#F2F2EF');const u=fit(cv,34,56),c=cv.getContext('2d');s.flush((x,y,col)=>{c.fillStyle=col;c.fillRect((x+1)*u,(y+1)*u,u,u)},{oc:'#1B4767'})}
+// A still picture of one form. size is the square cut out of the sprite, kept to its feet; 0 cuts close around the flame (the logo). css is how wide it shows.
+function sprite(cv,line,f,lit=true,size=44,css=80){
+  const s=spr(line,f),p=face(s,'fierce','none',null,0,0),W=p[0].length,H=p.length;let ox,oy;
+  if(size){ox=Math.floor((W-size)/2);oy=H-size+1}
+  else{let x0=W,x1=0,y0=H;for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(p[y][x]){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y}
+    size=Math.max(x1-x0+1,H-y0)+2;ox=Math.round((x0+x1+1-size)/2);oy=H-size+1}
+  const u=fit(cv,size,css),c=cv.getContext('2d');
+  for(let y=0;y<size;y++)for(let x=0;x<size;x++){const r=p[y+oy],k=r&&r[x+ox];if(k){c.fillStyle=lit?k:mixc(k,'#1E1E1C',.78);c.fillRect(x*u,y*u,u,u)}}
+}
+
+// ---------- animation ----------
+// Frames are poses (see frame). hold repeats one, form:1 switches to the new form during an evolution.
+const spark=(x,y,c='#FFC24A')=>({x,y,c}),grit=(x,y,c='#6B6B65')=>({x,y,c,dull:1});
+const ring=(r,n,c,cx=14,cy=15,rot=0)=>Array.from({length:n},(_,i)=>spark(cx+Math.cos(rot+i/n*6.283)*r,cy+Math.sin(rot+i/n*6.283)*r*.9,c));
+const debris=k=>[grit(8-k*2.5,22-k*1.6+k*k*.5),grit(19+k*2.5,22-k*1.8+k*k*.55),grit(5-k*2,22.5-k*.8+k*k*.3,'#4A4A46'),grit(22+k*2,22.5-k*.9+k*k*.3,'#4A4A46'),grit(11-k*3,21-k*2.2+k*k*.6,'#8A8A83'),grit(17+k*3,21-k*2+k*k*.6,'#8A8A83')];
+const ANIM={
+  // logging time: wind-up, launch smear, dive, two impact frames, shockwave, back on its feet
+  hop:[{},{sy:.82,sx:1.15,expr:'glare',hold:2},{sy:.6,sx:1.38,expr:'closed',aura:{r:2,ph:1}},
+   {sy:1.6,sx:.64,dy:-4,expr:'burn',smear:{dir:'up',len:8},speed:{n:10},seed:3},
+   {sy:1.25,sx:.84,dy:-8.5,expr:'burn',mouth:'roar',aura:{r:3,ph:2},speed:{n:6},seed:4},
+   {sy:1.04,sx:1,dy:-9.5,expr:'burn',mouth:'roar',aura:{r:4,ph:3,hot:1},hold:2},
+   {sy:1.5,sx:.68,dy:-4,expr:'burn',smear:{dir:'down',len:8},speed:{n:12},seed:6},
+   {sy:.5,sx:1.5,expr:'burn',impact:'white',lines:20,seed:7},
+   {sy:.56,sx:1.44,expr:'burn',impact:'black',lines:16,seed:8,shock:{r:4},shake:{x:1,y:-.5}},
+   {sy:.6,sx:1.4,expr:'glare',flash:.35,shock:{r:8},fx:debris(.4),shake:{x:-1,y:.5},aura:{r:3,ph:1}},
+   {sy:1.2,sx:.88,shock:{r:12},fx:debris(1.2),aura:{r:4,ph:2},shake:{x:.5}},
+   {sy:.93,sx:1.06,fx:debris(2.2),aura:{r:3,ph:3}},{sy:1.04,sx:.98,mouth:'smirk',aura:{r:2,ph:4}},{mouth:'smirk',aura:{r:1.2,ph:5},hold:5}],
+  // feeding XP: eyes shut, sparks pulled in, the body tightens, one impact frame, the aura erupts
+  feed:[{expr:'closed',mouth:'flat',hold:2},{expr:'closed',mouth:'flat',sy:.97,sx:1.02,fx:ring(13,10,'#FFC24A')},
+   {expr:'closed',mouth:'flat',sy:.95,sx:1.04,fx:[...ring(10.5,10,'#FFC24A',14,15,.3),...ring(13,8,'#F58A1E',14,15,.5)]},
+   {expr:'closed',mouth:'flat',sy:.92,sx:1.06,fx:[...ring(8,10,'#FFF1D0',14,15,.6),...ring(11,8,'#FFC24A',14,15,.8)],aura:{r:1.5,ph:1}},
+   {expr:'closed',mouth:'grit',sy:.84,sx:1.16,flash:.2,fx:ring(6,10,'#FFF1D0',14,16,.9),aura:{r:2,ph:2},dx:-.5},
+   {expr:'closed',mouth:'grit',sy:.8,sx:1.2,flash:.35,aura:{r:2.5,ph:3},dx:.5},
+   {expr:'burn',sy:1.3,sx:1.08,impact:'black',lines:22,seed:21},
+   {expr:'burn',mouth:'roar',sy:1.34,sx:1.1,flash:.45,aura:{r:8,ph:1,hot:1},shock:{r:6},shake:{x:1}},
+   {expr:'burn',mouth:'roar',sy:1.18,sx:1.02,flash:.2,aura:{r:7,ph:2,hot:1},shock:{r:11},shake:{x:-.5}},
+   {expr:'burn',mouth:'grit',sy:1.08,sx:.99,aura:{r:6,ph:3,hot:1}},{expr:'burn',mouth:'grit',sy:1.1,sx:.98,aura:{r:5,ph:4}},
+   {sy:1.04,aura:{r:4,ph:5}},{mouth:'smirk',aura:{r:3,ph:6},hold:5}],
+  // a new form: strain, coil, spin smears, two impact frames, then the new form bursts out too big and lands
+  evolve:[{expr:'glare',mouth:'grit',dx:-1,sy:.96,sx:1.03,aura:{r:1.5,ph:1}},{expr:'glare',mouth:'grit',dx:1,sy:.94,sx:1.05,aura:{r:2.5,ph:2}},
+   {expr:'glare',mouth:'grit',dx:-1,sy:.92,sx:1.07,aura:{r:3.5,ph:3},flash:.1},{expr:'burn',mouth:'grit',dx:1,sy:.9,sx:1.09,aura:{r:4.5,ph:4,hot:1},flash:.15},
+   {expr:'closed',sy:.56,sx:1.42,flash:.25,aura:{r:2,ph:5}},{expr:'closed',sy:1.35,sx:.48,flash:.4,smear:{dir:'spin',len:8}},{expr:'closed',sy:1.45,sx:.2,flash:.75,smear:{dir:'spin',len:11}},
+   {form:1,expr:'burn',sy:1.3,sx:1.25,impact:'white',lines:24,seed:31},{form:1,expr:'burn',sy:1.38,sx:1.34,impact:'black',lines:18,seed:32,shake:{x:1,y:-.5}},
+   {form:1,expr:'burn',mouth:'roar',sy:1.36,sx:1.32,flash:.4,aura:{r:8,ph:1,hot:1},shock:{r:5},shake:{x:-1,y:.5}},
+   {form:1,expr:'burn',mouth:'roar',sy:.8,sx:1.18,flash:.2,aura:{r:7,ph:2,hot:1},shock:{r:10},fx:debris(.6),shake:{x:.5}},
+   {form:1,expr:'burn',mouth:'grit',sy:1.1,sx:.95,aura:{r:6,ph:3},shock:{r:13},fx:debris(1.6)},
+   {form:1,sy:.97,sx:1.02,aura:{r:5,ph:4}},{form:1,mouth:'smirk',aura:{r:4,ph:5}},{form:1,mouth:'smirk',aura:{r:3,ph:6},hold:6}],
+  // a tap: takes the hit, flares back, holds a look
+  poke:[{sy:.68,sx:1.3,expr:'closed',mouth:'grit',flash:.25,shake:{x:.5,y:.5}},{sy:1.28,sx:.82,expr:'burn',mouth:'grit',aura:{r:6,ph:1,hot:1},shock:{r:5}},
+   {sy:.9,sx:1.1,expr:'burn',aura:{r:4,ph:2},shock:{r:9}},{sy:1.07,sx:.96,expr:'glare',lean:.8,aura:{r:3,ph:3}},{sy:.97,sx:1.02,expr:'glare',lean:-.4,aura:{r:2,ph:4}},
+   {expr:'glare',mouth:'flat',aura:{r:1,ph:5},hold:4}],
+};
+for(const k in ANIM){const out=[];ANIM[k].forEach(fr=>{for(let i=0;i<(fr.hold||1);i++)out.push(fr)});ANIM[k]=out}
+// How Ember stands while nothing is happening, by heat: smouldering, glowing coals, steady, blazing.
+function idle(hs,i){
+  if(hs===0){const b=Math.sin(i/36*6.283);return{sy:.84+.02*b,sx:1.08,lean:1,wave:.3,ph:i*.2,expr:'closed',mouth:'flat',dim:.5}}
+  if(hs===1){const b=Math.sin(i/30*6.283);return{sy:.97+.03*b,sx:1.01-.02*b,wave:.7,ph:i*.35,expr:'glare',dim:.22}}
+  if(hs===2){const b=Math.sin(i/24*6.283);return{sy:1+.045*b,sx:1-.03*b,wave:1.2,ph:i*.52,expr:i%24===19||i%24===20?'glare':'fierce'}}
+  const b=Math.sin(i/12*6.283);return{sy:1.05+.05*b,sx:.98-.04*b,wave:1.9,ph:i*.95,expr:'burn',mouth:'smirk',aura:{r:4.5+1.2*b,ph:i*.6,hot:i%6<2}};
+}
+const STILL=[{sy:.84,sx:1.08,lean:1,expr:'closed',mouth:'flat',dim:.5},{expr:'glare',dim:.22},{},{sy:1.05,expr:'burn',mouth:'smirk',aura:{r:4,ph:1}}];
+const VIEWS=[{cv:$('ember'),sparks:[]},{cv:$('lookcv'),sparks:[],preview:true},{cv:$('lvcv'),sparks:[],plain:true}];
 let TRY=null; // a locked look being tried on in the Ember tab preview
-const EYES=['band','shades','specs','phones'],HATS=['cap','party','tophat','santa','wizard'],tryItem=()=>TRY&&COS[TRY.c][1].find(q=>q[0]===TRY.id);
-let E={grid:FORMS[0],pal:LINES.sun.pal,f:0,heat:2,boost:0},tk=0;
+const tryItem=()=>TRY&&COS[TRY.c][1].find(q=>q[0]===TRY.id);
+let E={line:'sun',f:0,heat:2,boost:0},tk=0;
 // What Ember is wearing right now: an equipped look only shows while its achievement is unlocked.
 const looks=()=>{const o={};for(const c in COS){const it=COS[c][1].find(q=>q[0]===LOOK[c]);o[c]=it&&(it.length<3||UNL[c+':'+it[0]])?it:COS[c][1][0]}return o};
+// Starts one of the animations in a view. o can carry from and to ([line, form]) for an evolution.
+function play(v,id,o){if(!reduce&&ANIM[id])v.an=Object.assign({seq:ANIM[id],i:0},o)}
 function paint(v){
   const cv=v.cv,cx=v.cx,W=cv.width,H=cv.height;if(W<8)return;
-  const u=Math.max(1,Math.floor(Math.min(W,H)/14)),gx=Math.round((W-14*u)/2),gy=Math.round((H-14*u)/2),ox=gx+3*u,oy=gy+3*u;
+  const u=Math.max(1,Math.floor(Math.min(W,H)/ST)),gx=Math.round((W-ST*u)/2),gy=Math.round((H-ST*u)/2);
   cx.clearRect(0,0,W,H);
-  const hot=E.boost>Date.now(),still=reduce||v.still;let hs=hot?3:E.heat,g=E.grid,pal=E.pal,f=E.f,L=looks();
+  const hot=E.boost>Date.now(),still=reduce||v.still;let hs=hot?3:E.heat,line=E.line,f=E.f,L=looks();
   // Trying on: shown blazing so spark colours show, and on the first evolved form for looks that sit on the eyes.
-  // Shop thumbnails (v.item) show one look on its own, without motion.
+  // Shop thumbnails (v.item) show one look on its own, without motion. The level-up picture (v.plain) wears nothing.
   const X=v.item||(v.preview&&TRY?{c:TRY.c,it:tryItem()}:null);
-  if(X){if(v.item){L={};for(const c in COS)L[c]=COS[c][1][0]}else L=Object.assign({},L);L[X.c]=X.it;hs=3;if(EYES.includes(X.it[0])&&f<2){const F=formAt(2);g=F.grid;pal=F.pal;f=2}}
-  const top=g.findIndex(r=>/[ow]/.test(r)),t=still?0:tk,rain=L.spark[0]==='rainbow';
-  const cell=(x,y,c,k)=>{cx.fillStyle=c;const z=k?Math.max(1,Math.round(u*k)):u,o=(u-z)>>1;cx.fillRect(gx+x*u+o,gy+y*u+o,z,z)};
-  if(SCENES[L.bg[0]])SCENES[L.bg[0]](cell,t);
-  const bob=still?0:Math.round(Math.sin(tk/[9,7,5,4][hs])*u*[.18,.25,.4,.5][hs]);
-  const body=hs>1?pal.body:shade(pal.body,hs?.85:.69),hi=hs>1?pal.hi:hs?shade(pal.hi,.85):body,sc=rain?RB[(t>>2)%6]:L.spark[4]||pal.body;
-  cx.fillStyle='rgba(0,0,0,.45)';cx.fillRect(ox+u,oy+8*u+Math.round(u*.6),6*u,Math.max(1,Math.round(u*.4)));
-  if(L.aura[0]==='ring')for(let i=0;i<16;i++){if((i+(t>>2))%2)continue;const a=i*Math.PI/8;cell(Math.round(6.5+6*Math.cos(a)),Math.round(6.5+6*Math.sin(a)),rain?RB[i%6]:shade(sc,.6))}
-  if(L.aura[0]==='orbit')for(let i=0;i<3;i++){const a=t/7+i*2.094;cell(Math.round(6.5+6*Math.cos(a)),Math.round(6.5+5*Math.sin(a)),rain?RB[i*2]:sc)}
-  if(L.aura[0]==='bubble'){const seen={};for(let i=0;i<40;i++){const a=i*Math.PI/20,x=Math.round(6.5+6.3*Math.cos(a)),y=Math.round(6.5+6.3*Math.sin(a));if(seen[x+','+y])continue;seen[x+','+y]=1;cell(x,y,(x+y+(t>>3))%5?'rgba(127,212,255,.45)':'rgba(230,246,255,.8)')}}
-  if(L.aura[0]==='twinkle')[[1,2],[12,2],[1,8],[12,6]].forEach(([x,y],i)=>{const q=((t>>2)+i*2)%6;if(q>3)return;cell(x,y,q<2?'#FFF3D6':GOLD,q<2?1:.5);if(q<2)[[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,b])=>cell(x+a,y+b,GOLD,.4))});
-  if(L.aura[0]==='hearts')[[0,1,0],[11,3,1]].forEach(([x,y,i])=>{const up=((t>>3)+i)%2;[[0,0],[2,0],[0,1],[1,1],[2,1],[1,2]].forEach(([a,b])=>cell(x+a,y+b-up,a===0&&b===0?'#FFB3CD':'#FF7AA8'))});
-  const pet=L.pet&&PETS[L.pet[0]];if(pet){const hop=still?0:(t>>2)%6===0?1:0;pet.g.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch!=='.'&&!(L.pet[0]==='mini'&&y===0&&!still&&(t>>2)%3===0))cell(11+x,8+y-hop,pet.c[ch])}))}
-  const px=(x,y,c)=>{cx.fillStyle=c;cx.fillRect(ox+x*u,oy+y*u+bob,u,u)};
-  const hat=f>1&&HATS.includes(L.wear[0]); // a hat hides the flame tips it sits on
-  for(let y=hat?3:0;y<8;y++)for(let x=0;x<8;x++){
-    const ch=g[y][x];if(ch==='.')continue;let dx=0;
-    if(hs>1&&!still&&y<top+2){const r=hash(x,y,Math.floor(tk/2));if(r<.14)continue;if(r>.86)dx=r>.93?1:-1}
-    px(x+dx,y,ch==='w'?hi:body);
-  }
-  const w=L.wear[0];
-  if(w==='crown'){[2,4,6].forEach(x=>px(x,top-2,GOLD));for(let x=2;x<=6;x++)px(x,top-1,GOLD)}
-  if(w==='halo')for(let x=2;x<=5;x++)px(x,top-2,GOLD);
-  if(f>1&&w==='band'){let last=0;for(let x=0;x<8;x++)if(g[3][x]!=='.'){px(x,3,'#F2F2EF');last=x}px(Math.min(7,last+1),4,'#F2F2EF')}
-  if(f>1&&w==='shades'){for(let x=1;x<=6;x++)px(x,4,'#0B0B0B');px(2,4,'#55554F')}
-  // Shop headwear sits on the brim row B: the top of the head once Ember has a face, else just above the spark.
-  const B=f>1?2:top-1,row=(y,a,b,c)=>{for(let x=a;x<=b;x++)px(x,y,c)};
-  if(w==='cap'){row(B-1,2,5,'#3E7BFA');row(B,2,5,'#3E7BFA');px(3,B-1,'#8FB2FF');px(6,B,'#2A56B8');px(7,B,'#2A56B8')}
-  if(w==='party'){for(let x=2;x<=5;x++)px(x,B,x%2?'#F2E14C':'#FF5FA2');px(3,B-1,'#FF5FA2');px(4,B-1,'#F2E14C');px(3,B-2,'#F2F2EF');px(4,B-2,'#F2F2EF')}
-  if(w==='tophat'){row(B,1,6,'#CFCFCC');row(B-1,2,5,'#D8341E');row(B-2,2,5,'#CFCFCC');row(B-3,2,5,'#CFCFCC');px(2,B-3,'#F2F2EF')}
-  if(w==='santa'){row(B,1,6,'#F2F2EF');row(B-1,2,5,'#D8262B');row(B-2,3,6,'#D8262B');px(7,B-1,'#F2F2EF')}
-  if(w==='wizard'){row(B,1,6,'#7A4FE0');row(B-1,2,5,'#7A4FE0');row(B-2,3,4,'#7A4FE0');px(4,B-3,'#7A4FE0');px(3,B-1,GOLD)}
-  if(w==='cat'){[[1,B-1],[1,B],[2,B],[6,B-1],[6,B],[5,B]].forEach(([x,y])=>px(x,y,'#F2F2EF'));px(2,B,'#FF9EC0');px(5,B,'#FF9EC0')}
-  if(w==='horns'){[[1,B],[0,B-1],[0,B-2],[6,B],[7,B-1],[7,B-2]].forEach(([x,y])=>px(x,y,'#E4E4E2'))}
-  if(f>1&&w==='specs'){row(4,1,6,'#F2F2EF');px(2,4,'#FF4D4D');px(5,4,'#39C6FF')}
-  if(f>1&&w==='phones'){let a=-1,b=0;for(let x=0;x<8;x++)if(g[4][x]!=='.'){if(a<0)a=x;b=x}row(B-1,2,5,'#A3A39E');px(1,B,'#A3A39E');px(6,B,'#A3A39E');[3,4].forEach(y=>{px(a,y,'#2EC4B6');px(b,y,'#2EC4B6')})}
+  if(X||v.plain){if(v.item||v.plain){L={};for(const c in COS)L[c]=COS[c][1][0]}else L=Object.assign({},L);hs=v.item?2:3}
+  if(X){L[X.c]=X.it;if(EYES.includes(X.it[0])&&f<2){f=2;line=formAt(2).line}}
+  if(v.plain&&v.form){line=v.form[0];f=v.form[1]}
+  const t=still?0:tk,rain=L.spark[0]==='rainbow',R=RAMP[f<2?'sun':line],sc=rain?RB[(t>>2)%6]:L.spark[4]||R.base;
+  let s=spr(line,f),pose;const an=!still&&v.an;
+  if(an){const fr=an.seq[an.i];pose=Object.assign({},fr);if(an.from)s=fr.form?spr(an.to[0],an.to[1]):spr(an.from[0],an.from[1]);if(++an.i>=an.seq.length)v.an=null}
+  else pose=Object.assign({},still?STILL[hs]:idle(hs,tk));
+  const w=L.wear[0];if(w!=='none'&&(s.f>1||!EYES.includes(w))){pose.wear=w;pose.wdy=s.f>1?0:s.eyes[0].y-14}
+  const pet=L.pet&&L.pet[0];
+  if(L.bg[0]!=='none'||L.aura[0]!=='none'||(pet&&pet!=='none')){const B=blank();
+    if(SCENES[L.bg[0]])SCENES[L.bg[0]](B,t);if(AURAS[L.aura[0]])AURAS[L.aura[0]](B,t,sc,rain);if(PETS[pet])PETS[pet](B,t,still);pose.back=B}
+  blit(cx,frame(s,pose),gx,gy,u);
+  const U=u*4,ox=gx+12*u,top=gy+(12+s.top+4)*u,z=Math.max(1,Math.round(U*.45));
   if(still){v.sparks=[];
-    if(v.item&&v.item.c==='spark'){const z=Math.max(1,Math.round(u*.5));[[2,1],[4,2],[5.5,1],[3,3.2],[6,2.6],[1,2.4]].forEach(([x,y],i)=>{cx.fillStyle=rain?RB[i]:i%2?mixw(sc,.45):sc;cx.fillRect(Math.round(ox+x*u),Math.round(oy+(top-y)*u),z,z)})}
+    if(v.item&&v.item.c==='spark')[[2,1],[4,2],[5.5,1],[3,3.2],[6,2.6],[1,2.4]].forEach(([x,y],i)=>{cx.fillStyle=rain?RB[i]:i%2?mixw(sc,.45):sc;cx.fillRect(Math.round(ox+x*U),Math.round(top-y*U),z,z)});
     return}
-  let n=hot?4:Math.random()<[.07,.08,.3,.6][hs]?1:0;
-  while(n--)v.sparks.push({x:ox+(1.5+Math.random()*5)*u,y:oy+top*u+bob,v:u*(hs?.18+Math.random()*.22:.07+Math.random()*.06),l:1,smoke:!hs,c:rain?RB[(v.rb=(v.rb||0)+1)%6]:null});
-  v.sparks.forEach(p=>{p.y-=p.v;p.l-=p.smoke?.02:.035;p.x+=(Math.random()-.5)*u*.25});
+  let n=hot?4:Math.random()<[.07,.08,.3,.6][hs]?1:0;if(pose.impact)n=0;
+  while(n--)v.sparks.push({x:ox+(1.5+Math.random()*5)*U,y:top,v:U*(hs?.18+Math.random()*.22:.07+Math.random()*.06),l:1,smoke:!hs,c:rain?RB[(v.rb=(v.rb||0)+1)%6]:null});
+  v.sparks.forEach(p=>{p.y-=p.v;p.l-=p.smoke?.02:.035;p.x+=(Math.random()-.5)*U*.25});
   v.sparks=v.sparks.filter(p=>p.l>0&&p.y>0);
-  const z=Math.max(1,Math.round(u*.45));
-  v.sparks.forEach(p=>{cx.globalAlpha=Math.max(0,p.l);cx.fillStyle=p.smoke?'#55554F':p.c&&rain?p.c:L.spark[4]?(p.l>.65?mixw(sc,.45):sc):p.l>.65?pal.hi:sc;cx.fillRect(Math.round(p.x),Math.round(p.y),z,z)});
+  if(!pose.impact)v.sparks.forEach(p=>{cx.globalAlpha=Math.max(0,p.l);cx.fillStyle=p.smoke?'#55554F':p.c&&rain?p.c:L.spark[4]?(p.l>.65?mixw(sc,.45):sc):p.l>.65?R.hi:sc;cx.fillRect(Math.round(p.x),Math.round(p.y),z,z)});
   cx.globalAlpha=1;
 }
 function drawEmber(){VIEWS.forEach(paint)}
@@ -862,6 +1187,8 @@ VIEWS.forEach(v=>{v.cx=v.cv.getContext('2d');v.ro=new ResizeObserver(()=>{const 
 let lastT=0;
 function loop(t){if(!document.hidden&&t-lastT>85){lastT=t;tk++;drawEmber()}requestAnimationFrame(loop)}
 if(!reduce)requestAnimationFrame(loop);
+// Tap Ember and it flares back.
+$('ember').addEventListener('click',()=>{if(!VIEWS[0].an)play(VIEWS[0],'poke')});
 
 // ---------- game: XP, levels, achievements ----------
 const XPB=[10,15,20],WEEKXP=50,FORM_LV=[1,2,5,10,18,25],ROMAN=['I','II','III','IV','V'];
@@ -920,8 +1247,8 @@ function mix(){
   return{use,tot,line,recent};
 }
 function formAt(f){
-  if(f<2)return{grid:FORMS[f],pal:LINES.sun.pal,name:NAMES[f],line:null};
-  const line=paths[f]||(MX||mix()).line,Ln=LINES[line];return{grid:Ln.forms[f-2],pal:Ln.pal,name:Ln.names[f-2],line};
+  if(f<2)return{name:NAMES[f],line:null};
+  const line=paths[f]||(MX||mix()).line,Ln=LINES[line];return{name:Ln.names[f-2],line};
 }
 function ensurePaths(L){let ch=false;for(let f=2;f<=formOf(L);f++)if(!paths[f]){paths[f]=(MX||mix()).line;ch=true}if(ch)mirror()}
 // Looks: [id, name, achievement id, tier needed, colour]. The first of each kind is free.
@@ -1042,7 +1369,7 @@ const tierName=(a,n)=>a[1]+(a[3].length>1?' '+ROMAN[n-1]:'');
 function achieve(g){let xp=0,n=0,tot=0;const list=ACH.map(a=>{const v=g[a[0]]||0;let d=0;a[3].forEach(([t,x])=>{tot++;if(v>=t){d++;n++;xp+=x}});return{a,v,d}});return{list,xp,n,tot}}
 function game(st){const g=gstats(st),A=achieve(g),earned=g.xp+A.xp+QST.x,coins=coinsOf(g,A)+QST.c;return{g,A,earned,fuel:Math.max(0,earned-fed),coins,bal:Math.max(0,coins-spentCoins()-FZ.n*FZP)}}
 function renderXP(GM){
-  const lv=levelOf(shown??fed),f=formOf(lv.L),F=formAt(f);E.f=f;E.grid=F.grid;E.pal=F.pal;
+  const lv=levelOf(shown??fed),f=E.hold??formOf(lv.L),F=formAt(f);E.f=f;E.line=F.line||'sun';
   $('formname').textContent=F.name+' · '+HEAT[E.heat];
   $('lvn').textContent='Level '+lv.L;$('xpn').textContent=Math.floor(lv.into)+' / '+lv.need+' XP';$('xpbar').style.width=(lv.into/lv.need*100).toFixed(1)+'%';
   $('nextform').textContent=f>4?'Final form reached':f<1?'Flicker at level 2':'Next form at level '+FORM_LV[f+1]+' · on course for '+LINES[(MX||mix()).line].names[f-1];
@@ -1050,8 +1377,8 @@ function renderXP(GM){
   const b=$('feed');b.disabled=!GM.fuel||feeding;b.textContent=feeding?'Feeding…':GM.fuel?'Feed Ember · +'+GM.fuel.toLocaleString('en')+' XP':'Nothing to feed yet';
   document.querySelector('#tabs [data-t=today]').classList.toggle('dot',GM.fuel>0);
 }
-function levelUp(L,grew){
-  const f=formOf(L),F=formAt(f);sprite($('lvcv'),F.grid,F.pal);$('lvh').textContent='Level '+L;
+function levelUp(L,grew,f0){
+  const f=formOf(L),F=formAt(f),V=VIEWS[2];V.form=[F.line||'sun',f];V.an=null;V.sparks=[];if(grew)play(V,'evolve',{from:[formAt(f0).line||'sun',f0],to:V.form});$('lvh').textContent='Level '+L;
   $('lvp').textContent=grew?'Ember grew into '+F.name+'!'+(!F.line?'':F.line==='sun'?' A balanced mix keeps it on the Sun path.':' Your '+{run:'running',gym:'gym work',swim:'swimming'}[F.line]+' set it on the '+LINES[F.line].name+' path.'):f<5?'Next form at level '+FORM_LV[f+1]+'.':'Ember is in its final form.';
   try{navigator.vibrate&&navigator.vibrate([30,50,80])}catch(e){}
   $('lvup').showModal();
@@ -1060,9 +1387,9 @@ function feedEmber(){
   const G=game(stats());if(!G.fuel||feeding)return;
   const from=fed,to=fed+G.fuel,l0=levelOf(from).L;
   fed=to;mirror();try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}
-  const done=()=>{shown=null;feeding=false;render();const l1=levelOf(to).L;if(l1>l0)levelUp(l1,formOf(l1)>formOf(l0));else toast('Ember ate '+G.fuel.toLocaleString('en')+' XP')};
+  const done=()=>{shown=null;feeding=false;E.hold=null;render();const l1=levelOf(to).L;if(l1>l0)levelUp(l1,formOf(l1)>formOf(l0),formOf(l0));else toast('Ember ate '+G.fuel.toLocaleString('en')+' XP')};
   if(reduce){done();return}
-  feeding=true;shown=from;renderXP(G);E.boost=Date.now()+1700;
+  feeding=true;shown=from;E.hold=formOf(l0);renderXP(G);E.boost=Date.now()+1700;play(VIEWS[0],'feed');
   const t0=performance.now(),dur=Math.min(2200,900+G.fuel*2);
   const step=t=>{const q=Math.min(1,(t-t0)/dur);shown=from+(to-from)*(1-Math.pow(1-q,3));renderXP();if(q<1)requestAnimationFrame(step);else done()};
   requestAnimationFrame(step);
@@ -1180,7 +1507,7 @@ function render(){
   UNL={};const AD={};GM.A.list.forEach(x=>{AD[x.a[0]]=x.d});for(const c in COS)COS[c][1].forEach(it=>{if(it.length>2&&(it[2]==='$'?OWN[c+':'+it[0]]:AD[it[2]]>=it[3]))UNL[c+':'+it[0]]=1});
   renderXP(GM);const form=E.f,hcls=E.heat<2?' dim':E.heat>2?' hot':'';drawEmber();
   $('stage').className='stage'+hcls;$('lookstage').className='stage look'+hcls;
-  sprite($('logo'),E.grid,E.pal,E.heat>1);
+  sprite($('logo'),E.line,E.f,E.heat>1,0,24);
   $('heatlb').textContent='Heat '+heat+' · '+HEAT[E.heat];$('heatbar').style.width=heat+'%';
   $('heathint').textContent=active(days[tkey])?'Stoked today':heat?'Cools 12 a day':'Work out to light it';
   // looks
@@ -1203,7 +1530,7 @@ function render(){
     const own=!!OWN[x.k],on=LK[c]===x.it,can=GM.bal>=x.it[3],arm=ARM&&ARM.k===x.k,tr=TRY&&TRY.c===c&&TRY.id===x.it[0];
     return'<div class="it'+(own?' own':'')+(tr?' try':'')+(on?' on':'')+'"><button type="button" class="th" data-c="'+c+'" data-i="'+x.it[0]+'" aria-label="'+(own?'Wear ':'Try on ')+x.it[1]+'"><canvas width="56" height="56" aria-hidden="true"></canvas><b>'+x.it[1]+'</b></button>'+
       '<button type="button" class="buy'+(arm?' arm':!own&&can?' can':'')+'" data-k="'+x.k+'"'+(own?' aria-pressed="'+on+'"':'')+'>'+(own?(on?'Wearing':'Wear'):arm?'Buy?':'<i class="coin"></i>'+x.it[3])+'</button></div>'}).join('')+'</div></div>'}).join('');
-  document.querySelectorAll('#shop canvas').forEach(cv=>{const b=cv.parentElement,c=b.dataset.c;paint({cv,cx:cv.getContext('2d'),sparks:[],still:true,item:{c,it:COS[c][1].find(q=>q[0]===b.dataset.i)}})});
+  document.querySelectorAll('#shop canvas').forEach(cv=>{const b=cv.parentElement,c=b.dataset.c;fit(cv,ST,130);paint({cv,cx:cv.getContext('2d'),sparks:[],still:true,item:{c,it:COS[c][1].find(q=>q[0]===b.dataset.i)}})});
   $('lookname').textContent=ti?'Trying on '+ti[1]+(EYES.includes(ti[0])&&form<2?' · on '+formAt(2).name:'')+(ti[2]==='$'?' · '+coinTxt(ti[3]):' · locked'):$('formname').textContent+(EYES.includes(LK.wear[0])&&form<2?' · '+LK.wear[1].toLowerCase()+' shows from level 5':'');
   if(ti&&ti[2]!=='$')document.querySelector('#looks button[data-c="'+TRY.c+'"][data-i="'+TRY.id+'"]').classList.add('try');
   // evolution
@@ -1214,7 +1541,7 @@ function render(){
   $('tree').innerHTML='<div class="trow"><p class="lb">Start</p><div class="tree4">'+[0,1].map(f=>tcell('',f,form>=f?(f===form?' cur':''):' no',form>=f)).join('')+'</div></div>'+
     Object.keys(LINES).map(k=>'<div class="trow"><p class="lb">'+LINES[k].name+' path · '+(k==='sun'?'balanced':SPORTS.find(q=>q[0]===k)[1].toLowerCase()+'-heavy')+'</p><div class="tree4">'+[2,3,4,5].map(f=>{
       const got=form>=f&&paths[f]===k;return tcell(k,f,got?(f===form?' cur':''):form>=f?' miss':f===form+1&&MX.line===k?' next':' no',got)}).join('')+'</div></div>').join('');
-  document.querySelectorAll('#tree canvas').forEach(c=>{const f=+c.dataset.f,k=c.dataset.k;sprite(c,k?LINES[k].forms[f-2]:FORMS[f],LINES[k||'sun'].pal,c.dataset.lit==='1')});
+  document.querySelectorAll('#tree canvas').forEach(c=>{const f=+c.dataset.f,k=c.dataset.k;sprite(c,k||'sun',f,c.dataset.lit==='1',44,80)});
   const sn=$('streak');sn.textContent=st.s;sn.classList.toggle('zero',!st.s);
     const left=Math.max(0,GOAL-st.week);
   $('streaknote').textContent=st.hitNow?'This week counts':left+' more active day'+(left===1?'':'s')+' this week';
@@ -1283,7 +1610,7 @@ function save(k){mirror()}
 // ---------- events ----------
 $('chart').addEventListener('click',e=>{const b=e.target.closest('.col');if(!b||b.disabled)return;sel=b.dataset.k;render()});
 $('tick').addEventListener('click',()=>change(sel,o=>({...o,tick:!o.tick})));
-$('sports').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b||b.disabled)return;const s=b.dataset.s;if(b.dataset.i){const i=+b.dataset.i;if(lvl(days[sel]&&days[sel][s+'I'])!==i)change(sel,o=>({...o,[s+'I']:i}));return}const d=+b.dataset.d;change(sel,o=>({...o,[s]:clampM(o[s]+d*STEP)}))});
+$('sports').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b||b.disabled)return;const s=b.dataset.s;if(b.dataset.i){const i=+b.dataset.i;if(lvl(days[sel]&&days[sel][s+'I'])!==i)change(sel,o=>({...o,[s+'I']:i}));return}const d=+b.dataset.d;change(sel,o=>({...o,[s]:clampM(o[s]+d*STEP)}));if(d>0)play(VIEWS[0],'hop')});
 $('prev').addEventListener('click',()=>{off=Math.max(-2,off-1);const m0=add(monday(today()),off*7),six=key(add(m0,6));sel=six<key(today())?six:key(today());render()});
 $('nextw').addEventListener('click',()=>{off=Math.min(0,off+1);const m0=add(monday(today()),off*7),six=key(add(m0,6)),tk2=key(today());sel=off===0?tk2:six;render()});
 function undo(){const u=undoStack.pop();if(!u)return;if(u.all){const x=JSON.parse(u.all);days=x.days;wlog=x.wlog;weight=x.weight;WL=null;mirror();render();toast('Undone');return}if(u.w){if(u.prev==null)delete wlog[u.w];else wlog[u.w]=u.prev;WL=null;save('w-'+u.w);if(weight!==u.pw){weight=u.pw;save('profile')}render();toast('Undone');return}if(u.prev)days[u.k]=u.prev;else delete days[u.k];save(u.k);sel=u.k;render();toast('Undone')}
@@ -1726,7 +2053,7 @@ $('wdgbtn').addEventListener('click',()=>{
 });
 
 // ---------- boot ----------
-sprite($('fzcv'),FZG,{body:'#7FD4FF',hi:'#F2F2EF'});renderRem();
+snowflake($('fzcv'));renderRem();
 $('age').value=age??'';
 render();renderLive();
 showTab(location.hash.slice(1)||(S?'workout':'today'),true);

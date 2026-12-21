@@ -27,6 +27,13 @@ A separate strawberry-themed app for iPhone, served at /ember-streak/berry/. It 
 - The home screen widget (`StreakWidget.kt`, `WidgetState.kt`) shows a snapshot the page saves through `WidgetPlugin`. `android/app/src/test` checks it with Robolectric; the Android workflow runs those tests.
 - Quests and streak freezes are in both `index.html` and `berry/index.html`: keep the two in step.
 
+## Ember's art
+- Ember is drawn in code in `index.html` (the "pixel drawing" and "animation" blocks). Each form is still an 8×8 grid in `FORMS` and `LINES`; `build` turns it into a 32×32 flame. Everything is laid out on a 56×56 stage: Ember's box is x and y 12 to 43, the ground starts at y 44.
+- Animations are lists of poses in `ANIM` (`hop` for logging time, `feed`, `evolve`, `poke` for a tap), started with `play(view, id)`. With reduced motion nothing plays and Ember stands still.
+- The five tab icons are meant to stay simple 8×8 one-colour icons. The owner asked for that.
+- App icons, splash screens and the widget and notification icons are generated from the same flame: `node scripts/icons/dump.js`, then `python3 scripts/icons/make.py` (needs Pillow). They are native resources, so they only change with a new APK.
+- Berry (`berry/`) still uses the older 8×8 drawing code.
+
 ## Other notes
 - Bump `VERSION` in `sw.js` whenever a web file changes.
 - Test over a local HTTP server (`python3 -m http.server`), not `file://`.

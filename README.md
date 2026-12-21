@@ -31,6 +31,7 @@ It's plain HTML, CSS and JavaScript, with no build step.
 
   The path is picked each time Ember evolves, from your minutes over the last 8 weeks, and that form is then kept. So Ember can change path between stages if your training changes.
 - **Heat:** a 0 to 100 meter. Each day cools Ember by 12. A day with a workout adds 30, plus up to 20 more for long sessions (1 per 3 minutes). Heat sets Ember's mood: Smouldering (under 15), Glowing coals, Steady (40 and up) and Blazing (70 and up). Heat only changes how Ember looks and moves. Levels and forms are never lost.
+- **Moves:** Ember is drawn as a 32×32 pixel flame and reacts to what you do. Logging time makes it leap and slam down, feeding it XP charges it up, a new form bursts out of the old one, and a tap on Ember makes it flare. If your phone is set to reduce motion, Ember stays still and the flashing frames are skipped.
 - **Looks:** headwear, spark colours, auras and scenes for Ember, on the Ember tab. Each one unlocks with an achievement tier, for example the Crown with Streak keeper II.
 - **Weekly quests:** three quests every Monday, sized to your last four weeks (for example "Run on 2 days" or "Log 2 h 30 min in total"). Each pays cinders and XP when you finish it, with a bonus for all three.
 - **Streak freeze:** bought in the shop for 400 cinders (hold up to two). If a week ends below the goal, a freeze is used by itself and the streak carries on. Log the missing days later and the freeze comes back.
