@@ -937,10 +937,12 @@ function frame(s,pose){
   return buf;
 }
 // Draws a stage frame at u screen pixels per stage pixel, joining runs of one colour.
-function blit(cx,buf,gx,gy,u){
-  if(buf.bg){cx.fillStyle=buf.bg;cx.fillRect(0,0,cx.canvas.width,cx.canvas.height)}
-  for(let Y=0;Y<ST;Y++){const row=buf[Y];let X=0;while(X<ST){const c=row[X];if(!c){X++;continue}let e=X+1;while(e<ST&&row[e]===c)e++;
-    cx.fillStyle=c==='shadow'?'rgba(0,0,0,.45)':c;cx.fillRect(gx+X*u,gy+Y*u,(e-X)*u,u);X=e}}
+// The stage rarely fills the canvas exactly, so with a scene (ext) its edge pixels run on to the canvas edge.
+function blit(cx,buf,gx,gy,u,ext){
+  const W=cx.canvas.width,H=cx.canvas.height;
+  if(buf.bg){cx.fillStyle=buf.bg;cx.fillRect(0,0,W,H)}
+  for(let Y=0;Y<ST;Y++){const row=buf[Y],y0=ext&&!Y?0:gy+Y*u,y1=ext&&Y===ST-1?H:gy+(Y+1)*u;let X=0;while(X<ST){const c=row[X];if(!c){X++;continue}let e=X+1;while(e<ST&&row[e]===c)e++;
+    const x0=ext&&!X?0:gx+X*u,x1=ext&&e===ST?W:gx+e*u;cx.fillStyle=c==='shadow'?'rgba(0,0,0,.45)':c;cx.fillRect(x0,y0,x1-x0,y1-y0);X=e}}
 }
 // A shape collects pixels in flat colours, then is drawn with a lit edge, a shaded edge and a dark outline.
 function Shape(){
@@ -1170,7 +1172,7 @@ function paint(v){
   const pet=L.pet&&L.pet[0];
   if(L.bg[0]!=='none'||L.aura[0]!=='none'||(pet&&pet!=='none')){const B=blank();
     if(SCENES[L.bg[0]])SCENES[L.bg[0]](B,t);if(AURAS[L.aura[0]])AURAS[L.aura[0]](B,t,sc,rain);if(PETS[pet])PETS[pet](B,t,still);pose.back=B}
-  blit(cx,frame(s,pose),gx,gy,u);
+  blit(cx,frame(s,pose),gx,gy,u,!!SCENES[L.bg[0]]);
   const U=u*4,ox=gx+12*u,top=gy+(12+s.top+4)*u,z=Math.max(1,Math.round(U*.45));
   if(still){v.sparks=[];
     if(v.item&&v.item.c==='spark')[[2,1],[4,2],[5.5,1],[3,3.2],[6,2.6],[1,2.4]].forEach(([x,y],i)=>{cx.fillStyle=rain?RB[i]:i%2?mixw(sc,.45):sc;cx.fillRect(Math.round(ox+x*U),Math.round(top-y*U),z,z)});
