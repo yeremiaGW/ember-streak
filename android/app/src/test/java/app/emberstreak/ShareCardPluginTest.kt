@@ -36,6 +36,18 @@ class ShareCardPluginTest {
     }
 
     @Test
+    fun videosAreCheckedToo() {
+        val mp4 = byteArrayOf(0, 0, 0, 28, 'f'.code.toByte(), 't'.code.toByte(), 'y'.code.toByte(), 'p'.code.toByte(), 'i'.code.toByte(), 's'.code.toByte(), 'o'.code.toByte(), '5'.code.toByte(), 0)
+        val webm = byteArrayOf(0x1A, 0x45, 0xDF.toByte(), 0xA3.toByte(), 1)
+        assertTrue(ShareCardPlugin.isMp4(mp4))
+        assertFalse(ShareCardPlugin.isMp4(webm))
+        assertTrue(ShareCardPlugin.isWebm(webm))
+        assertFalse(ShareCardPlugin.isWebm(mp4))
+        assertEquals("ember-2026-11.mp4", ShareCardPlugin.safeName("ember-2026-11.mp4", "mp4", "ember-streak.mp4"))
+        assertEquals("ember-streak.mp4", ShareCardPlugin.safeName("ember-2026-11.png", "mp4", "ember-streak.mp4"))
+    }
+
+    @Test
     fun theCacheFolderHasAShareableAddress() {
         val file = File(File(ctx.cacheDir, "share").apply { mkdirs() }, "ember-week-2026-12-21.png")
         file.writeBytes(byteArrayOf(1))

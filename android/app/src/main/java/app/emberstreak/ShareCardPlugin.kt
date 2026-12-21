@@ -10,56 +10,74 @@ import com.getcapacitor.PluginMethod
 import com.getcapacitor.annotation.CapacitorPlugin
 import java.io.File
 
-/** Sends a picture the web page drew (the share card) to Android's share sheet. */
+/** Sends a picture or a short video the web page made (the share card) to Android's share sheet. */
 @CapacitorPlugin(name = "ShareCard")
 class ShareCardPlugin : Plugin() {
     /** Takes {data: a PNG as base64, name: a file name, text: an optional message} and opens the share sheet. */
     @PluginMethod
-    fun image(call: PluginCall) {
+    fun image(call: PluginCall) = send(call, "image/png", "png", "ember-streak.png") { isPng(it) }
+
+    /** The same for a video: {data: an MP4 or WebM as base64, name, text}. */
+    @PluginMethod
+    fun video(call: PluginCall) {
+        val webm = call.getString("name")?.endsWith(".webm") == true
+        if (webm) send(call, "video/webm", "webm", "ember-streak.webm") { isWebm(it) }
+        else send(call, "video/mp4", "mp4", "ember-streak.mp4") { isMp4(it) }
+    }
+
+    private fun send(call: PluginCall, mime: String, ext: String, fallback: String, valid: (ByteArray) -> Boolean) {
         val data = call.getString("data")
         if (data == null || data.length > MAX_BASE64) {
-            call.reject("data must be a PNG as base64")
+            call.reject("data must be a file as base64, at most about 6 MB")
             return
         }
         try {
             val bytes = Base64.decode(data, Base64.DEFAULT)
-            if (!isPng(bytes)) {
-                call.reject("data is not a PNG")
+            if (!valid(bytes)) {
+                call.reject("data is not a $ext file")
                 return
             }
             // One folder in the app's cache, emptied each time, so old cards don't pile up.
             val dir = File(context.cacheDir, "share")
             dir.mkdirs()
             dir.listFiles()?.forEach { it.delete() }
-            val file = File(dir, safeName(call.getString("name")))
+            val file = File(dir, safeName(call.getString("name"), ext, fallback))
             file.writeBytes(bytes)
             val uri = FileProvider.getUriForFile(context, context.packageName + ".fileprovider", file)
-            val send = Intent(Intent.ACTION_SEND).apply {
-                type = "image/png"
+            val intent = Intent(Intent.ACTION_SEND).apply {
+                type = mime
                 putExtra(Intent.EXTRA_STREAM, uri)
                 val text = call.getString("text")
                 if (!text.isNullOrEmpty()) putExtra(Intent.EXTRA_TEXT, text)
                 clipData = ClipData.newRawUri(null, uri)
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             }
-            activity.startActivity(Intent.createChooser(send, null))
+            activity.startActivity(Intent.createChooser(intent, null))
             call.resolve()
         } catch (e: Exception) {
-            call.reject("Could not share the picture", e)
+            call.reject("Could not share the file", e)
         }
     }
 
     companion object {
-        /** About 4 MB of picture; the card is far smaller. */
-        const val MAX_BASE64 = 6_000_000
+        /** About 6 MB of file; a card video is about 1 MB. */
+        const val MAX_BASE64 = 8_000_000
 
         fun isPng(b: ByteArray): Boolean =
             b.size > 8 && b[0] == 0x89.toByte() && b[1] == 'P'.code.toByte() && b[2] == 'N'.code.toByte() && b[3] == 'G'.code.toByte()
 
-        /** Keeps letters, digits, dots and dashes of the suggested name, and makes sure it ends in .png. */
-        fun safeName(name: String?): String {
+        /** MP4 files carry "ftyp" at bytes 4 to 7. */
+        fun isMp4(b: ByteArray): Boolean =
+            b.size > 12 && b[4] == 'f'.code.toByte() && b[5] == 't'.code.toByte() && b[6] == 'y'.code.toByte() && b[7] == 'p'.code.toByte()
+
+        /** WebM files start with the EBML marker 1A 45 DF A3. */
+        fun isWebm(b: ByteArray): Boolean =
+            b.size > 4 && b[0] == 0x1A.toByte() && b[1] == 0x45.toByte() && b[2] == 0xDF.toByte() && b[3] == 0xA3.toByte()
+
+        /** Keeps letters, digits, dots and dashes of the suggested name, and makes sure it ends in the right extension. */
+        fun safeName(name: String?, ext: String = "png", fallback: String = "ember-streak.png"): String {
             val base = (name ?: "").replace(Regex("[^A-Za-z0-9._-]"), "").trimStart('.').take(60)
-            return if (base.endsWith(".png") && base.length > 4) base else "ember-streak.png"
+            return if (base.endsWith(".$ext") && base.length > ext.length + 1) base else fallback
         }
     }
 }
