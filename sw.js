@@ -1,5 +1,5 @@
 // Ember Streak offline cache. Bump VERSION whenever any file below changes.
-const VERSION = 'ember-v18';
+const VERSION = 'ember-v19';
 const FILES = [
   './', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png',
@@ -25,10 +25,21 @@ self.addEventListener('fetch', e => {
   // Berry Streak lives in berry/ with its own offline worker: leave its pages and files alone.
   if (new URL(req.url).pathname.startsWith(new URL('./berry/', location).pathname)) return;
   if (req.mode === 'navigate') {
-    // Page: try the network first so updates arrive, fall back to the cached copy offline.
-    e.respondWith(fetch(req)
-      .then(res => { const copy = res.clone(); caches.open(VERSION).then(c => c.put('./index.html', copy)); return res; })
-      .catch(() => caches.match('./index.html')));
+    // Page: network first so updates arrive. Offline, on a server error, or after 3.5 s of waiting, the saved copy opens instead.
+    // Only a good copy of the app's own page is ever saved.
+    const path = new URL(req.url).pathname, home = new URL('./', location).pathname;
+    const own = path === home || path === home + 'index.html';
+    const net = fetch(req).then(res => {
+      if (!res.ok || !own) return res;
+      const copy = res.clone();
+      return caches.open(VERSION).then(c => c.put('./index.html', copy)).then(() => res, () => res);
+    });
+    e.waitUntil(net.catch(() => {}));
+    e.respondWith(caches.match('./index.html').then(saved => {
+      if (!saved) return net;
+      const wait = new Promise(done => setTimeout(done, 3500, null));
+      return Promise.race([net.catch(() => null), wait]).then(res => res && res.status < 500 ? res : saved);
+    }));
     return;
   }
   // Icons and fonts: cache first.

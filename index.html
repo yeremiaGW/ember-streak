@@ -332,6 +332,9 @@ section{border:1px solid #232322}
 .hrg{display:block;width:100%;height:110px;margin-top:14px;background:#121211;border-radius:10px}
 .hrg line{stroke:#55554F;stroke-width:1;stroke-dasharray:3 4;vector-effect:non-scaling-stroke}
 .sumf{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px}
+.won{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px}
+.won[hidden]{display:none}
+.won li{border:1px solid var(--o);border-radius:10px;padding:10px 12px;font-weight:700;font-size:15px;line-height:1.35}
 .sumf b{font-size:clamp(20px,6vw,28px)}
 .zones{display:grid;gap:6px;margin-top:14px}
 .zr{display:grid;grid-template-columns:104px minmax(0,1fr) 52px;gap:8px;align-items:center}
@@ -584,6 +587,7 @@ section{border:1px solid #232322}
   <p class="lb" id="sumwhen"></p>
   <h2 id="sumh"></h2>
   <div class="facts sumf" id="sumfacts"></div>
+  <ul class="won" id="sumwon" hidden></ul>
   <div id="sumhr"></div>
   <div class="bkrow"><button type="button" class="go" id="sumok">Done</button></div>
 </dialog>
@@ -718,7 +722,14 @@ const NATIVE=!!(window.Capacitor&&((Capacitor.isNativePlatform&&Capacitor.isNati
 // A native plugin, or null on the web and in older Android builds without it. The Android app injects each plugin as Capacitor.Plugins.<Name>.
 const plug=n=>{const C=window.Capacitor;if(!NATIVE||!C)return null;if(C.Plugins&&C.Plugins[n])return C.Plugins[n];try{return C.registerPlugin&&(!C.isPluginAvailable||C.isPluginAvailable(n))?C.registerPlugin(n):null}catch(e){return null}};
 let H={steps:{},imp:{},last:0};
-try{const h=JSON.parse(localStorage.getItem(LSH)||'{}')||{};for(const k in h.steps||{}){const n=Math.round(Number(h.steps[k]));if(isKey(k)&&n>=0)H.steps[k]=n}for(const k in h.imp||{}){const v=h.imp[k];if(v&&isKey(v.d))H.imp[k]=v}H.last=Number(h.last)||0}catch(e){}
+function loadH(h){
+  if(!h||typeof h!=='object')return;
+  for(const k in h.steps||{}){const n=Math.round(Number(h.steps[k]));if(isKey(k)&&n>=0)H.steps[k]=n}
+  for(const id in h.imp||{}){const v=h.imp[id];if(v&&isKey(v.d))H.imp[id]={d:v.d,s:String(v.s),m:Number(v.m)||0,a:Number(v.a)||0,b:Number(v.b)||0}}
+  H.last=Math.max(H.last,Number(h.last)||0);
+  if(h.skip&&Number(h.skip.at)&&Array.isArray(h.skip.d))H.skip={at:Number(h.skip.at),d:h.skip.d.filter(isKey)};
+}
+try{loadH(JSON.parse(localStorage.getItem(LSH)||'{}'))}catch(e){}
 const saveH=()=>{try{localStorage.setItem(LSH,JSON.stringify(H))}catch(e){}};
 const clampAge=v=>{v=Math.round(Number(v));return v>=10&&v<=100?v:null};
 const WR=[['1M',30],['3M',91],['6M',182],['1Y',365],['All',0]];
@@ -735,7 +746,7 @@ const kcal=(o,w)=>w&&o?SPORTS.reduce((a,[id])=>a+kc(id,o,w),0):null;
 const fmtK=n=>'≈ '+n.toLocaleString('en')+' kcal';
 let sel=null,off=0,lastDay=key(today());
 
-function loadLook(o){if(o&&o.paths)for(const f of [2,3,4,5])if(!paths[f]&&LINES[o.paths[f]])paths[f]=o.paths[f];if(o&&o.look)for(const c in LOOK)if(typeof o.look[c]==='string')LOOK[c]=o.look[c];if(o&&Array.isArray(o.own))o.own.forEach(k=>{if(typeof k==='string'&&/^[a-z]+:[a-z0-9]+$/.test(k))OWN[k]=1})}
+function loadLook(o){if(o&&o.paths)for(const f of [2,3,4,5])if(!paths[f]&&Object.hasOwn(LINES,o.paths[f]))paths[f]=o.paths[f];if(o&&o.look)for(const c in LOOK)if(typeof o.look[c]==='string')LOOK[c]=o.look[c];if(o&&Array.isArray(o.own))o.own.forEach(k=>{if(typeof k==='string'&&/^[a-z]+:[a-z0-9]+$/.test(k))OWN[k]=1})}
 const posInt=v=>Math.max(0,Math.round(Number(v)||0));
 const okQ=q=>Array.isArray(q)&&['days','mins','sport','hard','long','mix','early','weekend','row','kcal'].includes(q[0])&&Number.isFinite(q[1])&&q[1]>0&&(q[0]!=='sport'||SPORTS.some(x=>x[0]===q[2]));
 function loadQF(o){
@@ -743,6 +754,8 @@ function loadQF(o){
   if(q&&typeof q==='object'){
     const list=Array.isArray(q.list)?q.list.filter(okQ).slice(0,3):[],done=(Array.isArray(q.done)?q.done:[]).filter(i=>[0,1,2].includes(i));
     if(isKey(q.w)&&list.length===3&&q.w>QST.w){QST.w=q.w;QST.list=list;QST.done={};QST.sw=0}
+    // A new phone makes its own quests first; the ones in the backup count, so nothing is paid twice.
+    if(q.w===QST.w&&list.length===3&&JSON.stringify(list)!==JSON.stringify(QST.list)&&posInt(q.c)>=QST.c){QST.list=list;QST.done={};QST.sw=0}
     if(q.w===QST.w&&JSON.stringify(list)===JSON.stringify(QST.list)){done.forEach(i=>{QST.done[i]=1});if(q.sw)QST.sw=1}
     QST.c=Math.max(QST.c,posInt(q.c));QST.x=Math.max(QST.x,posInt(q.x));
   }
@@ -751,13 +764,33 @@ function loadQF(o){
     if(have.length>FZ.have.length)FZ.have=have;
     FZ.n=Math.max(FZ.n,posInt(f.n),FZ.have.length);
     (Array.isArray(f.used)?f.used:[]).forEach(k=>{if(isKey(k))FZ.used[k]=1});
+    FZ.have=FZ.have.slice(0,Math.max(0,FZ.n-Object.keys(FZ.used).length));
   }
 }
 const qfOut=()=>({quest:{w:QST.w,list:QST.list,done:Object.keys(QST.done).map(Number),sw:QST.sw,c:QST.c,x:QST.x},freeze:{have:FZ.have,n:FZ.n,used:Object.keys(FZ.used).sort()}});
 // ---------- local copy ----------
-try{const raw=JSON.parse(localStorage.getItem(LS)||'{}');for(const k in raw)if(isKey(k))days[k]=clean(raw[k])}catch(e){}
-try{const pr=JSON.parse(localStorage.getItem(LSW)||'{}')||{};weight=clampW(pr.weight);age=clampAge(pr.age);fed=Math.max(0,Math.round(Number(pr.fed)||0));loadLook(pr);loadQF(pr);const lg=pr.log||{};for(const k in lg){const v=clampW(lg[k]);if(isKey(k)&&v)wlog[k]=v}}catch(e){}
-function mirror(){try{localStorage.setItem(LS,JSON.stringify(days));localStorage.setItem(LSW,JSON.stringify({weight,log:wlog,age,fed,paths,look:LOOK,own:Object.keys(OWN),...qfOut()}))}catch(e){}}
+// SEEN is the saved text this tab last read or wrote. If another tab has saved since, pull() takes its version instead of overwriting it.
+let SEEN='';
+const rawState=()=>{try{return localStorage.getItem(LS)+'\n'+localStorage.getItem(LSW)}catch(e){return SEEN}};
+function loadState(){
+  days={};wlog={};WL=null;weight=null;age=null;fed=0;paths={};for(const c in LOOK)LOOK[c]='none';OWN={};
+  QST={w:'',list:[],done:{},sw:0,c:0,x:0};FZ={have:[],n:0,used:{}};SEEN=rawState();
+  try{const raw=JSON.parse(localStorage.getItem(LS)||'{}');for(const k in raw)if(isKey(k))days[k]=clean(raw[k])}catch(e){}
+  try{const pr=JSON.parse(localStorage.getItem(LSW)||'{}')||{};weight=clampW(pr.weight);age=clampAge(pr.age);fed=Math.max(0,Math.round(Number(pr.fed)||0));loadLook(pr);loadQF(pr);const lg=pr.log||{};for(const k in lg){const v=clampW(lg[k]);if(isKey(k)&&v)wlog[k]=v}}catch(e){}
+}
+loadState();
+function mirror(){try{localStorage.setItem(LS,JSON.stringify(days));localStorage.setItem(LSW,JSON.stringify({weight,log:wlog,age,fed,paths,look:LOOK,own:Object.keys(OWN),...qfOut()}))}catch(e){}SEEN=rawState()}
+function pull(){
+  if(rawState()===SEEN)return false;
+  loadState();undoStack=[];loadSessions();return true;
+}
+// Everything a restore can change, so Undo can bring all of it back.
+const snapAll=()=>JSON.stringify({days,wlog,weight,age,fed,paths,look:LOOK,own:OWN,QST,FZ,sessions,H});
+function putAll(x){
+  days=x.days;wlog=x.wlog;weight=x.weight;WL=null;
+  if(!x.QST)return;
+  age=x.age;fed=x.fed;shown=null;paths=x.paths;LOOK=x.look;OWN=x.own;QST=x.QST;FZ=x.FZ;sessions=x.sessions;saveSessions();H=x.H;saveH();$('age').value=age??'';
+}
 
 // ---------- stats ----------
 function stats(){
@@ -1341,8 +1374,18 @@ function qflush(){
   toast(QN.shift());if(QN.length)setTimeout(qflush,2700);
 }
 // Starts a new set on a new week, and pays for quests as they are finished.
+const questMet=()=>{const wk=key(monday(today()));if(QST.w!==wk)return[];const W=weekInfo(wk);return QST.list.map(q=>QT[q[0]].val(W,q[1],q[2])>=q[1])};
+// After a change to the log: a quest that was met before and no longer is gives its reward back.
+function questBack(was){
+  const now=questMet();let n=0;
+  QST.list.forEach((q,i)=>{if(!QST.done[i]||!was[i]||now[i])return;const p=QR[qTier(q)];delete QST.done[i];QST.c=Math.max(0,QST.c-p[0]);QST.x=Math.max(0,QST.x-p[1]);n++});
+  if(n&&QST.sw){QST.sw=0;QST.c=Math.max(0,QST.c-SWEEP[0]);QST.x=Math.max(0,QST.x-SWEEP[1])}
+  if(n)QN=QN.filter(m=>!/^(Quest done|All three)/.test(m));
+}
 function questCheck(){
-  const wk=key(monday(today()));let ch=false;
+  let wk=key(monday(today())),ch=false;
+  // Flying west over Sunday midnight goes back a week: keep the new week's quests instead of paying the old ones again.
+  if(QST.list.length===3&&QST.w===key(add(parse(wk),7)))wk=QST.w;
   if(QST.w!==wk||QST.list.length!==3){QST.w=wk;QST.list=newQuests(wk);QST.done={};QST.sw=0;ch=true}
   const W=weekInfo(wk);
   QST.list.forEach((q,i)=>{
@@ -1454,7 +1497,7 @@ function renderMonth(t){
   $('mfig').innerHTML=[['Active days',r.act],['Time',fmtM(r.min)],['Calories',w?'≈ '+Math.round(r.kc).toLocaleString('en'):'—'],['Sessions',r.ses]].map(([l,v])=>'<div><p class="lb">'+l+'</p><b>'+v+'</b></div>').join('');
   const sm=Math.max(1,...SPORTS.map(([id])=>r[id].m));
   $('msport').innerHTML=SPORTS.map(([id,l])=>'<div class="ms"><b>'+l+'</b><span class="tr"><i style="width:'+(r[id].m/sm*100).toFixed(1)+'%;background:'+SC[id]+'"></i></span><span class="v">'+fmtM(r[id].m)+' · '+r[id].s+'×</span></div>').join('');
-  const pv=si>0?ms[si-1]:{d:new Date(d.getFullYear(),d.getMonth()-1,1,12),r:month(d.getFullYear(),d.getMonth()-1)},c=$('mcmp');
+  const pd=new Date(d.getFullYear(),d.getMonth()-1,1,12),pv=si>0?ms[si-1]:{d:pd,r:month(pd.getFullYear(),pd.getMonth())},c=$('mcmp');
   if(pv.r.min&&r.min){const pc=Math.round((r.min-pv.r.min)/pv.r.min*100);c.textContent='Time '+(pc>0?'+':pc<0?'−':'±')+Math.abs(pc)+'% vs '+MONL[pv.d.getMonth()];c.classList.toggle('up',pc>0)}
   else{c.textContent=r.min?'No sessions in '+MONL[pv.d.getMonth()]+' to compare':'';c.classList.remove('up')}
 }
@@ -1610,17 +1653,19 @@ function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('sho
 function status(msg){$('status').textContent=msg}
 
 // ---------- changes ----------
-function change(k,fn){
-  const s0=stats(),before=s0.hitNow,prev=days[k]?{...days[k]}:null,a0=achieve(gstats(s0)).list.map(x=>x.d);
+function change(k,fn,how){
+  const met=questMet(),s0=stats(),before=s0.hitNow,prev=days[k]?{...days[k]}:null,a0=achieve(gstats(s0)).list.map(x=>x.d);
   const o=fn(days[k]?{...days[k]}:clean({}));
   undoStack.push({k,prev});if(undoStack.length>40)undoStack.shift();
   if(empty(o))delete days[k];else days[k]=clean(o);
-  save(k);
+  questBack(met);save(k);
   const st=render();
   const won=[],rws=[];let wxp=0;achieve(gstats(st)).list.forEach((x,i)=>{for(let d=a0[i];d<x.d;d++){won.push(tierName(x.a,d+1));wxp+=x.a[3][d][1];if(REW[x.a[0]+':'+(d+1)])rws.push(REW[x.a[0]+':'+(d+1)])}});
   const am=won.length?(won.length===1?'Achievement: '+won[0]:won.length+' achievements unlocked')+' · +'+wxp+' XP · +'+won.length*COIN.ach+' cinders'+(rws.length?' · '+rws[0]+' unlocked':''):'';
-  if(!before&&st.hitNow){toast('Week hit! Streak '+st.s+' · +'+WEEKXP+' XP · +'+COIN.week+' cinders');if(am)setTimeout(()=>toast(am),2700)}
-  else if(am)toast(am);
+  const say=[];if(!before&&st.hitNow)say.push('Week hit! Streak '+st.s+' · +'+WEEKXP+' XP · +'+COIN.week+' cinders');if(am)say.push(am);
+  if(how==='quiet')return say; // the caller shows these itself
+  if(say[0])toast(say[0]);if(say[1])setTimeout(()=>toast(say[1]),2700);
+  return say;
 }
 function save(k){mirror()}
 
@@ -1630,12 +1675,12 @@ $('tick').addEventListener('click',()=>change(sel,o=>({...o,tick:!o.tick})));
 $('sports').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b||b.disabled)return;const s=b.dataset.s;if(b.dataset.i){const i=+b.dataset.i;if(lvl(days[sel]&&days[sel][s+'I'])!==i)change(sel,o=>({...o,[s+'I']:i}));return}const d=+b.dataset.d;change(sel,o=>({...o,[s]:clampM(o[s]+d*STEP)}));if(d>0)play(VIEWS[0],'hop')});
 $('prev').addEventListener('click',()=>{off=Math.max(-2,off-1);const m0=add(monday(today()),off*7),six=key(add(m0,6));sel=six<key(today())?six:key(today());render()});
 $('nextw').addEventListener('click',()=>{off=Math.min(0,off+1);const m0=add(monday(today()),off*7),six=key(add(m0,6)),tk2=key(today());sel=off===0?tk2:six;render()});
-function undo(){const u=undoStack.pop();if(!u)return;if(u.all){const x=JSON.parse(u.all);days=x.days;wlog=x.wlog;weight=x.weight;WL=null;mirror();render();toast('Undone');return}if(u.w){if(u.prev==null)delete wlog[u.w];else wlog[u.w]=u.prev;WL=null;save('w-'+u.w);if(weight!==u.pw){weight=u.pw;save('profile')}render();toast('Undone');return}if(u.prev)days[u.k]=u.prev;else delete days[u.k];save(u.k);sel=u.k;render();toast('Undone')}
+function undo(){const u=undoStack.pop();if(!u)return;const met=questMet();if(u.all){const x=JSON.parse(u.all);putAll(x);if(!x.QST)questBack(met);mirror();render();renderSessions();toast('Undone');return}if(u.w){if(u.prev==null)delete wlog[u.w];else wlog[u.w]=u.prev;WL=null;weight=u.pw;questBack(met);save('w-'+u.w);render();toast('Undone');return}if(u.prev)days[u.k]=u.prev;else delete days[u.k];if(u.ses){sessions=sessions.filter(x=>x.t!==u.ses);saveSessions()}questBack(met);save(u.k);sel=u.k;off=Math.max(-2,Math.min(0,Math.round((monday(parse(u.k))-monday(today()))/(7*864e5))));render();renderSessions();toast('Undone')}
 $('undo').addEventListener('click',undo);
 function setW(k,kg){
   undoStack.push({w:k,prev:wlog[k]??null,pw:weight});if(undoStack.length>40)undoStack.shift();
   if(kg==null)delete wlog[k];else wlog[k]=kg;WL=null;save('w-'+k);
-  const L=wl();if(L.length&&weight!==L[L.length-1][1]){weight=L[L.length-1][1];save('profile')}
+  const L=wl(),nw=L.length?L[L.length-1][1]:null;if(weight!==nw){weight=nw;save('profile')}
   render();
 }
 $('wform').addEventListener('submit',e=>{e.preventDefault();const k=$('wdate').value,kg=clampW($('wkg').value);
@@ -1648,7 +1693,7 @@ $('wjump').addEventListener('click',()=>{showTab('stats');setTimeout(()=>{$('wse
 $('mchart').addEventListener('click',e=>{const b=e.target.closest('.mc');if(!b)return;mOff=+b.dataset.m;renderMonth(today())});
 $('mprev').addEventListener('click',()=>{mOff=Math.max(-11,mOff-1);renderMonth(today())});
 $('mnext').addEventListener('click',()=>{mOff=Math.min(0,mOff+1);renderMonth(today())});
-addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='z'&&!e.shiftKey){e.preventDefault();undo()}});
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='z'&&!e.shiftKey&&!e.target.closest('input,textarea,dialog')){e.preventDefault();undo()}});
 $('feed').addEventListener('click',feedEmber);
 $('looks').addEventListener('click',e=>{
   const b=e.target.closest('button[data-c]');if(!b)return;const c=b.dataset.c,it=COS[c]&&COS[c][1].find(q=>q[0]===b.dataset.i);if(!it)return;
@@ -1708,7 +1753,7 @@ $('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t]'
 addEventListener('hashchange',()=>showTab(location.hash.slice(1),true));
 
 // ---------- backup ----------
-const backup=()=>JSON.stringify({app:'ember-streak',version:2,goal:GOAL,weightKg:curW(),weightLog:wlog,age,fed,paths,look:LOOK,own:Object.keys(OWN),...qfOut(),sessions,days},null,1);
+const backup=()=>JSON.stringify({app:'ember-streak',version:2,goal:GOAL,weightKg:curW(),weightLog:wlog,age,fed,paths,look:LOOK,own:Object.keys(OWN),...qfOut(),sessions,hc:{steps:H.steps,imp:H.imp,last:H.last},days},null,1);
 const bmsg=m=>{$('bkmsg').textContent=m};
 $('bkopen').addEventListener('click',()=>{bmsg('');$('bk').showModal()});
 $('bkclose').addEventListener('click',()=>$('bk').close());
@@ -1717,14 +1762,17 @@ $('bkcp').addEventListener('click',()=>{navigator.clipboard.writeText(backup()).
 function restore(txt){
   let j;try{j=JSON.parse(txt)}catch(e){return'That isn’t a backup.'}
   if(!j||typeof j!=='object'||!j.days||typeof j.days!=='object')return'No days found in that backup.';
-  undoStack.push({all:JSON.stringify({days,wlog,weight})});
-  let n=0,w=0;for(const k in j.days)if(isKey(k)){const o=clean(j.days[k]);if(empty(o))continue;days[k]=o;n++}
+  undoStack.push({all:snapAll()});const got=[];
+  let n=0,w=0;for(const k in j.days)if(isKey(k)){const o=clean(j.days[k]);if(empty(o))continue;days[k]=o;got.push(k);n++}
   const lg=j.weightLog&&typeof j.weightLog==='object'?j.weightLog:{};for(const k in lg){const v=clampW(lg[k]);if(isKey(k)&&v){wlog[k]=v;w++}}
   WL=null;const L=wl();weight=L.length?L[L.length-1][1]:(clampW(j.weightKg)??weight);
   if(clampAge(j.age)&&!age)age=clampAge(j.age);
   if(Number(j.fed)>fed)fed=Math.round(Number(j.fed));
-  if(Array.isArray(j.sessions)){const have=new Set(sessions.map(x=>x.t));j.sessions.filter(okSes).forEach(x=>{if(!have.has(x.t))sessions.push(x)});sessions.sort((a,b)=>b.t-a.t);sessions=sessions.slice(0,40);saveSessions()}
+  if(Array.isArray(j.sessions)){const have=new Set(sessions.map(x=>x.t));j.sessions.filter(okSes).map(cleanSes).forEach(x=>{if(!have.has(x.t))sessions.push(x)});sessions.sort((a,b)=>b.t-a.t);sessions=sessions.slice(0,40);saveSessions()}
   loadLook(j);loadQF(j);
+  // Watch workouts already in the restored days must not be added again. Older backups don't say which, so skip everything up to now on those days.
+  if(j.hc&&typeof j.hc==='object')loadH(j.hc);else H.skip={at:Date.now(),d:got};
+  saveH();
   mirror();render();$('age').value=age??'';
   return'Restored '+n+' day'+(n===1?'':'s')+(w?' and '+w+' weight entr'+(w===1?'y':'ies'):'')+'. Undo reverses it.';
 }
@@ -1738,7 +1786,17 @@ addEventListener('appinstalled',()=>{$('inst').hidden=true;toast('Ember Streak i
 if(!NATIVE&&'serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().then(ok=>status(ok?'Saved on this phone · protected from cleanup':'Saved on this phone · download a backup now and then'))}catch(e){}
 
-setInterval(()=>{const k=key(today());if(k!==lastDay){if(sel===lastDay)sel=k;if($('wdate').value===lastDay)$('wdate').value=k;lastDay=k;off=0;mOff=0;render()}},30000);
+// Notices a new day and anything another tab saved. Runs when the app comes back into view and before every tap, so nothing lands on the wrong day.
+function freshen(){
+  const got=pull(),k=key(today()),turn=k!==lastDay;
+  if(turn){if(sel===lastDay)sel=k;if($('wdate').value===lastDay)$('wdate').value=k;lastDay=k;off=0;mOff=0}
+  if(got||turn){render();renderSessions()}
+}
+setInterval(freshen,30000);
+document.addEventListener('click',freshen,true);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')freshen()});
+addEventListener('pageshow',freshen);addEventListener('focus',freshen);
+addEventListener('storage',e=>{if(e.key===SSK){loadSessions();renderSessions()}if(e.key===null||e.key===LS||e.key===LSW)freshen()});
 
 // ---------- live session ----------
 const LSL='ember.live.v1';
@@ -1746,7 +1804,8 @@ let S=null,lvSport='run',wake=null,lvTimer=null,lvSaveT=0,retry=0,discardArm=0;
 // Heart rate zones as a share of max heart rate, and the saved log of tracked sessions.
 const ZN=[['Z1 Warm-up',0,'#55554F'],['Z2 Easy',.6,'#A3A39E'],['Z3 Aerobic',.7,'#F2C94C'],['Z4 Hard',.8,'#EB5A1E'],['Z5 Max',.9,'#D8341E']],zoneOf=q=>q>=.9?4:q>=.8?3:q>=.7?2:q>=.6?1:0;
 const HRS={dev:null,bpm:null,last:0,state:'off',manual:false};
-try{const x=JSON.parse(localStorage.getItem(LSL)||'null');if(x&&SPORTS.some(q=>q[0]===x.sport)&&Number.isFinite(x.start)&&x.start<=Date.now()&&Date.now()-x.start<12*36e5)S={sport:x.sport,start:x.start,sum:+x.sum||0,n:+x.n||0,max:+x.max||0,z:Array.isArray(x.z)&&x.z.length===5?x.z.map(v=>+v||0):[0,0,0,0,0],hr:Array.isArray(x.hr)?x.hr.slice(0,1080):[],lt:0}}catch(e){}
+let LATE=null; // a session that was never stopped: the app asks how long it was
+try{const x=JSON.parse(localStorage.getItem(LSL)||'null');if(x&&SPORTS.some(q=>q[0]===x.sport)&&Number.isFinite(x.start)&&x.start<=Date.now()){if(Date.now()-x.start>=12*36e5)LATE={sport:x.sport,start:x.start};else S={sport:x.sport,start:x.start,sum:+x.sum||0,n:+x.n||0,max:+x.max||0,z:Array.isArray(x.z)&&x.z.length===5?x.z.map(v=>+v||0):[0,0,0,0,0],hr:Array.isArray(x.hr)?x.hr.slice(0,1080):[],lt:0}}}catch(e){}
 if(S)lvSport=S.sport;
 const sname=id=>SPORTS.find(q=>q[0]===id)[1];
 const maxHR=()=>age?Math.round(208-0.7*age):null;
@@ -1784,10 +1843,12 @@ function stopS(keep){
   const a=toAdd(Date.now()-q.start),avg=q.n?q.sum/q.n:null,li=lvlFromHR(avg),d=new Date(q.start),k=key(d);
   if(!a){renderLive();toast('Under a minute — nothing added');return}
   sel=k;off=Math.max(-2,Math.round((monday(parse(k))-monday(today()))/(7*864e5)));
-  change(k,o=>{const om=o[q.sport],oi=lvl(o[q.sport+'I']),ni=li??oi,wi=om?Math.round((oi*om+ni*a)/(om+a)):ni;return{...o,[q.sport]:clampM(om+a),[q.sport+'I']:lvl(wi)}});
-  const t0=$('toast').textContent;if(!/^(Week hit|New record)/.test(t0)||!$('toast').classList.contains('show'))toast('Added '+fmtM(a)+' of '+sname(q.sport).toLowerCase()+(li?' · '+LVL[li-1].toLowerCase():''));
-  const use=li??2,rec={t:q.start,ms:Date.now()-q.start,sport:q.sport,add:a,avg:avg?Math.round(avg):null,max:q.max||null,li:li||null,kc:weight?Math.round(MET[q.sport][use-1]*weight*a/60):null,xp:XPB[use-1]*a/STEP,z:(q.z||[]).map(v=>Math.round(v/1000)),hr:shrink(q.hr||[],240)};
-  sessions.unshift(rec);sessions=sessions.slice(0,40);saveSessions();renderSessions();renderPatterns(today());showSummary(rec);
+  const x0=dayXP(days[k]||clean({}));
+  const won=change(k,o=>{const om=o[q.sport],oi=lvl(o[q.sport+'I']),ni=li??oi,wi=om?Math.round((oi*om+ni*a)/(om+a)):ni;return{...o,[q.sport]:clampM(om+a),[q.sport+'I']:lvl(wi)}},'quiet').concat(QN.splice(0));
+  undoStack[undoStack.length-1].ses=q.start;
+  toast('Added '+fmtM(a)+' of '+sname(q.sport).toLowerCase()+(li?' · '+LVL[li-1].toLowerCase():''));
+  const use=li??2,rec={t:q.start,ms:Date.now()-q.start,sport:q.sport,add:a,avg:avg?Math.round(avg):null,max:q.max||null,li:li||null,kc:weight?Math.round(MET[q.sport][use-1]*weight*a/60):null,xp:Math.max(0,dayXP(days[k])-x0),z:(q.z||[]).map(v=>Math.round(v/1000)),hr:shrink(q.hr||[],240)};
+  sessions.unshift(rec);sessions=sessions.slice(0,40);saveSessions();renderSessions();renderPatterns(today());showSummary(rec,won);
 }
 $('lvsport').addEventListener('click',e=>{const b=e.target.closest('button[data-ls]');if(!b||S)return;lvSport=b.dataset.ls;renderLive()});
 $('lvgo').addEventListener('click',()=>S?stopS(true):startS());
@@ -1810,7 +1871,7 @@ function gotHR(b){
 }
 async function gattUp(dev){const srv=await dev.gatt.connect(),svc=await srv.getPrimaryService('heart_rate'),ch=await svc.getCharacteristic('heart_rate_measurement');ch.addEventListener('characteristicvaluechanged',onHR);await ch.startNotifications();HRS.state='on';retry=0;renderLive()}
 function onDrop(){if(HRS.manual){HRS.manual=false;return}HRS.state='lost';HRS.bpm=null;renderLive();
-  if(retry<3&&HRS.dev){const d=HRS.dev;retry++;setTimeout(()=>{if(HRS.state==='lost')gattUp(d).catch(()=>{})},2000*retry)}}
+  if(retry<3&&HRS.dev){const d=HRS.dev;retry++;setTimeout(()=>{if(HRS.state==='lost')gattUp(d).catch(onDrop)},2000*retry)}}
 $('hrbtn').addEventListener('click',async()=>{
   if(NATIVE){nativeHrTap();return}
   if(HRS.state==='on'&&HRS.dev){HRS.manual=true;HRS.dev.gatt.disconnect();HRS.state='off';HRS.bpm=null;renderLive();lnote('Disconnected');return}
@@ -1829,7 +1890,10 @@ $('hrbtn').addEventListener('click',async()=>{
 const SSK='ember.sessions.v1';
 let sessions=[];
 const okSes=x=>x&&Number.isFinite(x.t)&&SPORTS.some(q=>q[0]===x.sport)&&Number.isFinite(x.ms);
-try{const x=JSON.parse(localStorage.getItem(SSK)||'[]');if(Array.isArray(x))sessions=x.filter(okSes).slice(0,40)}catch(e){}
+// Only known fields of the right type are kept, so a damaged or edited backup can't break the page.
+function cleanSes(x){const n=v=>Number.isFinite(Number(v))&&v!=null?Number(v):null,li=n(x.li);return{t:x.t,ms:x.ms,sport:x.sport,add:n(x.add)||0,avg:n(x.avg),max:n(x.max),li:[1,2,3].includes(li)?li:null,kc:n(x.kc),xp:n(x.xp)||0,z:[0,1,2,3,4].map(i=>Array.isArray(x.z)?n(x.z[i])||0:0),hr:Array.isArray(x.hr)?x.hr.slice(0,1080).map(v=>n(v)||null):[]}}
+function loadSessions(){sessions=[];try{const x=JSON.parse(localStorage.getItem(SSK)||'[]');if(Array.isArray(x))sessions=x.filter(okSes).map(cleanSes).slice(0,40)}catch(e){}}
+loadSessions();
 const saveSessions=()=>{try{localStorage.setItem(SSK,JSON.stringify(sessions))}catch(e){}};
 // Averages a long list of readings down to at most n points; gaps stay as null.
 function shrink(a,n){const L=a.length;if(L<=n)return Array.from(a,v=>v||null);const out=[];for(let i=0;i<n;i++){let s2=0,c=0;for(let j=Math.floor(i*L/n);j<Math.floor((i+1)*L/n);j++)if(a[j]){s2+=a[j];c++}out.push(c?Math.round(s2/c):null)}return out}
@@ -1842,7 +1906,8 @@ function renderSessions(){
   const n=sessions.length;$('sestitle').textContent=n?n+' tracked session'+(n===1?'':'s'):'No sessions yet';$('sesnote').hidden=n>0;
   $('sesl').innerHTML=sessions.slice(0,10).map((x,i)=>'<button type="button" class="ses" data-i="'+i+'"><span><b>'+sname(x.sport)+' · '+fmtM(x.add)+'</b><small>'+sesDay(x.t)+(x.avg?' · avg '+x.avg+' bpm':'')+(x.li?' · '+LVL[x.li-1]:'')+'</small></span><span class="x">+'+x.xp+' XP</span></button>').join('');
 }
-function showSummary(x){
+function showSummary(x,won){
+  $('sumwon').hidden=!(won&&won.length);$('sumwon').innerHTML=(won||[]).map(m=>'<li>'+esc(m)+'</li>').join('');
   const d=new Date(x.t);$('sumwhen').textContent=sesDay(x.t)+' · '+pad(d.getHours())+':'+pad(d.getMinutes());
   $('sumh').textContent=sname(x.sport)+' · '+fmtM(x.add);
   const f=(l,v)=>'<div><p class="lb">'+l+'</p><b>'+v+'</b></div>';
@@ -1905,7 +1970,7 @@ if(HRP){
   HRP.addListener('scan',x=>{$('hrscan').disabled=false;if(!$('hrpick').open||HRS.state==='wait')return;if(x.state!=='failed'&&Object.values(hrFound).some(d=>d.hr))hrNote('Tap a device to connect.');else if(x.state!=='failed')hrNote(Object.keys(hrFound).length?'No device sharing heart rate found nearby. Pick one below to check it, or turn on heart rate broadcast and search again.':'Nothing found. Turn on heart rate broadcast on your watch or wear your strap, then search again.');if(x.state==='failed')hrNote('Searching failed. Try turning Bluetooth off and on.')});
   HRP.addListener('hr',x=>{if(x.contact===false&&HRS.state==='on'&&Date.now()-(HRS.noContact||0)>15000){HRS.noContact=Date.now();lnote('No skin contact. Wear the strap or watch snugly.')}gotHR(Math.round(+x.bpm))});
   HRP.addListener('state',x=>{if(x.state==='connected'){HRS.state='on';hrRetry=0;renderLive();return}
-    if(HRS.manual){HRS.manual=false;return}
+    if(HRS.manual||HRS.state==='off'){HRS.manual=false;return}
     HRS.state='lost';HRS.bpm=null;renderLive();
     if(hrLast&&hrRetry<3){hrRetry++;lnote('Lost '+hrName(hrLast)+'. Reconnecting…');setTimeout(()=>{if(HRS.state==='lost')hrConnect(hrLast,true)},2000*hrRetry)}
     else lnote('Lost the connection to '+(hrLast?hrName(hrLast):'your device')+'. Tap Reconnect.');
@@ -1926,7 +1991,7 @@ async function hrConnect(d,quiet){
 }
 async function nativeHrTap(){
   if(HRS.state==='wait')return;
-  if(HRS.state==='on'){HRS.manual=true;await hrCall('disconnect').catch(()=>{});HRS.state='off';HRS.bpm=null;renderLive();lnote('Disconnected');return}
+  if(HRS.state==='on'){HRS.manual=true;await hrCall('disconnect').catch(()=>{});HRS.manual=false;HRS.state='off';HRS.bpm=null;renderLive();lnote('Disconnected');return}
   if(HRS.state==='lost'&&hrLast){hrRetry=3;await hrConnect(hrLast,true);if(HRS.state==='on')return}
   hrFound={};$('hrlist').innerHTML='';$('hrpick').showModal();hrSearch();
 }
@@ -1972,10 +2037,13 @@ async function hcSync(manual){
         if(typeof w.id!=='string'||!w.id||H.imp[w.id]||!isKey(w.date)||w.date>to)continue;
         if(!SPORTS.some(q=>q[0]===w.sport)){other++;continue}
         const a=toAdd(Number(w.end)-Number(w.start));if(!a)continue;
+        const w0=Number(w.start),w1=Number(w.end),had=days[w.date]&&days[w.date][w.sport];
+        // Already in a restored day, or the same workout written by a second app: remember it, but don't add it again.
+        if((had&&H.skip&&w0<H.skip.at&&H.skip.d.includes(w.date))||Object.values(H.imp).some(x=>x.s===w.sport&&x.a<w1&&x.b>w0)){H.imp[w.id]={d:w.date,s:w.sport,m:0,a:w0,b:w1};continue}
         const li=lvlFromHR(Number(w.bpmAvg)||null),o=days[w.date]?{...days[w.date]}:clean({});
         const om=o[w.sport],oi=lvl(o[w.sport+'I']),ni=li??oi;
         o[w.sport]=clampM(om+a);o[w.sport+'I']=lvl(om?Math.round((oi*om+ni*a)/(om+a)):ni);days[w.date]=clean(o);
-        H.imp[w.id]={d:w.date,s:w.sport,m:a};added++;addM+=a;changed=true;
+        H.imp[w.id]={d:w.date,s:w.sport,m:a,a:w0,b:w1};added++;addM+=a;changed=true;
       }
     }
     if(hcS.granted.includes('weight')){
