@@ -520,6 +520,32 @@ header{padding-bottom:0}
 .wk svg{width:32px;height:32px;fill:var(--c);shape-rendering:crispEdges}.wk b{display:block;font:800 17px/1.15 Archivo,sans-serif}.wk .lb{font-size:12px;letter-spacing:0;margin-top:2px}.wk .r{text-align:right;font:500 13px/1.3 'JetBrains Mono',monospace;color:var(--dim)}.wk .r em{display:block;font-style:normal;color:var(--o)}
 .wk mark{background:none;color:var(--o)}.wk[aria-current=true] b{color:var(--o)}
 @media(max-width:560px){#pick{border:0;border-radius:0;margin:0;height:100dvh}}
+
+/* Ember's text box: a pixel frame, a name tag and up to three answers */
+.lvrow{position:relative}
+.sayb{--e:var(--o);background:#0E0E0D;border:3px solid var(--ink);border-radius:0;padding:15px 14px 11px;color:var(--ink);box-shadow:0 0 0 3px #0B0B0B,inset 0 0 0 2px #0B0B0B,inset 0 0 0 3px #3A3A36;clip-path:polygon(-6px 0,0 0,0 -3px,3px -3px,3px -20px,calc(100% - 3px) -20px,calc(100% - 3px) -3px,100% -3px,100% 0,calc(100% + 6px) 0,calc(100% + 6px) 100%,100% 100%,100% calc(100% + 3px),calc(100% - 3px) calc(100% + 3px),calc(100% - 3px) calc(100% + 6px),3px calc(100% + 6px),3px calc(100% + 3px),0 calc(100% + 3px),0 100%,-6px 100%)}
+#say{position:absolute;left:0;right:0;bottom:0;z-index:4;min-width:0}
+.sayb .nt{position:absolute;left:12px;top:-14px;background:var(--e);color:#0B0B0B;font:800 13px/1 Archivo,sans-serif;padding:5px 9px}
+.sayb .tx{font:500 15px/1.4 'JetBrains Mono',ui-monospace,monospace;margin:0;letter-spacing:-.01em}
+#say .tx{padding-right:26px}
+.sayb .un{visibility:hidden}
+.sayb .sx{position:absolute;right:0;top:0;width:44px;height:44px;background:none;border:0;color:var(--dim);font:800 20px/1 Archivo,sans-serif;padding:0 0 4px 6px}
+.sayb .ct{position:absolute;right:14px;top:10px;font-size:12px}
+#tutb .tx{padding-top:18px;color:var(--ink)}
+.sayb .rp{display:flex;gap:7px;margin-top:10px}.sayb .rp[hidden]{display:none}
+.sayb .rp button{flex:1 1 auto;min-height:44px;background:#1D1D1B;border:2px solid #4A4A45;border-radius:0;color:var(--ink);font:700 14px/1.1 Archivo,sans-serif;padding:0 5px}@media(max-width:380px){.sayb .rp button{font-size:13px;padding:0 3px}}
+.sayb .rp button:first-child:not(#tutskip),.sayb .rp .hot{border-color:var(--e);color:var(--e)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+#tut{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:none;overflow:hidden}
+#tut::backdrop{background:none}
+#tuth{position:absolute;border:3px solid var(--o);box-shadow:0 0 0 200vmax rgba(5,5,5,.8)}
+#tutb{position:absolute;width:min(400px,calc(100vw - 30px))}
+#snds h3{font:800 17px/1.2 Archivo,sans-serif;margin:16px 0 4px}
+.sdr{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;font:700 16px/1.2 Archivo,sans-serif}.sdr .seg2{width:min(210px,58%);margin:0}
+#juke{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.jk{display:flex;align-items:center;gap:9px;min-height:56px;text-align:left;background:#121211;border:1px solid #33332F;border-radius:10px;color:var(--ink);padding:6px 9px;min-width:0}.jk i{font:800 15px/1 Archivo,sans-serif;font-style:normal;color:var(--o);width:16px;flex:none;text-align:center}.jk b{display:block;font:800 14.5px/1.15 Archivo,sans-serif}.jk .lb{font-size:11px;letter-spacing:.02em}
+.jk[aria-pressed=true]{border-color:var(--o);background:#2B160D}.jk:disabled{opacity:.6}
+#tutagain{margin-bottom:10px}
 </style>
 </head>
 <body>
@@ -542,6 +568,7 @@ header{padding-bottom:0}
   <section class="hero fd" id="hero" aria-label="Ember" data-tab="today">
     <div class="stage" id="stage"><canvas id="ember" aria-label="Ember mascot"></canvas><button type="button" class="stchip" id="stchip" data-fold="hero" aria-expanded="false"><b class="num" id="streak">0</b><span>week<br>streak</span><i aria-hidden="true">›</i></button><button type="button" class="snd" id="sndbtn" aria-label="Sound"></button><p class="lb" id="formname">Spark</p></div>
     <div class="lvrow">
+      <div id="say" class="sayb" hidden><b class="nt" id="sayn"></b><button type="button" class="sx" id="sayx" aria-label="Close">×</button><p class="tx" id="sayt" aria-hidden="true"></p><p class="sr" id="sayl" role="status"></p><div class="rp" id="sayr"></div></div>
       <div>
         <div class="row"><b class="lvn" id="lvn">Level 1</b><p class="lb" id="xpn">0 / 80 XP</p></div>
         <div class="bar xpb"><i id="xpbar" style="width:0"></i></div>
@@ -803,6 +830,7 @@ header{padding-bottom:0}
 <dialog id="guide">
   <h2>How Ember Streak works</h2>
   <p>The short version: move on 4 days a week, feed Ember, keep the streak.</p>
+  <button type="button" class="ghost" id="tutagain">Show the tutorials again</button>
   <details open><summary>Logging a day</summary>
     <ul><li>On <b>Today</b>, tap <b>Log workout</b>. Each <b>+</b> adds 15 minutes to a draft.</li>
     <li>Run and Gym always have a row. Tap <b>Change</b> on the third one to search <span id="wkn"></span> workouts. Your choice stays there until you change it, and what you logged before stays logged.</li>
@@ -827,8 +855,10 @@ header{padding-bottom:0}
     <li>From level 28 Ember’s strike ends in its own way, from 32 it carries a second flame for your other sport, and from 36 the ground reacts to it.</li>
     <li>From level 26, each level between forms adds a spark that circles Ember. After level 40, every fifth level turns them into a gold star.</li>
     <li>At level 70 every path ends in the same last evolution. You only see its outline until you get there.</li></ul></details>
-  <details><summary>Sound</summary>
-    <ul><li>Tap the speaker next to Ember on <b>Today</b> to switch between off, soft and full. The choice is saved on this phone.</li></ul></details>
+  <details><summary>Sound, music and talking</summary>
+    <ul><li>Tap the speaker next to Ember on <b>Today</b> to set sounds and music to off, soft or full.</li>
+    <li>Every evolution path has its own song. It gains instruments as Ember evolves and pauses during a live session.</li>
+    <li>Ember talks when you open the app, save a workout or tap it, and tells you what the week still needs. You can turn that off in the same place.</li></ul></details>
   <details><summary>Looks</summary>
     <ul><li>On the <b>Ember</b> tab, dress Ember with headwear, spark colours, auras, scenes and a buddy.</li>
     <li>Some looks can’t be bought. They unlock with an achievement and answer every strike with a ring of light. Tap a locked one to try it on and see what it needs.</li>
@@ -880,6 +910,16 @@ header{padding-bottom:0}
   <div class="bkrow"><button type="button" id="hrscan" class="ghost">Search again</button><button type="button" id="hrfix" class="ghost" hidden>Open settings</button><button type="button" id="hrclose" class="ghost">Close</button></div>
   <p class="note">Your watch or strap must be broadcasting heart rate. On a watch this is often called “Heart rate broadcast” or “Share heart rate”, in its settings or a workout’s options. Devices marked “heart rate” were found sharing it.</p>
 </dialog>
+<dialog id="snds" aria-labelledby="sndh">
+  <div class="row"><h2 id="sndh">Sound</h2><button type="button" class="ghost" id="sndx">Close</button></div>
+  <div class="sdr"><span>Sounds</span><div class="seg2" id="sdsfx" role="group" aria-label="Sounds"></div></div>
+  <div class="sdr"><span>Music</span><div class="seg2" id="sdmus" role="group" aria-label="Music"></div></div>
+  <div class="sdr"><span>Ember talks</span><div class="seg2" id="sdtalk" role="group" aria-label="Ember talks"></div></div>
+  <h3>Songs</h3>
+  <div id="juke"></div>
+  <p class="note">Each path has its own song, and it gains instruments as Ember evolves. Here you hear the full version. Music pauses during a live session.</p>
+</dialog>
+<dialog id="tut" aria-labelledby="tutl"><div id="tuth" aria-hidden="true"></div><div id="tutb" class="sayb on"><b class="nt" id="tutn"></b><span class="lb ct" id="tutc"></span><p class="tx" id="tutt" aria-hidden="true"></p><p class="sr" id="tutl" role="status"></p><div class="rp"><button type="button" id="tutskip">Skip</button><button type="button" class="hot" id="tutgo">Next</button></div></div></dialog>
 <dialog id="lvup">
   <p class="lb">Level up</p>
   <canvas id="lvcv" width="8" height="8" aria-hidden="true"></canvas>
@@ -1936,7 +1976,7 @@ let lastT=0;
 function loop(t){if(!document.hidden&&t-lastT>85){lastT=t;tk++;drawEmber()}requestAnimationFrame(loop)}
 if(!reduce)requestAnimationFrame(loop);
 // Tap Ember and it flares back.
-$('ember').addEventListener('click',()=>{if(!VIEWS[0].an)play(VIEWS[0],'tap');LIFE.taps++;if(LIFE.taps===50){const L0=medals().map(x=>x.a[0]==='s5'?{...x,d:0}:x);sayWon(L0,900)}mirror()});
+$('ember').addEventListener('click',()=>{if(!VIEWS[0].an)play(VIEWS[0],'tap');chat();LIFE.taps++;if(LIFE.taps===50){const L0=medals().map(x=>x.a[0]==='s5'?{...x,d:0}:x);sayWon(L0,900)}mirror()});
 
 // ---------- sound ----------
 // Every sound is made here in code: no audio files. Works in a live or an offline audio context.
@@ -2022,6 +2062,7 @@ const S={
  gate:(K,t)=>{K.hiss(t,300,{to:120,a:.1,d:.6,v:.5,type:'lowpass',crush:1});K.tone(t,49,{to:41,a:.06,d:.7,v:.5,type:'sawtooth',cut:220});choir(K,t+.16,[57,64,69,76],.06,.06,.9)},
  prism:(K,t)=>{[76,79,83,86,88,91].forEach((n,i)=>{K.tone(t+i*.05,NOTE(n),{type:'triangle',v:.13,d:.5,e:.9});K.tone(t+i*.05,NOTE(n+12),{type:'sine',v:.05,d:.4,e:.9})});K.hiss(t,7000,{to:3000,d:.3,v:.1,q:3})},
  frost:(K,t)=>{K.hiss(t,5200,{to:600,d:.5,v:.34,q:.8});K.tone(t,130,{to:52,d:.45,v:.45,type:'sine'});[62,69,74,77].forEach((n,i)=>K.tone(t+.04+i*.04,NOTE(n),{type:'triangle',v:.14,d:.7,e:.9}));for(let i=0;i<4;i++)K.tone(t+.2+i*.06,2800+(i*733%1200),{d:.08,v:.07,type:'sine',e:.7})},
+ talk:(K,t,o)=>{const L=o.line,f=o.f||0,n=(f>9?57:f<2?76-f*3:({run:74,gym:55,swim:67}[L]||70)-(f>>1)*2)+[0,3,-2,5,1][(o.i||0)%5];K.tone(t,NOTE(n),{to:NOTE(n)*(L==='swim'?1.12:.94),type:L==='gym'?'sawtooth':L==='swim'?'sine':'square',cut:L==='gym'?900:2200,v:.12,d:.035,e:f>5?.4:.1})},
  update:(K,t)=>{bell(K,t,79,.18,.16);bell(K,t+.12,83,.18,.16);bell(K,t+.24,86,.2,.5)},
  // the last form
  z_tap:(K,t)=>{[98,103,105,110].forEach((n,i)=>K.tone(t+i*.018,NOTE(n-12),{type:'sine',v:.12,d:.6,e:.9}));K.tone(t,110,{to:164,d:.4,v:.3,type:'sine'});K.hiss(t,8000,{to:3000,d:.16,v:.12,q:3})},
@@ -2044,22 +2085,91 @@ const S={
  z_level:(K,t)=>{choir(K,t,[50,57,62,66],.08,.03,1);[74,81,86].forEach((n,i)=>bell(K,t+i*.12,n,.14,.7))}
 };
 // how loud each sound plays, so they all sit at the right level next to each other
-const LEVEL={tap:2.73,pull:2.09,launch:2.56,roar:2.43,dive:1.48,impact:1.1,burst:2.06,fin_sun:2.43,fin_run:2.01,fin_gym:1.34,fin_swim:4.39,settle:1.93,bite:1.59,full:2.62,shake:1.43,burn:2.36,flash:1.71,reborn:2.09,level:1.8,star:1.7,award:1.92,quest:2.1,goal:0.6,record:2.22,xp:1.9,more:1.69,less:1.74,tab:3.02,undo:1.91,nope:1.3,buy:1.98,wear:2.21,freeze:2.51,start:1.91,stop:1.99,z_tap:1.28,z_draw:2.42,z_hush:1.84,z_hit:1.12,z_break:1.27,z_sky:1.5,z_sip:1.56,z_fold:1.15,z_open:1.26,z_dread:0.92,z_pass:1.72,z_weave:3.31,z_heart:1.14,z_dawn:1.54,z_crack:1.47,z_theme:0.99,z_xp:1.44,z_level:1.29,relic:1.41,arr_epic:1.08,arr_leg:0.59,samurai:3.29,thunder:0.48,aurora:2.19,neon:0.87,icicle:5.8,plasma:5.26,owl:1.51,astro:1.09,dragon:1.31,hole:0.69,gate:1.15,prism:2.36,frost:0.93,update:1.99};
+const LEVEL={talk:1,tap:2.73,pull:2.09,launch:2.56,roar:2.43,dive:1.48,impact:1.1,burst:2.06,fin_sun:2.43,fin_run:2.01,fin_gym:1.34,fin_swim:4.39,settle:1.93,bite:1.59,full:2.62,shake:1.43,burn:2.36,flash:1.71,reborn:2.09,level:1.8,star:1.7,award:1.92,quest:2.1,goal:0.6,record:2.22,xp:1.9,more:1.69,less:1.74,tab:3.02,undo:1.91,nope:1.3,buy:1.98,wear:2.21,freeze:2.51,start:1.91,stop:1.99,z_tap:1.28,z_draw:2.42,z_hush:1.84,z_hit:1.12,z_break:1.27,z_sky:1.5,z_sip:1.56,z_fold:1.15,z_open:1.26,z_dread:0.92,z_pass:1.72,z_weave:3.31,z_heart:1.14,z_dawn:1.54,z_crack:1.47,z_theme:0.99,z_xp:1.44,z_level:1.29,relic:1.41,arr_epic:1.08,arr_leg:0.59,samurai:3.29,thunder:0.48,aurora:2.19,neon:0.87,icicle:5.8,plasma:5.26,owl:1.51,astro:1.09,dragon:1.31,hole:0.69,gate:1.15,prism:2.36,frost:0.93,update:1.99};
 const hit=(K,n,t,o={})=>{const m=K.m;K.m=LEVEL[n]||1;S[n](K,t,o);K.m=m};
 // which sound belongs to which animation frame
 const CUES={strike:{2:'pull',5:'launch',7:'roar',9:'dive',10:'impact',12:'burst',15:'settle'},feed:{0:'bite',1:'bite',2:'bite',3:'bite',4:'bite',7:'full'},evolve:{0:'shake',3:'burn',7:'flash',8:'impact',10:'reborn'},tap:{0:'tap'}};
 // the last form's frames have their own list
 const CUEZ={strike:{2:['z_draw'],5:['z_hush'],8:['z_hit',0],10:['z_hit',1],12:['z_hit',2],14:['z_hit',3],16:['z_break'],18:['z_sky']},feed:{0:['z_sip'],1:['z_sip'],2:['z_sip'],3:['z_sip'],4:['z_sip'],5:['z_sip'],6:['z_fold'],8:['z_open']},tap:{0:['z_tap']},
  evolve:{0:['z_dread'],27:['z_weave'],32:['z_heart'],34:['z_heart'],36:['z_dawn'],44:['z_crack'],45:['z_crack'],46:['z_crack'],47:['z_crack'],48:['z_break'],50:['z_theme']}};for(let i=10;i<27;i+=2)CUEZ.evolve[i]=['z_pass'];
+// ---------- music ----------
+// One song per evolution path, one for the first two forms, one for the last form. All of it is notes, played live by the same synth as the sounds.
+// A bar of melody is 'note.length' in steps, '-' is a rest. Chords have one entry per bar. A song gains instruments as Ember evolves (tier 1 to 4).
+const NN={c:0,d:2,e:4,f:5,g:7,a:9,b:11},midi=s=>{const m=/^([a-g])([#b]?)(\d)$/.exec(s);return NN[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0)+12*(+m[3]+1)};
+const CH=s=>{const m=/^([A-G])([#b]?)(m?)$/.exec(s),r=(NN[m[1].toLowerCase()]+(m[2]==='#'?1:m[2]==='b'?-1:0)+12)%12;return[r,(r+(m[3]?3:4))%12,(r+7)%12]};
+const SONG={
+ start:{n:'First spark',step:.15,bar:16,ch:'Am F C G Am F C G F G Am C F G Am Am',lead:{type:'square',cut:1900,v:.140,e:.6},arp:{type:'triangle',v:.075,o:60,p:'0.1.2.1.0.1.2.1.',e:.5},bass:{type:'triangle',v:.24,p:'0.....0.....2...'},kick:'x.......x.......',hat:'....x.......x...',
+  m:'a4.4 c5.2 e5.6 d5.2 c5.2|c5.6 a4.2 f4.4 a4.4|g4.4 c5.4 e5.6 d5.2|d5.10 -.6|a4.4 c5.2 e5.6 g5.2 e5.2|a5.6 g5.2 f5.4 c5.4|e5.6 d5.2 c5.4 g4.4|b4.4 d5.4 g4.8|f5.6 e5.2 c5.4 a4.4|g5.6 f5.2 d5.4 b4.4|a5.6 g5.2 e5.4 c5.4|g5.4 e5.4 c5.8|a4.2 c5.2 f5.4 a5.6 g5.2|d5.4 g5.4 b5.8|c6.6 b5.2 a5.8|e5.8 a4.4 -.4'},
+ sun:{n:'High noon',step:.1172,bar:16,ch:'D D C G D Bm C A G A Bm A G A D D',lead:{type:'square',cut:2800,v:.140,e:.5},arp:{type:'square',cut:1500,v:.045,o:62,p:'0121012101210121',e:.5},bass:{type:'triangle',v:.27,p:'0..0..0.0..0..2.'},kick:'x..x..x.x..x....',snare:'....x.......x...',hat:'x.x.x.x.x.x.x.xx',fx:'bell',
+  m:'d5.3 d5.1 a5.6 f#5.2 g5.2 a5.2|f#5.4 d5.2 e5.2 f#5.8|g5.3 g5.1 c6.6 b5.2 a5.2 g5.2|b5.4 a5.2 g5.2 d5.8|d5.3 d5.1 a5.6 f#5.2 g5.2 a5.2|b5.4 a5.2 f#5.2 d5.8|e5.4 g5.4 c6.4 b5.4|a5.12 -.4|b5.6 d6.2 b5.4 g5.4|a5.6 c#6.2 a5.4 e5.4|f#5.4 b5.4 d6.6 c#6.2|c#6.4 a5.4 e5.8|b5.6 d6.2 b5.2 a5.2 g5.4|a5.3 b5.1 c#6.4 e6.4 c#6.4|d6.8 a5.4 f#5.4|d6.10 -.6'},
+ run:{n:'Outrun the smoke',step:.0893,bar:16,ch:'Em Em C D Em G Am B C D Em Em C D B B',lead:{type:'sawtooth',cut:3200,v:.133,e:.4},arp:{type:'square',cut:2200,v:.042,o:64,p:'0.120.120.120.12',e:.35},bass:{type:'sawtooth',cut:620,v:.24,p:'0.000.000.000.03'},kick:'x...x...x...x...',snare:'....x.......x..x',hat:'..x...x...x...x.',fx:'wind',
+  m:'e5.2 g5.2 b5.4 a5.2 g5.2 f#5.2 g5.2|e5.2 b4.2 e5.8 -.4|e5.2 g5.2 c6.4 b5.2 a5.2 g5.2 a5.2|f#5.6 a5.2 d5.8|e5.2 g5.2 b5.4 a5.2 g5.2 f#5.2 g5.2|b5.6 d6.2 b5.8|c6.4 b5.2 a5.2 c6.4 e6.4|d#6.8 b5.4 f#5.4|g5.6 e5.2 g5.4 c6.4|a5.6 f#5.2 a5.4 d6.4|b5.6 g5.2 b5.4 e6.4|e6.4 d6.4 b5.8|g5.2 a5.2 b5.2 c6.2 e6.4 c6.4|d6.4 a5.4 f#5.4 a5.4|b5.2 a5.2 f#5.2 d#5.2 b4.4 d#5.4|f#5.8 b5.4 -.4'},
+ gym:{n:'Hammer and coal',step:.1630,bar:16,ch:'Dm Dm Eb Dm Gm Dm Eb C Bb C Dm Dm Bb C Eb A',lead:{type:'sawtooth',cut:1300,v:.210,e:.45},arp:{type:'square',cut:900,v:.05,o:50,p:'0...2...1...2...',e:.4},bass:{type:'sawtooth',cut:320,v:.4,p:'0.0...0.0...0.2.'},kick:'x.....x.x.......',snare:'....x.......x...',hat:'..x...x...x...x.',fx:'anvil',
+  m:'d4.4 d4.2 f4.2 e4.4 d4.4|a4.6 g4.2 f4.4 e4.4|eb4.4 eb4.2 g4.2 bb4.4 g4.4|a4.8 d4.8|g4.4 g4.2 bb4.2 d5.4 bb4.4|a4.6 g4.2 f4.8|g4.4 bb4.4 eb5.8|e4.4 g4.4 c5.8|d5.6 c5.2 bb4.4 f4.4|e5.6 d5.2 c5.4 g4.4|f5.8 e5.2 d5.2 c5.4|a4.4 d5.4 a4.8|d5.6 c5.2 d5.4 f5.4|g5.6 f5.2 e5.4 c5.4|eb5.4 g5.4 bb5.4 g5.4|a5.8 e5.4 c#5.4'},
+ swim:{n:'Undertow',step:.152,bar:12,ch:'Bm G D A Bm G Em F# G A Bm D G A F# Bm',lead:{type:'triangle',v:.280,e:.95},arp:{type:'sine',v:.1,o:59,p:'012321012321',e:.9},bass:{type:'sine',v:.36,p:'0.....2.....'},kick:'x.....x.....',snare:'......x.....',hat:'x..x..x..x.x',fx:'wave',
+  m:'f#5.6 b5.4 a5.2|b5.6 g5.4 a5.2|a5.6 f#5.3 d5.3|e5.9 c#5.3|f#5.6 b5.4 c#6.2|d6.6 b5.4 a5.2|g5.6 b5.3 e5.3|f#5.6 a#5.6|d6.6 b5.3 g5.3|c#6.6 a5.3 e5.3|d6.3 c#6.3 b5.6|a5.9 f#5.3|b5.3 d6.3 g6.6|e6.6 c#6.6|a#5.6 c#6.6|b5.9 -.3'},
+ last:{n:'???',step:.1136,bar:16,ch:'Bm G Dm Dm Em C D D D A Bm G D F# G A Bb C Dm Dm Bb C Eb A D G Bm A D G A D',lead:{type:'square',cut:2900,v:.140,e:.7},arp:{type:'square',cut:1700,v:.042,o:62,p:'0123210101232101',e:.7},bass:{type:'sawtooth',cut:420,v:.32,p:'0..00.0.0..00.2.'},kick:'x..x..x.x..x..x.',snare:'....x.......x..x',hat:'x.xxx.xxx.xxx.xx',fx:'all',intro:8,
+  who:['swim','swim','gym','gym','run','run','sun','sun'],
+  m:'f#5.8 b5.6 a5.2|b5.8 g5.6 a5.2|d4.4 d4.2 f4.2 e4.4 d4.4|a4.6 g4.2 f4.4 e4.4|e5.2 g5.2 b5.4 a5.2 g5.2 f#5.2 g5.2|e5.2 g5.2 c6.4 b5.2 a5.2 g5.2 a5.2|d5.3 d5.1 a5.6 f#5.2 g5.2 a5.2|f#5.4 d5.2 e5.2 a5.8|d5.2 f#5.2 a5.4 d6.6 c#6.2|a5.6 b5.2 c#6.4 e6.4|f#6.8 d6.4 b5.4|b5.6 a5.2 g5.4 d6.4|d5.2 f#5.2 a5.4 d6.6 e6.2|f#6.6 e6.2 c#6.4 a#5.4|b5.4 d6.4 g6.6 f#6.2|e6.8 a5.4 c#6.4|d6.4 f6.2 d6.2 bb5.4 f5.4|e6.4 g6.2 e6.2 c6.4 g5.4|f6.6 e6.2 d6.4 a5.4|d6.2 e6.2 f6.2 g6.2 a6.8|f6.6 d6.2 bb5.4 d6.4|g6.6 e6.2 c6.4 e6.4|g6.4 eb6.4 bb5.4 g5.4|a5.4 c#6.4 e6.4 g6.4|f#6.4 d6.2 f#6.2 a6.6 f#6.2|g6.6 b6.2 a6.4 g6.4|f#6.6 e6.2 d6.4 b5.4|c#6.4 e6.4 a5.8|d5.2 f#5.2 a5.4 d6.6 c#6.2|b5.4 d6.4 g6.4 b5.4|e6.6 f#6.2 e6.4 c#6.4|d6.12 -.4'}
+};
+// loudness of each song at tier 1 to 4, measured, so none jumps out
+const MLEV={start:[2.14,2.16,1.91,1.86],sun:[2.07,1.88,1.7,1.68],run:[2.63,2.24,2.07,2.04],gym:[2.4,2.19,2.0,1.91],swim:[1.57,1.53,1.36,1.33],last:[1.53,1.53,1.53,1.53]};
+const near=(pc,lo)=>lo+((pc-lo)%12+12)%12;
+// Turns a song into a list of notes per step. Done once per song.
+const score=n=>{const s=SONG[n];if(s.q)return s.q;const ch=s.ch.split(' ').map(CH),q=Array.from({length:ch.length*s.bar},()=>null);
+ s.m.split('|').forEach((b,i)=>{let t=i*s.bar;b.split(' ').forEach(x=>{const [a,l]=x.split('.');if(a!=='-')q[t]=[midi(a),+l];t+=+l})});s.c=ch;return s.q=q};
+const at=(p,i)=>p?p[i%p.length]:'.';
+// Plays one step. i: step in the song, t: time, T: tier.
+function mstep(K,n,i,t,T){
+ const s=SONG[n],q=score(n),N=q.length,b=Math.floor(i/s.bar)%s.c.length,j=i%s.bar,c=s.c[b],d=s.step,z=n==='last',quiet=z&&b<s.intro,w=quiet?SONG[s.who[b]]:s,x=q[i%N];K.m=MLEV[n][T-1];
+ const D=(k,f)=>{if(f)k()},fill=b%8===7&&j>=s.bar-4;
+ if(x){const L=w.lead,len=x[1]*d;K.tone(t,NOTE(x[0]),{type:L.type,cut:L.cut||0,v:L.v,a:.008,d:len*.95,e:L.e,vib:x[1]>=6?3.5:0});
+  if(T>2&&!quiet){let h=x[0]-3;while(!c.includes(((h%12)+12)%12))h--;K.tone(t,NOTE(h),{type:L.type,cut:(L.cut||2400)*.7,v:L.v*.5,a:.01,d:len*.9,e:L.e})}
+  if(T>3&&x[1]>=4)K.tone(t+.012,NOTE(x[0]+(x[0]>84?-12:12)),{type:'triangle',v:L.v*.35,a:.01,d:len*.8,e:.7})}
+ const a=at(s.arp.p,j);D(()=>{const k=+a,A=s.arp,m=near(c[k%3],A.o)+(k>2?12:0);K.tone(t,NOTE(m),{type:A.type,cut:A.cut||0,v:A.v,d:d*1.7,e:A.e})},a!=='.'&&(!quiet||j%2===0));
+ const y=at(s.bass.p,j);D(()=>{const B=s.bass,m=near(y==='2'?c[2]:c[0],y==='3'?40:33);K.tone(t,NOTE(m),{type:B.type,cut:B.cut||0,v:B.v,a:.006,d:d*(quiet?6:2.1)})},y!=='.'&&(!quiet||j===0));
+ // sustained chord
+ if(j===0&&(T>2||quiet))c.forEach((p,k)=>[-1,1].forEach(o=>K.tone(t,NOTE(near(p,52+k*2))*(1+o*.0025),{type:k%2?'triangle':'sawtooth',cut:quiet?1100:850,v:quiet?.034:.022,a:.12,d:d*s.bar*.95,e:.6})));
+ if(quiet&&b!==7)return;
+ const kick=at(s.kick,j)==='x',sn=at(s.snare,j)==='x',hat=at(s.hat,j)==='x';
+ if(kick&&(T>1||j===0))K.tone(t,150,{to:44,d:.13,v:.5,type:'sine',k:.5});
+ if((sn&&T>1)||(fill&&T>2)){K.hiss(t,1900,{to:1300,d:.1,v:.26,crush:1});K.tone(t,220,{to:150,d:.06,v:.14})}
+ if(hat)K.hiss(t,7600,{d:.028,v:T>1?.13:.08,type:'highpass'});
+ if(b%8===0&&j===0&&T>2)K.hiss(t,6200,{to:3000,d:.8,v:.15,type:'highpass'});
+ // what only this path has
+ const f=s.fx;
+ if((f==='bell'||z)&&T>1&&j===0&&b%2===0)bell(K,t,near(c[2],84),.05,.9);
+ if((f==='anvil'||(z&&b>15&&b<24))&&(j===4||j===12)&&T>1){K.tone(t,2093,{d:.3,v:.05,type:'square',cut:6000,e:.5});K.tone(t,2960,{d:.22,v:.045,type:'square',cut:7000,e:.5})}
+ if(f==='wind'&&j===0&&b%4===3)K.hiss(t,500,{to:5200,a:d*14,d:.06,v:.1});
+ if((f==='wave'||(z&&b%8===7))&&j===0&&b%2===1)K.hiss(t,300,{to:1500,a:d*s.bar*.5,d:d*s.bar*.5,v:.13,q:.5});
+ if(f==='wave'&&T>1&&j%5===2)K.tone(t,700+(i*217%500),{to:1300+(i*217%500),d:.05,v:.035,type:'sine',e:.7});
+}
+const mlen=n=>score(n).length*SONG[n].step;
+const mrender=(K,n,T,t0,bars)=>{const s=SONG[n],N=Math.min(score(n).length,bars?bars*s.bar:1e9);for(let i=0;i<N;i++)mstep(K,n,i,t0+i*s.step,T);K.m=1};
 let K=null,vol=0,on=false,nap=0;
 // The sound engine sleeps when nothing has played for a few seconds, and stays off while the page is hidden or before the first tap.
 const live=()=>{if(!K){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch(e){}K=kit(new A({latencyHint:'interactive'}));K.out.gain.value=vol}if(K.C.state!=='running')K.C.resume();return K};
 const ready=()=>on&&!document.hidden&&!(navigator.userActivation&&!navigator.userActivation.hasBeenActive);
-const rest=ms=>{clearTimeout(nap);nap=setTimeout(()=>{if(K&&K.C.state==='running')K.C.suspend().catch(()=>{})},ms)};
-document.addEventListener('visibilitychange',()=>{if(document.hidden)rest(0)});
-const play=(n,o={})=>{if(!S[n]||!ready())return;try{const k=live();if(k){hit(k,n,k.C.currentTime+.012,o);rest(6000)}}catch(e){}};
+const rest=ms=>{clearTimeout(nap);nap=setTimeout(()=>{if(!cur&&K&&K.C.state==='running')K.C.suspend().catch(()=>{})},ms)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)rest(80)});
+// The music player. It looks a little ahead and hands notes to the synth, so a busy screen can't make it stumble.
+// want(name, tier) says which song belongs to the moment, null for silence. Songs change with a short fade.
+let M=null,mv=0,cur=null,goal=null,mt=0,sw=0,touch=Date.now();
+const mstop=(ms=350)=>{if(!cur)return;clearInterval(mt);cur=null;const t=M.C.currentTime;M.out.gain.cancelScheduledValues(t);M.out.gain.setTargetAtTime(0,t,ms/3000);rest(ms+2500)};
+const mtick=()=>{if(!cur)return;if(document.hidden||!mv){mstop(60);return}if(Date.now()-touch>15e4&&!goal.keep){mstop(3000);return}
+ const C=M.C,s=SONG[cur.n],N=score(cur.n).length;if(C.state!=='running'||cur.next<C.currentTime)cur.next=Math.max(cur.next,C.currentTime+.05);
+ while(cur.next<C.currentTime+.45){mstep(M,cur.n,cur.i,cur.next,cur.T);cur.next+=s.step;cur.i=(cur.i+1)%N}};
+const mgo=()=>{if(sw||!goal||!mv||document.hidden||(navigator.userActivation&&!navigator.userActivation.hasBeenActive))return;if(cur&&cur.n===goal.n){cur.T=goal.T;return}
+ const was=!!cur;mstop();sw=setTimeout(()=>{sw=0;if(!goal||!mv||document.hidden||cur)return;try{const k=live();if(!k)return;clearTimeout(nap);if(!M)M=kit(k.C);const t=k.C.currentTime;M.out.gain.cancelScheduledValues(t);M.out.gain.setValueAtTime(.0001,t);M.out.gain.setTargetAtTime(mv,t,.12);cur={n:goal.n,T:goal.T,i:0,next:t+.08};mt=setInterval(mtick,110);mtick()}catch(e){}},was?700:20)};
+const music={want(n,T=1,keep){goal=n?{n,T,keep}:null;if(!goal)mstop();else mgo()},set(v){mv=v;if(!v)mstop(120);else if(cur)M.out.gain.setTargetAtTime(v,M.C.currentTime,.1);else mgo()},now:()=>cur&&cur.n,
+ // big sounds push the music down for a moment
+ duck(s=.7){if(!cur)return;const g=M.out.gain,t=M.C.currentTime;g.cancelScheduledValues(t);g.setTargetAtTime(mv*.3,t,.03);g.setTargetAtTime(mv,t+s,.3)}};
+['click','keydown'].forEach(e=>document.addEventListener(e,()=>{touch=Date.now();if(goal&&!cur)setTimeout(mgo,0)},true));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)mstop(60);else{touch=Date.now();setTimeout(mgo,300)}});
+const LOUD=new Set(['impact','burst','level','star','award','goal','record','reborn','relic','arr_leg','arr_epic','thunder']);
+const play=(n,o={})=>{if(!S[n]||!ready())return;try{const k=live();if(k){hit(k,n,k.C.currentTime+.012,o);rest(6000);if(LOUD.has(n)||n.slice(0,2)==='z_')music.duck(n==='z_theme'?3:.7)}}catch(e){}};
 // cue plays the sound that belongs to frame i of an animation. o: line and f of the form on stage.
-return{S,kit,hit,CUES,CUEZ,play,cue(an,i,o){if(o.f>9){const q=(CUEZ[an]||{})[i];if(q)play(q[0],{i,k:q[1]})}else{const n=(CUES[an]||{})[i];if(n)play(n,{...o,i})}},
+return{S,kit,hit,CUES,CUEZ,play,SONG,music,score,mlen,mrender,cue(an,i,o){if(o.f>9){const q=(CUEZ[an]||{})[i];if(q)play(q[0],{i,k:q[1]})}else{const n=(CUES[an]||{})[i];if(n)play(n,{...o,i})}},
   wake(){if(ready())try{if(live())rest(6000)}catch(e){}},set(v){vol=v;on=v>0;if(K){K.out.gain.value=v;if(!on)rest(0)}}}})();
 // Off, soft or full. Kept on this phone only, and not part of backups.
 const SNDK='ember.sound.v1',SVOL=[0,.35,.8],SNAME=['off','soft','full'];
@@ -2068,11 +2178,9 @@ SFX.set(SVOL[snd]);
 const SPK=["...o...","..oo...","oooo...","oooo...","oooo...","..oo...","...o..."],WAV=[["....x.x","....xx.",".....x.","....x.x"],[".....o.",".....o.",".....o.",".....o."],[".....o.o",".....o.o",".....o.o",".....o.o"]];
 function renderSnd(){
   let d='';const px=(rows,y0)=>rows.forEach((w,y)=>[...w].forEach((c,x)=>{if(c!=='.')d+='M'+x+' '+(y+y0)+'h1v1h-1z'}));
-  px(SPK,1);if(snd===0)px(["....o.o",".....o.","....o.o"],3);else{px([".....o",".....o",".....o"],3);if(snd===2)px([".......o",".......o",".......o",".......o",".......o"],2)}
-  $('sndbtn').innerHTML='<svg viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="'+d+'"/></svg>';$('sndbtn').setAttribute('aria-label','Sound: '+SNAME[snd]+'. Tap to change');
+  px(SPK,1);const lv=Math.max(snd,mus);if(lv===0)px(["....o.o",".....o.","....o.o"],3);else{px([".....o",".....o",".....o"],3);if(lv===2)px([".......o",".......o",".......o",".......o",".......o"],2)}
+  $('sndbtn').innerHTML='<svg viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="'+d+'"/></svg>';$('sndbtn').setAttribute('aria-label','Sound and music. Sounds '+SNAME[snd]+', music '+SNAME[mus]);
 }
-$('sndbtn').addEventListener('click',()=>{snd=(snd+1)%3;SFX.set(SVOL[snd]);try{localStorage.setItem(SNDK,snd)}catch(e){}renderSnd();toast('Sound '+SNAME[snd]);SFX.play('quest')});
-renderSnd();
 addEventListener('click',()=>SFX.wake(),{capture:true});
 // The sound that goes with a message on screen.
 const RECS=/Long run|Iron hour|Deep water|Big day/;
@@ -2409,6 +2517,7 @@ function levelLine(L,f){
   if(m.marks)return(m.marks===1?'A spark now circles Ember.':m.marks+' sparks now circle Ember.')+(L>40?' At five they become a gold star.':n);
   return n.trim();
 }
+let GREW=null; // the form Ember has just reached, for what it says next
 const unhold=()=>{if(E.hold!=null&&!feeding){E.hold=null;render()}};
 const POWER={6:' Its strike now ends in its own way.',7:' It carries a second flame, for your other sport.',8:' The ground reacts to it now.'};
 function levelUp(L,grew,f0){
@@ -2418,15 +2527,15 @@ function levelUp(L,grew,f0){
   if(grew){const o={from:[formAt(f0).line||'sun',f0],to:V.form,at:end?COMET.LAST.skyAt.evolve:8,fn:()=>{unhold();if(end)say()}};if(end&&!reduce){$('lvh').textContent='Level '+L;$('lvp').textContent='…'}play(V,'evolve',o)}
   else SFX.play(end?'z_level':m.stars&&L%5===0?'star':'level');
   try{navigator.vibrate&&navigator.vibrate([30,50,80])}catch(e){}
-  $('lvup').showModal();
+  sayHide();$('lvup').showModal();GREW=grew?[F.line,f]:null;musicSync();
 }
 function feedEmber(){
   const G=game(stats());if(!G.fuel||feeding)return;
   const from=fed,to=fed+G.fuel,l0=levelOf(from).L,L0=G.A.list;
   fed=to;mirror();try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}
-  const done=()=>{const l1=levelOf(to).L;shown=null;feeding=false;E.hold=!reduce&&formOf(l1)>formOf(l0)?formOf(l0):null;render();if(l1>l0)levelUp(l1,formOf(l1)>formOf(l0),formOf(l0));else toast('Ember ate '+G.fuel.toLocaleString('en')+' XP');sayWon(L0,l1>l0?1200:2800)};
+  const done=()=>{const l1=levelOf(to).L;shown=null;feeding=false;E.hold=!reduce&&formOf(l1)>formOf(l0)?formOf(l0):null;render();if(l1>l0)levelUp(l1,formOf(l1)>formOf(l0),formOf(l0));else{toast('Ember ate '+G.fuel.toLocaleString('en')+' XP');const q=levelOf(to);sayLater(()=>say(line1('feed')+' '+(q.need-q.into).toLocaleString('en')+' XP to level '+(q.L+1)+'.',[],6000),500)}sayWon(L0,l1>l0?1200:2800)};
   if(reduce){done();return}
-  feeding=true;shown=from;E.hold=formOf(l0);renderXP(G);E.boost=Date.now()+1700;play(VIEWS[0],'feed');
+  sayHide();feeding=true;shown=from;E.hold=formOf(l0);renderXP(G);E.boost=Date.now()+1700;play(VIEWS[0],'feed');
   const t0=performance.now(),dur=Math.min(2200,900+G.fuel*2);let lt=0,ln=0,ll=l0;
   const step=t=>{const q=Math.min(1,(t-t0)/dur);shown=from+(to-from)*(1-Math.pow(1-q,3));renderXP();
     // the bar ticks as it fills, a little higher each time
@@ -2559,6 +2668,7 @@ function renderWeeks(st){
 }
 // ---------- render ----------
 // Only the tab on screen is redrawn; showTab draws the others when they open.
+let SAY=null; // what Ember is saying right now
 let CURT='today',CAT='wear',PATHV=null; // PATHV: the path picked in the evolution view
 const VIEW={ember:'looks',stats:'month',awards:'next'};
 let SCAT='all',RAR='',SALL=false; // the shop's filters: kind and rarity
@@ -2576,6 +2686,7 @@ function render(){
   sprite($('logo'),E.line,E.f,null,true,24);
   $('heatlb').textContent='Heat '+heat+' · '+HEAT[E.heat];$('heatbar').style.width=heat+'%';
   $('heathint').textContent=active(days[tkey])?'Stoked today':heat?'Cools 12 a day':'Work out to light it';
+  if(TUTS)musicSync();
   if(CURT==='ember'){
   // looks
   const LK=looks();let ln=0,lt=0;
@@ -2698,6 +2809,7 @@ let LOG=null,LATER=[],snkT=0;
 const logIds=()=>[...new Set([...BASE,...parts(LOG.base).map(q=>q[0]),...parts(LOG.o).map(q=>q[0])])],logDiff=()=>logIds().filter(id=>getM(LOG.o,id)!==getM(LOG.base,id));
 const logDirty=()=>!!LOG&&(LOG.o.tick!==LOG.base.tick||logIds().some(id=>getM(LOG.o,id)!==getM(LOG.base,id)||(getM(LOG.o,id)&&getL(LOG.o,id)!==getL(LOG.base,id))));
 function openLog(k,pre,note){
+  sayHide();
   LOG={k,base:clean(days[k]),o:clean(days[k])};if(pre)LOG.o=put(LOG.o,pre[0],clampM(getM(LOG.o,pre[0])+pre[1]),getL(LOG.o,pre[0]));
   $('lognote').textContent=note||'';$('lognote').hidden=!note;snack();
   if(CURT!=='today')showTab('today');scrollTo(0,0);renderLog();
@@ -2728,7 +2840,7 @@ function askLog(){
 }
 function saveLog(){
   if(!logDirty())return;
-  const {k,base,o}=LOG,ids=logIds(),diff=logDiff(),x0=dayXP(days[k]||clean({})),up=mins(o)>mins(base)||(o.tick&&!base.tick);
+  const hit0=stats().hitNow,{k,base,o}=LOG,ids=logIds(),diff=logDiff(),x0=dayXP(days[k]||clean({})),up=mins(o)>mins(base)||(o.tick&&!base.tick);
   // Only what you changed is applied, in case the watch or another tab logged this day meanwhile.
   const won=change(k,c=>{let n={...c};if(o.tick!==base.tick)n.tick=o.tick;ids.forEach(id=>{const l=getL(o,id)!==getL(base,id);if(l||diff.includes(id))n=put(n,id,clampM(getM(n,id)+getM(o,id)-getM(base,id)),l?getL(o,id):getL(n,id))});return n},'quiet').concat(QN.splice(0));
   closeLog();
@@ -2736,6 +2848,7 @@ function saveLog(){
   if(up){setTimeout(()=>play(VIEWS[0],'strike'),reduce?0:120);try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}}
   else SFX.play('less');
   snack('Saved'+(said.length?': '+said.join(', '):o.tick&&!base.tick?': active day':''),[dx?(dx>0?'+':'−')+Math.abs(dx)+' XP':'',w&&mins(now)?kcal(now,w).toLocaleString('en')+' kcal':'',wkNow?'Day '+st.week+' of '+GOAL:dlabel(k)].filter(Boolean).join(' · '));
+  if(up&&wkNow)saySaved(diff.filter(id=>getM(o,id)>getM(base,id)).map(id=>TY[id].n+' '+fmtM(getM(o,id)-getM(base,id))).slice(0,2).join(', '),st.hitNow&&!hit0);
   won.forEach((m,i)=>LATER.push(setTimeout(()=>{toast(m);ding(m)},(up&&!reduce?E.f===LASTF?2900:2100:400)+i*2800)));
 }
 // What was just saved, with Undo. Called without text it goes away.
@@ -2864,7 +2977,7 @@ $('shoplink').addEventListener('click',()=>{showTab('ember','shop');if(WIDE.matc
 $('remlink').addEventListener('click',()=>$('remdlg').showModal());
 $('remx').addEventListener('click',()=>$('remdlg').close());
 $('lvok').addEventListener('click',()=>$('lvup').close());
-$('lvup').addEventListener('close',()=>{VIEWS[2].an=null;$('sky').hidden=true;skyR++;unhold()});
+$('lvup').addEventListener('close',()=>{VIEWS[2].an=null;$('sky').hidden=true;skyR++;unhold();musicSync();const g=GREW;GREW=null;sayLater(()=>g?say(growLine(g[0],g[1]),[],10000):say(line1('feed')+' '+weekFact(stats())),700)});
 $('tree').addEventListener('click',e=>{const b=e.target.closest('button[data-path]');if(!b)return;PATHV=b.dataset.path;SFX.play('tab');render();const n=$('tree').querySelector('[data-path='+PATHV+']');if(n)n.focus({preventScroll:true})});
 
 // ---------- tabs ----------
@@ -2880,6 +2993,7 @@ const ICON={
 document.querySelectorAll('#tabs button').forEach(b=>{const g=ICON[b.dataset.t];if(!g)return;let d='';g.forEach((r,y)=>[...r].forEach((c,x)=>{if(c==='o')d+='M'+x+' '+y+'h1v1h-1z'}));
   b.innerHTML='<svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="'+d+'"/></svg><span>'+b.textContent+'</span>'});
 // On a phone the long tabs show one view at a time (data-v); on a wide screen everything fits.
+let TUTS=false; // tutorials start once the page has loaded
 const WIDE=matchMedia('(min-width:880px)');
 function showTab(t,v,quiet){
   if(t==='records')t='awards';
@@ -2887,12 +3001,12 @@ function showTab(t,v,quiet){
   if(!TABS.includes(t))t='today';
   if(t!=='ember'||v)TRY=null;
   if(v)VIEW[t]=v;
-  if(t!=='today'){$('snk').hidden=true;document.body.classList.remove('snk')}
+  if(t!=='today'){sayHide();$('snk').hidden=true;document.body.classList.remove('snk')}
   CURT=t;document.body.className=document.body.className.replace(/\bv-\w+/g,'').trim();document.body.classList.add('v-'+(VIEW[t]||t));
   document.querySelectorAll('main [data-tab]').forEach(x=>{const q=x.dataset.v;x.hidden=x.dataset.tab!==t||(!!q&&!WIDE.matches&&!q.split(' ').includes(VIEW[t]))});
   document.querySelectorAll('.seg2[data-seg] button').forEach(b=>b.setAttribute('aria-pressed',VIEW[b.parentElement.dataset.seg]===b.dataset.v));
   document.querySelectorAll('#tabs button').forEach(b=>{if(b.dataset.t===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
-  render();
+  render();if(TUTS)tutDue();
   if(!quiet){try{history.replaceState(null,'','#'+t)}catch(e){}scrollTo(0,0)}
 }
 document.querySelectorAll('.seg2[data-seg]').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(b){SFX.play('tab');showTab(g.dataset.seg,b.dataset.v)}}));
@@ -2971,7 +3085,7 @@ const liveBpm=()=>HRS.bpm&&Date.now()-HRS.last<10000?HRS.bpm:null;
 const toAdd=ms=>{const m=ms/60000;return m<1?0:Math.max(STEP,Math.round(m/STEP)*STEP)};
 const lvlFromHR=avg=>{const mh=maxHR();if(!mh||!avg)return null;const q=avg/mh;return q<.64?1:q<=.76?2:3};
 const lnote=m=>{$('lvnote').textContent=m};
-function renderLive(){
+function renderLive(){if(TUTS)musicSync();
   const run=!!S,now=Date.now(),bpm=liveBpm(),mh=maxHR();
   const at=document.activeElement,ls=at&&at.closest&&at.closest('#lvsport')?at.dataset.ls||'pick':'';
   $('lvsport').innerHTML=['run','gym',THIRD,lvSport].filter((x,i,a)=>a.indexOf(x)===i).map(id=>'<button type="button" data-ls="'+id+'" aria-pressed="'+(lvSport===id)+'"'+(run?' disabled':'')+'>'+TY[id].n+'</button>').join('')+'<button type="button" class="chg" data-pick aria-label="Choose another workout"'+(run?' disabled':'')+'>Change</button>';
@@ -3254,7 +3368,7 @@ function remPlan(st){
     if(at.getTime()<=now+30000)continue;
     const str=same&&st.s>0,keep=str?' to keep your '+st.s+'-week streak':'';
     out.push({id:REMIDS[i],at,title:slack?'Ember Streak':str?'Streak at risk':'Weekly goal at risk',
-      body:slack?needs+' more active day'+(needs===1?'':'s')+' needed by Sunday'+keep+'. Today is a good day for one.':needs===1?'Last chance this week: one workout today'+(keep||' hits your goal')+'.':'You need a workout today and every day left this week'+keep+'.'});
+      body:line1(slack?'hi':'risk')+' '+(slack?needs+' more active day'+(needs===1?'':'s')+' needed by Sunday'+keep+'. Today is a good day for one.':needs===1?'Last chance this week: one workout today'+(keep||' hits your goal')+'.':'You need a workout today and every day left this week'+keep+'.')});
   }
   return out;
 }
@@ -3450,9 +3564,188 @@ if(LATE){const h=new Date(LATE.start),k=key(h);if(k>=key(add(today(),-BACK)))ope
 if(NATIVE)hcRefresh().then(s=>{if(s.granted.length)hcSync(false)});
 if(S){runTimer();lockScreen();lnote('Your '+slow(S.sport)+' session is still running.')}
 
+// ---------- sound panel ----------
+// Sounds, music and Ember's talking each have their own switch. Kept on this phone only.
+const MUSK='ember.music.v1',MVOL=[0,.5,1];
+let mus=snd?1:0,JB=null; // JB: a song picked in the panel
+try{const v=localStorage.getItem(MUSK);if(v!==null&&MVOL[+v]!==undefined)mus=+v}catch(e){}
+SFX.music.set(MVOL[mus]);
+const songOf=(line,f)=>f===LASTF?'last':f<2?'start':line||'sun',tierOf=f=>f===LASTF?4:f<2?f+1:Math.min(4,f>>1);
+// The song follows the form on stage. It is quiet during a live session, when you may have music of your own on.
+function musicSync(){if(JB)SFX.music.want(JB,4,true);else if(S||$('lvup').open)SFX.music.want(null);else{const F=formAt(E.f);SFX.music.want(songOf(F.line,E.f),tierOf(E.f))}}
+const JUKE=[['start','First forms'],['sun','Sun path'],['run','Wildfire path'],['gym','Forge path'],['swim','Tide path'],['last','Level 70']];
+function renderSnds(){
+  const seg=(id,v,L)=>{$(id).innerHTML=L.map((n,i)=>'<button type="button" data-n="'+i+'" aria-pressed="'+(i===v)+'">'+n+'</button>').join('')};
+  seg('sdsfx',snd,['Off','Soft','Full']);seg('sdmus',mus,['Off','Soft','Full']);seg('sdtalk',TK.on?1:0,['Off','On']);
+  const F=formAt(E.f),mine=songOf(F.line,E.f),end=formOf(levelOf(fed).L)===LASTF;
+  $('juke').innerHTML=JUKE.map(([n,w])=>{const lock=n==='last'&&!end,on=JB===n;return'<button type="button" class="jk" data-song="'+n+'" aria-pressed="'+on+'"'+(lock?' disabled':'')+'><i aria-hidden="true">'+(lock?'?':on?'■':'▶')+'</i><span><b>'+(n==='last'&&end?'Every fire':SFX.SONG[n].n)+'</b><span class="lb">'+w+(lock?'':n===mine?' · now':'')+'</span></span></button>'}).join('');
+}
+$('sndbtn').addEventListener('click',()=>{sayHide();renderSnds();$('snds').showModal()});
+$('sndx').addEventListener('click',()=>$('snds').close());
+$('snds').addEventListener('close',()=>{JB=null;musicSync()});
+const pickN=(id,fn)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(!b)return;fn(+b.dataset.n);renderSnd();renderSnds();$(id).querySelector('[data-n="'+b.dataset.n+'"]').focus()});
+pickN('sdsfx',n=>{snd=n;SFX.set(SVOL[n]);try{localStorage.setItem(SNDK,n)}catch(e){}SFX.play('quest')});
+pickN('sdmus',n=>{mus=n;SFX.music.set(MVOL[n]);try{localStorage.setItem(MUSK,n)}catch(e){}musicSync()});
+pickN('sdtalk',n=>{TK.on=!!n;tkSave();if(n)SFX.play('talk',{line:E.line,f:E.f})});
+$('juke').addEventListener('click',e=>{const b=e.target.closest('button[data-song]');if(!b||b.disabled)return;const n=b.dataset.song;JB=JB===n?null:n;if(JB&&!mus){mus=1;SFX.music.set(MVOL[1]);try{localStorage.setItem(MUSK,1)}catch(e){}renderSnd()}musicSync();renderSnds();$('juke').querySelector('[data-song='+n+']').focus()});
+renderSnd();
+
+// ---------- Ember talks ----------
+// Every stage has its own voice: the first two forms, four ages on each path, and the last form. Lines of a voice, in this order:
+// hello, hello, the week is at risk, already trained, week reached, saved, saved, tapped (3), not today, been away, fed.
+// The app adds the facts (days left, minutes, streak) itself. Keep the tone cool. Never shame anyone for a missed day, and never mention weight.
+const TKO=['hi','hi2','risk','done','hit','save','save2','tap','tap2','tap3','rest','away','feed'];
+const TKV={
+ s0:'Small fire. Big plans.|You move, I grow. Simple deal.|I’m down to a glow. One workout fixes that.|Warm. I like warm.|We made the week. I felt that.|Oh. That was heat.|More of that, please.|Careful. I’m new, but I’m hot.|What’s a level? I want one.|I don’t have a path yet. You pick it by training.|Fine. I’ll keep the light on.|There you are. I kept a spark.|First taste of fire. Again.',
+ s1:'I’m awake. Are you?|Something wants out of me. Let’s feed it.|I flicker when the week gets thin.|Two sparks make a fire. Today made one.|A full week. I’m standing taller.|I caught that one.|That went straight to the core.|Tap all you like. Workouts work better.|Run, lift, swim, play. Whatever you do most, I become.|Level 5 is close to the bone. I can feel it.|Rest is allowed. Fire breathes too.|I got quiet without you. Ready when you are.|I can feel edges now.',
+ sun0:'Morning or midnight, I burn the same.|A bit of everything. That’s our style.|The light is getting low. One session lifts it.|Today is lit.|Four days. Clean sweep.|New heat, new colour.|You never do the same thing twice. Good.|I’m made from every sport you touch.|Try something odd this week. I like odd.|A flame that only does one thing gets bored.|Take the day. The sun sets too.|You were gone a while. The light stayed on.|Brighter. Not done.',
+ sun1:'I wear the crown. You do the work. Let’s go.|High sun. Good hour to move.|Shadows are getting long this week.|The day already belongs to us.|Week taken. Crown stays on.|That one had shine.|Balanced hit. Nothing left cold.|Look straight at me. I dare you.|Mixed training built this crown.|You bring the variety. I bring the light.|Even crowns come off at night.|An empty sky for days. Rise with me.|I can light a whole street now.',
+ sun2:'I burn at the edge of the eclipse. Step in.|Corona’s open. Let’s make weather.|Totality is coming. Beat it with one session.|Orbit complete for today.|Four days aligned. Perfect week.|That flare reached far.|Solar wind. You made that.|Dark sky, bright rim. That’s discipline.|I pull things in now. Mostly you.|One star, many sports.|Night side. Rest there.|Long orbit. You came back around.|Pressure’s rising in the core.',
+ sun3:'I was a spark once. Remember that when today feels small.|Everything near me catches fire. Stand close.|Stars collapse when they stop. We don’t.|Today burns on its own now.|Another week written in light.|They saw that from the next galaxy.|Heat with no ceiling.|You built a star out of ordinary days.|I don’t need noon. I am noon.|Ask me what 15 minutes can do. Look at me.|Rest. A star can wait.|Distance means nothing to light. Welcome back.|Supply the fuel. I’ll supply the sky.',
+ run0:'Shoes. Door. Go.|I don’t do slow mornings.|The gap’s closing. One run and we’re clear.|Good pace today.|Week done, and we’re not even out of breath.|Quick. Again sometime?|Wind in the flame. Yes.|I can’t stand still. You noticed.|Easy miles count. All miles count.|A walk is just a run with better views.|Legs up. I’ll do laps.|Cold trail. I can still find it.|Faster. I feel faster.',
+ run1:'The hill’s dry. Let’s spread.|I smell road.|Firebreak ahead. Jump it today.|Ground covered. Nice.|Four days, no brakes.|You left smoke back there.|That’s how a wildfire starts.|Nothing outruns me. You keep up fine.|First ten minutes lie. Ignore them.|Endurance is just refusing politely, for an hour.|Embers sleep under ash. So can you.|The trail went cold. We’ll light it again.|One more ridge. One more.',
+ run2:'Entry speed’s good. Hold on.|I’ve got a tail of fire and nowhere to be. Pick a route.|We’re losing altitude. Burn now.|Splashdown. Day complete.|Orbit after orbit. That’s a week.|That left a streak in the sky.|Afterburner lit.|I don’t pace. I arrive.|Heart rate up, noise down.|Second wind is real. I’m made of it.|Glide today. Gravity’s kind.|Long coast. Engines are still warm.|Full tank. Clear sky.',
+ run3:'I’ve burned down and stood up more than once. Come on.|Blink and today’s gone. Move first.|Ashes are only a pause. Rise today.|Done before the light got here.|Seven days, folded into one line.|Time slowed down for that.|Nobody saw you leave. Everybody saw the trail.|Speed is a habit. You have it.|You used to chase me. Now look.|Finish lines are only markers.|Fold the wings. Tomorrow’s still ours.|I rise. That includes after long breaks.|Lighter. Faster. More.',
+ gym0:'Hard. Dark. Ready.|Pick something heavy.|Coal goes cold if you leave it. Don’t.|Weight moved. Good.|Four days under load. Solid.|Felt that in the floor.|Clean rep.|Tap harder.|Small plates. Big years.|Form first. Then fire.|Muscle grows while you sleep. Go.|Still black. Still burns. Start light.|Denser now.',
+ gym1:'Forge is hot. Bring iron.|The hammer’s right there.|Metal’s cooling. Strike today.|Today’s steel is poured.|Week forged. No cracks.|Good strike.|Sparks everywhere. Perfect.|You bend the bar. The bar bends you.|One more set is a decision, not a feeling.|Strong is quiet.|Quench. Cool. Repeat tomorrow.|Fire’s banked, not out. Work the bellows.|Hotter core. Harder shell.',
+ gym2:'The mountain’s awake.|Pressure makes this. So do you.|I can hear cracks. Seal them today.|Ground’s still shaking.|Four eruptions. One week.|That moved the map.|Stone remembers every rep.|I don’t get tired. I get taller.|Slow lava still wins.|Heavy is a direction.|Mountains rest for centuries. Take a day.|Dormant isn’t dead. Light the vent.|Magma rising.',
+ gym3:'I hold worlds up. You can hold a bar.|Nothing here was given. All forged.|The anvil has been silent too long this week.|Struck. Done.|Another week, set in black glass.|Planets are made that way.|That one will outlast us.|No shortcuts in this fire. That’s why it lasts.|You were the ore. You were always the ore.|Strength is a promise you keep in private.|Lay the hammer down. It knows your hand.|The forge never closed. Walk in.|More weight on the world.',
+ swim0:'Water’s fine. Come in.|Quiet blue. Good time to move.|Tide’s going out. Catch it today.|You already made waves today.|Week’s full. Right to the brim.|Smooth.|That rippled.|I’m fire that learned to float.|Breathe out longer than you think.|Soft isn’t weak. Ask a river.|Drift a day. I’ll keep the current.|Still water. One stroke wakes it.|Deeper colour now.',
+ swim1:'Current’s strong today. Use it.|I can hear the shore calling.|There’s an undertow this week. Swim across it.|High tide. Day done.|Four tides in. Full moon.|Clean line through the water.|That one pulled the whole bay.|Don’t fight the water. Aim it.|Long and easy beats short and angry.|Calm surface. Look underneath.|Slack tide. Rest in it.|Long time at sea. Land’s right here.|The pull is stronger.',
+ swim2:'I’m the size of a wave you don’t turn your back on. Ride.|Something large moves under us. It’s your week.|The sea’s drawing back. That’s the warning. Move.|Broke on the shore. Beautiful.|Four waves. No survivors but us.|The deep noticed.|That shook the harbour.|Leviathans don’t hurry.|Depth is only patience, going down.|You breathe. I roar.|Even monsters sleep on the sea floor.|The deep keeps what’s yours. Come take it.|Water’s rising.',
+ swim3:'Down here there’s no noise. Only work. Begin.|I’m the storm now. Pick a direction.|Pressure drops before the storm. This is before.|The sky’s settled. You did that.|A week the ocean will remember.|Thunder, from below.|That reached the bottom and came back.|People fear the abyss. You train in it.|Calm is the strongest thing I own.|Every ocean started as rain. So did you.|Eye of the storm. Stay a while.|No storm forgets its sailor. Aboard.|Darker. Wider. Mine.',
+ z:'You did this. All of it. One day at a time.|There is nothing left to prove. We train anyway.|Even I need you. That was always the point.|Today is written.|Another week the sky has to make room for.|I felt that in every fire I ever was.|Yes. Like that.|Every form I had is still in here. So is every day you gave me.|I remember being a spark. You stayed.|There’s no level above this. There’s only tomorrow.|Rest. I’ll hold up the sky.|Years or days, it’s the same to me. Welcome back.|It all still counts. All of it.'
+};
+// What it says the moment it reaches a form.
+const TKG={s1:'I have a shape. Barely. Watch it change.',
+ sun:'All colours at once. Sun path. I’ll take it.|Blaze. Nobody walks past me now.|Is that a crown? It’s a crown.|I’m a sun. A small one. Give it time.|Corona. The edge is where I burn hottest.|Nova. I came apart, and came back bigger.|Eclipse. You’ll know me by the ring.|Supernova. Look what your ordinary days became.',
+ run:'Dash. I was born moving.|Wildfire. No fences.|Firestorm. I make my own wind now.|Comet. See you on the next lap of the sun.|Meteor. No brakes, no regrets.|Afterburn. The second engine just lit.|Phoenix. Burn down, stand up, repeat.|Lightspeed. Everything else looks parked.',
+ gym:'Coal. Hard to light. Harder to stop.|Forge. Now we make things.|Magma. I don’t go around walls.|Titan. The ground asked my name.|Golem. Stone with a heartbeat.|Volcano. You carried this mountain up yourself.|Obsidian. Fire, cooled to an edge.|Worldforge. Hand me something bigger.',
+ swim:'Wisp. Blue fire. Don’t ask how.|Tide. I pull now.|Riptide. Stay on my side.|Maelstrom. Everything turns around us.|Tsunami. You started this with one small wave.|Leviathan. The deep has a new owner.|Abyss. No bottom. Good.|Tempest. Sea and sky, one voice.',
+ z:'So this is what we were building.'};
+const TALKK='ember.talk.v1',TK={on:true,t:0,q:'',n:0,b:''};
+try{const r=JSON.parse(localStorage.getItem(TALKK)||'{}')||{};TK.on=r.on!==false;TK.t=+r.t||0;TK.q=''+(r.q||'');TK.n=+r.n||0;TK.b=''+(r.b||'')}catch(e){}
+const tkSave=()=>{try{localStorage.setItem(TALKK,JSON.stringify(TK))}catch(e){}};
+const voiceOf=(line,f)=>f===LASTF?'z':f<2?'s'+f:(line||'sun')+((f-2)>>1);
+const line1=k=>{const F=formAt(E.f),i=TKO.indexOf(k);return TKV[voiceOf(F.line,E.f)].split('|')[i]};
+const growLine=(line,f)=>f===LASTF?TKG.z:f<2?TKG.s1:TKG[line||'sun'].split('|')[f-2];
+const lastAct=()=>{const t=key(today());let b='';for(const k in days)if(k<=t&&k>b&&active(days[k]))b=k;return b};
+// Where the week stands, in one short sentence.
+function weekFact(st){
+  const left=GOAL-st.week,days7=7-((today().getDay()+6)%7),str=st.s?' Streak: '+plural(st.s,'week')+'.':'';
+  if(left<=0)return st.week+' days this week, goal reached.'+str;
+  if(st.lit)return st.week+' of '+GOAL+' days. '+left+' more by Sunday.';
+  if(left>days7)return st.week+' of '+GOAL+' days this week. Every one still feeds me.';
+  if(left===days7)return left===1?'One workout today makes the week.'+str:left+' days needed, '+days7+' left. Today counts.'+str;
+  return left+' more active '+(left===1?'day':'days')+' by Sunday.'+str;
+}
+// Something to do today, picked from what you have done lately.
+function idea(){
+  const t=key(today()),y=days[key(add(today(),-1))],L=[];for(let i=1;i<43;i++){const o=days[key(add(today(),-i))];if(active(o))parts(o).forEach(([id])=>L.push(id))}
+  const hard=y&&(mins(y)>=75||parts(y).some(([id])=>getL(y,id)===3)),n={};L.forEach(id=>n[id]=(n[id]||0)+1);const top=Object.keys(n).sort((a,b)=>n[b]-n[a]),prev=y?parts(y).map(q=>q[0]):[],d=today().getDate();
+  if(hard){const id=['walk','yoga','stretch','mobil'].find(x=>TY[x]);return[id,'Yesterday was a big one. Go easy: 20 minutes of '+slow(id)+'.']}
+  const fresh=top.filter(id=>!prev.includes(id));
+  if(!top.length)return['walk','Start small: a 15-minute walk. That already counts.'];
+  if(top.length<3&&d%3===0){const id=PICKS[(d*7+today().getMonth()*31)%PICKS.length];return[id,'Something new? '+TY[id].n+'. Or '+slow(top[0])+', if you want what you know.']}
+  const id=fresh[0]||top[0];return[id,(fresh[0]&&prev.length?'You did '+slow(prev[0])+' yesterday, so '+slow(id)+' today. ':TY[id].n+'. You do it most. ')+'30 minutes is plenty.'];
+}
+function weekLine(st){
+  const m=monday(today()),sum=o=>{let a=0,c=0;for(let i=0;i<=((today().getDay()+6)%7);i++){const k=key(add(m,i+o)),x=days[k];if(x){a+=mins(x);c+=kcal(x,weightOn(k))||0}}return[a,c]},[a,c]=sum(0),[b]=sum(-7),d=a-b;
+  return st.week+' of '+GOAL+' days, '+(a?fmtM(a):'0 min')+(c?', about '+c.toLocaleString('en')+' kcal':'')+'. '+(d>0?fmtM(d)+' ahead of last week at this point.':d<0?fmtM(-d)+' behind last week at this point.':'Level with last week.');
+}
+const sayBusy=()=>S||LOG||feeding||document.hidden||CURT!=='today'||!!document.querySelector('dialog[open]');
+function sayHide(){if(!SAY)return;clearInterval(SAY.iv);clearTimeout(SAY.to);SAY=null;$('say').hidden=true;$('sayl').textContent=''}
+// Types a line out with a small voice. The whole text is laid out from the start, so the box never jumps.
+function typeOut(el,txt,done){
+  if(reduce){el.textContent=txt;done();return 0}
+  const a=document.createElement('span'),b=document.createElement('span');b.className='un';b.textContent=txt;el.replaceChildren(a,b);let i=0;const L=[...txt];
+  const iv=setInterval(()=>{i=Math.min(L.length,i+1);a.textContent=L.slice(0,i).join('');b.textContent=L.slice(i).join('');if(i%3===1&&/\w/.test(L[i-1]))SFX.play('talk',{line:formAt(E.f).line,f:E.f,i});if(i>=L.length){clearInterval(iv);done()}},24);return iv;
+}
+function say(txt,re=[],ms){
+  if(!TK.on||sayBusy())return false;sayHide();
+  const F=formAt(E.f);$('sayn').textContent=F.name;$('sayl').textContent=txt;$('sayr').innerHTML=re.map(([n],i)=>'<button type="button" data-r="'+i+'">'+n+'</button>').join('');$('sayr').hidden=!re.length;$('say').hidden=false;$('say').classList.remove('on');
+  SAY={txt,re,end:false};const me=SAY,done=()=>{if(SAY!==me)return;me.end=true;$('say').classList.add('on');me.to=setTimeout(()=>{if(SAY===me&&!$('say').contains(document.activeElement))sayHide()},ms||(re.length?15000:8000))};
+  me.iv=typeOut($('sayt'),txt,done);return true;
+}
+$('sayx').addEventListener('click',sayHide);
+$('say').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-r]');if(b){const r=SAY&&SAY.re[+b.dataset.r];SFX.play('tab');sayHide();if(r)r[1]();return}
+  if(e.target.closest('#sayx')||!SAY)return;
+  if(!SAY.end){clearInterval(SAY.iv);$('sayt').textContent=SAY.txt;SAY.end=true;$('say').classList.add('on');const me=SAY;me.to=setTimeout(()=>{if(SAY===me)sayHide()},9000)}else sayHide();
+});
+const RE={
+  log:['Log workout',()=>openLog(key(today()))],
+  idea:['Any ideas?',()=>{const [id,t]=idea();say(t,[RE.log,['Track it live',()=>{lvSport=id;renderLive();showTab('workout')}]])}],
+  rest:['Not today',()=>{TK.q=key(today());tkSave();say(line1('rest'))}],
+  week:['How’s my week?',()=>{const st=stats();say(weekLine(st),st.lit?[RE.talk]:[RE.log])}],
+  talk:['Say more',()=>chat()]
+};
+function chat(){TK.n=(TK.n+1)%3;tkSave();const st=stats();say(line1(['tap','tap2','tap3'][TK.n]),st.lit?[RE.week,RE.talk]:[RE.log,RE.week,RE.idea])}
+// The hello when the app opens: what the week needs, in Ember's voice. Not again within two hours, and not after "Not today".
+function greet(n=0){
+  if(!TK.on||SAY||n>40)return;const t=key(today()),st=stats();
+  if(Date.now()-TK.t<72e5||TK.q===t)return;
+  if(sayBusy()||tutWait()){setTimeout(()=>greet(n+1),1500);return}
+  const b=lastAct(),gone=b?Math.round((today()-parse(b))/864e5):0,left=GOAL-st.week,d7=7-((today().getDay()+6)%7);TK.t=Date.now();tkSave();
+  if(!b)say(line1('hi')+' Log your first workout and watch.',[RE.log,RE.idea]);
+  else if(st.hitNow&&!st.lit)say(line1('hit')+' '+weekFact(st),[RE.week,RE.idea,RE.log]);
+  else if(st.lit)say(line1('done')+' '+weekFact(st),[RE.week,RE.talk]);
+  else if(gone>=4)say(line1('away')+' Last workout: '+gone+' days ago. 15 minutes is enough.',[RE.log,RE.idea,RE.rest]);
+  else say(line1(left===d7?'risk':today().getDate()%2?'hi':'hi2')+' '+weekFact(st),[RE.log,RE.idea,RE.rest]);
+}
+// After a save, a meal or an evolution. It waits for the animation.
+const sayLater=(fn,ms)=>setTimeout(()=>{if(!sayBusy())fn()},reduce?200:ms);
+function saySaved(txt,hitNew){const st=stats();TK.t=Date.now();TK.n++;tkSave();sayLater(()=>say(line1(hitNew?'hit':TK.n%2?'save':'save2')+' '+(txt?txt+'. ':'')+weekFact(st),[],7000),E.f===LASTF?3000:1500)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)sayHide();else setTimeout(greet,900)});
+
+// ---------- tutorials ----------
+// The first time a tab opens, Ember walks through it: [what to light up, what it says]. Kept on this phone, and can be started again from Help.
+const TUTK='ember.tut.v1',TUT={
+ today:[['#stage','I’m Ember. Your workouts keep me burning. Tap me any time and I’ll answer.'],['#logbtn','It starts here. Add what you did, then tap Save. Nothing counts before that.'],['#feed','Workouts turn into XP. Feed it to me and I level up. At some levels I become something else.'],['#weeksec','Four active days between Monday and Sunday make a week. Weeks in a row are your streak.'],['#questsec','Three quests every Monday, sized to how you train. They pay cinders and XP.'],['#sndbtn','My sounds and my music. Every path has its own song. Turn them up or off here.']],
+ workout:[['#lvsport','Want me to time it? Pick a workout here. Run and Gym stay, the third one is yours to change.'],['#lvgo','Start and stop here. When you stop, the minutes go into your log.'],['#hrbtn','Got a heart rate strap, or a watch that broadcasts it? Connect it and I’ll show your zones.'],['#bysp','Everything you’ve done, workout by workout: this week, last week and your best.'],['#hc',()=>NATIVE?'Connect your watch through Health Connect here. Its workouts log themselves.':'Steps and watch workouts show up here in the Android app.']],
+ stats:[['[data-seg=stats]','Your numbers, four ways: months, the whole year, weight, and the days you train most.'],['#mchart','Each bar is a month. The colours are the paths your minutes went to.'],['#mfig','Time, calories, sessions and days for the month you picked.']],
+ ember:[['[data-seg=ember]','This one’s about me. Looks you earned, a shop for cinders, and what I turn into.'],['#lookstage','Try anything on. I wear it here first, even if it’s still locked.'],['#looks','You can’t buy these. Achievements unlock them, and relics grow with a whole branch.'],['[data-seg=ember] [data-v=evo]','Evolution shows my four paths. What you train most decides which one I take.']],
+ awards:[['[data-seg=awards]','65 achievements on 11 branches. See what’s next, every branch, or what you’ve done.'],['#achs','The closest ones come first. Medals pay cinders. A few stay secret until you find them.']]
+};
+let TT=null,tutSeen=new Set();
+try{tutSeen=new Set(JSON.parse(localStorage.getItem(TUTK)||'[]'))}catch(e){}
+const tutSave=()=>{try{localStorage.setItem(TUTK,JSON.stringify([...tutSeen]))}catch(e){}},tutWait=()=>!tutSeen.has(CURT);
+const onView=el=>!!el&&el.getClientRects().length>0;
+let tutT=0;
+function tutDue(){
+  clearTimeout(tutT);if(TT||tutSeen.has(CURT))return;
+  tutT=setTimeout(()=>{if(S)return;if(LOG||feeding||document.hidden||document.querySelector('dialog[open]')){tutDue();return}tutOpen(CURT)},TT?0:700);
+}
+function tutOpen(tab){
+  if(tab==='stats'&&VIEW.stats!=='month')showTab('stats','month',true);if(tab==='ember'&&VIEW.ember!=='looks')showTab('ember','looks',true);
+  const L=TUT[tab].filter(([q])=>onView(document.querySelector(q)));if(!L.length)return;
+  sayHide();TT={tab,L,i:0,iv:0,end:false};$('tut').showModal();tutStep();
+}
+function tutPlace(){
+  if(!TT)return;const el=document.querySelector(TT.L[TT.i][0]),H=innerHeight,W=innerWidth,bar=$('tabs').getBoundingClientRect(),low=bar.top>H/2?bar.top:H,b=$('tutb'),bh=b.offsetHeight;
+  let r=el.getBoundingClientRect(),top=Math.max(6,r.top-6),end=Math.min(low-6,r.bottom+6);
+  if(end-top>low-bh-40)end=top+Math.max(80,low-bh-40-Math.max(0,top-20)); // a tall one is lit from its top
+  const h=$('tuth').style;h.left=Math.max(4,r.left-6)+'px';h.top=top+'px';h.width=Math.min(W-8,r.width+12)+'px';h.height=end-top+'px';
+  const w=b.offsetWidth;b.style.left=Math.max(12,Math.min(W-w-12,r.left+r.width/2-w/2))+'px';b.style.top=Math.max(8,end+12+bh<H-8?end+12:top-12-bh>8?top-12-bh:H-bh-12)+'px';
+}
+function tutStep(){
+  const [q,t]=TT.L[TT.i],el=document.querySelector(q),txt=typeof t==='function'?t():t,F=formAt(E.f),n=TT.L.length,me=TT;
+  const r=el.getBoundingClientRect(),low=innerHeight-90;if(r.top<8||r.bottom>low-10)scrollBy(0,r.top-Math.max(16,Math.min(90,(low-r.height)/2)));
+  $('tutn').textContent=F.name;$('tutc').textContent=(TT.i+1)+' / '+n;$('tutl').textContent=txt;$('tutgo').textContent=TT.i===n-1?'Got it':'Next';$('tutskip').hidden=TT.i===n-1;
+  clearInterval(TT.iv);TT.end=false;TT.iv=typeOut($('tutt'),txt,()=>{me.end=true});tutPlace();$('tutgo').focus({preventScroll:true});
+}
+function tutEnd(){if(!TT)return;clearInterval(TT.iv);tutSeen.add(TT.tab);tutSave();TT=null;if($('tut').open)$('tut').close();scrollTo(0,0);setTimeout(greet,900)}
+const tutNext=()=>{if(!TT)return;if(TT.i<TT.L.length-1){TT.i++;SFX.play('tab');tutStep()}else{SFX.play('quest');tutEnd()}};
+$('tutgo').addEventListener('click',tutNext);
+$('tutskip').addEventListener('click',tutEnd);
+$('tut').addEventListener('close',tutEnd);
+addEventListener('resize',tutPlace);addEventListener('scroll',tutPlace,{passive:true});
+$('tutagain').addEventListener('click',()=>{tutSeen.clear();tutSave();$('guide').close();showTab('today')});
+
 // ---------- update log ----------
 // Newest first. NEWS[0].v must be the number in sw.js. Each update adds one entry; it opens once by itself on phones that had an older version.
 const NEWSK='ember.news.v1',NEWS=[
+  {v:22,d:'22 Dec 2026',l:[['New','Ember talks','It says hello, tells you what the week needs and answers when you tap it. Every stage has its own voice.'],['New','Music','A theme song for every path. It grows with Ember, and the last evolution has its own. Tap the speaker to hear them or turn them off.'],['New','Tutorials','Ember shows you around the first time you open each tab. Help can start them again.']]},
   {v:21,d:'22 Dec 2026',l:[['New','More than 140 workouts','The third row in the log is yours: tap Change and search. Run and Gym stay where they are.'],['New','More from your watch','Rides, walks, badminton, yoga and more now sync too.'],['Better','A bigger Ember','The scene on Today is about twice as tall and the view moves in close. It backs off as Ember grows.'],['Fixed','Buddies at the edge','A scene no longer stretches them sideways.']]},
   {v:20,d:'22 Dec 2026',l:[['New','Ember is a comet','Redrawn in every form, animation and outfit.'],['New','Forms after level 25','Four more on every path, at levels 28, 32, 36 and 40, with new powers.'],['New','One last evolution','At level 70. Only its outline shows until you get there.'],['New','65 achievements on 11 branches','205 medals, up from 54. New ones pay cinders, and what you logged before counts.'],['New','Relics','Ten looks no cinders can buy. Each belongs to a branch and grows with it. The other earned looks are redrawn too.'],['New','30 more looks in the shop','The pricier, the more they do. Legendary ones take over the stage.'],['New','Updates in one tap','A pop-up tells you when a new version is there.'],['New','Sound','Tap the speaker next to Ember for off, soft or full.'],['Better','More to read on every screen','This week’s numbers, quests and closest awards on Today, and tables on Workout and Stats.'],['Better','Faster levels','Your XP stays, so your level goes up. You also see what comes next and how many workouts it takes.']]},
   {v:19,d:'22 Dec 2026',l:[['New','Save button for workouts','Nothing counts until you tap Save, so a stray tap can’t unlock anything.'],['New','Ember stays in view','Watch the strike every time you save.'],['New','Update log','You’re reading it.'],['Better','Less scrolling','Today fits on one screen, and the other tabs are split into short views.'],['Fixed','Safer data','Two open tabs, restored backups, undo and quest rewards no longer mix things up.']]},
@@ -3567,7 +3860,7 @@ async function updN(want){
 $('updnbtn').addEventListener('click',()=>updN($('updnbtn').getAttribute('aria-pressed')!=='true'));
 $('newsnt').addEventListener('click',()=>updN(true));
 renderUpdN();
-newsDue();
+newsDue();TUTS=true;tutDue();setTimeout(greet,1400);musicSync();
 // Version 20 made levels cheaper. The first time it opens, Ember goes from its old level to the new one in front of you.
 function paceDue(){
   if(!PACE)return;

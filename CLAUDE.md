@@ -70,6 +70,12 @@ A separate strawberry-themed app for iPhone, served at /ember-streak/berry/. It 
 - `SFX` makes every sound in code (Web Audio, no files). `CUES` says which animation frame plays which sound, `LEVEL` balances loudness. When you add a sound, render it offline and keep its peak in line with the others.
 - The setting (off, soft, full; soft at first) is in `ember.sound.v1`, per phone, not in backups. Scrolling, typing, syncing and anything in the background stay silent. The share card's preview and video have no sound.
 
+## Music, talking and tutorials (Ember)
+- `SONG` holds the songs as notes: 16 steps a bar (12 for Tide), one chord per bar, and every bar of melody must add up to the bar's length. `mstep` plays one step; the tier (1 to 4) adds instruments. `MLEV` levels the songs: after changing one, render it offline and measure it above 250 Hz, as a phone speaker plays it. `musicSync` picks the song; music is off during a live session, in the level-up window, on a hidden page and after 150 seconds without a touch.
+- `TKV` has 19 voices of 13 lines (order in `TKO`), `TKG` a first line for every form. The app adds the facts itself (`weekFact`). Keep Ember cool, never shame anyone for missed days, and never mention weight. The voice and song of the last form are part of the owner's surprise.
+- `TUT` lists each tab's tutorial steps as a selector and a line. Steps whose target is hidden are skipped. Update them when a screen changes.
+- Per phone, not in backups: `ember.music.v1`, `ember.talk.v1`, `ember.tut.v1`.
+
 ## Other notes
 - Bump `VERSION` in `sw.js` whenever a web file changes.
 - Test over a local HTTP server (`python3 -m http.server`), not `file://`.
