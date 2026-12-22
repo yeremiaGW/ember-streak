@@ -463,6 +463,7 @@ header{padding-bottom:0}
 @media(min-width:880px){#achs{display:grid;grid-template-columns:1fr 1fr;gap:0 36px}.awr:nth-child(2){border-top:0}.seg2:not([data-seg=awards]){display:none}.seg2:not(.cats){grid-column:1/-1}.seg2.cats{display:flex}#snk{bottom:24px}body.snk #toast{bottom:104px}#log{margin:auto max(4vw,calc((100vw - 1180px)/2)) 24px auto;border-radius:22px;width:min(520px,46vw)}main>.links{grid-column:2;justify-content:flex-start;gap:0 22px}#lookstage{max-width:320px;margin:0 auto}}
 
 /* version 20 */
+.tree4 .form{padding:8px 2px}.tree4 .form b{font-size:12px;letter-spacing:-.02em}
 .lvrow{display:flex;gap:12px;align-items:center}.lvrow>div{flex:1 1 auto;min-width:0}
 #nextcv{flex:none;width:44px;height:44px;image-rendering:pixelated}
 .hero #nextform{margin:7px 0 0;color:var(--ink)}
@@ -2797,7 +2798,7 @@ newsDue();
 function paceDue(){
   if(!PACE)return;
   if(S||feeding||document.hidden||document.querySelector('dialog[open]')){setTimeout(paceDue,900);return}
-  const {L0,L1,f0,f1}=PACE;PACE=null;paceDone();
+  const {L0,f0}=PACE,L1=levelOf(fed).L,f1=formOf(L1);PACE=null;paceDone();
   if(CURT!=='today')showTab('today');levelUp(L1,f1>f0,f0);
   if(f1<LASTF)$('lvp').textContent='Levels are faster now, so the XP you already fed takes Ember from level '+L0+' to '+L1+'.'+(f1>f0?' It grew into '+formAt(f1).name+'.':'');
 }
