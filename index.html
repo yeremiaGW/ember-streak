@@ -39,6 +39,7 @@ section{background:var(--p);border-radius:14px;padding:clamp(16px,2.4vw,24px)}
 .stage.hot{background:radial-gradient(circle at 50% 58%,#3d1a08 0,#1c0e06 44%,var(--p) 76%)}
 .stage.look{max-width:260px;margin-top:14px}
 .stage.dim{background:radial-gradient(circle at 50% 58%,#1d1410 0,var(--p) 60%)}
+.stage #ember{cursor:pointer}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;image-rendering:pixelated}
 .stage .lb{position:absolute;left:50%;transform:translateX(-50%);width:max-content;max-width:94%;bottom:10px;text-align:center;background:rgba(11,11,11,.7);padding:3px 10px;border-radius:99px}
 .big{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
@@ -241,8 +242,6 @@ dialog input[type=file]{width:100%;padding:8px}
 .fz .buy.arm{background:#F2C94C;border-color:#F2C94C;color:#0B0B0B}
 .hist .w.fz i{background:#1B3A4F}
 .hist .w.fz i.f{background:#7FD4FF}
-section.andro{display:none}
-body.andro section.andro:not([hidden]){display:block}
 .remt{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
 .remt input{height:44px;border-radius:10px;border:1px solid #55554F;background:#121211;color:var(--ink);font:600 17px Archivo,sans-serif;padding:0 10px;color-scheme:dark}
 .wdg{margin-top:14px;border-top:1px solid #33332F;padding-top:14px}
@@ -372,6 +371,96 @@ section{border:1px solid #232322}
 #guide details p,#guide details li{color:var(--dim);font-size:15px}
 #guide ul{margin:0 0 12px;padding-left:18px}
 #guide{max-height:min(86vh,760px);overflow:auto}
+/* ---- version 19: one-screen Today, log panel, views ---- */
+main [data-tab][hidden]{display:none}
+.fd:not(.open) .wx{display:none}
+.slim{padding-top:6px;padding-bottom:14px}
+.fold{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;background:none;border:0;padding:0;text-align:left}
+.fold h2{font:800 19px/1.1 Archivo,sans-serif;margin:0}
+.fold .lb{margin-left:auto;font-size:12px;text-align:right}
+.fold::after,.stchip i{content:'›';font:800 20px/1 Archivo,sans-serif;font-style:normal;color:var(--dim);transform:rotate(90deg);transition:transform .15s}
+.fd.open>.fold::after,.fd.open .stchip i{transform:rotate(-90deg)}
+.fd:not(.open)>.fold{margin-bottom:-6px}
+.stage .stchip{position:absolute;left:10px;top:10px;display:flex;align-items:flex-end;gap:7px;background:rgba(11,11,11,.74);border:0;border-radius:12px;padding:7px 9px 8px 11px;min-height:48px;text-align:left}
+.stchip .num{font:900 38px/.85 Archivo,sans-serif;letter-spacing:-.04em}
+.stchip span{font:800 13px/1.05 Archivo,sans-serif}
+.stchip i{font-size:16px;align-self:center}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btns .go{min-height:54px;font-size:17px;padding:0 8px}
+.go.alt{background:none;border:1px solid var(--o);color:var(--o)}
+#feed.alt:disabled{background:none;border-color:#33332F;color:var(--dim)}
+.more{display:grid;gap:12px}.more .lb{margin:0}#nextform{margin:0}
+.weekhead h3{font:800 20px/1.1 Archivo,sans-serif;margin:4px 0 0}
+.weekhead{margin-top:6px}
+.chart{margin-top:12px}
+.col{border:1px solid #2A2A27;background:#121211;padding:7px 2px 8px;gap:2px}
+.col .m{font:500 11px/1 'JetBrains Mono',monospace;color:var(--o);height:11px;white-space:nowrap}
+.col.act{background:#2B160D;border-color:#6E3214}
+.col.today{border:2px solid var(--o);padding:6px 1px 7px}
+.fd:not(.open) .dots{display:none}
+.links{justify-content:space-between;gap:0 14px}
+main>.links{padding:0 4px;margin:-4px 0}
+.links .link .coin{margin-left:.1em}
+.seg2{display:flex;gap:4px;background:#121211;border:1px solid #2A2A27;border-radius:12px;padding:4px}
+.seg2 button{flex:1 1 auto;min-height:44px;border:0;border-radius:9px;background:none;font:800 14px Archivo,sans-serif;color:var(--dim);padding:0 4px}
+.seg2 button[aria-pressed=true]{background:var(--ink);color:#0B0B0B}
+.sh{font:800 22px/1.1 Archivo,sans-serif;margin:0}
+.cats{margin-top:12px}.cats button{font-size:13.5px}
+#lookprev{padding:10px}
+.awr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;padding:12px 0;border-top:1px solid #2E2E2A}
+.awr:first-child{border-top:0}
+.awr b{font:800 17px/1.2 Archivo,sans-serif}.awr b+b{text-align:right}
+.awr .lb{font-size:12px}.awr .bar{grid-column:1/-1;margin-top:5px;height:6px}
+#achs{display:block;margin-top:8px}
+.awr .rw{grid-column:1/-1}
+.awr.done b+b{color:var(--o)}
+dialog.plate{background:var(--pl);color:var(--pi)}
+#log{border:0;border-radius:22px 22px 0 0;margin:auto auto 0;width:min(560px,100vw);max-width:none;max-height:calc(100dvh - 24px);padding:8px 18px max(16px,calc(env(safe-area-inset-bottom,0px) + 12px),calc(var(--safe-area-inset-bottom,0px) + 12px));overflow:auto;box-shadow:0 -20px 60px #000}
+#log::backdrop{background:linear-gradient(transparent 30%,rgba(0,0,0,.6))}
+#log .grab{width:44px;height:5px;border-radius:9px;background:var(--pb);margin:0 auto 8px}
+#log h2{font:800 22px/1.1 Archivo,sans-serif;margin:3px 0 0}
+#log p{color:var(--pd)}#log .lb{margin:0}
+#lognote{margin:10px 0 0;font-size:15px;line-height:1.4}
+#log .x{min-height:44px;border:1px solid var(--pb);border-radius:10px;background:none;padding:0 14px;font:700 15px Archivo,sans-serif;color:var(--pi)}
+.logst{margin:8px 0 6px;min-height:44px}
+.draft{background:var(--pi);color:var(--pl);border-radius:99px;padding:6px 11px;font:500 12px/1 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.04em}
+#log .tick{width:auto;min-height:44px;margin:0;border:0;padding:0;gap:9px;font-size:14px}
+#log .sport{padding:9px 0;border-top:1px solid var(--pb)}
+#log .sport>button{height:46px}
+#log #dayimp{margin:8px 0 0}
+.save{position:sticky;bottom:0;width:100%;min-height:58px;border:0;border-radius:14px;background:var(--o);color:#0B0B0B;font:900 17px Archivo,sans-serif;margin-top:8px}
+.save:disabled{opacity:1;background:var(--pb);color:var(--pd)}
+#logask .go,#logask .ghost,#news .go,#news .ghost{width:100%;min-height:54px;margin-top:10px;color:#0B0B0B}
+#logask .ghost,#news .ghost{color:var(--ink);min-height:48px}
+#logask h2,#news h2{font:900 27px/1.05 Archivo,sans-serif;margin:6px 0 12px}
+#news .lb{margin:0}
+#newsl ul{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:12px}
+#newsl li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;font-size:15px;line-height:1.4;color:var(--dim)}
+#newsl li b{display:block;color:var(--ink);font-weight:800}
+#newsl li i{font:700 11px/1 'JetBrains Mono',monospace;text-transform:uppercase;color:var(--o);padding-top:5px}
+#newsl h3{margin:20px 0 10px}
+#news{max-height:min(86vh,760px);overflow:auto}
+#snk{position:fixed;left:50%;transform:translateX(-50%);width:min(420px,calc(100vw - 32px));bottom:calc(74px + max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px)));z-index:6;background:#F2F2EF;color:#0B0B0B;border-radius:14px;padding:11px 12px 11px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:0 16px 40px #000}
+#snk[hidden]{display:none}
+#snk b{display:block;font:800 16px/1.2 Archivo,sans-serif}
+#snk small{display:block;font:500 12px/1.4 'JetBrains Mono',monospace;color:#55554F;margin-top:2px}
+#snk button{flex:none;border:1px solid #0B0B0B;background:none;border-radius:9px;min-height:44px;padding:0 14px;font:700 15px Archivo,sans-serif}
+#toast{z-index:7;width:max-content;max-width:calc(100vw - 32px);text-align:center}
+body.snk #toast{bottom:calc(156px + max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px)))}
+@media(prefers-reduced-motion:no-preference){@keyframes sheet{from{transform:translateY(60%)}to{transform:none}}#log[open]{animation:sheet .22s cubic-bezier(.2,.8,.2,1)}}
+@media(max-width:879px){
+main{gap:10px;padding-top:10px}
+header{padding-bottom:0}
+.hero{gap:12px;padding:12px}
+.hero .stage{aspect-ratio:auto;max-width:none;height:clamp(150px,calc(100dvh - 562px - env(safe-area-inset-bottom,0px)),420px)}
+.lvn{font-size:24px}
+#lookstage{margin:0;max-width:none;aspect-ratio:auto;height:clamp(150px,27dvh,250px)}
+.v-shop #lookprev{position:sticky;top:0;z-index:4;box-shadow:0 12px 24px var(--g)}
+.v-shop #lookstage{height:clamp(110px,17dvh,150px)}
+#live .lvbig{margin:12px 0 6px}
+}
+@media(max-width:350px){.btns .go{font-size:15px}}
+@media(min-width:880px){#achs{display:grid;grid-template-columns:1fr 1fr;gap:0 36px}.awr:nth-child(2){border-top:0}.seg2:not([data-seg=awards]){display:none}.seg2:not(.cats){grid-column:1/-1}.seg2.cats{display:flex}#snk{bottom:24px}body.snk #toast{bottom:104px}#log{margin:auto max(4vw,calc((100vw - 1180px)/2)) 24px auto;border-radius:22px;width:min(520px,46vw)}main>.links{grid-column:2;justify-content:flex-start;gap:0 22px}#lookstage{max-width:320px;margin:0 auto}}
 </style>
 </head>
 <body>
@@ -391,70 +480,55 @@ section{border:1px solid #232322}
 </nav>
 
 <main>
-  <section class="hero" aria-label="Ember" data-tab="today">
-    <div class="stage" id="stage"><canvas id="ember" aria-label="Ember mascot"></canvas><p class="lb" id="formname">Spark</p></div>
-    <div>
-      <div class="row"><p class="lb" id="heatlb">Heat 0</p><p class="lb" id="heathint">Cools 12 a day</p></div>
-      <div class="bar"><i id="heatbar" style="width:0"></i></div>
-    </div>
+  <section class="hero fd" id="hero" aria-label="Ember" data-tab="today">
+    <div class="stage" id="stage"><canvas id="ember" aria-label="Ember mascot"></canvas><button type="button" class="stchip" id="stchip" data-fold="hero" aria-expanded="false"><b class="num" id="streak">0</b><span>week<br>streak</span><i aria-hidden="true">›</i></button><p class="lb" id="formname">Spark</p></div>
     <div>
       <div class="row"><b class="lvn" id="lvn">Level 1</b><p class="lb" id="xpn">0 / 100 XP</p></div>
       <div class="bar xpb"><i id="xpbar" style="width:0"></i></div>
+    </div>
+    <div class="btns"><button type="button" class="go" id="logbtn">Log workout</button><button type="button" class="go alt" id="feed" disabled>Nothing to feed</button></div>
+    <div class="wx more">
       <p class="lb" id="nextform">Flicker at level 2</p>
-    </div>
-    <button type="button" class="go" id="feed" disabled>Nothing to feed yet</button>
-    <div class="links"><button type="button" class="link" id="help">How Ember Streak works</button><button type="button" class="link" id="qlink">Quests</button><button type="button" class="link" id="shoplink">Shop</button><button type="button" class="link" id="sharelink">Share</button></div>
-    <div class="big">
-      <div class="num" id="streak">0</div>
-      <div class="unit" id="streakunit">week streak<small id="streaknote">Hit 4 active days this week</small><small id="fznote" class="ice" hidden></small></div>
-    </div>
-    <div class="facts">
-      <div><p class="lb">Best</p><b id="best">0</b></div>
-      <div><p class="lb">This week</p><b id="wk">0/4</b></div>
-      <div><p class="lb">Awards</p><b id="awn">0</b></div>
+      <p class="lb" id="streaknote">Hit 4 active days this week</p>
+      <p class="lb ice" id="fznote" hidden></p>
+      <div class="facts">
+        <div><p class="lb">Best streak</p><b id="best">0</b></div>
+        <div><p class="lb">This week</p><b id="wk">0/4</b></div>
+        <div><p class="lb">Awards</p><b id="awn">0</b></div>
+      </div>
+      <div>
+        <div class="row"><p class="lb" id="heatlb">Heat 0</p><p class="lb" id="heathint">Cools 12 a day</p></div>
+        <div class="bar"><i id="heatbar" style="width:0"></i></div>
+      </div>
     </div>
   </section>
 
-  <section aria-label="Week" data-tab="today">
-    <div class="row weekhead">
-      <div><p class="lb" id="weeklb">This week</p><h2 id="weekrange">Mon 14 – Sun 20 Dec</h2></div>
+  <section class="fd slim" id="weeksec" aria-label="Week" data-tab="today">
+    <button type="button" class="fold" data-fold="weeksec" aria-expanded="false"><h2 id="weektitle">0 of 4 days</h2><span class="lb">Tap a day to log it</span></button>
+    <div class="row weekhead wx">
+      <div><p class="lb" id="weeklb">This week</p><h3 id="weekrange">Mon 14 – Sun 20 Dec</h3></div>
       <div class="nav"><button id="prev" type="button" aria-label="Previous week">‹</button><button id="nextw" type="button" aria-label="Next week">›</button></div>
     </div>
     <div class="chart" id="chart"></div>
-    <div class="key">
-      <span class="lb"><i></i>1 dot = 30 min</span>
-      <span class="lb"><i class="w"></i>Ticked, no minutes</span>
+    <div class="wx">
+      <div class="key">
+        <span class="lb"><i></i>1 dot = 30 min</span>
+        <span class="lb"><i class="w"></i>Ticked, no minutes</span>
+      </div>
+      <div class="burn">
+        <div><p class="lb">Estimated burn</p><b id="burn" class="none">Log your weight</b></div>
+        <button class="ghost" id="wjump" type="button">Log weight</button>
+      </div>
+      <p class="note">Calories = intensity × weight × hours. Intensity for light / moderate / hard: Run 6 / 9 / 11.5, Gym 3.5 / 5 / 6, Swim 5 / 7 / 10. Each day uses the weight you logged on or before it. A rough estimate, not a measurement.</p>
     </div>
-    <div class="burn">
-      <div><p class="lb">Estimated burn</p><b id="burn" class="none">Log your weight</b></div>
-      <button class="ghost" id="wjump" type="button">Log weight</button>
-    </div>
-    <p class="note">Calories = intensity × weight × hours. Intensity for light / moderate / hard: Run 6 / 9 / 11.5, Gym 3.5 / 5 / 6, Swim 5 / 7 / 10. Each day uses the weight you logged on or before it. A rough estimate, not a measurement.</p>
   </section>
 
-  <section class="plate" aria-label="Day" data-tab="today">
-    <div class="row dayhead">
-      <div><p class="lb" id="daylb">Today</p><h2 id="dayname">Saturday 19 December</h2></div>
-    </div>
-    <button class="tick" id="tick" type="button" aria-pressed="false"><span class="box" id="tickbox"></span><span>Active day</span><span class="lb" id="ticknote">Tap to tick</span></button>
-    <div id="sports"></div>
-    <div class="row tot"><p class="lb" id="totlb">Total</p><b id="total">0 min</b></div>
-    <p class="lb" id="dayimp"></p>
+  <section class="fd slim" id="questsec" aria-label="Quests" data-tab="today">
+    <button type="button" class="fold" data-fold="questsec" aria-expanded="false"><h2>Quests</h2><span class="lb" id="qtitle">0 of 3 done</span></button>
+    <div class="wx"><div id="quests"></div><p class="lb" id="qsub" style="margin-top:12px"></p></div>
   </section>
 
-  <section aria-label="Quests" id="questsec" data-tab="today">
-    <div class="row"><div><p class="lb">This week’s quests</p><h2 id="qtitle">0 of 3 done</h2></div><p class="lb" id="qsub"></p></div>
-    <div id="quests"></div>
-  </section>
-
-  <section class="andro" aria-label="Reminders and widget" id="androsec" data-tab="today">
-    <div id="rembox" hidden>
-      <div class="row"><div><p class="lb">Reminders</p><h2 id="remtitle">Off</h2></div><button class="ghost" id="rembtn" type="button">Turn on</button></div>
-      <p class="note" id="remnote">A notification on days when your week is at risk: when you can miss one more day at most.</p>
-      <label class="remt" id="remrow" hidden><span class="lb">Remind me at</span><input type="time" id="remtime" value="18:00"></label>
-    </div>
-    <div class="row wdg" id="wdgrow" hidden><div><p class="lb">Home screen</p><h3>Streak widget</h3></div><button class="ghost" id="wdgbtn" type="button">Add widget</button></div>
-  </section>
+  <div class="links" data-tab="today"><button type="button" class="link" id="shoplink">Shop</button><button type="button" class="link" id="sharelink">Share</button><button type="button" class="link" id="remlink" hidden>Reminders</button><button type="button" class="link" id="help">Help</button><button type="button" class="link" id="newslink">What’s new</button></div>
 
   <section aria-label="Live session" id="live" data-tab="workout" hidden>
     <div class="row"><div><p class="lb">Live session</p><h2 id="lvtitle">Track a workout</h2></div><button class="ghost" id="hrbtn" type="button">Connect device</button></div>
@@ -476,13 +550,17 @@ section{border:1px solid #232322}
     <div class="agerow"><label class="lb" for="age">Age</label><input id="age" type="number" inputmode="numeric" min="10" max="100" step="1" autocomplete="off"><span class="lb" id="maxhr">Sets your max heart rate</span></div>
   </section>
 
-  <section aria-label="Recent sessions" data-tab="workout" hidden>
-    <div class="row"><div><p class="lb">Recent sessions</p><h2 id="sestitle">No sessions yet</h2></div></div>
+  <section class="fd slim" id="sessec" aria-label="Recent sessions" data-tab="workout" hidden>
+    <button type="button" class="fold" data-fold="sessec" aria-expanded="false"><h2>Sessions</h2><span class="lb" id="sestitle">No sessions yet</span></button>
+    <div class="wx">
     <div class="sesl" id="sesl"></div>
     <p class="note" id="sesnote">Workouts you track with the live session are kept here with their heart rate details.</p>
+    </div>
   </section>
 
-  <section aria-label="Steps and Health Connect" id="hc" data-tab="workout" hidden>
+  <section class="fd slim" aria-label="Steps and Health Connect" id="hc" data-tab="workout" hidden>
+    <button type="button" class="fold" data-fold="hc" aria-expanded="false"><h2>Steps and watch</h2><span class="lb" id="hctitle">From Health Connect</span></button>
+    <div class="wx">
     <div class="row"><div><p class="lb">Steps today</p><h2 class="wnow" id="stoday">—</h2><p class="lb" id="ssub">From Health Connect</p></div>
       <button class="ghost" id="hcbtn" type="button" hidden>Connect</button></div>
     <div class="sbars" id="sbars" aria-label="Steps, last 14 days"></div>
@@ -493,9 +571,11 @@ section{border:1px solid #232322}
     </div>
     <p class="note" id="hcnote">Steps and workouts from your watch come in through Health Connect in the Ember Streak Android app. <a href="https://github.com/yeremiaGW/ember-streak/releases/latest">Get the Android app</a></p>
     <div class="bkrow"><button class="ghost" id="hcset" type="button" hidden>Open permissions</button></div>
+    </div>
   </section>
 
-  <section aria-label="Monthly totals" data-tab="stats" hidden>
+  <div class="seg2" data-tab="stats" data-seg="stats" role="group" aria-label="Stats view" hidden><button type="button" data-v="month">Month</button><button type="button" data-v="year">Year</button><button type="button" data-v="weight">Weight</button><button type="button" data-v="patterns">Patterns</button></div>
+  <section aria-label="Monthly totals" data-tab="stats" data-v="month" hidden>
     <div class="row"><div><p class="lb" id="mlb">This month</p><h2 id="mname">December</h2></div>
       <div class="nav"><button id="mprev" type="button" aria-label="Previous month">‹</button><button id="mnext" type="button" aria-label="Next month">›</button></div></div>
     <div class="mchart" id="mchart"></div>
@@ -505,14 +585,14 @@ section{border:1px solid #232322}
     <button type="button" class="link" id="mshare">Share this month</button>
   </section>
 
-  <section aria-label="Year" data-tab="stats" hidden>
+  <section aria-label="Year" data-tab="stats" data-v="year" hidden>
     <div class="row"><div><p class="lb">Last 12 months</p><h2 id="yrtitle">0 active days</h2></div><p class="lb" id="yrsub"></p></div>
     <div class="yrm" id="yrm" aria-hidden="true"></div>
     <div class="yr" id="yr" role="img" aria-label="Activity over the last 12 months"></div>
     <div class="yrk"><span class="lb">Less</span><i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><span class="lb">More</span></div>
   </section>
 
-  <section class="wide" aria-label="Weight" id="wsec" data-tab="stats" hidden>
+  <section class="wide" aria-label="Weight" id="wsec" data-tab="stats" data-v="weight" hidden>
     <div class="row"><div><p class="lb">Weight</p><h2 class="wnow" id="wnow">—</h2><p class="lb" id="wchg">No entries yet</p></div>
       <div class="seg" id="wrange" role="group" aria-label="Chart range"></div></div>
     <div class="wbox"><svg id="wchart" role="img" aria-label="Weight over time"></svg><p class="empty" id="wempty">Log your weight to start the chart</p></div>
@@ -524,48 +604,85 @@ section{border:1px solid #232322}
     <div id="wlist"></div>
   </section>
 
+  <div class="seg2" data-tab="awards" data-seg="awards" role="group" aria-label="Which achievements" hidden><button type="button" data-v="next">Next up</button><button type="button" data-v="done">Done</button><button type="button" data-v="all">All</button></div>
   <section class="wide" aria-label="Achievements" data-tab="awards" hidden>
     <div class="row"><div><p class="lb">Achievements</p><h2 id="achtitle">0 unlocked</h2></div><p class="lb" id="achxp"></p></div>
     <div class="recs" id="achs"></div>
   </section>
 
-  <section aria-label="History" data-tab="stats" hidden>
+  <section aria-label="History" data-tab="stats" data-v="year" hidden>
     <div class="row"><div><p class="lb">Last 16 weeks</p><h2 id="histtitle">Weeks that hit the goal</h2></div></div>
     <div class="hist" id="hist"></div>
   </section>
 
-  <section aria-label="Patterns" data-tab="stats" hidden>
+  <section aria-label="Patterns" data-tab="stats" data-v="patterns" hidden>
     <div class="row"><div><p class="lb">Patterns</p><h2 id="pttitle">How you train</h2></div></div>
     <div class="wdc" id="wdc" role="img" aria-label="Active days by weekday"></div>
     <div class="facts" id="ptfacts" style="margin-top:16px"></div>
     <div class="facts" id="ptfacts2" style="margin-top:12px"></div>
   </section>
 
-  <section aria-label="Looks" data-tab="ember" hidden>
-    <div class="row"><div><p class="lb">Ember’s look</p><h2>Dress Ember</h2></div><p class="lb" id="lookcount"></p></div>
+  <div class="seg2" data-tab="ember" data-seg="ember" role="group" aria-label="Ember view" hidden><button type="button" data-v="looks">Looks</button><button type="button" data-v="shop">Shop</button><button type="button" data-v="evo">Evolution</button></div>
+  <section id="lookprev" class="wide" aria-label="Preview" data-tab="ember" data-v="looks shop" hidden>
     <div class="stage look" id="lookstage"><canvas id="lookcv" aria-label="Ember preview"></canvas><p class="lb" id="lookname">Spark</p></div>
+  </section>
+
+  <section aria-label="Looks" data-tab="ember" data-v="looks" hidden>
+    <div class="row"><h2 class="sh">Dress Ember</h2><p class="lb" id="lookcount"></p></div>
     <div id="looks"></div>
     <p class="note">Looks unlock with achievements. Tap a locked one to try it on and see what it needs. More looks are in the shop.</p>
   </section>
 
-  <section aria-label="Shop" data-tab="ember" id="shopsec" hidden>
-    <div class="row"><div><p class="lb">Shop</p><h2 id="coinh">0 cinders</h2></div><p class="lb" id="shopcount"></p></div>
-    <p class="note">Earn 5 cinders for every 15 minutes, 50 for a week on goal, 20 for each achievement tier, and more from weekly quests. Tap a picture to try a look on, tap its price twice to buy it.</p>
-    <div class="fz" id="fzcard"><canvas id="fzcv" width="8" height="8" aria-hidden="true"></canvas><div><b>Streak freeze</b><p class="lb" id="fzhave">Holding 0 of 2</p></div><button type="button" class="buy" id="fzbuy"></button><p class="note">If you miss a week, a freeze is used by itself and your streak carries on. You can hold two.</p></div>
+  <section aria-label="Shop" data-tab="ember" data-v="shop" id="shopsec" hidden>
+    <div class="row"><h2 class="sh" id="coinh">0 cinders</h2><p class="lb" id="shopcount"></p></div>
+    <div class="fz" id="fzcard"><canvas id="fzcv" width="8" height="8" aria-hidden="true"></canvas><div><b>Streak freeze</b><p class="lb" id="fzhave">Holding 0 of 2</p></div><button type="button" class="buy" id="fzbuy"></button></div>
     <div id="shop"></div>
+    <p class="note">Tap a picture to try a look on, tap its price twice to buy it. You earn 5 cinders for every 15 minutes, 50 for a week on goal, 20 for each achievement tier, and more from quests. A streak freeze covers one missed week by itself; you can hold two.</p>
   </section>
 
-  <section aria-label="Evolution" data-tab="ember" hidden>
+  <section aria-label="Evolution" data-tab="ember" data-v="evo" hidden>
     <div class="row"><div><p class="lb">Evolution</p><h2 id="evtitle">Not branched yet</h2></div></div>
     <div class="mixbar" id="mixbar"></div>
     <p class="lb" id="evmix"></p>
     <div id="tree"></div>
     <p class="note">Ember evolves at levels 5, 10, 18 and 25. Each time, your last 8 weeks decide the form: if running, gym or swimming makes up half or more of your minutes, Ember takes that path (Wildfire, Forge or Tide). A balanced mix follows the Sun path.</p>
   </section>
-  <p class="status wide" id="status">Saved on this phone</p>
 </main>
+<dialog id="log" class="plate" aria-labelledby="dayname">
+  <div class="grab" aria-hidden="true"></div>
+  <div class="row dayhead"><div><p class="lb" id="daylb">Today</p><h2 id="dayname">Saturday 19 December</h2></div><button type="button" class="x" id="logx">Cancel</button></div>
+  <p id="lognote" hidden></p>
+  <div class="row logst"><span class="draft" id="logst" aria-live="polite">Nothing added yet</span><button class="tick" id="tick" type="button" aria-pressed="false"><span class="box" id="tickbox"></span><span>Active day, no minutes</span></button></div>
+  <div id="sports"></div>
+  <p class="lb" id="dayimp"></p>
+  <button type="button" class="save" id="logsave" disabled>Save workout</button>
+</dialog>
+<dialog id="logask">
+  <p class="lb">Not saved</p>
+  <h2>Discard this workout?</h2>
+  <p id="logaskp"></p>
+  <button type="button" class="go" id="logkeep">Keep editing</button>
+  <button type="button" class="ghost" id="logdrop">Discard</button>
+</dialog>
+<dialog id="news" aria-labelledby="newsh">
+  <p class="lb" id="newsv"></p>
+  <h2 id="newsh">What’s new</h2>
+  <div id="newsl"></div>
+  <button type="button" class="go" id="newsok">Got it</button>
+  <button type="button" class="ghost" id="newsold">Older updates</button>
+</dialog>
+<dialog id="remdlg" aria-label="Reminders and widget">
+  <div id="rembox" hidden>
+    <div class="row"><div><p class="lb">Reminders</p><h2 id="remtitle">Off</h2></div><button class="ghost" id="rembtn" type="button">Turn on</button></div>
+    <p class="note" id="remnote">A notification on days when your week is at risk: when you can miss one more day at most.</p>
+    <label class="remt" id="remrow" hidden><span class="lb">Remind me at</span><input type="time" id="remtime" value="18:00"></label>
+  </div>
+  <div class="row wdg" id="wdgrow" hidden><div><p class="lb">Home screen</p><h3>Streak widget</h3></div><button class="ghost" id="wdgbtn" type="button">Add widget</button></div>
+  <div class="bkrow"><button type="button" class="ghost" id="remx">Close</button></div>
+</dialog>
 <dialog id="bk">
   <h2>Backup</h2>
+  <p class="lb" id="status">Saved on this phone</p>
   <p>Your data is saved on this phone only. Download a backup now and then, and use it to move to a new phone.</p>
   <div class="bkrow"><button type="button" id="bkdl" class="go">Download backup</button><button type="button" id="bkcp" class="ghost">Copy</button></div>
   <h3>Restore</h3>
@@ -595,20 +712,21 @@ section{border:1px solid #232322}
   <h2>How Ember Streak works</h2>
   <p>The short version: move on 4 days a week, feed Ember, keep the streak.</p>
   <details open><summary>Logging a day</summary>
-    <ul><li>On <b>Today</b>, tap <b>+</b> under Run, Gym or Swim. Each tap adds 15 minutes.</li>
+    <ul><li>On <b>Today</b>, tap <b>Log workout</b>. Each <b>+</b> adds 15 minutes to a draft.</li>
     <li>Pick Light, Moderate or Hard for each sport. It sets calories and XP.</li>
-    <li>Did something else? Tick the day as active without minutes.</li>
-    <li>Tap a day in the week chart to edit it. You can go back 14 days. <b>Undo</b> reverses your last change.</li></ul></details>
+    <li>Nothing counts until you tap <b>Save workout</b>. Close the panel to throw the draft away.</li>
+    <li>Did something else? Tick <b>Active day, no minutes</b>.</li>
+    <li>Tap a day in the week to log or change it. Tap the week’s title for last week, dots and calories. You can go back 14 days. <b>Undo</b> reverses your last change.</li></ul></details>
   <details><summary>Streak and weekly goal</summary>
     <ul><li>A week runs Monday to Sunday. It <b>hits</b> when 4 days are active.</li>
     <li>Your streak is the number of weeks in a row that hit. The current week only counts once it hits, and never breaks the streak before Sunday ends.</li></ul></details>
   <details><summary>XP, levels and feeding</summary>
     <ul><li>Every 15 minutes earns 10 XP (light), 15 (moderate) or 20 (hard). A ticked day earns 10. A week on goal adds 50.</li>
     <li>Achievements pay bonus XP for each tier.</li>
-    <li>Earned XP waits until you tap <b>Feed Ember</b>. Fed XP is never lost.</li></ul></details>
+    <li>Earned XP waits until you tap <b>Feed</b>. Fed XP is never lost.</li></ul></details>
   <details><summary>Heat</summary>
     <ul><li>Heat runs from 0 to 100. A workout day adds 30 to 50. Every day cools it by 12.</li>
-    <li>It only changes how Ember looks: Smouldering, Glowing coals, Steady or Blazing. You never lose levels.</li></ul></details>
+    <li>Tap your streak on <b>Today</b> to see it. It only changes how Ember looks: Smouldering, Glowing coals, Steady or Blazing. You never lose levels.</li></ul></details>
   <details><summary>Evolution paths</summary>
     <ul><li>Ember evolves at levels 5, 10, 18 and 25.</li>
     <li>Your last 8 weeks decide the form. Half or more of your minutes in one sport picks its path: Wildfire (run), Forge (gym) or Tide (swim). A balanced mix follows the Sun path.</li></ul></details>
@@ -629,7 +747,7 @@ section{border:1px solid #232322}
     <li>If a week ends below 4 active days, a freeze is used by itself and your streak carries on. The frozen week doesn’t add to the streak.</li>
     <li>A freeze has to be bought before the missed week ends. If you later log the missing days, the freeze comes back.</li></ul></details>
   <details><summary>Reminders and widget (Android app)</summary>
-    <ul><li>On <b>Today</b>, turn on <b>Reminders</b> and pick a time. You get a notification only on days when the week is at risk and you haven’t been active yet.</li>
+    <ul><li>On <b>Today</b>, tap <b>Reminders</b>, turn them on and pick a time. You get a notification only on days when the week is at risk and you haven’t been active yet.</li>
     <li>Tap <b>Add widget</b> to put your streak and this week’s days on the home screen, or long-press the home screen and choose Widgets.</li></ul></details>
   <details><summary>Live session and heart rate</summary>
     <ul><li>On <b>Workout</b>, pick a sport and tap <b>Start</b>. Stopping adds the time, rounded to 15 minutes.</li>
@@ -637,7 +755,7 @@ section{border:1px solid #232322}
     <li>Enter your age so the app can work out zones and intensity. Each session is saved with its heart rate graph and time in zones.</li></ul></details>
   <details><summary>Watch sync (Android app)</summary>
     <ul><li>Your watch sends workouts to Mi Fitness. Mi Fitness shares them with Health Connect. Ember Streak reads them from there.</li>
-    <li>On <b>Workout</b>, tap <b>Connect</b> in the steps panel, then <b>Sync now</b>. Workouts are added once and never twice.</li></ul></details>
+    <li>On <b>Workout</b>, tap <b>Connect</b> under <b>Steps and watch</b>, then <b>Sync now</b>. Workouts are added once and never twice.</li></ul></details>
   <details><summary>Calories and weight</summary>
     <ul><li>Log your weight on <b>Stats</b>. Calories are estimated from the sport, intensity, minutes and your weight.</li></ul></details>
   <details><summary>Backup and moving phones</summary>
@@ -647,6 +765,7 @@ section{border:1px solid #232322}
     <li>If you were already busy in the app, a <b>New version ready</b> bar shows at the top instead: tap it when you're ready.</li>
     <li>A new app file (APK) is only needed when the watch or Bluetooth parts change.</li>
     <li>The website and the installed web app update themselves whenever you open them online.</li>
+    <li>After an update, <b>What’s new</b> opens once. You can open it again from <b>Today</b>.</li>
     <li id="verline" hidden></li></ul></details>
   <div class="bkrow"><button type="button" class="ghost" id="guideclose">Close</button></div>
 </dialog>
@@ -664,6 +783,7 @@ section{border:1px solid #232322}
   <p id="lvp"></p>
   <button type="button" class="go" id="lvok">Keep going</button>
 </dialog>
+<div id="snk" role="status" hidden><div><b id="snkt"></b><small id="snks"></small></div><button type="button" id="snku">Undo</button></div>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -744,7 +864,7 @@ const clampW=v=>{v=Math.round(Number(v)*10)/10;return v>=20&&v<=300?v:null};
 const kc=(id,o,w)=>Math.round(MET[id][lvl(o[id+'I'])-1]*o[id]/60*w);
 const kcal=(o,w)=>w&&o?SPORTS.reduce((a,[id])=>a+kc(id,o,w),0):null;
 const fmtK=n=>'≈ '+n.toLocaleString('en')+' kcal';
-let sel=null,off=0,lastDay=key(today());
+let off=0,lastDay=key(today());
 
 function loadLook(o){if(o&&o.paths)for(const f of [2,3,4,5])if(!paths[f]&&Object.hasOwn(LINES,o.paths[f]))paths[f]=o.paths[f];if(o&&o.look)for(const c in LOOK)if(typeof o.look[c]==='string')LOOK[c]=o.look[c];if(o&&Array.isArray(o.own))o.own.forEach(k=>{if(typeof k==='string'&&/^[a-z]+:[a-z0-9]+$/.test(k))OWN[k]=1})}
 const posInt=v=>Math.max(0,Math.round(Number(v)||0));
@@ -779,6 +899,7 @@ function loadState(){
   try{const pr=JSON.parse(localStorage.getItem(LSW)||'{}')||{};weight=clampW(pr.weight);age=clampAge(pr.age);fed=Math.max(0,Math.round(Number(pr.fed)||0));loadLook(pr);loadQF(pr);const lg=pr.log||{};for(const k in lg){const v=clampW(lg[k]);if(isKey(k)&&v)wlog[k]=v}}catch(e){}
 }
 loadState();
+const FRESH=SEEN==='null\nnull'; // nothing saved yet: a new install
 function mirror(){try{localStorage.setItem(LS,JSON.stringify(days));localStorage.setItem(LSW,JSON.stringify({weight,log:wlog,age,fed,paths,look:LOOK,own:Object.keys(OWN),...qfOut()}))}catch(e){}SEEN=rawState()}
 function pull(){
   if(rawState()===SEEN)return false;
@@ -1401,7 +1522,6 @@ function questCheck(){
 function renderQuests(W){
   const n=QST.list.filter((q,i)=>QST.done[i]).length,left=7-((today().getDay()+6)%7);
   $('qtitle').textContent=n+' of 3 done';$('qsub').textContent=left===1?'Resets tomorrow':'Resets Monday';
-  $('qlink').textContent='Quests · '+n+'/3';
   $('quests').innerHTML=QST.list.map((q,i)=>{
     const T=QT[q[0]],d=!!QST.done[i],v=Math.min(q[1],T.val(W,q[1],q[2])),r=QR[qTier(q)],f=T.fmt||(x=>x);
     return'<div class="q'+(d?' done':'')+'"><div class="row"><b>'+qTxt(q)+'</b><span class="lb">'+(d?'Done':f(v)+' / '+f(q[1]))+'</span></div><div class="bar"><i style="width:'+(d?100:v/q[1]*100).toFixed(1)+'%"></i></div><p class="lb"><i class="coin"></i>'+(d?'Paid ':'+')+r[0]+' · '+(d?'':'+')+r[1]+' XP</p></div>'}).join('')+
@@ -1433,7 +1553,7 @@ function renderXP(GM){
   $('lvn').textContent='Level '+lv.L;$('xpn').textContent=Math.floor(lv.into)+' / '+lv.need+' XP';$('xpbar').style.width=(lv.into/lv.need*100).toFixed(1)+'%';
   $('nextform').textContent=f>4?'Final form reached':f<1?'Flicker at level 2':'Next form at level '+FORM_LV[f+1]+' · on course for '+LINES[(MX||mix()).line].names[f-1];
   if(!GM)return;
-  const b=$('feed');b.disabled=!GM.fuel||feeding;b.textContent=feeding?'Feeding…':GM.fuel?'Feed Ember · +'+GM.fuel.toLocaleString('en')+' XP':'Nothing to feed yet';
+  const b=$('feed');b.disabled=!GM.fuel||feeding;b.textContent=feeding?'Feeding…':GM.fuel?'Feed · +'+GM.fuel.toLocaleString('en')+' XP':'Nothing to feed';
   document.querySelector('#tabs [data-t=today]').classList.toggle('dot',GM.fuel>0);
 }
 function levelUp(L,grew,f0){
@@ -1558,10 +1678,14 @@ function renderSteps(t){
 const ago=ms=>{const m=Math.round((Date.now()-ms)/60000);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':dlabel(key(new Date(ms)))};
 
 // ---------- render ----------
+// Only the tab on screen is redrawn; showTab draws the others when they open.
+let CURT='today',CAT='wear';const VIEW={ember:'looks',stats:'month',awards:'next'};
+const catSeg=()=>'<div class="seg2 cats" role="group" aria-label="Kind of look">'+Object.keys(COS).map(c=>'<button type="button" data-cat="'+c+'" aria-pressed="'+(c===CAT)+'">'+(CATN[c]||COS[c][0])+'</button>').join('')+'</div>',CATN={spark:'Sparks',pet:'Buddy'};
 function render(){
   freezeCheck();
   const t=today(),tkey=key(t),st=stats(),QW=questCheck();
-  if(!sel)sel=tkey;
+  if(ARM&&ARM.t<=Date.now())ARM=null;
+  clearTimeout(andT);andT=setTimeout(()=>{remSync(st);wdgSync(st)},900);
   const GM=game(st),heat=heatNow();MX=mix();ensurePaths(levelOf(fed).L);E.heat=heatState(heat);
   UNL={};const AD={};GM.A.list.forEach(x=>{AD[x.a[0]]=x.d});for(const c in COS)COS[c][1].forEach(it=>{if(it.length>2&&(it[2]==='$'?OWN[c+':'+it[0]]:AD[it[2]]>=it[3]))UNL[c+':'+it[0]]=1});
   renderXP(GM);const form=E.f,hcls=E.heat<2?' dim':E.heat>2?' hot':'';drawEmber();
@@ -1569,30 +1693,26 @@ function render(){
   sprite($('logo'),E.line,E.f,E.heat>1,0,24);
   $('heatlb').textContent='Heat '+heat+' · '+HEAT[E.heat];$('heatbar').style.width=heat+'%';
   $('heathint').textContent=active(days[tkey])?'Stoked today':heat?'Cools 12 a day':'Work out to light it';
+  if(CURT==='ember'){
   // looks
   const LK=looks();let ln=0,lt=0;
-  $('looks').innerHTML=Object.keys(COS).map(c=>{const its=COS[c][1].filter(it=>it[2]!=='$'||OWN[c+':'+it[0]]);return its.length<2?'':'<div class="lk"><p class="lb">'+COS[c][0]+'</p><div class="chips">'+its.map(it=>{
+  $('looks').innerHTML=catSeg()+Object.keys(COS).map(c=>{const its=COS[c][1].filter(it=>it[2]!=='$'||OWN[c+':'+it[0]]),h='<div class="lk"'+(c===CAT?'':' hidden')+'>';return its.length<2?h+'<p class="note">None yet. You can buy one in the shop.</p></div>':h+'<div class="chips">'+its.map(it=>{
     const shop=it[2]==='$',free=it.length<3,ok=free||!!UNL[c+':'+it[0]];if(!free&&!shop){lt++;if(ok)ln++}
     return'<button type="button" data-c="'+c+'" data-i="'+it[0]+'" aria-pressed="'+(LK[c]===it)+'"'+(ok?'':' class="lock"')+'>'+it[1]+(ok?'':'<small>'+tierName(ACH.find(q=>q[0]===it[2]),it[3])+'</small>')+'</button>'}).join('')+'</div></div>'}).join('');
   $('lookcount').textContent=ln+' of '+lt+' unlocked';const ti=tryItem();
   // shop
-  if(ARM&&ARM.t<=Date.now())ARM=null;
-  {const r=recapDue();$('sharelink').textContent=r?r.name+' recap':'Share';$('sharelink').classList.toggle('new',!!r)}
-  $('coinh').innerHTML='<i class="coin"></i>'+coinTxt(GM.bal);$('shoplink').innerHTML='Shop · <i class="coin"></i>'+GM.bal.toLocaleString('en');
+  $('coinh').innerHTML='<i class="coin"></i>'+coinTxt(GM.bal);
   $('shopcount').textContent=SHOP.filter(x=>OWN[x.k]).length+' of '+SHOP.length+' owned';
   const fzn=FZ.have.length,fzb=$('fzbuy'),fza=ARM&&ARM.k==='fz',fzfull=fzn>=FZMAX;
   $('fzhave').textContent='Holding '+fzn+' of '+FZMAX;$('fzhave').classList.toggle('ice',fzn>0);
   fzb.className='buy'+(fza?' arm':!fzfull&&GM.bal>=FZP?' can':'');fzb.innerHTML=fzfull?'Full':fza?'Buy?':'<i class="coin"></i>'+FZP;
-  const fzo=$('fznote');fzo.hidden=!fzn;fzo.textContent=fzn+' streak freeze'+(fzn===1?'':'s')+' ready';
-  renderQuests(QW);
-  clearTimeout(andT);andT=setTimeout(()=>{remSync(st);wdgSync(st)},900);
-  $('shop').innerHTML=Object.keys(COS).map(c=>{const its=SHOP.filter(x=>x.c===c);return!its.length?'':'<div class="lk"><p class="lb">'+COS[c][0]+'</p><div class="shopg">'+its.map(x=>{
+  $('shop').innerHTML=catSeg()+[CAT].map(c=>{const its=SHOP.filter(x=>x.c===c);return!its.length?'':'<div class="lk"><div class="shopg">'+its.map(x=>{
     const own=!!OWN[x.k],on=LK[c]===x.it,can=GM.bal>=x.it[3],arm=ARM&&ARM.k===x.k,tr=TRY&&TRY.c===c&&TRY.id===x.it[0];
     return'<div class="it'+(own?' own':'')+(tr?' try':'')+(on?' on':'')+'"><button type="button" class="th" data-c="'+c+'" data-i="'+x.it[0]+'" aria-label="'+(own?'Wear ':'Try on ')+x.it[1]+'"><canvas width="56" height="56" aria-hidden="true"></canvas><b>'+x.it[1]+'</b></button>'+
       '<button type="button" class="buy'+(arm?' arm':!own&&can?' can':'')+'" data-k="'+x.k+'"'+(own?' aria-pressed="'+on+'"':'')+'>'+(own?(on?'Wearing':'Wear'):arm?'Buy?':'<i class="coin"></i>'+x.it[3])+'</button></div>'}).join('')+'</div></div>'}).join('');
   document.querySelectorAll('#shop canvas').forEach(cv=>{const b=cv.parentElement,c=b.dataset.c;fit(cv,ST,130);paint({cv,cx:cv.getContext('2d'),sparks:[],still:true,item:{c,it:COS[c][1].find(q=>q[0]===b.dataset.i)}})});
   $('lookname').textContent=ti?'Trying on '+ti[1]+(EYES.includes(ti[0])&&form<2?' · on '+formAt(2).name:'')+(ti[2]==='$'?' · '+coinTxt(ti[3]):' · locked'):$('formname').textContent+(EYES.includes(LK.wear[0])&&form<2?' · '+LK.wear[1].toLowerCase()+' shows from level 5':'');
-  if(ti&&ti[2]!=='$')document.querySelector('#looks button[data-c="'+TRY.c+'"][data-i="'+TRY.id+'"]').classList.add('try');
+  if(ti&&ti[2]!=='$'){const b=document.querySelector('#looks button[data-c="'+TRY.c+'"][data-i="'+TRY.id+'"]');if(b)b.classList.add('try')}
   // evolution
   const mt=MX.tot,tcell=(k,f,cls,lit)=>'<div class="form'+cls+'"><canvas data-k="'+k+'" data-f="'+f+'" data-lit="'+(lit?1:0)+'" width="8" height="8" aria-hidden="true"></canvas><b>'+(k?LINES[k].names[f-2]:NAMES[f])+'</b><p class="lb">Level '+FORM_LV[f]+'</p></div>';
   $('evtitle').textContent=form<2?'Not branched yet':LINES[paths[form]].name+' path';
@@ -1602,12 +1722,19 @@ function render(){
     Object.keys(LINES).map(k=>'<div class="trow"><p class="lb">'+LINES[k].name+' path · '+(k==='sun'?'balanced':SPORTS.find(q=>q[0]===k)[1].toLowerCase()+'-heavy')+'</p><div class="tree4">'+[2,3,4,5].map(f=>{
       const got=form>=f&&paths[f]===k;return tcell(k,f,got?(f===form?' cur':''):form>=f?' miss':f===form+1&&MX.line===k?' next':' no',got)}).join('')+'</div></div>').join('');
   document.querySelectorAll('#tree canvas').forEach(c=>{const f=+c.dataset.f,k=c.dataset.k;sprite(c,k||'sun',f,c.dataset.lit==='1',44,80)});
+  }
+  if(CURT==='today'){
+  {const r=recapDue();$('sharelink').textContent=r?r.name+' recap':'Share';$('sharelink').classList.toggle('new',!!r)}
+  $('shoplink').innerHTML='Shop · <i class="coin"></i>'+GM.bal.toLocaleString('en');
+  const fh=FZ.have.length,fzo=$('fznote');fzo.hidden=!fh;fzo.textContent=fh+' streak freeze'+(fh===1?'':'s')+' ready';
+  renderQuests(QW);
   const sn=$('streak');sn.textContent=st.s;sn.classList.toggle('zero',!st.s);
     const left=Math.max(0,GOAL-st.week);
   $('streaknote').textContent=st.hitNow?'This week counts':left+' more active day'+(left===1?'':'s')+' this week';
   $('best').textContent=st.best;
   $('wk').textContent=st.week+'/'+GOAL;
   $('awn').textContent=GM.A.n+'/'+GM.A.tot;
+  $('weektitle').textContent=st.week+' of '+GOAL+' days';
   // week chart
   const m0=add(monday(t),off*7),sun=add(m0,6),oldest=key(add(t,-BACK));
   $('weeklb').textContent=off===0?'This week':off===-1?'Last week':'2 weeks ago';
@@ -1617,34 +1744,30 @@ function render(){
     const d=add(m0,i),k=key(d),o=days[k],mm=mins(o),n=Math.min(DOTS,Math.ceil(mm/BLOCK)),tickOnly=o&&o.tick&&!mm;
     const ok=k<=tkey&&k>=oldest;
     const dots=Array.from({length:DOTS},(_,j)=>{const lv=DOTS-1-j;return'<i class="'+(lv<n?'on':tickOnly&&lv===0?'tk':'')+'"></i>'}).join('');
-    return'<button type="button" class="col'+(k===sel?' sel':'')+(k===tkey?' today':'')+'" data-k="'+k+'"'+(ok?'':' disabled')+' aria-label="'+DAYL[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()]+', '+(active(o)?fmtM(mm)+(o.tick?' ticked':''):'not active')+'"><span class="dots">'+dots+'</span><span class="d">'+DAY[d.getDay()][0]+'</span><span class="n">'+d.getDate()+'</span><span class="act'+(active(o)?' on':'')+'"></span></button>';
+    return'<button type="button" class="col'+(active(o)?' act':'')+(k===tkey?' today':'')+'" data-k="'+k+'"'+(ok?'':' disabled')+' aria-label="'+DAYL[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()]+', '+(active(o)?fmtM(mm)+(o.tick?' ticked':''):'not active')+'"><span class="dots">'+dots+'</span><span class="d">'+DAY[d.getDay()][0]+'</span><span class="n">'+d.getDate()+'</span><span class="m">'+(mm?(mm<100?mm+'m':Math.floor(mm/60)+'h'+(mm%60||'')):tickOnly?'✓':'')+'</span></button>';
   }).join('');
   let wm=0,wkc=0;for(let i=0;i<7;i++){const o=days[key(add(m0,i))];if(o){wm+=mins(o);wkc+=kcal(o,weightOn(key(add(m0,i))))||0}}
   const hasW=curW()!=null,bn=$('burn');bn.classList.toggle('none',!hasW);bn.textContent=hasW?fmtK(wkc)+' · '+fmtM(wm):'Log your weight';
-  // day editor
-  const sd=parse(sel),so=days[sel]||clean({}),diff=Math.round((t-sd)/864e5),ws=weightOn(sel);
-  $('daylb').textContent=diff===0?'Today':diff===1?'Yesterday':diff+' days ago';
-  $('dayname').textContent=DAYL[sd.getDay()]+' '+sd.getDate()+' '+MONL[sd.getMonth()];
-  $('tick').setAttribute('aria-pressed',so.tick);$('tickbox').textContent=so.tick?'✓':'';
-  $('ticknote').textContent=mins(so)?'Has minutes':so.tick?'Counts':'Tap to tick';
-  $('sports').innerHTML=SPORTS.map(([id,label])=>'<div class="sport"><div><h3>'+label+'</h3>'+(ws&&so[id]?'<p class="k">'+fmtK(kc(id,so,ws))+'</p>':'')+'</div><button type="button" class="minus" data-s="'+id+'" data-d="-1" aria-label="'+label+' minus 15 minutes"'+(so[id]<=0?' disabled':'')+'>−</button><span class="m" aria-live="polite">'+so[id]+'<small>min</small></span><button type="button" data-s="'+id+'" data-d="1" aria-label="'+label+' plus 15 minutes"'+(so[id]>=MAXM?' disabled':'')+'>+</button>'+(so[id]?'<div class="lvl" role="group" aria-label="'+label+' intensity">'+LVL.map((n,i)=>'<button type="button" data-s="'+id+'" data-i="'+(i+1)+'" aria-pressed="'+(lvl(so[id+'I'])===i+1)+'">'+n+'</button>').join('')+'</div>':'')+'</div>').join('');
-  $('total').textContent=fmtM(mins(so))+(ws&&mins(so)?' · '+fmtK(kcal(so,ws)):'');
-  $('totlb').textContent='Total'+(dayXP(so)?' · +'+dayXP(so)+' XP':'');
-  // achievements
-  $('achs').innerHTML=GM.A.list.map(({a,v,d})=>{const ts=a[3],nx=ts[d],pv=d?ts[d-1][0]:0,got=ts.slice(0,d).reduce((x,q)=>x+q[1],0),one=ts.length===1;
+  }
+  if(CURT==='awards'){
+  // achievements: what is closest first, or the finished ones, or all
+  const near=({a,v,d})=>{const ts=a[3],pv=d?ts[d-1][0]:0;return ts[d]?Math.min(1,(v-pv)/(ts[d][0]-pv)):-1},fin=x=>!x.a[3][x.d],AL=VIEW.awards==='all'?GM.A.list:VIEW.awards==='done'?GM.A.list.filter(x=>x.d):GM.A.list.filter(x=>!fin(x)).sort((x,y)=>near(y)-near(x)).slice(0,7);
+  $('achs').innerHTML=AL.map(({a,v,d})=>{const ts=a[3],nx=ts[d],pv=d?ts[d-1][0]:0,got=ts.slice(0,d).reduce((x,q)=>x+q[1],0),one=ts.length===1;
     const pct=nx?Math.max(0,Math.min(100,(v-pv)/(nx[0]-pv)*100)):100;
-    const hint=!nx?'Complete · '+got.toLocaleString('en')+' XP earned':a[0]==='kc'&&!hasW?'Log your weight to count calories':a[0]==='steps'&&!NATIVE&&!v?'Needs the Android app':one?'Reward · +'+nx[1]+' XP':'Next: '+a[4](nx[0])+' · +'+nx[1]+' XP';
-    return'<div class="rec ach'+(nx?'':' done')+'"><div class="row"><p class="lb">'+a[1]+'</p><span class="pips" aria-label="'+d+' of '+ts.length+' tiers">'+ts.map((_,i)=>'<i class="'+(i<d?'on':'')+'"></i>').join('')+'</span></div><b class="'+(v?'':'none')+'">'+(v?a[4](v):'—')+'</b><p class="lb">'+a[2]+'</p><div class="bar"><i style="width:'+pct.toFixed(1)+'%"></i></div><p class="lb nx">'+hint+'</p>'+(nx&&REW[a[0]+':'+(d+1)]?'<p class="lb rw">Unlocks '+REW[a[0]+':'+(d+1)]+'</p>':'')+'</div>'}).join('');
-  $('achtitle').textContent=GM.A.n+' of '+GM.A.tot+' unlocked';$('achxp').textContent=GM.A.xp.toLocaleString('en')+' XP from achievements';
-  let im=0;for(const id in H.imp)if(H.imp[id].d===sel)im+=H.imp[id].m;
-  $('dayimp').textContent=im?'Includes '+fmtM(im)+' from your watch':'';
-  renderMonth(t);renderWeight();renderSteps(t);renderYear(t);renderPatterns(t);renderSessions();
+    const hint=!nx?'Complete · '+got.toLocaleString('en')+' XP earned':a[0]==='kc'&&curW()==null?'Log your weight to count calories':a[0]==='steps'&&!NATIVE&&!v?'Needs the Android app':one?'Reward · +'+nx[1]+' XP':'Next: '+a[4](nx[0])+' · +'+nx[1]+' XP';
+    return'<div class="awr'+(nx?'':' done')+'"><b>'+tierName(a,Math.min(ts.length,VIEW.awards==='done'?d:d+1))+'</b><b>'+(v?a[4](v):'—')+'</b><p class="lb">'+a[2]+'</p><p class="lb">'+d+' of '+ts.length+'</p>'+(VIEW.awards==='done'&&nx?'<p class="lb rw">'+got.toLocaleString('en')+' XP earned</p>':'<div class="bar"><i style="width:'+pct.toFixed(1)+'%"></i></div><p class="lb rw">'+hint+(nx&&REW[a[0]+':'+(d+1)]?' · unlocks '+REW[a[0]+':'+(d+1)]:'')+'</p>')+'</div>'}).join('')||'<p class="note">Nothing here yet. Log a workout to earn your first one.</p>';
+  $('achtitle').textContent=GM.A.n+' of '+GM.A.tot+' unlocked';$('achxp').textContent=GM.A.xp.toLocaleString('en')+' XP earned';
+  }
+  if(CURT==='workout'){renderSteps(t);renderSessions()}
+  if(CURT==='stats'){
+  renderMonth(t);renderWeight();renderYear(t);renderPatterns(t);
   // history
   const cw=monday(t);let hits=0;
   const weeks=Array.from({length:16},(_,i)=>add(cw,(i-15)*7));
   $('hist').innerHTML=weeks.map(w=>{const k=key(w),c=Math.min(7,st.counts[k]||0),h=c>=GOAL;if(h)hits++;const fzw=st.frz(k);
     return'<div class="w'+(h?' hit':'')+(fzw?' fz':'')+(k===st.cw?' now':'')+'" title="Week of '+w.getDate()+' '+MON[w.getMonth()]+': '+c+' active days'+(fzw?', streak freeze used':'')+'">'+Array.from({length:7},(_,j)=>'<i class="'+(6-j<c?'f':'')+'"></i>').join('')+'<span>'+(w.getDate()<=7?MON[w.getMonth()]:w.getDate())+'</span></div>'}).join('')+'<div class="goal" style="bottom:calc(18px + (100% - 18px) * 4 / 7)"></div>';
   $('histtitle').textContent=hits+' of 16 weeks hit the goal';
+  }
   $('undo').disabled=!undoStack.length;
   return st;
 }
@@ -1669,13 +1792,70 @@ function change(k,fn,how){
 }
 function save(k){mirror()}
 
+// ---------- log panel ----------
+// LOG is a draft of one day. Nothing is logged, and no reward moves, until Save.
+let LOG=null,LATER=[],snkT=0;
+const logDirty=()=>!!LOG&&(LOG.o.tick!==LOG.base.tick||SPORTS.some(([id])=>LOG.o[id]!==LOG.base[id]||(LOG.o[id]&&LOG.o[id+'I']!==LOG.base[id+'I'])));
+function openLog(k,pre,note){
+  LOG={k,base:clean(days[k]),o:{...clean(days[k]),...pre}};
+  $('lognote').textContent=note||'';$('lognote').hidden=!note;snack();
+  if(CURT!=='today')showTab('today');scrollTo(0,0);renderLog();
+  if(!$('log').open)$('log').showModal();
+}
+function renderLog(){
+  if(!LOG)return;
+  const {k,o,base}=LOG,d=parse(k),diff=Math.round((today()-d)/864e5),ws=weightOn(k),dirty=logDirty(),m=mins(o),dx=dayXP(o)-dayXP(base),was=document.activeElement,at=was&&was.closest&&was.closest('#sports')?[was.dataset.s,was.dataset.d,was.dataset.i]:null;
+  $('daylb').textContent=diff===0?'Log today':diff===1?'Log yesterday':'Log '+diff+' days ago';
+  $('dayname').textContent=DAYL[d.getDay()]+' '+d.getDate()+' '+MONL[d.getMonth()];
+  $('tick').setAttribute('aria-pressed',o.tick);$('tickbox').textContent=o.tick?'✓':'';
+  $('logst').textContent=dirty?'Not saved yet':active(base)?mins(base)?'Logged · '+fmtM(mins(base)):'Logged':'Nothing added yet';
+  $('sports').innerHTML=SPORTS.map(([id,label])=>'<div class="sport"><div><h3>'+label+'</h3>'+(ws&&o[id]?'<p class="k">'+fmtK(kc(id,o,ws))+'</p>':'')+'</div><button type="button" class="minus" data-s="'+id+'" data-d="-1" aria-label="'+label+' minus 15 minutes"'+(o[id]<=0?' disabled':'')+'>−</button><span class="m" aria-live="polite">'+o[id]+'<small>min</small></span><button type="button" data-s="'+id+'" data-d="1" aria-label="'+label+' plus 15 minutes"'+(o[id]>=MAXM?' disabled':'')+'>+</button>'+(o[id]?'<div class="lvl" role="group" aria-label="'+label+' intensity">'+LVL.map((n,i)=>'<button type="button" data-s="'+id+'" data-i="'+(i+1)+'" aria-pressed="'+(lvl(o[id+'I'])===i+1)+'">'+n+'</button>').join('')+'</div>':'')+'</div>').join('');
+  let im=0;for(const id in H.imp)if(H.imp[id].d===k)im+=H.imp[id].m;
+  $('dayimp').textContent=im?'Includes '+fmtM(im)+' from your watch':'';$('dayimp').hidden=!im;
+  const b=$('logsave');b.disabled=!dirty;
+  b.textContent=!dirty?'Save workout':active(base)?'Save changes'+(m!==mins(base)?' · '+fmtM(m):'')+(dx?' · '+(dx>0?'+':'−')+Math.abs(dx)+' XP':''):'Save workout · '+(m?fmtM(m)+' · ':'')+'+'+dx+' XP';
+  if(at){const g=[...$('sports').querySelectorAll('button')].filter(x=>x.dataset.s===at[0]),e=g.find(x=>x.dataset.d===at[1]&&x.dataset.i===at[2]);(e&&!e.disabled?e:g.find(x=>!x.disabled)||$('logsave')).focus({preventScroll:true})}
+}
+function closeLog(){LOG=null;if($('logask').open)$('logask').close();if($('log').open)$('log').close();if(LATE){LATE=null;saveS()}}
+function askLog(){
+  if(!logDirty()){closeLog();return}
+  $('logaskp').textContent=(SPORTS.filter(([id])=>LOG.o[id]!==LOG.base[id]).map(([id,l])=>l+' '+fmtM(LOG.o[id])).join(', ')||'Your change')+' has not been saved. Nothing counts until you save.';
+  if(!$('logask').open)$('logask').showModal();
+}
+function saveLog(){
+  if(!logDirty())return;
+  const {k,base,o}=LOG,x0=dayXP(days[k]||clean({})),up=mins(o)>mins(base)||(o.tick&&!base.tick);
+  // Only what you changed is applied, in case the watch or another tab logged this day meanwhile.
+  const won=change(k,c=>{const n={...c};if(o.tick!==base.tick)n.tick=o.tick;SPORTS.forEach(([id])=>{n[id]=clampM(n[id]+o[id]-base[id]);if(o[id+'I']!==base[id+'I'])n[id+'I']=o[id+'I']});return n},'quiet').concat(QN.splice(0));
+  closeLog();
+  const now=days[k]||clean({}),dx=dayXP(now)-x0,w=weightOn(k),st=stats(),wkNow=key(monday(parse(k)))===st.cw,parts=SPORTS.filter(([id])=>o[id]!==base[id]).map(([id,l])=>l+' '+(base[id]?(o[id]>base[id]?'+':'−')+fmtM(Math.abs(o[id]-base[id])):fmtM(o[id])));
+  if(up){setTimeout(()=>play(VIEWS[0],'hop'),reduce?0:120);try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}}
+  snack('Saved'+(parts.length?': '+parts.join(', '):o.tick&&!base.tick?': active day':''),[dx?(dx>0?'+':'−')+Math.abs(dx)+' XP':'',w&&mins(now)?kcal(now,w).toLocaleString('en')+' kcal':'',wkNow?'Day '+st.week+' of '+GOAL:dlabel(k)].filter(Boolean).join(' · '));
+  won.forEach((m,i)=>LATER.push(setTimeout(()=>toast(m),(up&&!reduce?2100:400)+i*2800)));
+}
+// What was just saved, with Undo. Called without text it goes away.
+function snack(t,sub){
+  clearTimeout(snkT);LATER.forEach(clearTimeout);LATER=[];$('snk').hidden=!t;document.body.classList.toggle('snk',!!t);if(!t)return;
+  $('snkt').textContent=t;$('snks').textContent=sub||'';snkT=setTimeout(()=>{$('snk').hidden=true;document.body.classList.remove('snk')},7000);
+}
+$('snku').addEventListener('click',()=>{snack();undo()});
+$('logbtn').addEventListener('click',()=>openLog(key(today())));
+$('logsave').addEventListener('click',saveLog);
+$('logx').addEventListener('click',askLog);
+$('logkeep').addEventListener('click',()=>$('logask').close());
+$('logdrop').addEventListener('click',closeLog);
+$('log').addEventListener('cancel',e=>{e.preventDefault();askLog()});
+$('log').addEventListener('click',e=>{if(e.target===$('log')&&e.clientY<$('log').getBoundingClientRect().top)askLog()});
+// The system can close a dialog without asking (a second Back press): bring an unsaved draft back.
+$('log').addEventListener('close',()=>{if(!LOG||$('log').open)return;if(!logDirty()){closeLog();return}$('log').showModal();askLog()});
+
 // ---------- events ----------
-$('chart').addEventListener('click',e=>{const b=e.target.closest('.col');if(!b||b.disabled)return;sel=b.dataset.k;render()});
-$('tick').addEventListener('click',()=>change(sel,o=>({...o,tick:!o.tick})));
-$('sports').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b||b.disabled)return;const s=b.dataset.s;if(b.dataset.i){const i=+b.dataset.i;if(lvl(days[sel]&&days[sel][s+'I'])!==i)change(sel,o=>({...o,[s+'I']:i}));return}const d=+b.dataset.d;change(sel,o=>({...o,[s]:clampM(o[s]+d*STEP)}));if(d>0)play(VIEWS[0],'hop')});
-$('prev').addEventListener('click',()=>{off=Math.max(-2,off-1);const m0=add(monday(today()),off*7),six=key(add(m0,6));sel=six<key(today())?six:key(today());render()});
-$('nextw').addEventListener('click',()=>{off=Math.min(0,off+1);const m0=add(monday(today()),off*7),six=key(add(m0,6)),tk2=key(today());sel=off===0?tk2:six;render()});
-function undo(){const u=undoStack.pop();if(!u)return;const met=questMet();if(u.all){const x=JSON.parse(u.all);putAll(x);if(!x.QST)questBack(met);mirror();render();renderSessions();toast('Undone');return}if(u.w){if(u.prev==null)delete wlog[u.w];else wlog[u.w]=u.prev;WL=null;weight=u.pw;questBack(met);save('w-'+u.w);render();toast('Undone');return}if(u.prev)days[u.k]=u.prev;else delete days[u.k];if(u.ses){sessions=sessions.filter(x=>x.t!==u.ses);saveSessions()}questBack(met);save(u.k);sel=u.k;off=Math.max(-2,Math.min(0,Math.round((monday(parse(u.k))-monday(today()))/(7*864e5))));render();renderSessions();toast('Undone')}
+$('chart').addEventListener('click',e=>{const b=e.target.closest('.col');if(b&&!b.disabled)openLog(b.dataset.k)});
+$('tick').addEventListener('click',()=>{LOG.o.tick=!LOG.o.tick;renderLog()});
+$('sports').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b||b.disabled)return;if(!LOG)return;const s=b.dataset.s;if(b.dataset.i)LOG.o[s+'I']=+b.dataset.i;else LOG.o[s]=clampM(LOG.o[s]+b.dataset.d*STEP);renderLog()});
+$('prev').addEventListener('click',()=>{off=Math.max(-2,off-1);render()});
+$('nextw').addEventListener('click',()=>{off=Math.min(0,off+1);render()});
+function undo(){snack();const u=undoStack.pop();if(!u)return;const met=questMet();if(u.all){const x=JSON.parse(u.all);putAll(x);if(!x.QST)questBack(met);mirror();render();renderSessions();toast('Undone');return}if(u.w){if(u.prev==null)delete wlog[u.w];else wlog[u.w]=u.prev;WL=null;weight=u.pw;questBack(met);save('w-'+u.w);render();toast('Undone');return}if(u.prev)days[u.k]=u.prev;else delete days[u.k];if(u.ses){sessions=sessions.filter(x=>x.t!==u.ses);saveSessions()}questBack(met);save(u.k);if($('weeksec').classList.contains('open'))off=Math.max(-2,Math.min(0,Math.round((monday(parse(u.k))-monday(today()))/(7*864e5))));render();renderSessions();toast('Undone')}
 $('undo').addEventListener('click',undo);
 function setW(k,kg){
   undoStack.push({w:k,prev:wlog[k]??null,pw:weight});if(undoStack.length>40)undoStack.shift();
@@ -1689,25 +1869,28 @@ $('wform').addEventListener('submit',e=>{e.preventDefault();const k=$('wdate').v
   const had=wlog[k];setW(k,kg);$('wkg').value='';toast((had?'Updated ':'Saved ')+fmtKg(kg)+' for '+dlabel(k))});
 $('wlist').addEventListener('click',e=>{const b=e.target.closest('button[data-del]');if(!b||!isKey(b.dataset.del))return;setW(b.dataset.del,null);toast('Entry removed · Undo to bring it back')});
 $('wrange').addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(!b)return;wr=b.dataset.r;renderWeight()});
-$('wjump').addEventListener('click',()=>{showTab('stats');setTimeout(()=>{$('wsec').scrollIntoView({block:'start'});$('wkg').focus({preventScroll:true})},50)});
+$('wjump').addEventListener('click',()=>{showTab('stats','weight');setTimeout(()=>{$('wsec').scrollIntoView({block:'start'});$('wkg').focus({preventScroll:true})},50)});
 $('mchart').addEventListener('click',e=>{const b=e.target.closest('.mc');if(!b)return;mOff=+b.dataset.m;renderMonth(today())});
 $('mprev').addEventListener('click',()=>{mOff=Math.max(-11,mOff-1);renderMonth(today())});
 $('mnext').addEventListener('click',()=>{mOff=Math.min(0,mOff+1);renderMonth(today())});
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='z'&&!e.shiftKey&&!e.target.closest('input,textarea,dialog')){e.preventDefault();undo()}});
 $('feed').addEventListener('click',feedEmber);
+// Brings the preview into view if trying something on happened below it.
+function seePrev(){const q=$('lookstage').getBoundingClientRect();if(q.top<0||q.bottom>innerHeight)$('lookstage').scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})}
+for(const id of ['looks','shop'])$(id).addEventListener('click',e=>{const b=e.target.closest('button[data-cat]');if(!b)return;CAT=b.dataset.cat;TRY=null;ARM=null;render();const n=document.querySelector('#'+id+' button[data-cat='+CAT+']');if(n)n.focus({preventScroll:true})});
 $('looks').addEventListener('click',e=>{
   const b=e.target.closest('button[data-c]');if(!b)return;const c=b.dataset.c,it=COS[c]&&COS[c][1].find(q=>q[0]===b.dataset.i);if(!it)return;
   if(it.length>2&&!UNL[c+':'+it[0]]){
     const a=ACH.find(q=>q[0]===it[2]),same=TRY&&TRY.c===c&&TRY.id===it[0];TRY=same?null:{c,id:it[0]};
     if(!same)toast('Locked · '+tierName(a,it[3])+': '+a[2].toLowerCase()+', '+a[4](a[3][it[3]-1][0]));
-    render();if(TRY&&innerWidth<880)$('lookstage').scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});return}
+    render();if(TRY)seePrev();return}
   TRY=null;LOOK[c]=it[0];mirror();render();
 });
 function wear(c,id){TRY=null;LOOK[c]=LOOK[c]===id?'none':id;mirror();render()}
 $('shop').addEventListener('click',e=>{
   const th=e.target.closest('button.th'),by=e.target.closest('button.buy');if(!th&&!by)return;
   const x=th?SHOP.find(q=>q.c===th.dataset.c&&q.it[0]===th.dataset.i):SHOP.find(q=>q.k===by.dataset.k);if(!x)return;
-  const show=()=>{if(innerWidth<880)$('lookstage').scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})};
+  const show=seePrev;
   if(OWN[x.k]){wear(x.c,x.it[0]);return}
   if(th){const same=TRY&&TRY.c===x.c&&TRY.id===x.it[0];TRY=same?null:{c:x.c,id:x.it[0]};ARM=null;render();if(TRY)show();return}
   const bal=game(stats()).bal;
@@ -1724,8 +1907,9 @@ $('fzbuy').addEventListener('click',()=>{
   ARM=null;FZ.have.push(key(monday(today())));FZ.n++;mirror();render();try{navigator.vibrate&&navigator.vibrate([20,40,60])}catch(e){}
   toast('Streak freeze bought · it covers one missed week');
 });
-$('qlink').addEventListener('click',()=>{showTab('today');$('questsec').scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'})});
-$('shoplink').addEventListener('click',()=>{showTab('ember');$('shopsec').scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'})});
+$('shoplink').addEventListener('click',()=>{showTab('ember','shop');if(WIDE.matches)$('shopsec').scrollIntoView({block:'start'})});
+$('remlink').addEventListener('click',()=>$('remdlg').showModal());
+$('remx').addEventListener('click',()=>$('remdlg').close());
 $('lvok').addEventListener('click',()=>$('lvup').close());
 
 // ---------- tabs ----------
@@ -1740,24 +1924,41 @@ const ICON={
 };
 document.querySelectorAll('#tabs button').forEach(b=>{const g=ICON[b.dataset.t];if(!g)return;let d='';g.forEach((r,y)=>[...r].forEach((c,x)=>{if(c==='o')d+='M'+x+' '+y+'h1v1h-1z'}));
   b.innerHTML='<svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="'+d+'"/></svg><span>'+b.textContent+'</span>'});
-function showTab(t,quiet){
+// On a phone the long tabs show one view at a time (data-v); on a wide screen everything fits.
+const WIDE=matchMedia('(min-width:880px)');
+function showTab(t,v,quiet){
   if(t==='records')t='awards';
-  if(t==='weight')t='stats';
-  if(t!=='ember'&&TRY){TRY=null;render()}
+  if(t==='weight'){t='stats';v='weight'}
   if(!TABS.includes(t))t='today';
-  document.querySelectorAll('main section[data-tab]').forEach(x=>{x.hidden=x.dataset.tab!==t});
+  if(t!=='ember'||v)TRY=null;
+  if(v)VIEW[t]=v;
+  if(t!=='today'){$('snk').hidden=true;document.body.classList.remove('snk')}
+  CURT=t;document.body.className=document.body.className.replace(/\bv-\w+/g,'').trim();document.body.classList.add('v-'+(VIEW[t]||t));
+  document.querySelectorAll('main [data-tab]').forEach(x=>{const q=x.dataset.v;x.hidden=x.dataset.tab!==t||(!!q&&!WIDE.matches&&!q.split(' ').includes(VIEW[t]))});
+  document.querySelectorAll('.seg2[data-seg] button').forEach(b=>b.setAttribute('aria-pressed',VIEW[b.parentElement.dataset.seg]===b.dataset.v));
   document.querySelectorAll('#tabs button').forEach(b=>{if(b.dataset.t===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  render();
   if(!quiet){try{history.replaceState(null,'','#'+t)}catch(e){}scrollTo(0,0)}
 }
+document.querySelectorAll('.seg2[data-seg]').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(b)showTab(g.dataset.seg,b.dataset.v)}));
+WIDE.addEventListener('change',()=>showTab(CURT,null,true));
+function fold(id,open){const x=$(id);x.classList.toggle('open',open);const o=x.classList.contains('open');x.querySelector('[data-fold]').setAttribute('aria-expanded',o);if(id==='weeksec'&&!o&&off){off=0;render()}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fold]');if(b)fold(b.dataset.fold)});
+if(WIDE.matches)['hero','weeksec','questsec','sessec','hc'].forEach(x=>fold(x,true));
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(b)showTab(b.dataset.t)});
-addEventListener('hashchange',()=>showTab(location.hash.slice(1),true));
+addEventListener('hashchange',()=>showTab(location.hash.slice(1),null,true));
 
 // ---------- backup ----------
 const backup=()=>JSON.stringify({app:'ember-streak',version:2,goal:GOAL,weightKg:curW(),weightLog:wlog,age,fed,paths,look:LOOK,own:Object.keys(OWN),...qfOut(),sessions,hc:{steps:H.steps,imp:H.imp,last:H.last},days},null,1);
 const bmsg=m=>{$('bkmsg').textContent=m};
 $('bkopen').addEventListener('click',()=>{bmsg('');$('bk').showModal()});
 $('bkclose').addEventListener('click',()=>$('bk').close());
-$('bkdl').addEventListener('click',()=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([backup()],{type:'application/json'}));a.href=u;a.download='ember-streak-backup-'+key(today())+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);bmsg('Backup file downloaded')});
+$('bkdl').addEventListener('click',async()=>{
+  const name='ember-streak-backup-'+key(today())+'.json',txt=backup();
+  if(NATIVE){ // web views can't download files: hand it to Android's share sheet
+    const P=plug('ShareCard');if(!P||typeof P.file!=='function'){bmsg('This version of the app can’t save files yet. Tap Copy and paste the backup somewhere safe, or install the newest app file.');return}
+    try{await P.file({data:await b64(new Blob([txt])),name});bmsg('Choose where to keep the file, such as Drive or Files')}catch(e){bmsg('Couldn’t save the file. Tap Copy instead.')}return}
+  const a=document.createElement('a'),u=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);bmsg('Backup file downloaded')});
 $('bkcp').addEventListener('click',()=>{navigator.clipboard.writeText(backup()).then(()=>bmsg('Backup copied'),()=>bmsg('Copy was blocked — use Download instead'))});
 function restore(txt){
   let j;try{j=JSON.parse(txt)}catch(e){return'That isn’t a backup.'}
@@ -1789,8 +1990,8 @@ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().th
 // Notices a new day and anything another tab saved. Runs when the app comes back into view and before every tap, so nothing lands on the wrong day.
 function freshen(){
   const got=pull(),k=key(today()),turn=k!==lastDay;
-  if(turn){if(sel===lastDay)sel=k;if($('wdate').value===lastDay)$('wdate').value=k;lastDay=k;off=0;mOff=0}
-  if(got||turn){render();renderSessions()}
+  if(turn){if($('wdate').value===lastDay)$('wdate').value=k;lastDay=k;off=0;mOff=0}
+  if(got||turn){render();renderSessions();renderLog()}
 }
 setInterval(freshen,30000);
 document.addEventListener('click',freshen,true);
@@ -1842,7 +2043,6 @@ function stopS(keep){
   if(!keep||!q){renderLive();toast('Session discarded');return}
   const a=toAdd(Date.now()-q.start),avg=q.n?q.sum/q.n:null,li=lvlFromHR(avg),d=new Date(q.start),k=key(d);
   if(!a){renderLive();toast('Under a minute — nothing added');return}
-  sel=k;off=Math.max(-2,Math.round((monday(parse(k))-monday(today()))/(7*864e5)));
   const x0=dayXP(days[k]||clean({}));
   const won=change(k,o=>{const om=o[q.sport],oi=lvl(o[q.sport+'I']),ni=li??oi,wi=om?Math.round((oi*om+ni*a)/(om+a)):ni;return{...o,[q.sport]:clampM(om+a),[q.sport+'I']:lvl(wi)}},'quiet').concat(QN.splice(0));
   undoStack[undoStack.length-1].ses=q.start;
@@ -2118,7 +2318,7 @@ function wdgSync(st){
 }
 function renderRem(){
   if(!NTP&&!WGP)return;
-  document.body.classList.add('andro');$('rembox').hidden=!NTP;$('wdgrow').hidden=!WGP;
+  $('remlink').hidden=false;$('rembox').hidden=!NTP;$('wdgrow').hidden=!WGP;
   const hm=pad(REM.h)+':'+pad(REM.m);
   $('remtitle').textContent=REM.on?'On · '+hm:'Off';$('rembtn').textContent=REM.on?'Turn off':'Turn on';$('remrow').hidden=!REM.on;$('remtime').value=hm;
 }
@@ -2273,18 +2473,49 @@ $('shx').addEventListener('click',()=>$('share').close());
 snowflake($('fzcv'));renderRem();
 $('age').value=age??'';
 render();renderLive();
-showTab(location.hash.slice(1)||(S?'workout':'today'),true);
+showTab(location.hash.slice(1)||(S?'workout':'today'),null,true);
+if(LATE){const h=new Date(LATE.start),k=key(h);if(k>=key(add(today(),-BACK)))openLog(k,{[LATE.sport]:clampM(clean(days[k])[LATE.sport]+30)},'Your '+sname(LATE.sport).toLowerCase()+' session from '+pad(h.getHours())+':'+pad(h.getMinutes())+' was never stopped. Set how long it was, then save.');else{LATE=null;saveS()}}
 if(NATIVE)hcRefresh().then(s=>{if(s.granted.length)hcSync(false)});
 if(S){runTimer();lockScreen();lnote('Your '+sname(S.sport).toLowerCase()+' session is still running.')}
+
+// ---------- update log ----------
+// Newest first. NEWS[0].v must be the number in sw.js. Each update adds one entry; it opens once by itself on phones that had an older version.
+const NEWSK='ember.news.v1',NEWS=[
+  {v:19,d:'22 Dec 2026',l:[['New','Save button for workouts','Nothing counts until you tap Save, so a stray tap can’t unlock anything.'],['New','Ember stays in view','Watch the strike every time you save.'],['New','Update log','You’re reading it.'],['Better','Less scrolling','Today fits on one screen, and the other tabs are split into short views.'],['Fixed','Safer data','Two open tabs, restored backups, undo and quest rewards no longer mix things up.']]},
+  {v:18,d:'21 Dec 2026',l:[['New','Moving share cards','Send your week or month as a short video.']]},
+  {v:17,d:'21 Dec 2026',l:[['New','Share cards and monthly recap','A picture of your week or month with Ember on it.']]},
+  {v:16,d:'21 Dec 2026',l:[['Better','Ember redrawn','More detail, new fire and impact frames.']]},
+  {v:15,d:'21 Dec 2026',l:[['New','Quests, streak freezes, reminders and a widget','Reminders and the widget are in the Android app.']]},
+  {v:14,d:'20 Dec 2026',l:[['New','The Android app updates itself','No need to reinstall for most updates.']]},
+  {v:13,d:'19 Dec 2026',l:[['Better','Cinders','The shop’s currency has a name and an icon.']]},
+  {v:12,d:'19 Dec 2026',l:[['New','The shop','24 looks to buy for Ember.']]},
+  {v:10,d:'19 Dec 2026',l:[['New','Session summaries, patterns and a guide','See how a workout went and when you train most.']]},
+];
+const newsSeen=()=>{try{localStorage.setItem(NEWSK,NEWS[0].v)}catch(e){}};
+function newsOpen(list,older){
+  $('newsv').textContent=(older?'Version ':'Updated to version ')+NEWS[0].v;
+  $('newsl').innerHTML=list.map((n,i)=>(i||list.length>1?'<h3>Version '+n.v+' · '+n.d+'</h3>':'')+'<ul>'+n.l.map(x=>'<li><i>'+x[0]+'</i><span><b>'+x[1]+'</b>'+x[2]+'</span></li>').join('')+'</ul>').join('');
+  $('newsold').hidden=list.length>=NEWS.length;if(!$('news').open)$('news').showModal();$('news').scrollTop=0;newsSeen();
+}
+function newsDue(){
+  let was=null;try{was=localStorage.getItem(NEWSK)}catch(e){return}
+  if(was===null&&FRESH){newsSeen();return}
+  const list=NEWS.filter(n=>was===null?n===NEWS[0]:n.v>+was);if(!list.length)return;
+  if(S||document.querySelector('dialog[open]')){setTimeout(newsDue,4000);return} // not during a workout or over another window
+  newsOpen(list);
+}
+$('newslink').addEventListener('click',()=>newsOpen([NEWS[0]],true));
+$('newsold').addEventListener('click',()=>newsOpen(NEWS,true));
+$('newsok').addEventListener('click',()=>$('news').close());
 
 // ---------- updates ----------
 // The Android app downloads newer website files by itself (LiveUpdate plugin) and shows them after a reload.
 // The page address stays the same, so everything saved on the phone stays too.
-const LUP=plug('LiveUpdate'),VERK='ember.ver.v1';
+const LUP=plug('LiveUpdate');
 let luNew='',luTouched=false;
 const vnum=v=>(/(\d+)$/.exec(v||'')||[])[1]||'';
 function verLine(v,more){if(!vnum(v))return;const el=$('verline');el.textContent='This is version '+vnum(v)+'.'+(more||'');el.hidden=false}
-function luShow(st){
+function luShow(st){ // the version line in the guide, and the bar at the top
   if(!st||!st.version)return;
   luNew=st.pending||'';$('upd').hidden=!luNew;
   verLine(st.version,luNew?' Version '+vnum(luNew)+' is ready: tap the bar at the top.':'');
@@ -2306,12 +2537,11 @@ if(LUP){
   try{const l=LUP.addListener('ready',luReady);l&&l.catch&&l.catch(()=>{})}catch(e){}
   LUP.status().then(st=>{luShow(st);
     if(!st||!st.version)return;
-    let was='';try{was=localStorage.getItem(VERK)||'';localStorage.setItem(VERK,st.version)}catch(e){}
-    if(was&&was!==st.version&&+vnum(st.version)>+vnum(was))toast('Updated to version '+vnum(st.version));
   }).catch(()=>{});
 }else if(location.protocol!=='file:'){
   fetch('sw.js').then(r=>r.ok?r.text():'').then(t=>{const m=/VERSION\s*=\s*'([^']+)'/.exec(t);if(m)verLine(m[1])}).catch(()=>{});
 }
+newsDue();
 }
 </script>
 </body>

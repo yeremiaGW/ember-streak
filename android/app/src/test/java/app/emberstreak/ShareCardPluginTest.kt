@@ -48,6 +48,14 @@ class ShareCardPluginTest {
     }
 
     @Test
+    fun backupsAreCheckedToo() {
+        assertTrue(ShareCardPlugin.isJson("{\"app\":\"ember-streak\"}".toByteArray()))
+        assertFalse(ShareCardPlugin.isJson("<html>".toByteArray()))
+        assertFalse(ShareCardPlugin.isJson(ByteArray(0)))
+        assertEquals("ember-streak-backup-2026-12-22.json", ShareCardPlugin.safeName("ember-streak-backup-2026-12-22.json", "json", "ember-streak-backup.json"))
+    }
+
+    @Test
     fun theCacheFolderHasAShareableAddress() {
         val file = File(File(ctx.cacheDir, "share").apply { mkdirs() }, "ember-week-2026-12-21.png")
         file.writeBytes(byteArrayOf(1))

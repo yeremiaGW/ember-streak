@@ -26,7 +26,16 @@ A separate strawberry-themed app for iPhone, served at /ember-streak/berry/. It 
 - Reminders use `@capacitor/local-notifications`. The page plans them (`remPlan`) and schedules them as inexact alarms (`isExactNotification:false`), so no exact-alarm permission is needed.
 - The home screen widget (`StreakWidget.kt`, `WidgetState.kt`) shows a snapshot the page saves through `WidgetPlugin`. `android/app/src/test` checks it with Robolectric; the Android workflow runs those tests.
 - Quests and streak freezes are in both `index.html` and `berry/index.html`: keep the two in step.
+- `ShareCardPlugin.file` also saves backups, because an Android web view can't download files. APKs older than version 19 don't have it, so the page points to Copy there.
 - The share card (the "share card" block) is in both pages too. It draws a 1080×1350 canvas and sends it with the Web Share API. The video version animates the same drawing (`drawCard` with a time) on the preview canvas at 720×900 and records it with `MediaRecorder` before the user taps Share, because the share sheet only opens straight from a tap. Inside the Android app that API doesn't exist, so the page calls `ShareCardPlugin.kt` (`plug('ShareCard').image` or `.video`), which writes the file to the app's cache and opens the share sheet. APKs older than the plugin show a message asking to install the newest app.
+
+## Logging, tabs and the update log (Ember)
+- The log panel (`openLog`, `LOG`) edits a draft of one day. Nothing may change the log, XP, achievements or quests until `saveLog`. The panel closes before Ember's strike plays, so the strike is always in view.
+- Today must fit on one phone screen (checked at 360×740 and up). Extra detail goes in folds (`.fd` sections with `.wx` parts). On phones the Ember, Stats and Awards tabs show one view at a time (`data-v`, `VIEW`); wide screens show everything.
+- `render()` draws only the tab on screen (`CURT`). Call `showTab` or `render` after switching.
+- `NEWS` holds the update log. Every version bump adds one entry at the top, and `NEWS[0].v` must equal the number in `sw.js`.
+- Several tabs can be open: `freshen()` runs before every tap and takes over what another tab saved. New saved state must be added to `loadState`, `snapAll` and `putAll`.
+- Berry still has the older layout; the owner wants to try this one in Ember first.
 
 ## Ember's art
 - Ember is drawn in code in `index.html` (the "pixel drawing" and "animation" blocks). Each form is still an 8×8 grid in `FORMS` and `LINES`; `build` turns it into a 32×32 flame. Everything is laid out on a 56×56 stage: Ember's box is x and y 12 to 43, the ground starts at y 44.

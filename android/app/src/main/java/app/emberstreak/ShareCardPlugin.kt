@@ -10,7 +10,7 @@ import com.getcapacitor.PluginMethod
 import com.getcapacitor.annotation.CapacitorPlugin
 import java.io.File
 
-/** Sends a picture or a short video the web page made (the share card) to Android's share sheet. */
+/** Sends a file the web page made (a share card picture or video, or a backup) to Android's share sheet. */
 @CapacitorPlugin(name = "ShareCard")
 class ShareCardPlugin : Plugin() {
     /** Takes {data: a PNG as base64, name: a file name, text: an optional message} and opens the share sheet. */
@@ -24,6 +24,10 @@ class ShareCardPlugin : Plugin() {
         if (webm) send(call, "video/webm", "webm", "ember-streak.webm") { isWebm(it) }
         else send(call, "video/mp4", "mp4", "ember-streak.mp4") { isMp4(it) }
     }
+
+    /** A backup: {data: the JSON text as base64, name}. The share sheet offers Drive, Files and other places to keep it. */
+    @PluginMethod
+    fun file(call: PluginCall) = send(call, "application/json", "json", "ember-streak-backup.json") { isJson(it) }
 
     private fun send(call: PluginCall, mime: String, ext: String, fallback: String, valid: (ByteArray) -> Boolean) {
         val data = call.getString("data")
@@ -73,6 +77,9 @@ class ShareCardPlugin : Plugin() {
         /** WebM files start with the EBML marker 1A 45 DF A3. */
         fun isWebm(b: ByteArray): Boolean =
             b.size > 4 && b[0] == 0x1A.toByte() && b[1] == 0x45.toByte() && b[2] == 0xDF.toByte() && b[3] == 0xA3.toByte()
+
+        /** A backup is one JSON object. */
+        fun isJson(b: ByteArray): Boolean = b.size > 1 && b[0] == '{'.code.toByte() && b[b.size - 1] == '}'.code.toByte()
 
         /** Keeps letters, digits, dots and dashes of the suggested name, and makes sure it ends in the right extension. */
         fun safeName(name: String?, ext: String = "png", fallback: String = "ember-streak.png"): String {
