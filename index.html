@@ -477,7 +477,7 @@ header{padding-bottom:0}
 /* version 20: more information */
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .f4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.f4>div{border-top:1px solid #33332F;padding-top:7px}.f4 .lb{font-size:12px;letter-spacing:0;white-space:nowrap}.f4 b{display:block;font:800 18px/1.15 Archivo,sans-serif;white-space:nowrap}
-.dsp{display:flex;justify-content:center;gap:2px;height:12px}.dsp i{font:700 12px/12px 'JetBrains Mono',monospace;font-style:normal;color:#ff9a4a}.dsp i.gym{color:#ff6a5a}.dsp i.swim{color:#6cc1ff}
+.dsp{display:flex;justify-content:center;gap:2px;height:12px}.dsp i{font:700 12px/12px 'JetBrains Mono',monospace;font-style:normal;color:#ff9a4a}.dsp i.gym{color:#ff6a5a}.dsp i.swim{color:#6cc1ff}.dsp i.sun{color:#F2C94C}
 .ql{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:7px 0;border-top:1px solid #2E2E2A}.ql b{font:700 15px/1.2 Archivo,sans-serif}.ql .lb{font-size:12px;letter-spacing:.02em}.ql .bar{grid-column:1/-1;margin-top:3px;height:6px}.ql.done b{color:var(--dim)}.ql.done .lb{color:var(--o)}
 #quests{margin-top:4px}.fd:not(.open)>.fold+#quests{margin-top:10px}
 .go2::after{transform:none!important}
@@ -498,6 +498,28 @@ header{padding-bottom:0}
 #newsnt{margin-top:10px}
 #updnbtn[aria-pressed=true]{border-color:var(--o);color:var(--o)}
 @media(max-width:879px){.hero .stage{width:auto;margin:-12px -12px 0;border-radius:10px 10px 0 0;height:clamp(210px,calc(100dvh - 511px - env(safe-area-inset-bottom,0px)),440px)}}
+/* choosing a workout */
+#msport .ms{grid-template-columns:98px minmax(0,1fr) auto}#msport .ms b{font-size:16px;line-height:1.1}
+#bysp td+td,#bysp th+th{padding-left:9px}#bysp td:first-child{white-space:normal}
+.dayhead{flex-wrap:nowrap}.logst{flex-wrap:nowrap;gap:8px}.draft,#log .tick{white-space:nowrap}@media(max-width:380px){#log h2{font-size:20px}#log .tick{font-size:13px;gap:7px}}
+.sport .ty .k{font-size:12px;letter-spacing:-.02em;white-space:nowrap}
+.sport .nm{min-width:0}.sport h3.lg{font-size:17px}
+.sport .ty{width:100%;height:auto;min-height:46px;background:none;color:var(--pi);text-align:left;padding:0;border-radius:6px;display:flex;flex-direction:column;justify-content:center;font:inherit}.sport .ty u{font-weight:700;color:#A33A0C;text-underline-offset:3px;margin-right:5px}
+.lvs .chg{flex:0 0 auto;color:var(--o);border-style:dashed}.lvs button{padding:0 8px}
+#pick{width:min(560px,100vw);max-width:none;height:min(860px,100dvh);max-height:none;padding:0;overflow:hidden;box-sizing:border-box;border-radius:18px}
+#pick[open]{display:flex;flex-direction:column}
+#pick>*{flex:none;margin-left:16px;margin-right:16px}
+#pick .pkh{padding-top:max(14px,env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px));flex-wrap:nowrap}#pickh{font:900 25px/1.1 Archivo,sans-serif;margin:3px 0 0;outline:none}
+.pks{position:relative;margin-top:12px}.pks svg{position:absolute;left:14px;top:15px;width:20px;height:20px;fill:var(--dim);shape-rendering:crispEdges}
+#pick .pks input{width:100%;height:50px;padding:0 12px 0 46px;font:600 18px Archivo,sans-serif;border-radius:12px;border:1px solid #55554F;background:#121211;color:var(--ink);color-scheme:dark;-webkit-appearance:none;appearance:none}#pick .pks input::placeholder{color:var(--dim);opacity:1}
+#pick .pkc{display:flex;gap:6px;overflow-x:auto;margin:10px 0 0;padding:0 16px 10px;scrollbar-width:none;border-bottom:1px solid #2E2E2A}.pkc::-webkit-scrollbar{display:none}
+.pkc button{flex:none;min-height:44px;border-radius:10px;border:1px solid #33332F;background:none;color:var(--dim);font:700 14px Archivo,sans-serif;padding:0 13px}.pkc button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#0B0B0B}
+#pick .pkl{flex:1 1 0;min-height:0;overflow-y:auto;margin:0;padding:0 16px max(20px,env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px));overscroll-behavior:contain}
+.pkl h3{font:500 13px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin:16px 0 4px}
+.wk{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:0 12px;align-items:center;width:100%;min-height:56px;padding:7px 0;background:none;border:0;border-top:1px solid #2E2E2A;text-align:left;color:var(--ink)}
+.wk svg{width:32px;height:32px;fill:var(--c);shape-rendering:crispEdges}.wk b{display:block;font:800 17px/1.15 Archivo,sans-serif}.wk .lb{font-size:12px;letter-spacing:0;margin-top:2px}.wk .r{text-align:right;font:500 13px/1.3 'JetBrains Mono',monospace;color:var(--dim)}.wk .r em{display:block;font-style:normal;color:var(--o)}
+.wk mark{background:none;color:var(--o)}.wk[aria-current=true] b{color:var(--o)}
+@media(max-width:560px){#pick{border:0;border-radius:0;margin:0;height:100dvh}}
 </style>
 </head>
 <body>
@@ -699,17 +721,23 @@ header{padding-bottom:0}
     <div class="mixbar" id="mixbar"></div>
     <p class="lb" id="evmix"></p>
     <div id="tree"></div>
-    <p class="note">Ember evolves at levels 5, 10, 18, 25, 28, 32, 36 and 40. Each time, your last 8 weeks decide the form: if running, gym or swimming makes up half or more of your minutes, Ember takes that path (Wildfire, Forge or Tide). A balanced mix follows the Sun path. All paths meet in one last evolution at level 70.</p>
+    <p class="note">Ember evolves at levels 5, 10, 18, 25, 28, 32, 36 and 40. Each time, your last 8 weeks decide the form: if half or more of your minutes feed one path, Ember takes it. Running, walking and cycling feed Wildfire, strength and combat feed Forge, water sports feed Tide. Ball games, racket sports, yoga, dance or a mix follow the Sun path. All paths meet in one last evolution at level 70.</p>
   </section>
 </main>
 <dialog id="log" class="plate" aria-labelledby="dayname">
   <div class="grab" aria-hidden="true"></div>
   <div class="row dayhead"><div><p class="lb" id="daylb">Today</p><h2 id="dayname">Saturday 19 December</h2></div><button type="button" class="x" id="logx">Cancel</button></div>
   <p id="lognote" hidden></p>
-  <div class="row logst"><span class="draft" id="logst" aria-live="polite">Nothing added yet</span><button class="tick" id="tick" type="button" aria-pressed="false"><span class="box" id="tickbox"></span><span>Active day, no minutes</span></button></div>
+  <div class="row logst"><span class="draft" id="logst" aria-live="polite">Nothing yet</span><button class="tick" id="tick" type="button" aria-pressed="false"><span class="box" id="tickbox"></span><span>Active day, no minutes</span></button></div>
   <div id="sports"></div>
   <p class="lb" id="dayimp"></p>
   <button type="button" class="save" id="logsave" disabled>Save workout</button>
+</dialog>
+<dialog id="pick" aria-labelledby="pickh">
+  <div class="row pkh"><div><p class="lb" id="picklb">Third workout</p><h2 id="pickh" tabindex="-1" autofocus>Choose a workout</h2></div><button type="button" class="ghost" id="pickx">Close</button></div>
+  <div class="pks"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M2 0h3v1H2zM1 1h1v1H1zM5 1h1v1H5zM0 2h1v3H0zM6 2h1v3H6zM1 5h1v1H1zM2 6h3v1H2zM5 5h1v1H5zM6 6h1v1H6zM7 7h1v1H7z"/></svg><input id="pickq" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search workouts"></div>
+  <div class="pkc" id="pickc" role="group" aria-label="Kind of workout"></div>
+  <div class="pkl" id="pickl"></div>
 </dialog>
 <dialog id="logask">
   <p class="lb">Not saved</p>
@@ -777,7 +805,9 @@ header{padding-bottom:0}
   <p>The short version: move on 4 days a week, feed Ember, keep the streak.</p>
   <details open><summary>Logging a day</summary>
     <ul><li>On <b>Today</b>, tap <b>Log workout</b>. Each <b>+</b> adds 15 minutes to a draft.</li>
-    <li>Pick Light, Moderate or Hard for each sport. It sets calories and XP.</li>
+    <li>Run and Gym always have a row. Tap <b>Change</b> on the third one to search <span id="wkn"></span> workouts. Your choice stays there until you change it, and what you logged before stays logged.</li>
+    <li>Pick Light, Moderate or Hard for each workout. It sets calories and XP.</li>
+    <li>Trail runs, treadmill and intervals count for the running achievements, strength workouts for the gym ones. The rest count for time, days, calories and streaks.</li>
     <li>Nothing counts until you tap <b>Save workout</b>. Close the panel to throw the draft away.</li>
     <li>Did something else? Tick <b>Active day, no minutes</b>.</li>
     <li>Tap a day in the week to log or change it. Tap the week’s title for last week, dots and calories. You can go back 14 days. <b>Undo</b> reverses your last change.</li></ul></details>
@@ -793,7 +823,7 @@ header{padding-bottom:0}
     <li>Tap your streak on <b>Today</b> to see it. It only changes how Ember looks: Smouldering, Glowing coals, Steady or Blazing. You never lose levels.</li></ul></details>
   <details><summary>Evolution paths</summary>
     <ul><li>Ember evolves at levels 5, 10, 18, 25, 28, 32, 36 and 40. On <b>Today</b> you see the shape of the next form and how many workouts it takes at your pace.</li>
-    <li>Your last 8 weeks decide the form. Half or more of your minutes in one sport picks its path: Wildfire (run), Forge (gym) or Tide (swim). A balanced mix follows the Sun path.</li>
+    <li>Your last 8 weeks decide the form. Half or more of your minutes on one path picks it: Wildfire (running, walking, cycling), Forge (strength and combat) or Tide (water). Ball games, racket sports, yoga, dance or a mix follow the Sun path. The workout list shows the path of each one.</li>
     <li>From level 28 Ember’s strike ends in its own way, from 32 it carries a second flame for your other sport, and from 36 the ground reacts to it.</li>
     <li>From level 26, each level between forms adds a spark that circles Ember. After level 40, every fifth level turns them into a gold star.</li>
     <li>At level 70 every path ends in the same last evolution. You only see its outline until you get there.</li></ul></details>
@@ -824,12 +854,12 @@ header{padding-bottom:0}
     <ul><li>On <b>Today</b>, tap <b>Reminders</b>, turn them on and pick a time. You get a notification only on days when the week is at risk and you haven’t been active yet.</li>
     <li>Tap <b>Add widget</b> to put your streak and this week’s days on the home screen, or long-press the home screen and choose Widgets.</li></ul></details>
   <details><summary>Live session and heart rate</summary>
-    <ul><li>On <b>Workout</b>, pick a sport and tap <b>Start</b>. Stopping adds the time, rounded to 15 minutes.</li>
+    <ul><li>On <b>Workout</b>, pick a workout and tap <b>Start</b>. Stopping adds the time, rounded to 15 minutes.</li>
     <li>Tap <b>Connect device</b> to read heart rate from a Bluetooth strap, armband or a watch that broadcasts heart rate.</li>
     <li>Enter your age so the app can work out zones and intensity. Each session is saved with its heart rate graph and time in zones.</li></ul></details>
   <details><summary>Watch sync (Android app)</summary>
     <ul><li>Your watch sends workouts to Mi Fitness. Mi Fitness shares them with Health Connect. Ember Streak reads them from there.</li>
-    <li>On <b>Workout</b>, tap <b>Connect</b> under <b>Steps and watch</b>, then <b>Sync now</b>. Workouts are added once and never twice.</li></ul></details>
+    <li>On <b>Workout</b>, tap <b>Connect</b> under <b>Steps and watch</b>, then <b>Sync now</b>. Workouts are added once and never twice. Walks count from 10 minutes.</li></ul></details>
   <details><summary>Calories and weight</summary>
     <ul><li>Log your weight on <b>Stats</b>. Calories are estimated from the sport, intensity, minutes and your weight.</li></ul></details>
   <details><summary>Backup and moving phones</summary>
@@ -872,10 +902,165 @@ const LINES={
   swim:{name:'Tide',pal:{body:'#3EA6F2',hi:'#E6F6FF'},names:['Wisp','Tide','Riptide','Maelstrom','Tsunami','Leviathan','Abyss','Tempest']}
 };
 const FORMN=[2,3,4,5,6,7,8,9],LASTF=10; // the forms on a path, and the last form
-const SPORTS=[['run','Run'],['gym','Gym'],['swim','Swim']];
+const SPORTS=[['run','Run'],['gym','Gym'],['swim','Swim']],BASE=SPORTS.map(x=>x[0]); // the sports with their own achievements
+// Every workout: [id, name, group, evolution path, calories per kg and hour when light, moderate and hard (MET), extra search words, which achievements it counts for].
+// Run and Gym always have their own row in the log; the third row shows THIRD, which can be any of the others.
+// Never change or reuse an id: days are saved with it. A new entry only needs a line here (and in HCT if watches know it).
+const WGR=[['foot','Run and walk'],['bike','Cycling'],['gym','Gym and strength'],['water','Water'],['ball','Ball and team'],['racket','Racket'],['fight','Combat'],['mind','Mind and body'],['dance','Dance and class'],['out','Outdoor'],['snow','Winter']];
+const WK=[
+['run','Run','foot','run',[6,9,11.5],'jog jogging lari','run'],
+['trail','Trail run','foot','run',[7,9,11.5],'mountain hill lari gunung','run'],
+['tread','Treadmill','foot','run',[6,9,11.5],'run indoor lari','run'],
+['intv','Running intervals','foot','run',[8,10.5,13],'sprint speed track lari','run'],
+['walk','Walking','foot','run',[2.8,3.8,5],'walk steps stroll jalan kaki'],
+['nordic','Nordic walking','foot','run',[4.8,6,8],'poles walk jalan'],
+['hike','Hiking','foot','run',[5,6.5,8],'hike trek trekking naik gunung mendaki'],
+['ruck','Rucking','foot','run',[5,7,8.5],'backpack weighted walk march'],
+['stairs','Stair climbing','foot','run',[4,7,9],'steps naik tangga'],
+['rope','Jump rope','foot','run',[8,11,12.3],'skipping skip lompat tali'],
+['track','Track and field','foot','run',[4,6,10],'athletics jump throw atletik'],
+['orient','Orienteering','foot','run',[6,9,11],'map navigation'],
+['wheel','Wheelchair workout','foot','run',[3,5,7],'push handcycle kursi roda'],
+['bike','Cycling','bike','run',[4,6.8,10],'bike bicycle ride gowes sepeda bersepeda'],
+['road','Road cycling','bike','run',[6.8,8,12],'bike race sepeda balap'],
+['mtb','Mountain biking','bike','run',[7,8.5,12],'mtb bike downhill sepeda gunung'],
+['spin','Spinning class','bike','run',[5,7,9],'indoor cycling bike rpm'],
+['stat','Stationary bike','bike','run',[4,6.8,8.8],'exercise bike indoor sepeda statis'],
+['ebike','E-bike ride','bike','run',[4,5,6],'electric bike sepeda listrik'],
+['bmx','BMX','bike','run',[6,8.5,10],'bike tricks sepeda'],
+['gym','Gym','gym','gym',[3.5,5,6],'weights strength fitness workout','gym'],
+['lift','Weightlifting','gym','gym',[3.5,5,6],'weights barbell dumbbell olympic angkat beban','gym'],
+['power','Powerlifting','gym','gym',[3.5,5,6],'squat bench deadlift','gym'],
+['push','Push day','gym','gym',[3.5,5,6],'chest shoulders triceps dada bahu','gym'],
+['pull','Pull day','gym','gym',[3.5,5,6],'back biceps punggung','gym'],
+['legs','Leg day','gym','gym',[3.5,5,6],'squat glutes kaki','gym'],
+['calis','Calisthenics','gym','gym',[2.8,3.8,7.5],'bodyweight pull up push up street workout','gym'],
+['core','Core and abs','gym','gym',[2.8,3.8,6],'plank sit up crunch perut','gym'],
+['hiit','HIIT','gym','gym',[5,7.5,9],'interval training tabata','gym'],
+['circuit','Circuit training','gym','gym',[4.3,6,8],'stations','gym'],
+['cross','CrossFit','gym','gym',[5,7,9],'wod functional','gym'],
+['kettle','Kettlebell','gym','gym',[5,7.5,9.8],'swing','gym'],
+['band','Resistance bands','gym','gym',[2.8,3.5,5],'elastic','gym'],
+['trx','Suspension training','gym','gym',[3.5,4.5,6],'trx straps','gym'],
+['plyo','Plyometrics','gym','gym',[5,7.5,9],'jump box burpee','gym'],
+['strong','Strongman','gym','gym',[4,6,8],'tyre tire log carry','gym'],
+['boot','Boot camp','gym','gym',[4,6,8],'bootcamp class','gym'],
+['ellip','Elliptical','gym','gym',[4,5,7],'cross trainer','gym'],
+['rowm','Rowing machine','gym','gym',[4.8,7,8.5],'erg ergometer concept','gym'],
+['stairm','Stair machine','gym','gym',[5,7.5,9.3],'stairmaster climber','gym'],
+['ropes','Battle ropes','gym','gym',[5,8,10],'','gym'],
+['home','Home workout','gym','gym',[2.8,3.8,6],'video bodyweight rumah','gym'],
+['swim','Swim','water','swim',[5,7,10],'swimming pool laps lanes freestyle breaststroke renang berenang','swim'],
+['open','Open water swim','water','swim',[6,7.5,10],'swimming sea lake renang laut','swim'],
+['aqua','Water aerobics','water','swim',[3,5.3,7],'aqua gym aquafit senam air'],
+['aquajog','Water running','water','swim',[5,6.8,9.8],'aqua jogging'],
+['polo','Water polo','water','swim',[6,8.5,10],'polo air'],
+['snork','Snorkeling','water','swim',[3.5,5,6.5],'snorkel'],
+['scuba','Scuba diving','water','swim',[5,7,9],'dive menyelam selam'],
+['freed','Freediving','water','swim',[4,6,8],'apnea dive selam'],
+['surf','Surfing','water','swim',[3,5,6.5],'waves bodyboard selancar'],
+['wsurf','Windsurfing','water','swim',[3,5,9],'sail'],
+['kite','Kitesurfing','water','swim',[5,8,11],'kiteboarding'],
+['wake','Wakeboarding','water','swim',[4,6,7.5],'water ski'],
+['sup','Paddleboarding','water','swim',[2.8,6,9],'sup stand up paddle'],
+['kayak','Kayaking','water','swim',[3.5,5,8],'paddle dayung'],
+['canoe','Canoeing','water','swim',[2.8,5.8,9],'paddle kano'],
+['row','Rowing','water','swim',[3.5,7,10],'boat crew dayung'],
+['dragon','Dragon boat','water','swim',[5,7.5,9.5],'paddle perahu naga'],
+['raft','Rafting','water','swim',[4,5,7],'white water arung jeram'],
+['sail','Sailing','water','swim',[3,3.3,4.5],'boat yacht layar'],
+['soccer','Football','ball','sun',[5,7,10],'soccer sepak bola mini soccer'],
+['futsal','Futsal','ball','sun',[6,8,10],'indoor football soccer'],
+['basket','Basketball','ball','sun',[4.5,6.5,8],'hoops basket'],
+['volley','Volleyball','ball','sun',[3,4,6],'voli'],
+['beachv','Beach volleyball','ball','sun',[5,8,9],'voli pantai'],
+['takraw','Sepak takraw','ball','sun',[4,7,9],'kick volleyball'],
+['rugby','Rugby','ball','sun',[5,7,8.3],''],
+['amfoot','American football','ball','sun',[4,6.5,8],'nfl flag football'],
+['aussie','Australian football','ball','sun',[5,7,9],'afl footy'],
+['hand','Handball','ball','sun',[6,8,10.5],'bola tangan'],
+['netb','Netball','ball','sun',[5,7,8.5],''],
+['hockey','Field hockey','ball','sun',[5.5,7.8,9],'hoki'],
+['floorb','Floorball','ball','sun',[5,7.5,9],'roller hockey hoki'],
+['lax','Lacrosse','ball','sun',[6,8,9],''],
+['baseb','Baseball','ball','sun',[3.5,5,6],'bisbol'],
+['softb','Softball','ball','sun',[3.5,5,6],'sofbol'],
+['cricket','Cricket','ball','sun',[3.5,4.8,6],'kriket'],
+['frisbee','Ultimate frisbee','ball','sun',[4,6.5,8],'disc'],
+['dodge','Dodgeball','ball','sun',[4,5,7],''],
+['golf','Golf','ball','sun',[3.5,4.8,5.3],'driving range'],
+['bowl','Bowling','ball','sun',[2.5,3,3.8],'boling'],
+['badm','Badminton','racket','sun',[4.5,5.5,7],'shuttlecock bulu tangkis bulutangkis'],
+['tennis','Tennis','racket','sun',[5,7.3,8],'tenis'],
+['pingp','Table tennis','racket','sun',[3.5,4,6],'ping pong tenis meja'],
+['padel','Padel','racket','sun',[5,6,8],'paddle tennis'],
+['pickle','Pickleball','racket','sun',[3.5,4.5,6],''],
+['squash','Squash','racket','sun',[6,7.3,10],''],
+['racq','Racquetball','racket','sun',[5.5,7,10],''],
+['box','Boxing','fight','gym',[5.5,7.8,10.5],'punching bag sparring tinju'],
+['kickb','Kickboxing','fight','gym',[5.5,7.5,10.3],'cardio boxing'],
+['muay','Muay Thai','fight','gym',[5.5,7.5,10.3],'thai boxing'],
+['mma','MMA','fight','gym',[6,8,10.3],'mixed martial arts'],
+['bjj','Jiu-jitsu','fight','gym',[5,7.5,10],'bjj grappling'],
+['judo','Judo','fight','gym',[5,8,10.3],''],
+['karate','Karate','fight','gym',[5,7.5,10],'martial arts bela diri'],
+['tkd','Taekwondo','fight','gym',[5,7.5,10],'martial arts bela diri'],
+['silat','Pencak silat','fight','gym',[5,7.5,10],'martial arts bela diri'],
+['kungfu','Kung fu','fight','gym',[5,7.5,10],'wushu martial arts'],
+['marts','Martial arts','fight','gym',[5,7.5,10],'self defence bela diri krav maga aikido'],
+['wrest','Wrestling','fight','gym',[5,6,8],'gulat'],
+['capo','Capoeira','fight','gym',[5,7.5,10],''],
+['fence','Fencing','fight','gym',[4,6,8],'sword anggar'],
+['yoga','Yoga','mind','sun',[2.5,3.3,4.5],'vinyasa hatha flow'],
+['pyoga','Power yoga','mind','sun',[3.5,4,5],'ashtanga'],
+['hyoga','Hot yoga','mind','sun',[3,4,5],'bikram'],
+['pilates','Pilates','mind','sun',[2.8,3.5,5],'reformer mat'],
+['stretch','Stretching','mind','sun',[2.3,2.5,3],'foam roll flexibility peregangan'],
+['mobil','Mobility','mind','sun',[2.3,2.8,3.5],'warm up recovery joints'],
+['taichi','Tai chi','mind','sun',[2.5,3.3,4],'qigong'],
+['barre','Barre','mind','sun',[2.8,4,5],'ballet workout'],
+['rehab','Rehab exercises','mind','sun',[2.3,3,4],'physio physiotherapy therapy fisioterapi'],
+['dance','Dancing','dance','sun',[3.5,5.5,7.8],'dance party menari joget'],
+['zumba','Zumba','dance','sun',[4.5,6.5,8],'dance fitness'],
+['aero','Aerobics','dance','sun',[5,6.5,8],'senam cardio class'],
+['class','Fitness class','dance','sun',[4.3,6,8],'group class senam les mills'],
+['step','Step aerobics','dance','sun',[5.5,7.5,9.5],'senam class'],
+['hiphop','Hip-hop dance','dance','sun',[4,6,8],'kpop k-pop street breakdance'],
+['latin','Salsa and Latin','dance','sun',[3.5,4.8,7],'bachata ballroom'],
+['ballet','Ballet','dance','sun',[4,5,6.8],'balet'],
+['pole','Pole dance','dance','sun',[3.5,5,7],'pole fitness'],
+['gymn','Gymnastics','dance','sun',[3.8,5,6.5],'tumbling senam lantai'],
+['cheer','Cheerleading','dance','sun',[4,6,7],''],
+['tramp','Trampoline','dance','sun',[3.5,5,8],'jump rebounder'],
+['climb','Rock climbing','out','gym',[5,7,9],'rope sport climbing panjat tebing'],
+['bould','Bouldering','out','gym',[5,7,8.8],'climbing wall panjat'],
+['mount','Mountaineering','out','run',[6,8,10],'alpine summit naik gunung'],
+['parkour','Parkour','out','gym',[5,8,10],'freerunning'],
+['ocr','Obstacle course','out','run',[5,8,10],'spartan mud race'],
+['tri','Triathlon training','out','run',[6,8,11],'brick duathlon ironman'],
+['skate','Skateboarding','out','sun',[4,5,7.5],'longboard'],
+['inline','Inline skating','out','run',[5,7.5,9.8],'rollerblade roller skates sepatu roda'],
+['horse','Horse riding','out','sun',[3.8,5.5,7.3],'equestrian berkuda'],
+['arch','Archery','out','sun',[3.5,4.3,5],'bow panahan'],
+['garden','Gardening','out','sun',[3,3.8,5],'yard digging berkebun'],
+['chores','Active chores','out','sun',[2.5,3.3,4],'housework cleaning moving bersih'],
+['ski','Skiing','snow','sun',[4.3,5.3,8],'downhill alpine ski'],
+['xc','Cross-country skiing','snow','run',[6.8,9,12.5],'nordic langlauf'],
+['board','Snowboarding','snow','sun',[4.3,5.3,8],''],
+['ice','Ice skating','snow','run',[5.5,7,9],'figure speed seluncur es'],
+['iceh','Ice hockey','snow','sun',[6,8,10],'hoki es'],
+['shoe','Snowshoeing','snow','run',[5.3,8,10],''],
+['other','Other workout','out','sun',[3,5,7],'anything else custom lainnya sport']
+];
+const TY={};for(const [id,n,g,p,m,a,c] of WK)TY[id]={id,n,g,p,m,c:c||'',s:(n+' '+a).toLowerCase()};
+const okTy=id=>typeof id==='string'&&Object.hasOwn(TY,id),SOFT={mind:1}; // gentle ones start at light
+// The exercise types of Health Connect that aren't plain runs, gym sessions or swims.
+const HCT={0:'other',2:'badm',4:'baseb',5:'basket',8:'bike',9:'stat',10:'boot',11:'box',13:'calis',14:'cricket',16:'dance',25:'ellip',26:'class',27:'fence',28:'amfoot',29:'aussie',31:'frisbee',32:'golf',34:'gymn',35:'hand',36:'hiit',37:'hike',38:'iceh',39:'ice',44:'marts',46:'canoe',48:'pilates',50:'racq',51:'climb',53:'row',54:'rowm',55:'rugby',57:'tread',58:'sail',59:'scuba',60:'inline',61:'ski',62:'board',63:'shoe',64:'soccer',65:'softb',66:'squash',68:'stairs',69:'stairm',71:'stretch',72:'surf',73:'open',75:'pingp',76:'tennis',78:'volley',79:'walk',80:'polo',82:'wheel',83:'yoga'};
+// The four evolution paths by what feeds them, and their chart colours.
+const PATHS=['run','gym','swim','sun'],PSAY={run:'endurance',gym:'strength and combat',swim:'water',sun:'games, balance or a mix'};
+let THIRD='swim'; // the workout in the third row
 const GOAL=4,STEP=15,MAXM=600,BACK=14,DOTS=10,BLOCK=30;
 const BODY='#EB5A1E',HI='#F2F2EF',DIM='#A2481B';
-const MET={run:[6,9,11.5],gym:[3.5,5,6],swim:[5,7,10]};
 const LVL=['Light','Moderate','Hard'];
 const LS='ember.days.v1',LSW='ember.profile.v1';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -892,8 +1077,19 @@ const DAY=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const DAYL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const clampM=v=>{v=Math.round(Number(v)/STEP)*STEP;return Number.isFinite(v)?Math.max(0,Math.min(MAXM,v)):0};
 const lvl=v=>[1,2,3].includes(Number(v))?Number(v):2;
-const clean=o=>({tick:!!(o&&o.tick),run:clampM(o&&o.run),gym:clampM(o&&o.gym),swim:clampM(o&&o.swim),runI:lvl(o&&o.runI),gymI:lvl(o&&o.gymI),swimI:lvl(o&&o.swimI)});
-const mins=o=>o?o.run+o.gym+o.swim:0;
+// A day: ticked, minutes and intensity of run, gym and swim, and x with every other workout as {id:[minutes, intensity]}. x is only there when it holds something, and is never changed in place.
+const clean=o=>{
+  const d={tick:!!(o&&o.tick),run:clampM(o&&o.run),gym:clampM(o&&o.gym),swim:clampM(o&&o.swim),runI:lvl(o&&o.runI),gymI:lvl(o&&o.gymI),swimI:lvl(o&&o.swimI)},x={};
+  if(o&&o.x&&typeof o.x==='object')for(const id in o.x){const v=o.x[id],m=okTy(id)&&!BASE.includes(id)&&Array.isArray(v)?clampM(v[0]):0;if(m)x[id]=[m,lvl(v[1])]}
+  if(Object.keys(x).length)d.x=x;return d};
+const getM=(o,id)=>!o?0:BASE.includes(id)?o[id]:o.x&&o.x[id]?o.x[id][0]:0;
+const getL=(o,id)=>BASE.includes(id)?lvl(o&&o[id+'I']):o&&o.x&&o.x[id]?lvl(o.x[id][1]):SOFT[TY[id].g]?1:2;
+const put=(o,id,m,l)=>{if(BASE.includes(id))return{...o,[id]:m,[id+'I']:l};const n={...o},x={...o.x};if(m)x[id]=[m,l];else delete x[id];if(Object.keys(x).length)n.x=x;else delete n.x;return n};
+// Everything done on a day as [id, minutes, intensity].
+const parts=o=>{const L=[];if(!o)return L;for(const id of BASE)if(o[id])L.push([id,o[id],lvl(o[id+'I'])]);for(const id in o.x||{})L.push([id,o.x[id][0],lvl(o.x[id][1])]);return L};
+const mins=o=>{if(!o)return 0;let m=o.run+o.gym+o.swim;for(const id in o.x||{})m+=o.x[id][0];return m};
+// The same, joined by sport as {sport: [minutes, highest intensity]}: a trail run counts as run and leg day as gym, anything without a sport of its own is one by itself.
+const bySport=o=>{const B={};parts(o).forEach(([id,m,l])=>{const k=TY[id].c||id,b=B[k]=B[k]||[0,1];b[0]+=m;b[1]=Math.max(b[1],l)});return B};
 const active=o=>!!o&&(o.tick||mins(o)>0);
 const empty=o=>!o||(!o.tick&&mins(o)===0);
 const isKey=k=>typeof k==='string'&&/^\d{4}-\d\d-\d\d$/.test(k);
@@ -909,19 +1105,19 @@ const LSH='ember.health.v1';
 const NATIVE=!!(window.Capacitor&&((Capacitor.isNativePlatform&&Capacitor.isNativePlatform())||(Capacitor.getPlatform&&Capacitor.getPlatform()==='android')));
 // A native plugin, or null on the web and in older Android builds without it. The Android app injects each plugin as Capacitor.Plugins.<Name>.
 const plug=n=>{const C=window.Capacitor;if(!NATIVE||!C)return null;if(C.Plugins&&C.Plugins[n])return C.Plugins[n];try{return C.registerPlugin&&(!C.isPluginAvailable||C.isPluginAvailable(n))?C.registerPlugin(n):null}catch(e){return null}};
-let H={steps:{},imp:{},last:0};
+let H={steps:{},imp:{},last:0}; // more: workouts beyond runs, gym and swims count from this moment
 function loadH(h){
   if(!h||typeof h!=='object')return;
   for(const k in h.steps||{}){const n=Math.round(Number(h.steps[k]));if(isKey(k)&&n>=0)H.steps[k]=n}
   for(const id in h.imp||{}){const v=h.imp[id];if(v&&isKey(v.d))H.imp[id]={d:v.d,s:String(v.s),m:Number(v.m)||0,a:Number(v.a)||0,b:Number(v.b)||0}}
-  H.last=Math.max(H.last,Number(h.last)||0);
+  H.last=Math.max(H.last,Number(h.last)||0);H.more=Math.max(H.more||0,Number(h.more)||0);
   if(h.skip&&Number(h.skip.at)&&Array.isArray(h.skip.d))H.skip={at:Number(h.skip.at),d:h.skip.d.filter(isKey)};
 }
 try{loadH(JSON.parse(localStorage.getItem(LSH)||'{}'))}catch(e){}
 const saveH=()=>{try{localStorage.setItem(LSH,JSON.stringify(H))}catch(e){}};
 const clampAge=v=>{v=Math.round(Number(v));return v>=10&&v<=100?v:null};
 const WR=[['1M',30],['3M',91],['6M',182],['1Y',365],['All',0]];
-const SC={run:BODY,gym:DIM,swim:HI};
+const SC={run:BODY,gym:DIM,swim:HI,sun:'#F2C94C'},colOf=id=>SC[TY[id].p];
 const isWK=k=>typeof k==='string'&&/^w-\d{4}-\d\d-\d\d$/.test(k);
 const wl=()=>WL||(WL=Object.keys(wlog).sort().map(k=>[k,wlog[k]]));
 const curW=()=>{const L=wl();return L.length?L[L.length-1][1]:weight};
@@ -929,8 +1125,8 @@ const weightOn=k=>{const L=wl();if(!L.length)return weight;let w=L[0][1];for(con
 const fmtKg=v=>v.toFixed(1)+' kg';
 const fmtD=v=>(v>0?'+':v<0?'−':'±')+Math.abs(v).toFixed(1);
 const clampW=v=>{v=Math.round(Number(v)*10)/10;return v>=20&&v<=300?v:null};
-const kc=(id,o,w)=>Math.round(MET[id][lvl(o[id+'I'])-1]*o[id]/60*w);
-const kcal=(o,w)=>w&&o?SPORTS.reduce((a,[id])=>a+kc(id,o,w),0):null;
+const kcM=(id,m,l,w)=>Math.round(TY[id].m[l-1]*m/60*w);
+const kcal=(o,w)=>w&&o?parts(o).reduce((a,[id,m,l])=>a+kcM(id,m,l,w),0):null;
 const fmtK=n=>'≈ '+n.toLocaleString('en')+' kcal';
 let off=0,lastDay=key(today());
 // Live sessions beyond the newest 40 are dropped, so what achievements need from them is kept in LIFE. to is the newest session counted in it, taps how often Ember was poked.
@@ -940,9 +1136,9 @@ function lifeAdd(L,x){const h=new Date(x.t).getHours(),z=x.z||[];if(x.avg)L.hr++
 function trimSessions(){const to=LIFE.to;sessions.slice(40).forEach(x=>{if(x.t>to)lifeAdd(LIFE,x)});sessions=sessions.slice(0,40)}
 function loadLife(o){const l=o&&o.life;if(l&&typeof l==='object')for(const k in LIFE)LIFE[k]=Math.max(LIFE[k],posInt(l[k]))}
 
-function loadLook(o){if(o&&o.paths)for(const f of FORMN)if(!paths[f]&&Object.hasOwn(LINES,o.paths[f]))paths[f]=o.paths[f];if(o&&o.look)for(const c in LOOK)if(typeof o.look[c]==='string')LOOK[c]=o.look[c];if(o&&Array.isArray(o.own))o.own.forEach(k=>{if(typeof k==='string'&&/^[a-z]+:[a-z0-9]+$/.test(k))OWN[k]=1})}
+function loadLook(o){if(o&&okTy(o.third)&&o.third!=='run'&&o.third!=='gym')THIRD=o.third;if(o&&o.paths)for(const f of FORMN)if(!paths[f]&&Object.hasOwn(LINES,o.paths[f]))paths[f]=o.paths[f];if(o&&o.look)for(const c in LOOK)if(typeof o.look[c]==='string')LOOK[c]=o.look[c];if(o&&Array.isArray(o.own))o.own.forEach(k=>{if(typeof k==='string'&&/^[a-z]+:[a-z0-9]+$/.test(k))OWN[k]=1})}
 const posInt=v=>Math.max(0,Math.round(Number(v)||0));
-const okQ=q=>Array.isArray(q)&&['days','mins','sport','hard','long','mix','early','weekend','row','kcal'].includes(q[0])&&Number.isFinite(q[1])&&q[1]>0&&(q[0]!=='sport'||SPORTS.some(x=>x[0]===q[2]));
+const okQ=q=>Array.isArray(q)&&['days','mins','sport','hard','long','mix','early','weekend','row','kcal'].includes(q[0])&&Number.isFinite(q[1])&&q[1]>0&&(q[0]!=='sport'||okTy(q[2]));
 function loadQF(o){
   const q=o&&o.quest,f=o&&o.freeze;
   if(q&&typeof q==='object'){
@@ -967,24 +1163,24 @@ const qfOut=()=>({quest:{w:QST.w,list:QST.list,done:Object.keys(QST.done).map(Nu
 let SEEN='';
 const rawState=()=>{try{return localStorage.getItem(LS)+'\n'+localStorage.getItem(LSW)}catch(e){return SEEN}};
 function loadState(){
-  days={};wlog={};WL=null;weight=null;age=null;fed=0;paths={};LIFE=life0();for(const c in LOOK)LOOK[c]='none';OWN={};
+  days={};wlog={};WL=null;weight=null;age=null;fed=0;paths={};THIRD='swim';LIFE=life0();for(const c in LOOK)LOOK[c]='none';OWN={};
   QST={w:'',list:[],done:{},sw:0,c:0,x:0,n:0,sn:0};FZ={have:[],n:0,used:{}};SEEN=rawState();
   try{const raw=JSON.parse(localStorage.getItem(LS)||'{}');for(const k in raw)if(isKey(k))days[k]=clean(raw[k])}catch(e){}
   try{const pr=JSON.parse(localStorage.getItem(LSW)||'{}')||{};weight=clampW(pr.weight);age=clampAge(pr.age);fed=Math.max(0,Math.round(Number(pr.fed)||0));loadLook(pr);loadQF(pr);loadLife(pr);const lg=pr.log||{};for(const k in lg){const v=clampW(lg[k]);if(isKey(k)&&v)wlog[k]=v}}catch(e){}
 }
 loadState();
 const FRESH=SEEN==='null\nnull'; // nothing saved yet: a new install
-function mirror(){try{localStorage.setItem(LS,JSON.stringify(days));localStorage.setItem(LSW,JSON.stringify({weight,log:wlog,age,fed,life:LIFE,paths,look:LOOK,own:Object.keys(OWN),...qfOut()}))}catch(e){}SEEN=rawState()}
+function mirror(){try{localStorage.setItem(LS,JSON.stringify(days));localStorage.setItem(LSW,JSON.stringify({weight,log:wlog,age,third:THIRD,fed,life:LIFE,paths,look:LOOK,own:Object.keys(OWN),...qfOut()}))}catch(e){}SEEN=rawState()}
 function pull(){
   if(rawState()===SEEN)return false;
   loadState();undoStack=[];loadSessions();return true;
 }
 // Everything a restore can change, so Undo can bring all of it back.
-const snapAll=()=>JSON.stringify({days,wlog,weight,age,fed,paths,look:LOOK,own:OWN,QST,FZ,sessions,H,LIFE});
+const snapAll=()=>JSON.stringify({days,wlog,weight,age,third:THIRD,fed,paths,look:LOOK,own:OWN,QST,FZ,sessions,H,LIFE});
 function putAll(x){
   days=x.days;wlog=x.wlog;weight=x.weight;WL=null;
   if(!x.QST)return;
-  age=x.age;fed=x.fed;shown=null;paths=x.paths;LOOK=x.look;OWN=x.own;QST=x.QST;FZ=x.FZ;sessions=x.sessions;saveSessions();H=x.H;saveH();if(x.LIFE)LIFE=x.LIFE;$('age').value=age??'';
+  age=x.age;THIRD=x.third||'swim';fed=x.fed;shown=null;paths=x.paths;LOOK=x.look;OWN=x.own;QST=x.QST;FZ=x.FZ;sessions=x.sessions;saveSessions();H=x.H;saveH();if(x.LIFE)LIFE=x.LIFE;$('age').value=age??'';
 }
 
 // ---------- stats ----------
@@ -1890,7 +2086,7 @@ function levelOf(xp){let L=1;while(xp>=need(L)){xp-=need(L);L++}return{L,into:xp
 const formOf=L=>{let f=0;FORM_LV.forEach((v,i)=>{if(L>=v)f=i});return f};
 // Between forms from level 26, each level adds a circling spark. From level 45, every fifth level turns them into a gold star. From 66 on, something starts to change.
 const marksAt=L=>({marks:L<26||L>65?0:L<40?L-FORM_LV[formOf(L)]:L%5,stars:L<45||L>=70?0:Math.min(5,Math.floor((L-40)/5)),near:L>65&&L<70?L-65:0});
-const dayXP=o=>{if(!active(o))return 0;let x=0;SPORTS.forEach(([id])=>{x+=o[id]/STEP*XPB[lvl(o[id+'I'])-1]});return x||10};
+const dayXP=o=>{if(!active(o))return 0;let x=0;parts(o).forEach(([,m,l])=>{x+=m/STEP*XPB[l-1]});return x||10};
 function gstats(st){
   const g={act:0,run:0,gym:0,swim:0,day:0,tot:0,hard:0,mod:0,easy:0,tri:0,triw:0,row:0,wdays:0,mdays:0,kc:0,xp:0,tk:0,hits:0,back:0,fmon:0,fqtr:0,wkM:0,moM:0,mond:0,wend:0,seven:0,two:0,dbl:0,bal:0,s3:0,s4:0,s6:0};
   const wk={},mo={},wd=[0,0,0,0,0,0,0],yr=new Set(),sr={},sp={},ks=Object.keys(days).filter(k=>active(days[k])).sort(),t=today();let run=0,prev=null;
@@ -1900,15 +2096,15 @@ function gstats(st){
     g.act++;g.xp+=dayXP(o);g.tot+=n;if(!n)g.tk++;g.day=Math.max(g.day,n);wd[i]++;yr.add(k.slice(5,7));
     if(k.endsWith('-01-01'))g.s3=1;if(k.endsWith('-13')&&i===4)g.s4=1;
     const W=wk[w]=wk[w]||{c:0,m:0,s:{},e:0},M=mo[m]=mo[m]||{c:0,m:0,s:{}},y=key(add(d,-1));W.c++;W.m+=n;M.c++;M.m+=n;if(i>4)W.e++;
-    SPORTS.forEach(([id])=>{const v=o[id];if(!v)return;kinds++;const L=lvl(o[id+'I']);
-      g[id]=Math.max(g[id],v);g[id+'T']+=v;g[id+'D']++;if(L===3){g.hard++;g[id+'H']++}else if(L===2)g.mod++;else g.easy++;
-      W.s[id]=(W.s[id]||0)+v;M.s[id]=(M.s[id]||0)+v;sr[id]=sp[id]===y?sr[id]+1:1;sp[id]=k;g[id+'R']=Math.max(g[id+'R'],sr[id])});
-    if(kinds>1)g.dbl++;if(kinds===3)g.tri++;
+    const B=bySport(o);
+    for(const id in B){const [v,L]=B[id];kinds++;if(L===3)g.hard++;else if(L===2)g.mod++;else g.easy++;W.s[id]=(W.s[id]||0)+v;M.s[id]=(M.s[id]||0)+v;
+      if(BASE.includes(id)){g[id]=Math.max(g[id],v);g[id+'T']+=v;g[id+'D']++;if(L===3)g[id+'H']++;sr[id]=sp[id]===y?sr[id]+1:1;sp[id]=k;g[id+'R']=Math.max(g[id+'R'],sr[id])}}
+    if(kinds>1)g.dbl++;if(B.run&&B.gym&&B.swim)g.tri++;
     const kg=weightOn(k);if(kg)g.kc+=kcal(o,kg);
     run=prev===y?run+1:1;prev=k;g.row=Math.max(g.row,run);
   }
   const on=k=>!!wk[k]&&wk[k].c>=GOAL,first=ks.length?key(monday(parse(ks[0]))):'';
-  for(const w in wk){const W=wk[w],n=Object.keys(W.s).length;g.wdays=Math.max(g.wdays,W.c);g.wkM=Math.max(g.wkM,W.m);if(W.c===7)g.seven++;if(W.e>1)g.wend++;if(n>1)g.two++;if(n===3)g.triw++;SPORTS.forEach(([id])=>{g[id+'W']=Math.max(g[id+'W'],W.s[id]||0)});
+  for(const w in wk){const W=wk[w],n=Object.keys(W.s).length;g.wdays=Math.max(g.wdays,W.c);g.wkM=Math.max(g.wkM,W.m);if(W.c===7)g.seven++;if(W.e>1)g.wend++;if(n>1)g.two++;if(W.s.run&&W.s.gym&&W.s.swim)g.triw++;SPORTS.forEach(([id])=>{g[id+'W']=Math.max(g[id+'W'],W.s[id]||0)});
     if(on(w)){g.hits++;if(w>first&&!on(key(add(parse(w),-7))))g.back++}}
   // a month (or quarter) is full when every week that starts in it hit the goal
   const full=(y,m,n)=>{let d=new Date(y,m,1,12);d=add(d,(8-d.getDay())%7);const end=new Date(y,m+n,1,12);for(;d<end;d=add(d,7))if(!on(key(d)))return false;return true},qs=new Set();
@@ -1976,8 +2172,8 @@ const ACH=[
   ['each','Every weekday','Times you trained each day of the week',T(1,5,20),v=>plural(v,'time'),6],
   ['year','All seasons','Months of the year trained',T(3,6,12),mo_,6],
   ['seven','Seven of seven','Weeks with all seven days',T(1,4,12),wk_,6],
-  ['triw','Triple threat','Weeks with all three sports',[[1,100],[5,0],[20,0]],wk_,7],
-  ['tri','Triathlon day','Days with all three sports',[[1,200],[3,0],[10,0]],day_,7],
+  ['triw','Triple threat','Weeks with a run, gym and a swim',[[1,100],[5,0],[20,0]],wk_,7],
+  ['tri','Triathlon day','Days with a run, gym and a swim',[[1,200],[3,0],[10,0]],day_,7],
   ['dbl','Double day','Days with two sports or more',T(1,10,40),day_,7],
   ['two','All-rounder','Weeks with two sports or more',T(2,10,30),wk_,7],
   ['bal','Balanced month','Finished months with no sport over half',T(1,3,6),mo_,7],
@@ -2006,10 +2202,10 @@ const HEAT=['Smouldering','Glowing coals','Steady','Blazing'],heatState=h=>h>=70
 function heatNow(){const t=today();let h=0;for(let i=45;i>=0;i--){const o=days[key(add(t,-i))];h=Math.max(0,h-12);if(active(o))h=Math.min(100,h+30+Math.min(20,Math.round(mins(o)/3)))}return h}
 // Training mix over the last 8 weeks (all time if those are empty) picks the evolution path.
 function mix(){
-  const t0=key(add(today(),-55)),m={run:0,gym:0,swim:0},all={run:0,gym:0,swim:0};
-  for(const k in days){const o=days[k];SPORTS.forEach(([id])=>{all[id]+=o[id];if(k>=t0)m[id]+=o[id]})}
-  const recent=m.run+m.gym+m.swim>0,use=recent?m:all,tot=use.run+use.gym+use.swim;let line='sun';
-  if(tot)SPORTS.forEach(([id])=>{if(use[id]/tot>=.5)line=id});
+  const t0=key(add(today(),-55)),m={run:0,gym:0,swim:0,sun:0},all={...m},sum=u=>PATHS.reduce((a,p)=>a+u[p],0);
+  for(const k in days)parts(days[k]).forEach(([id,v])=>{const p=TY[id].p;all[p]+=v;if(k>=t0)m[p]+=v});
+  const recent=sum(m)>0,use=recent?m:all,tot=sum(use);let line='sun';
+  if(tot)SPORTS.forEach(([p])=>{if(use[p]/tot>=.5)line=p});
   return{use,tot,line,recent};
 }
 function formAt(f){
@@ -2047,14 +2243,14 @@ const spentCoins=()=>SHOP.reduce((a,x)=>a+(OWN[x.k]?x.it[3]:0),0);
 const coinTxt=n=>n.toLocaleString('en')+' cinder'+(n===1?'':'s');
 // ---------- weekly quests ----------
 // Quest kinds: tier (1 easy, 2 medium, 3 hard), wording, and how far the week has got.
-const spLabel=s=>(SPORTS.find(q=>q[0]===s)||['',''])[1];
+const spLabel=s=>okTy(s)?TY[s].n:'';
 const QT={
   days:{tier:t=>t>=6?3:2,txt:t=>'Be active on '+t+' days',val:W=>W.c},
   mins:{tier:()=>2,txt:t=>'Log '+fmtM(t)+' in total',val:W=>W.m,fmt:fmtM},
   sport:{tier:()=>1,txt:(t,s)=>spLabel(s)+' on '+t+' days',val:(W,t,s)=>W.sd[s]||0},
   hard:{tier:t=>t>1?2:1,txt:t=>t>1?'Do '+t+' hard sessions':'Do one hard session',val:W=>W.hard},
   long:{tier:t=>t>=60?2:1,txt:t=>'Train '+fmtM(t)+' in one day',val:W=>W.max,fmt:fmtM},
-  mix:{tier:t=>t>2?3:1,txt:t=>{const l=SPORTS.map(q=>q[1].toLowerCase()).join(', ').replace(/, ([^,]*)$/,' and $1');return t>2?l[0].toUpperCase()+l.slice(1)+' this week':'Do 2 different sports'},val:W=>W.kinds},
+  mix:{tier:t=>t>2?3:1,txt:t=>'Do '+t+' different sports',val:W=>W.kinds},
   early:{tier:()=>1,txt:t=>'Be active on '+t+' days by Wednesday',val:W=>W.early},
   weekend:{tier:()=>1,txt:()=>'Work out on Saturday or Sunday',val:W=>W.wkend},
   row:{tier:()=>2,txt:t=>'Be active '+t+' days in a row',val:W=>W.row},
@@ -2067,7 +2263,7 @@ function weekInfo(wk){
     const k=key(add(m0,i)),o=days[k];
     if(!active(o)){run=0;continue}
     const mm=mins(o);W.c++;run++;W.row=Math.max(W.row,run);W.m+=mm;W.max=Math.max(W.max,mm);if(i<3)W.early++;if(i>4)W.wkend=1;
-    SPORTS.forEach(([id])=>{if(o[id]){W.sd[id]=(W.sd[id]||0)+1;seen[id]=1;if(lvl(o[id+'I'])===3)W.hard++}});
+    const B=bySport(o);for(const id in B){W.sd[id]=(W.sd[id]||0)+1;seen[id]=1;if(B[id][1]===3)W.hard++}
     W.kc+=kcal(o,weightOn(k))||0;
   }
   W.kinds=Object.keys(seen).length;W.kc=Math.round(W.kc);return W;
@@ -2078,13 +2274,13 @@ function newQuests(wk){
   let n=0,am=0,ac=0,ak=0,ah=0,amax=0;
   for(let j=1;j<=4;j++){const P=weekInfo(key(add(m0,-7*j)));if(!P.c)continue;n++;am+=P.m;ac+=P.c;ak+=P.kc;ah+=P.hard;amax=Math.max(amax,P.max);for(const id in P.sd)used[id]=1}
   if(n){am/=n;ac/=n;ak/=n;ah/=n}
-  const can=W.c+(7-di)-(active(days[key(t)])?1:0),C=[],ids=SPORTS.map(q=>q[0]),mine=ids.filter(id=>used[id]);
+  const can=W.c+(7-di)-(active(days[key(t)])?1:0),C=[],ids=['run','gym',TY[THIRD].c||THIRD].filter((x,i,a)=>a.indexOf(x)===i),mine=Object.keys(used);
   const dT=ac>=5.5?7:ac>=4.5?6:5;if(dT<=can)C.push(['days',dT]);
   C.push(['mins',Math.max(90,Math.min(600,Math.round((am||110)*1.1/15)*15))]);
   if(can>=2)(mine.length?mine:ids).forEach(id=>C.push(['sport',2,id]));
   C.push(['hard',ah>=1.5?2:1]);
   C.push(['long',amax>=60?60:45]);
-  C.push(['mix',mine.length>=2&&ids.length>=3?3:2]);
+  C.push(['mix',mine.length>=2?3:2]);
   if(di<=1)C.push(['early',2]);
   C.push(['weekend',1]);
   if(W.row>=3||7-di>=3)C.push(['row',3]);
@@ -2217,7 +2413,7 @@ const unhold=()=>{if(E.hold!=null&&!feeding){E.hold=null;render()}};
 const POWER={6:' Its strike now ends in its own way.',7:' It carries a second flame, for your other sport.',8:' The ground reacts to it now.'};
 function levelUp(L,grew,f0){
   const f=formOf(L),F=formAt(f),V=VIEWS[2],end=f===LASTF,m=marksAt(L);V.form=[F.line||'sun',f];V.an=null;
-  const say=()=>{$('lvh').textContent=end&&grew?F.name:'Level '+L;$('lvp').textContent=grew?end?'Ember reached its last evolution at level '+L+'. '+levelLine(L,f):'Ember grew into '+F.name+'!'+(POWER[f]||(!F.line?'':F.line==='sun'?' A balanced mix keeps it on the Sun path.':' Your '+{run:'running',gym:'gym work',swim:'swimming'}[F.line]+' set it on the '+LINES[F.line].name+' path.')):levelLine(L,f)};
+  const say=()=>{$('lvh').textContent=end&&grew?F.name:'Level '+L;$('lvp').textContent=grew?end?'Ember reached its last evolution at level '+L+'. '+levelLine(L,f):'Ember grew into '+F.name+'!'+(POWER[f]||(!F.line?'':F.line==='sun'?' Your mix keeps it on the Sun path.':' Your '+{run:'endurance work',gym:'strength work',swim:'time in the water'}[F.line]+' set it on the '+LINES[F.line].name+' path.')):levelLine(L,f)};
   say();
   if(grew){const o={from:[formAt(f0).line||'sun',f0],to:V.form,at:end?COMET.LAST.skyAt.evolve:8,fn:()=>{unhold();if(end)say()}};if(end&&!reduce){$('lvh').textContent='Level '+L;$('lvp').textContent='…'}play(V,'evolve',o)}
   else SFX.play(end?'z_level':m.stars&&L%5===0?'star':'level');
@@ -2240,11 +2436,13 @@ function feedEmber(){
 }
 const dlabel=k=>{const d=parse(k);return DAY[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()]+(d.getFullYear()!==today().getFullYear()?' '+d.getFullYear():'')};
 
+// Workouts by minutes, most first, filled up to n with the ones in the log's own rows.
+const topOf=(m,n)=>{const L=Object.keys(m).filter(id=>m[id]>0).sort((a,b)=>m[b]-m[a]);['run','gym',THIRD,...BASE].forEach(id=>{if(L.length<n&&!L.includes(id))L.push(id)});return L};
 // ---------- monthly totals ----------
 function month(y,m){
-  const pre=y+'-'+pad(m+1)+'-',r={act:0,min:0,kc:0,ses:0,run:{m:0,s:0},gym:{m:0,s:0},swim:{m:0,s:0}};
+  const pre=y+'-'+pad(m+1)+'-',r={act:0,min:0,kc:0,ses:0,p:{run:0,gym:0,swim:0,sun:0},t:{}}; // p: minutes by path, t: minutes and days by workout
   for(const k in days){if(!k.startsWith(pre))continue;const o=days[k];if(!active(o))continue;r.act++;r.min+=mins(o);
-    const w=weightOn(k);if(w)r.kc+=kcal(o,w);SPORTS.forEach(([id])=>{if(o[id]){r[id].m+=o[id];r[id].s++;r.ses++}})}
+    const w=weightOn(k);if(w)r.kc+=kcal(o,w);parts(o).forEach(([id,v])=>{const q=r.t[id]=r.t[id]||{m:0,s:0};q.m+=v;q.s++;r.p[TY[id].p]+=v;r.ses++})}
   return r;
 }
 // ---------- insights: year heatmap and patterns ----------
@@ -2260,28 +2458,28 @@ function renderYear(t){
   $('yrtitle').textContent=n+' active day'+(n===1?'':'s');$('yrsub').textContent=best>1?'Longest run '+best+' days':'';
 }
 function renderPatterns(t){
-  const wd=[0,0,0,0,0,0,0],tot={run:0,gym:0,swim:0};let n=0,all=0;
-  for(const k in days){const o=days[k];if(!active(o))continue;n++;wd[(parse(k).getDay()+6)%7]++;all+=mins(o);SPORTS.forEach(([id])=>{tot[id]+=o[id]})}
+  const wd=[0,0,0,0,0,0,0],tot={};let n=0,all=0;
+  for(const k in days){const o=days[k];if(!active(o))continue;n++;wd[(parse(k).getDay()+6)%7]++;all+=mins(o);parts(o).forEach(([id,v])=>{tot[id]=(tot[id]||0)+v})}
   const mx=Math.max(1,...wd),top=n?wd.indexOf(Math.max(...wd)):-1,L=['M','T','W','T','F','S','S'],LN=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
   $('wdc').innerHTML=wd.map((v,i)=>{const f=Math.round(v/mx*6);return'<div'+(i===top?' class="top"':'')+'><span>'+L[i]+'</span>'+[0,1,2,3,4,5].map(j=>'<i'+(j<f?' class="f"':'')+'></i>').join('')+'</div>'}).join('');
   $('pttitle').textContent=top<0?'How you train':'You train most on '+LN[top]+'s';
   // average active days over the last 8 finished weeks
   const m=monday(t);let a8=0;for(let w=1;w<=8;w++)for(let d=0;d<7;d++)if(active(days[key(add(m,-w*7+d))]))a8++;
-  const fav=SPORTS.map(([id,l])=>[l,tot[id]]).sort((x,y)=>y[1]-x[1])[0],f=(l,v,sub)=>'<div><p class="lb">'+l+'</p><b>'+v+'</b>'+(sub?'<p class="lb">'+sub+'</p>':'')+'</div>';
-  $('ptfacts').innerHTML=f('Days a week',(a8/8).toFixed(1),'last 8 weeks')+f('Per active day',n?fmtM(Math.round(all/n)):'—')+f('Top sport',all&&fav[1]?fav[0]:'—',all&&fav[1]?Math.round(fav[1]/all*100)+'% of time':'');
+  const fi=topOf(tot,1)[0],fav=[TY[fi].n,tot[fi]||0],f=(l,v,sub)=>'<div><p class="lb">'+l+'</p><b>'+v+'</b>'+(sub?'<p class="lb">'+sub+'</p>':'')+'</div>';
+  $('ptfacts').innerHTML=f('Days a week',(a8/8).toFixed(1),'last 8 weeks')+f('Per active day',n?fmtM(Math.round(all/n)):'—')+f('Top workout',all&&fav[1]?fav[0]:'—',all&&fav[1]?Math.round(fav[1]/all*100)+'% of time':'');
   $('ptfacts2').innerHTML=f('Active days',n.toLocaleString('en'),'all time')+f('Total time',all?Math.round(all/60).toLocaleString('en')+' h':'—')+f('Sessions',sessions.length?sessions.length:'—',sessions.length?'tracked live':'');
 }
 function renderMonth(t){
   const ms=Array.from({length:12},(_,i)=>{const d=new Date(t.getFullYear(),t.getMonth()+i-11,1,12);return{d,r:month(d.getFullYear(),d.getMonth())}});
   const max=Math.max(60,...ms.map(x=>x.r.min)),si=11+mOff,cur=ms[si];
-  $('mchart').innerHTML=ms.map((x,i)=>'<button type="button" class="mc'+(i===si?' sel':'')+(i===11?' now':'')+'" data-m="'+(i-11)+'" aria-label="'+MONL[x.d.getMonth()]+' '+x.d.getFullYear()+': '+fmtM(x.r.min)+'"><span class="st">'+SPORTS.map(([id])=>'<i style="height:'+(x.r[id].m/max*100).toFixed(2)+'%;background:'+SC[id]+'"></i>').join('')+'</span><span>'+MON[x.d.getMonth()]+'</span></button>').join('');
+  $('mchart').innerHTML=ms.map((x,i)=>'<button type="button" class="mc'+(i===si?' sel':'')+(i===11?' now':'')+'" data-m="'+(i-11)+'" aria-label="'+MONL[x.d.getMonth()]+' '+x.d.getFullYear()+': '+fmtM(x.r.min)+'"><span class="st">'+PATHS.map(id=>'<i style="height:'+(x.r.p[id]/max*100).toFixed(2)+'%;background:'+SC[id]+'"></i>').join('')+'</span><span>'+MON[x.d.getMonth()]+'</span></button>').join('');
   const d=cur.d,r=cur.r,w=curW()!=null;
   $('mlb').textContent=mOff===0?'This month':mOff===-1?'Last month':'Monthly totals';
   $('mname').textContent=MONL[d.getMonth()]+(d.getFullYear()!==t.getFullYear()?' '+d.getFullYear():'');
   $('mprev').disabled=mOff<=-11;$('mnext').disabled=mOff>=0;
   $('mfig').innerHTML=[['Active days',r.act],['Time',fmtM(r.min)],['Calories',w?'≈ '+Math.round(r.kc).toLocaleString('en'):'—'],['Sessions',r.ses]].map(([l,v])=>'<div><p class="lb">'+l+'</p><b>'+v+'</b></div>').join('');
-  const sm=Math.max(1,...SPORTS.map(([id])=>r[id].m));
-  $('msport').innerHTML=SPORTS.map(([id,l])=>'<div class="ms"><b>'+l+'</b><span class="tr"><i style="width:'+(r[id].m/sm*100).toFixed(1)+'%;background:'+SC[id]+'"></i></span><span class="v">'+fmtM(r[id].m)+' · '+r[id].s+'×</span></div>').join('');
+  const mm={};for(const id in r.t)mm[id]=r.t[id].m;const tl=topOf(mm,3).slice(0,8),sm=Math.max(1,mm[tl[0]]||0);
+  $('msport').innerHTML=tl.map(id=>{const q=r.t[id]||{m:0,s:0};return'<div class="ms"><b>'+TY[id].n+'</b><span class="tr"><i style="width:'+(q.m/sm*100).toFixed(1)+'%;background:'+colOf(id)+'"></i></span><span class="v">'+fmtM(q.m)+' · '+q.s+'×</span></div>'}).join('');
   const pd=new Date(d.getFullYear(),d.getMonth()-1,1,12),pv=si>0?ms[si-1]:{d:pd,r:month(pd.getFullYear(),pd.getMonth())},c=$('mcmp');
   if(pv.r.min&&r.min){const pc=Math.round((r.min-pv.r.min)/pv.r.min*100);c.textContent='Time '+(pc>0?'+':pc<0?'−':'±')+Math.abs(pc)+'% vs '+MONL[pv.d.getMonth()];c.classList.toggle('up',pc>0)}
   else{c.textContent=r.min?'No sessions in '+MONL[pv.d.getMonth()]+' to compare':'';c.classList.remove('up')}
@@ -2343,7 +2541,7 @@ function renderSteps(t){
 const ago=ms=>{const m=Math.round((Date.now()-ms)/60000);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':dlabel(key(new Date(ms)))};
 
 // ---------- the extra numbers on Today, Workout and Stats ----------
-const wkOf=o=>{const m0=add(monday(today()),o*7),w={m0,c:0,m:0,k:0,s:{}};for(let i=0;i<7;i++){const q=key(add(m0,i)),d=days[q];if(!active(d))continue;w.c++;w.m+=mins(d);w.k+=kcal(d,weightOn(q))||0;SPORTS.forEach(([s])=>{if(d[s])w.s[s]=(w.s[s]||0)+d[s]})}return w};
+const wkOf=o=>{const m0=add(monday(today()),o*7),w={m0,c:0,m:0,k:0,s:{}};for(let i=0;i<7;i++){const q=key(add(m0,i)),d=days[q];if(!active(d))continue;w.c++;w.m+=mins(d);w.k+=kcal(d,weightOn(q))||0;parts(d).forEach(([s,v])=>{w.s[s]=(w.s[s]||0)+v})}return w};
 function renderFacts(GM,heat){
   const a=wkOf(0),b=wkOf(-1),f=(l,v)=>'<div><p class="lb">'+l+'</p><b>'+v+'</b></div>';
   $('f4').innerHTML=f('Week',a.m<60?a.m+' min':fmtH(a.m))+f('Burn',curW()==null?'—':num(a.k))+f('Last week',b.m<60?b.m+' min':fmtH(b.m))+f('Heat',heat+'/100');
@@ -2353,8 +2551,8 @@ function renderFacts(GM,heat){
 }
 function renderBySport(){
   const a=wkOf(0),b=wkOf(-1),last={},best={},cnt={},m=v=>v?v<600?v+'m':Math.round(v/60)+'h':'—';
-  for(const k of Object.keys(days).sort())SPORTS.forEach(([s])=>{const v=days[k][s];if(v){last[s]=k;best[s]=Math.max(best[s]||0,v);cnt[s]=(cnt[s]||0)+1}});
-  $('bysp').innerHTML='<tr><th scope="col"><span class="vh">Sport</span></th><th scope="col">Week</th><th scope="col">Last wk</th><th scope="col">Best</th><th scope="col">Days</th><th scope="col">Last</th></tr>'+SPORTS.map(([s,l])=>{const d=last[s]&&parse(last[s]);return'<tr><td>'+l+'</td><td>'+m(a.s[s])+'</td><td>'+m(b.s[s])+'</td><td>'+m(best[s])+'</td><td>'+(cnt[s]||'—')+'</td><td>'+(d?d.getDate()+' '+MON[d.getMonth()]:'—')+'</td></tr>'}).join('');
+  for(const k of Object.keys(days).sort())parts(days[k]).forEach(([s,v])=>{{last[s]=k;best[s]=Math.max(best[s]||0,v);cnt[s]=(cnt[s]||0)+1}});
+  $('bysp').innerHTML='<tr><th scope="col"><span class="vh">Sport</span></th><th scope="col">Week</th><th scope="col">Last wk</th><th scope="col">Best</th><th scope="col">Days</th><th scope="col">Last</th></tr>'+topOf(cnt,3).slice(0,12).map(s=>{const d=last[s]&&parse(last[s]);return'<tr><td>'+TY[s].n+'</td><td>'+m(a.s[s])+'</td><td>'+m(b.s[s])+'</td><td>'+m(best[s])+'</td><td>'+(cnt[s]||'—')+'</td><td>'+(d?d.getDate()+' '+MON[d.getMonth()]:'—')+'</td></tr>'}).join('');
 }
 function renderWeeks(st){
   $('wktb').innerHTML='<tr><th scope="col"><span class="vh">Week of</span></th><th scope="col">Days</th><th scope="col">Time</th><th scope="col">Kcal</th><th scope="col">Goal</th></tr>'+[0,-1,-2,-3,-4,-5].map(o=>{const w=wkOf(o),k=key(w.m0),h=w.c>=GOAL;return'<tr><td>'+w.m0.getDate()+' '+MON[w.m0.getMonth()]+'</td><td>'+w.c+'</td><td>'+(w.m?w.m<60?w.m+'m':Math.floor(w.m/60)+'h'+(w.m%60?' '+w.m%60+'m':''):'—')+'</td><td>'+(w.k?num(w.k):'—')+'</td><td'+(h?' class="y"':'')+'>'+(h?'Hit':st.frz(k)?'Frozen':w.c+'/'+GOAL)+'</td></tr>'}).join('');
@@ -2405,12 +2603,12 @@ function render(){
   // evolution
   const mt=MX.tot,tcell=(k,f,cls,lit)=>'<div class="form'+cls+'"><canvas data-k="'+k+'" data-f="'+f+'" data-lit="'+(lit?1:0)+'" width="8" height="8" aria-hidden="true"></canvas><b>'+(f===LASTF?lit?COMET.LAST.name:'???':k?LINES[k].names[f-2]:NAMES[f])+'</b><p class="lb">'+(f===LASTF?'Level ':'Lv ')+FORM_LV[f]+'</p></div>';
   $('evtitle').textContent=form<2?'Not branched yet':form===LASTF?'The last evolution':LINES[paths[form]].name+' path';
-  $('mixbar').innerHTML=mt?SPORTS.map(([id])=>'<i style="width:'+(MX.use[id]/mt*100).toFixed(1)+'%;background:'+LINES[id].pal.body+'"></i>').join(''):'';
-  $('evmix').textContent=mt?(MX.recent?'Last 8 weeks: ':'All time: ')+SPORTS.map(([id,l])=>l+' '+Math.round(MX.use[id]/mt*100)+'%').join(' · ')+(form<9?' · next form: '+LINES[MX.line].name+' path':''):'Log workouts to set a path';
+  $('mixbar').innerHTML=mt?PATHS.map(id=>'<i style="width:'+(MX.use[id]/mt*100).toFixed(1)+'%;background:'+LINES[id].pal.body+'"></i>').join(''):'';
+  $('evmix').textContent=mt?(MX.recent?'Last 8 weeks: ':'All time: ')+PATHS.map(id=>LINES[id].name+' '+Math.round(MX.use[id]/mt*100)+'%').join(' · ')+(form<9?' · next form: '+LINES[MX.line].name+' path':''):'Log workouts to set a path';
   const pv=PATHV||(form<2||form===LASTF?MX.line:paths[form]);
   $('tree').innerHTML='<div class="trow"><p class="lb">Start</p><div class="tree4">'+[0,1].map(f=>tcell('',f,form>=f?(f===form?' cur':''):' no',form>=f)).join('')+'</div></div>'+
     '<div class="seg2 cats paths" role="group" aria-label="Path">'+Object.keys(LINES).map(k=>'<button type="button" data-path="'+k+'" aria-pressed="'+(k===pv)+'">'+LINES[k].name+'</button>').join('')+'</div>'+
-    '<div class="trow"><p class="lb">'+LINES[pv].name+' path · '+(pv==='sun'?'balanced':SPORTS.find(q=>q[0]===pv)[1].toLowerCase()+'-heavy')+'</p><div class="tree4">'+FORMN.map(f=>{
+    '<div class="trow"><p class="lb">'+LINES[pv].name+' path · '+PSAY[pv]+'</p><div class="tree4">'+FORMN.map(f=>{
       const got=form>=f&&paths[f]===pv;return tcell(pv,f,got?(f===form?' cur':''):form>=f?' miss':f===form+1&&MX.line===pv?' next':' no',got)}).join('')+'</div></div>'+
     '<div class="trow lastrow"><p class="lb">Every path ends here</p>'+tcell('',LASTF,form===LASTF?' cur':' no',form===LASTF)+'</div>';
   document.querySelectorAll('#tree canvas').forEach(c=>{const f=+c.dataset.f,k=c.dataset.k;sprite(c,k||'sun',f,c.dataset.lit==='1'?null:f===LASTF?'#0B0B0B':'#4A4A45',false,f===LASTF?180:80)});
@@ -2436,7 +2634,7 @@ function render(){
     const d=add(m0,i),k=key(d),o=days[k],mm=mins(o),n=Math.min(DOTS,Math.ceil(mm/BLOCK)),tickOnly=o&&o.tick&&!mm;
     const ok=k<=tkey&&k>=oldest;
     const dots=Array.from({length:DOTS},(_,j)=>{const lv=DOTS-1-j;return'<i class="'+(lv<n?'on':tickOnly&&lv===0?'tk':'')+'"></i>'}).join('');
-    return'<button type="button" class="col'+(active(o)?' act':'')+(k===tkey?' today':'')+'" data-k="'+k+'"'+(ok?'':' disabled')+' aria-label="'+DAYL[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()]+', '+(active(o)?fmtM(mm)+(o.tick?' ticked':''):'not active')+'"><span class="dots">'+dots+'</span><span class="d">'+DAY[d.getDay()][0]+'</span><span class="n">'+d.getDate()+'</span><span class="dsp" aria-hidden="true">'+SPORTS.filter(([q])=>o&&o[q]).map(([q,l])=>'<i class="'+q+'">'+l[0]+'</i>').join('')+'</span><span class="m">'+(mm?(mm<100?mm+'m':Math.floor(mm/60)+'h'+(mm%60||'')):tickOnly?'✓':'')+'</span></button>';
+    return'<button type="button" class="col'+(active(o)?' act':'')+(k===tkey?' today':'')+'" data-k="'+k+'"'+(ok?'':' disabled')+' aria-label="'+DAYL[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()]+', '+(active(o)?fmtM(mm)+(o.tick?' ticked':''):'not active')+'"><span class="dots">'+dots+'</span><span class="d">'+DAY[d.getDay()][0]+'</span><span class="n">'+d.getDate()+'</span><span class="dsp" aria-hidden="true">'+parts(o).sort((a,b)=>b[1]-a[1]).map((q,i,a)=>i>2?'':'<i class="'+TY[q[0]].p+'">'+(i>1&&a.length>3?'+':TY[q[0]].n[0])+'</i>').join('')+'</span><span class="m">'+(mm?(mm<100?mm+'m':Math.floor(mm/60)+'h'+(mm%60||'')):tickOnly?'✓':'')+'</span></button>';
   }).join('');
   let wm=0,wkc=0;for(let i=0;i<7;i++){const o=days[key(add(m0,i))];if(o){wm+=mins(o);wkc+=kcal(o,weightOn(key(add(m0,i))))||0}}
   const hasW=curW()!=null,bn=$('burn');bn.classList.toggle('none',!hasW);bn.textContent=hasW?fmtK(wkc)+' · '+fmtM(wm):'Log your weight';
@@ -2496,43 +2694,48 @@ function save(k){mirror()}
 // ---------- log panel ----------
 // LOG is a draft of one day. Nothing is logged, and no reward moves, until Save.
 let LOG=null,LATER=[],snkT=0;
-const logDirty=()=>!!LOG&&(LOG.o.tick!==LOG.base.tick||SPORTS.some(([id])=>LOG.o[id]!==LOG.base[id]||(LOG.o[id]&&LOG.o[id+'I']!==LOG.base[id+'I'])));
+// The workouts in the draft or the saved day that differ, and all of them.
+const logIds=()=>[...new Set([...BASE,...parts(LOG.base).map(q=>q[0]),...parts(LOG.o).map(q=>q[0])])],logDiff=()=>logIds().filter(id=>getM(LOG.o,id)!==getM(LOG.base,id));
+const logDirty=()=>!!LOG&&(LOG.o.tick!==LOG.base.tick||logIds().some(id=>getM(LOG.o,id)!==getM(LOG.base,id)||(getM(LOG.o,id)&&getL(LOG.o,id)!==getL(LOG.base,id))));
 function openLog(k,pre,note){
-  LOG={k,base:clean(days[k]),o:{...clean(days[k]),...pre}};
+  LOG={k,base:clean(days[k]),o:clean(days[k])};if(pre)LOG.o=put(LOG.o,pre[0],clampM(getM(LOG.o,pre[0])+pre[1]),getL(LOG.o,pre[0]));
   $('lognote').textContent=note||'';$('lognote').hidden=!note;snack();
   if(CURT!=='today')showTab('today');scrollTo(0,0);renderLog();
   if(!$('log').open)$('log').showModal();
 }
 function renderLog(){
   if(!LOG)return;
-  const {k,o,base}=LOG,d=parse(k),diff=Math.round((today()-d)/864e5),ws=weightOn(k),dirty=logDirty(),m=mins(o),dx=dayXP(o)-dayXP(base),was=document.activeElement,at=was&&was.closest&&was.closest('#sports')?[was.dataset.s,was.dataset.d,was.dataset.i]:null;
+  const {k,o,base}=LOG,d=parse(k),diff=Math.round((today()-d)/864e5),ws=weightOn(k),dirty=logDirty(),m=mins(o),dx=dayXP(o)-dayXP(base),was=document.activeElement,at=was&&was.closest&&was.closest('#sports')?[was.dataset.s,was.dataset.d,was.dataset.i,was.dataset.pick]:null;
   $('daylb').textContent=diff===0?'Log today':diff===1?'Log yesterday':'Log '+diff+' days ago';
   $('dayname').textContent=DAYL[d.getDay()]+' '+d.getDate()+' '+MONL[d.getMonth()];
   $('tick').setAttribute('aria-pressed',o.tick);$('tickbox').textContent=o.tick?'✓':'';
-  $('logst').textContent=dirty?'Not saved yet':active(base)?mins(base)?'Logged · '+fmtM(mins(base)):'Logged':'Nothing added yet';
-  $('sports').innerHTML=SPORTS.map(([id,label])=>'<div class="sport"><div><h3>'+label+'</h3>'+(ws&&o[id]?'<p class="k">'+fmtK(kc(id,o,ws))+'</p>':'')+'</div><button type="button" class="minus" data-s="'+id+'" data-d="-1" aria-label="'+label+' minus 15 minutes"'+(o[id]<=0?' disabled':'')+'>−</button><span class="m" aria-live="polite">'+o[id]+'<small>min</small></span><button type="button" data-s="'+id+'" data-d="1" aria-label="'+label+' plus 15 minutes"'+(o[id]>=MAXM?' disabled':'')+'>+</button>'+(o[id]?'<div class="lvl" role="group" aria-label="'+label+' intensity">'+LVL.map((n,i)=>'<button type="button" data-s="'+id+'" data-i="'+(i+1)+'" aria-pressed="'+(lvl(o[id+'I'])===i+1)+'">'+n+'</button>').join('')+'</div>':'')+'</div>').join('');
+  $('logst').textContent=dirty?'Not saved yet':active(base)?mins(base)?'Logged · '+fmtM(mins(base)):'Logged':'Nothing yet';
+  // Run, Gym and the row you choose, then anything else already on this day.
+  const full=m>=1440;
+  $('sports').innerHTML=['run','gym',THIRD,...parts(o).map(q=>q[0]),...parts(base).map(q=>q[0])].filter((x,i,a)=>a.indexOf(x)===i).map(id=>{const n=TY[id].n,v=getM(o,id),kq=ws&&v?fmtK(kcM(id,v,getL(o,id),ws)):'',own=id===THIRD;
+    return'<div class="sport"><div class="nm">'+(own?'<button type="button" class="ty" data-s="'+id+'" data-pick aria-label="'+n+'. Change this workout"><h3'+(n.length>13?' class="lg"':'')+'>'+n+'</h3><span class="k"><u>Change</u>'+(kq?' '+kq:'')+'</span></button>':'<h3'+(n.length>13?' class="lg"':'')+'>'+n+'</h3>'+(kq?'<p class="k">'+kq+'</p>':''))+'</div><button type="button" class="minus" data-s="'+id+'" data-d="-1" aria-label="'+n+' minus 15 minutes"'+(v<=0?' disabled':'')+'>−</button><span class="m" aria-live="polite">'+v+'<small>min</small></span><button type="button" data-s="'+id+'" data-d="1" aria-label="'+n+' plus 15 minutes"'+(v>=MAXM||full?' disabled':'')+'>+</button>'+(v?'<div class="lvl" role="group" aria-label="'+n+' intensity">'+LVL.map((q,i)=>'<button type="button" data-s="'+id+'" data-i="'+(i+1)+'" aria-pressed="'+(getL(o,id)===i+1)+'">'+q+'</button>').join('')+'</div>':'')+'</div>'}).join('');
   let im=0;for(const id in H.imp)if(H.imp[id].d===k)im+=H.imp[id].m;
   $('dayimp').textContent=im?'Includes '+fmtM(im)+' from your watch':'';$('dayimp').hidden=!im;
   const b=$('logsave');b.disabled=!dirty;
   b.textContent=!dirty?'Save workout':active(base)?'Save changes'+(m!==mins(base)?' · '+fmtM(m):'')+(dx?' · '+(dx>0?'+':'−')+Math.abs(dx)+' XP':''):'Save workout · '+(m?fmtM(m)+' · ':'')+'+'+dx+' XP';
-  if(at){const g=[...$('sports').querySelectorAll('button')].filter(x=>x.dataset.s===at[0]),e=g.find(x=>x.dataset.d===at[1]&&x.dataset.i===at[2]);(e&&!e.disabled?e:g.find(x=>!x.disabled)||$('logsave')).focus({preventScroll:true})}
+  if(at){const g=[...$('sports').querySelectorAll('button')].filter(x=>x.dataset.s===at[0]),e=g.find(x=>x.dataset.d===at[1]&&x.dataset.i===at[2]&&x.dataset.pick===at[3]);(e&&!e.disabled?e:g.find(x=>!x.disabled)||$('logsave')).focus({preventScroll:true})}
 }
 function closeLog(){LOG=null;if($('logask').open)$('logask').close();if($('log').open)$('log').close();if(LATE){LATE=null;saveS()}}
 function askLog(){
   if(!logDirty()){closeLog();return}
-  $('logaskp').textContent=(SPORTS.filter(([id])=>LOG.o[id]!==LOG.base[id]).map(([id,l])=>l+' '+fmtM(LOG.o[id])).join(', ')||'Your change')+' has not been saved. Nothing counts until you save.';
+  $('logaskp').textContent=(logDiff().map(id=>TY[id].n+' '+fmtM(getM(LOG.o,id))).join(', ')||'Your change')+' has not been saved. Nothing counts until you save.';
   if(!$('logask').open)$('logask').showModal();
 }
 function saveLog(){
   if(!logDirty())return;
-  const {k,base,o}=LOG,x0=dayXP(days[k]||clean({})),up=mins(o)>mins(base)||(o.tick&&!base.tick);
+  const {k,base,o}=LOG,ids=logIds(),diff=logDiff(),x0=dayXP(days[k]||clean({})),up=mins(o)>mins(base)||(o.tick&&!base.tick);
   // Only what you changed is applied, in case the watch or another tab logged this day meanwhile.
-  const won=change(k,c=>{const n={...c};if(o.tick!==base.tick)n.tick=o.tick;SPORTS.forEach(([id])=>{n[id]=clampM(n[id]+o[id]-base[id]);if(o[id+'I']!==base[id+'I'])n[id+'I']=o[id+'I']});return n},'quiet').concat(QN.splice(0));
+  const won=change(k,c=>{let n={...c};if(o.tick!==base.tick)n.tick=o.tick;ids.forEach(id=>{const l=getL(o,id)!==getL(base,id);if(l||diff.includes(id))n=put(n,id,clampM(getM(n,id)+getM(o,id)-getM(base,id)),l?getL(o,id):getL(n,id))});return n},'quiet').concat(QN.splice(0));
   closeLog();
-  const now=days[k]||clean({}),dx=dayXP(now)-x0,w=weightOn(k),st=stats(),wkNow=key(monday(parse(k)))===st.cw,parts=SPORTS.filter(([id])=>o[id]!==base[id]).map(([id,l])=>l+' '+(base[id]?(o[id]>base[id]?'+':'−')+fmtM(Math.abs(o[id]-base[id])):fmtM(o[id])));
+  const now=days[k]||clean({}),dx=dayXP(now)-x0,w=weightOn(k),st=stats(),wkNow=key(monday(parse(k)))===st.cw,said=diff.map(id=>{const a=getM(o,id),b=getM(base,id);return TY[id].n+' '+(b?(a>b?'+':'−')+fmtM(Math.abs(a-b)):fmtM(a))});
   if(up){setTimeout(()=>play(VIEWS[0],'strike'),reduce?0:120);try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}}
   else SFX.play('less');
-  snack('Saved'+(parts.length?': '+parts.join(', '):o.tick&&!base.tick?': active day':''),[dx?(dx>0?'+':'−')+Math.abs(dx)+' XP':'',w&&mins(now)?kcal(now,w).toLocaleString('en')+' kcal':'',wkNow?'Day '+st.week+' of '+GOAL:dlabel(k)].filter(Boolean).join(' · '));
+  snack('Saved'+(said.length?': '+said.join(', '):o.tick&&!base.tick?': active day':''),[dx?(dx>0?'+':'−')+Math.abs(dx)+' XP':'',w&&mins(now)?kcal(now,w).toLocaleString('en')+' kcal':'',wkNow?'Day '+st.week+' of '+GOAL:dlabel(k)].filter(Boolean).join(' · '));
   won.forEach((m,i)=>LATER.push(setTimeout(()=>{toast(m);ding(m)},(up&&!reduce?E.f===LASTF?2900:2100:400)+i*2800)));
 }
 // What was just saved, with Undo. Called without text it goes away.
@@ -2551,10 +2754,53 @@ $('log').addEventListener('click',e=>{if(e.target===$('log')&&e.clientY<$('log')
 // The system can close a dialog without asking (a second Back press): bring an unsaved draft back.
 $('log').addEventListener('close',()=>{if(!LOG||$('log').open)return;if(!logDirty()){closeLog();return}$('log').showModal();askLog()});
 
+// ---------- choosing a workout ----------
+// An 8×8 picture for each group, one hex pair a row.
+const WIC={foot:'0070787effff00f7',bike:'3c5a99ffff995a3c',gym:'0000c3dbffdbc300',water:'0066990066990000',ball:'3c7afbf7efdf5e3c',racket:'38547c5438101210',fight:'3c7efeffef7e3c3c',mind:'18183c5a997ec300',dance:'1f11111177776600',out:'0010383a7f7fff00',snow:'185a3cffff3c5a18'};
+const wicon=(g,col)=>{let d='';for(let y=0;y<8;y++){const v=parseInt(WIC[g].slice(y*2,y*2+2),16);for(let x=0;x<8;x++)if(v&(128>>x))d+='M'+x+' '+y+'h1v1h-1z'}return'<svg viewBox="0 0 8 8" aria-hidden="true" style="--c:'+col+'"><path d="'+d+'"/></svg>'};
+const PCOL={run:'#ff9a4a',gym:'#ff6a5a',swim:'#6cc1ff',sun:'#F2C94C'},PICKS=WK.filter(w=>w[0]!=='run'&&w[0]!=='gym').map(w=>w[0]);
+let PK={from:'log',g:'all'};
+// One wrong, missing, extra or swapped letter.
+function near1(a,b){if(Math.abs(a.length-b.length)>1)return false;let i=0,j=a.length,k=b.length;while(i<j&&i<k&&a[i]===b[i])i++;while(j>i&&k>i&&a[j-1]===b[k-1]){j--;k--}return(j-i<=1&&k-i<=1)||(j-i===2&&k-i===2&&a[i]===b[i+1]&&a[i+1]===b[i])}
+// Every word has to match something: the name first, then other words for it, then a small typo.
+function findWk(q){
+  const ws=q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').split(/[^a-z0-9]+/).filter(Boolean);if(!ws.length)return[];
+  return PICKS.map((id,i)=>{const T=TY[id],n=T.n.toLowerCase(),nw=n.split(/[^a-z0-9]+/),all=T.s.split(/[^a-z0-9]+/),gw=WGR.find(g=>g[0]===T.g)[1].toLowerCase().split(' ');let s=0;
+    for(const w of ws){const p=n.startsWith(w)?0:nw.some(x=>x.startsWith(w))?1:w.length>2&&n.replace(/[^a-z0-9]/g,'').includes(w)?2:all.some(x=>x.startsWith(w))||(w.length>2&&T.s.includes(w))?3:gw.some(x=>x.length>3&&x.startsWith(w))?4:w.length>3&&all.some(x=>near1(w,x)||(x.length>w.length&&near1(w,x.slice(0,w.length))))?5:-1;if(p<0)return null;s+=p}
+    return[id,s,i]}).filter(Boolean).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).map(x=>x[0]);
+}
+function renderPick(){
+  const q=$('pickq').value.trim(),w=curW(),cnt={},last={},hit=findWk(q);
+  for(const k in days)parts(days[k]).forEach(([id])=>{cnt[id]=(cnt[id]||0)+1;if(!last[id]||k>last[id])last[id]=k});
+  const cur=PK.from==='live'?lvSport:THIRD,mk=n=>{if(!q)return n;const i=n.toLowerCase().indexOf(q.toLowerCase());return i<0?n:n.slice(0,i)+'<mark>'+n.slice(i,i+q.length)+'</mark>'+n.slice(i+q.length)};
+  const row=id=>{const T=TY[id];return'<button type="button" class="wk" data-w="'+id+'"'+(id===cur?' aria-current="true"':'')+'>'+wicon(T.g,PCOL[T.p])+'<span><b>'+mk(T.n)+'</b><span class="lb">'+LINES[T.p].name+' path'+(T.c?' · counts as '+(T.c==='gym'?'gym':T.c):'')+'</span></span><span class="r">'+(w?'≈ '+Math.round(T.m[1]*w/10)*10+' kcal/h':'')+'<em>'+(id===cur?'Chosen':cnt[id]?plural(cnt[id],'day'):'')+'</em></span></button>'};
+  $('pickc').innerHTML=[['all','All'],...WGR].map(([g,n])=>'<button type="button" data-g="'+g+'" aria-pressed="'+(!q&&PK.g===g)+'">'+n+'</button>').join('');
+  let h='';
+  if(q){h=hit.length?'<h3>'+plural(hit.length,'workout')+'</h3>'+hit.map(row).join(''):'<p class="note">Nothing called “'+esc(q)+'”. Try another word, or use this one:</p>'+row('other');if(/^(run|gym|jog|lari)/i.test(q))h='<p class="note">Run and Gym already have their own rows.</p>'+h}
+  else{const rec=PK.g==='all'?PICKS.filter(id=>cnt[id]||id===THIRD).sort((a,b)=>(last[b]||'').localeCompare(last[a]||'')||cnt[b]-cnt[a]).slice(0,5):[];
+    if(rec.length)h='<h3>Yours</h3>'+rec.map(row).join('');
+    WGR.filter(g=>PK.g==='all'||PK.g===g[0]).forEach(([g,n])=>{const L=PICKS.filter(id=>TY[id].g===g);h+='<h3>'+n+' · '+L.length+'</h3>'+L.map(row).join('')})}
+  $('pickl').innerHTML=h;
+}
+function pickOpen(from){PK={from,g:'all'};$('pickq').value='';$('pickq').placeholder='Search '+PICKS.length+' workouts';$('picklb').textContent=from==='live'?'Track a workout':'Third workout';renderPick();$('pick').showModal();$('pickl').scrollTop=0;$('pickh').focus({preventScroll:true})}
+// The choice goes into the third row. Minutes you had only just put there move along; saved ones stay with their own workout.
+function pickSet(id){
+  const was=THIRD;THIRD=id;
+  if(LOG&&id!==was){const b=getM(LOG.base,was),mv=getM(LOG.o,was)-b;if(mv>0)LOG.o=put(put(LOG.o,was,b,getL(b?LOG.base:null,was)),id,clampM(getM(LOG.o,id)+mv),getL(LOG.o,id))}
+  if(PK.from==='live'||(!S&&lvSport===was))lvSport=id;
+  $('pick').close();SFX.play('wear');mirror();if(LOG)renderLog();renderLive();render();
+}
+$('pickq').addEventListener('input',()=>{renderPick();$('pickl').scrollTop=0});
+$('pickq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('pickq').blur()}});
+$('pickc').addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(!b)return;const x=$('pickc').scrollLeft;PK.g=b.dataset.g;$('pickq').value='';renderPick();$('pickc').scrollLeft=x;$('pickl').scrollTop=0;$('pickc').querySelector('[data-g="'+PK.g+'"]').focus({preventScroll:true})});
+$('pickl').addEventListener('click',e=>{const b=e.target.closest('button[data-w]');if(b)pickSet(b.dataset.w)});
+$('pickx').addEventListener('click',()=>$('pick').close());
+$('wkn').textContent=PICKS.length;
+
 // ---------- events ----------
 $('chart').addEventListener('click',e=>{const b=e.target.closest('.col');if(b&&!b.disabled)openLog(b.dataset.k)});
 $('tick').addEventListener('click',()=>{LOG.o.tick=!LOG.o.tick;SFX.play(LOG.o.tick?'more':'less');renderLog()});
-$('sports').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b||b.disabled)return;if(!LOG)return;const s=b.dataset.s;if(b.dataset.i){LOG.o[s+'I']=+b.dataset.i;SFX.play('more',{i:+b.dataset.i*2})}else{LOG.o[s]=clampM(LOG.o[s]+b.dataset.d*STEP);SFX.play(b.dataset.d>0?'more':'less',{i:Math.min(12,LOG.o[s]/STEP)})}renderLog()});
+$('sports').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b||b.disabled)return;if(!LOG)return;const s=b.dataset.s;if('pick' in b.dataset){pickOpen('log');return}if(b.dataset.i){LOG.o=put(LOG.o,s,getM(LOG.o,s),+b.dataset.i);SFX.play('more',{i:+b.dataset.i*2})}else{const v=clampM(getM(LOG.o,s)+b.dataset.d*STEP);LOG.o=put(LOG.o,s,v,getL(LOG.o,s));SFX.play(b.dataset.d>0?'more':'less',{i:Math.min(12,v/STEP)})}renderLog()});
 $('prev').addEventListener('click',()=>{off=Math.max(-2,off-1);render()});
 $('nextw').addEventListener('click',()=>{off=Math.min(0,off+1);render()});
 function undo(){snack();const u=undoStack.pop();if(!u)return;SFX.play('undo');const met=questMet();if(u.all){const x=JSON.parse(u.all);putAll(x);if(!x.QST)questBack(met);mirror();render();renderSessions();toast('Undone');return}if(u.w){if(u.prev==null)delete wlog[u.w];else wlog[u.w]=u.prev;WL=null;weight=u.pw;questBack(met);save('w-'+u.w);render();toast('Undone');return}if(u.prev)days[u.k]=u.prev;else delete days[u.k];if(u.ses){sessions=sessions.filter(x=>x.t!==u.ses);saveSessions()}questBack(met);save(u.k);if($('weeksec').classList.contains('open'))off=Math.max(-2,Math.min(0,Math.round((monday(parse(u.k))-monday(today()))/(7*864e5))));render();renderSessions();toast('Undone')}
@@ -2658,7 +2904,7 @@ $('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t]'
 addEventListener('hashchange',()=>showTab(location.hash.slice(1),null,true));
 
 // ---------- backup ----------
-const backup=()=>JSON.stringify({app:'ember-streak',version:2,goal:GOAL,weightKg:curW(),weightLog:wlog,age,fed,life:LIFE,paths,look:LOOK,own:Object.keys(OWN),...qfOut(),sessions,hc:{steps:H.steps,imp:H.imp,last:H.last},days},null,1);
+const backup=()=>JSON.stringify({app:'ember-streak',version:2,goal:GOAL,weightKg:curW(),weightLog:wlog,age,third:THIRD,fed,life:LIFE,paths,look:LOOK,own:Object.keys(OWN),...qfOut(),sessions,hc:{steps:H.steps,imp:H.imp,last:H.last,more:H.more||0},days},null,1);
 const bmsg=m=>{$('bkmsg').textContent=m};
 $('bkopen').addEventListener('click',()=>{bmsg('');$('bk').showModal()});
 $('bkclose').addEventListener('click',()=>$('bk').close());
@@ -2715,9 +2961,9 @@ let S=null,lvSport='run',wake=null,lvTimer=null,lvSaveT=0,retry=0,discardArm=0;
 const ZN=[['Z1 Warm-up',0,'#55554F'],['Z2 Easy',.6,'#A3A39E'],['Z3 Aerobic',.7,'#F2C94C'],['Z4 Hard',.8,'#EB5A1E'],['Z5 Max',.9,'#D8341E']],zoneOf=q=>q>=.9?4:q>=.8?3:q>=.7?2:q>=.6?1:0;
 const HRS={dev:null,bpm:null,last:0,state:'off',manual:false};
 let LATE=null; // a session that was never stopped: the app asks how long it was
-try{const x=JSON.parse(localStorage.getItem(LSL)||'null');if(x&&SPORTS.some(q=>q[0]===x.sport)&&Number.isFinite(x.start)&&x.start<=Date.now()){if(Date.now()-x.start>=12*36e5)LATE={sport:x.sport,start:x.start};else S={sport:x.sport,start:x.start,sum:+x.sum||0,n:+x.n||0,max:+x.max||0,z:Array.isArray(x.z)&&x.z.length===5?x.z.map(v=>+v||0):[0,0,0,0,0],hr:Array.isArray(x.hr)?x.hr.slice(0,1080):[],lt:0}}}catch(e){}
+try{const x=JSON.parse(localStorage.getItem(LSL)||'null');if(x&&okTy(x.sport)&&Number.isFinite(x.start)&&x.start<=Date.now()){if(Date.now()-x.start>=12*36e5)LATE={sport:x.sport,start:x.start};else S={sport:x.sport,start:x.start,sum:+x.sum||0,n:+x.n||0,max:+x.max||0,z:Array.isArray(x.z)&&x.z.length===5?x.z.map(v=>+v||0):[0,0,0,0,0],hr:Array.isArray(x.hr)?x.hr.slice(0,1080):[],lt:0}}}catch(e){}
 if(S)lvSport=S.sport;
-const sname=id=>SPORTS.find(q=>q[0]===id)[1];
+const sname=id=>TY[id].n,slow=id=>/^[A-Z][a-z]/.test(TY[id].n)?TY[id].n[0].toLowerCase()+TY[id].n.slice(1):TY[id].n; // slow: inside a sentence
 const maxHR=()=>age?Math.round(208-0.7*age):null;
 const saveS=()=>{try{S?localStorage.setItem(LSL,JSON.stringify(S)):localStorage.removeItem(LSL)}catch(e){}};
 const fmtT=ms=>{const t2=Math.max(0,Math.floor(ms/1000)),h=Math.floor(t2/3600),m=Math.floor(t2%3600/60),x=t2%60;return(h?h+':'+pad(m):m)+':'+pad(x)};
@@ -2727,7 +2973,9 @@ const lvlFromHR=avg=>{const mh=maxHR();if(!mh||!avg)return null;const q=avg/mh;r
 const lnote=m=>{$('lvnote').textContent=m};
 function renderLive(){
   const run=!!S,now=Date.now(),bpm=liveBpm(),mh=maxHR();
-  $('lvsport').innerHTML=SPORTS.map(([id,l])=>'<button type="button" data-ls="'+id+'" aria-pressed="'+(lvSport===id)+'"'+(run?' disabled':'')+'>'+l+'</button>').join('');
+  const at=document.activeElement,ls=at&&at.closest&&at.closest('#lvsport')?at.dataset.ls||'pick':'';
+  $('lvsport').innerHTML=['run','gym',THIRD,lvSport].filter((x,i,a)=>a.indexOf(x)===i).map(id=>'<button type="button" data-ls="'+id+'" aria-pressed="'+(lvSport===id)+'"'+(run?' disabled':'')+'>'+TY[id].n+'</button>').join('')+'<button type="button" class="chg" data-pick aria-label="Choose another workout"'+(run?' disabled':'')+'>Change</button>';
+  if(ls){const e=$('lvsport').querySelector(ls==='pick'?'[data-pick]':'[data-ls="'+ls+'"]');if(e)e.focus({preventScroll:true})}
   $('lvtime').textContent=run?fmtT(now-S.start):'0:00';
   $('lvhr').textContent=bpm??'—';
   const pc=bpm&&mh?Math.min(100,bpm/mh*100):0;$('lvzone').style.width=pc+'%';
@@ -2747,6 +2995,8 @@ async function lockScreen(){if(NATIVE&&S)hrCall('keepAwake',{on:true}).catch(()=
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S){lockScreen();renderLive()}});
 function runTimer(){clearInterval(lvTimer);lvTimer=setInterval(renderLive,1000)}
 function startS(){SFX.play('start');S={sport:lvSport,start:Date.now(),sum:0,n:0,max:0,z:[0,0,0,0,0],hr:[],lt:0};saveS();lockScreen();runTimer();renderLive();toast(sname(S.sport)+' started')}
+// Adds minutes to a workout of a day; the intensity becomes the average, weighted by time.
+function addTo(o,id,a,li){const om=getM(o,id),oi=getL(o,id),ni=li??oi;return put(o,id,clampM(om+a),lvl(om?Math.round((oi*om+ni*a)/(om+a)):ni))}
 function stopS(keep){
   const q=S;S=null;saveS();clearInterval(lvTimer);try{wake&&wake.release()}catch(e){}wake=null;if(NATIVE)hrCall('keepAwake',{on:false}).catch(()=>{});
   SFX.play(keep&&q?'stop':'undo');
@@ -2754,13 +3004,13 @@ function stopS(keep){
   const a=toAdd(Date.now()-q.start),avg=q.n?q.sum/q.n:null,li=lvlFromHR(avg),d=new Date(q.start),k=key(d);
   if(!a){renderLive();toast('Under a minute — nothing added');return}
   const x0=dayXP(days[k]||clean({}));
-  const won=change(k,o=>{const om=o[q.sport],oi=lvl(o[q.sport+'I']),ni=li??oi,wi=om?Math.round((oi*om+ni*a)/(om+a)):ni;return{...o,[q.sport]:clampM(om+a),[q.sport+'I']:lvl(wi)}},'quiet').concat(QN.splice(0));
+  const won=change(k,o=>addTo(o,q.sport,a,li),'quiet').concat(QN.splice(0));
   undoStack[undoStack.length-1].ses=q.start;
-  toast('Added '+fmtM(a)+' of '+sname(q.sport).toLowerCase()+(li?' · '+LVL[li-1].toLowerCase():''));
-  const use=li??2,rec={t:q.start,ms:Date.now()-q.start,sport:q.sport,add:a,avg:avg?Math.round(avg):null,max:q.max||null,li:li||null,kc:weight?Math.round(MET[q.sport][use-1]*weight*a/60):null,xp:Math.max(0,dayXP(days[k])-x0),z:(q.z||[]).map(v=>Math.round(v/1000)),hr:shrink(q.hr||[],240)};
+  toast('Added '+fmtM(a)+' of '+slow(q.sport)+(li?' · '+LVL[li-1].toLowerCase():''));
+  const use=li??getL(null,q.sport),rec={t:q.start,ms:Date.now()-q.start,sport:q.sport,add:a,avg:avg?Math.round(avg):null,max:q.max||null,li:li||null,kc:weight?kcM(q.sport,a,use,weight):null,xp:Math.max(0,dayXP(days[k])-x0),z:(q.z||[]).map(v=>Math.round(v/1000)),hr:shrink(q.hr||[],240)};
   const L0=medals();sessions.unshift(rec);trimSessions();saveSessions();mirror();{const m=wonMsg(L0,medals());if(m)won.push(m)}renderSessions();renderPatterns(today());showSummary(rec,won);
 }
-$('lvsport').addEventListener('click',e=>{const b=e.target.closest('button[data-ls]');if(!b||S)return;lvSport=b.dataset.ls;renderLive()});
+$('lvsport').addEventListener('click',e=>{if(!S&&e.target.closest('[data-pick]')){pickOpen('live');return}const b=e.target.closest('button[data-ls]');if(!b||S)return;lvSport=b.dataset.ls;renderLive()});
 $('lvgo').addEventListener('click',()=>S?stopS(true):startS());
 $('lvcancel').addEventListener('click',()=>{if(discardArm>Date.now()){stopS(false);return}discardArm=Date.now()+3000;renderLive();setTimeout(renderLive,3100)});
 $('age').addEventListener('change',e=>{const v=clampAge(e.target.value);if(e.target.value!==''&&v===null){e.target.value=age??'';toast('Enter an age between 10 and 100');return}age=v;mirror();renderLive()});
@@ -2799,7 +3049,7 @@ $('hrbtn').addEventListener('click',async()=>{
 // ---------- session log and summary ----------
 const SSK='ember.sessions.v1';
 let sessions=[];
-const okSes=x=>x&&Number.isFinite(x.t)&&SPORTS.some(q=>q[0]===x.sport)&&Number.isFinite(x.ms);
+const okSes=x=>x&&Number.isFinite(x.t)&&okTy(x.sport)&&Number.isFinite(x.ms);
 // Only known fields of the right type are kept, so a damaged or edited backup can't break the page.
 function cleanSes(x){const n=v=>Number.isFinite(Number(v))&&v!=null?Number(v):null,li=n(x.li);return{t:x.t,ms:x.ms,sport:x.sport,add:n(x.add)||0,avg:n(x.avg),max:n(x.max),li:[1,2,3].includes(li)?li:null,kc:n(x.kc),xp:n(x.xp)||0,z:[0,1,2,3,4].map(i=>Array.isArray(x.z)?n(x.z[i])||0:0),hr:Array.isArray(x.hr)?x.hr.slice(0,1080).map(v=>n(v)||null):[]}}
 function loadSessions(){sessions=[];try{const x=JSON.parse(localStorage.getItem(SSK)||'[]');if(Array.isArray(x))sessions=x.filter(okSes).map(cleanSes).slice(0,40)}catch(e){}}
@@ -2927,7 +3177,7 @@ function renderHC(){
   else if(!g){b.textContent='Connect';hcNote('Connect to read steps and workouts from your watch. In Mi Fitness, turn on sharing with Health Connect first (look for Health Connect or third-party data in its settings).')}
   else{b.textContent=hcBusy?'Syncing…':'Sync now';
     const miss=['steps','exercise','heartRate','weight'].filter(x=>!hcS.granted.includes(x));
-    hcNote('Runs, gym sessions and swims from your watch are added to your days automatically, so don’t log them again.'+(miss.length?' Not allowed yet: '+miss.map(x=>({steps:'steps',exercise:'workouts',heartRate:'heart rate',weight:'weight'})[x]).join(', ')+'. Change it in Health Connect settings.':''))}
+    hcNote('Workouts from your watch are added to your days automatically, so don’t log them again.'+(miss.length?' Not allowed yet: '+miss.map(x=>({steps:'steps',exercise:'workouts',heartRate:'heart rate',weight:'weight'})[x]).join(', ')+'. Change it in Health Connect settings.':''))}
   b.disabled=hcBusy||hcS.status==='checking';
 }
 async function hcRefresh(){
@@ -2939,21 +3189,22 @@ async function hcSync(manual){
   if(hcBusy||!hcS.granted.length)return;hcBusy=true;renderHC();
   const t=today(),from=key(add(t,H.last?-BACK:-29)),to=key(t),snap=JSON.stringify({days,wlog,weight});
   let changed=false,added=0,addM=0,other=0,wAdd=0;
+  if(!H.more)H.more=H.last?Date.now():1; // walks and rides from before this version were left out on purpose
   try{
     if(hcS.granted.includes('steps')){const r=await hcCall('readSteps',{from,to});for(const d of r.days||[]){const n=Math.round(Number(d.steps));if(isKey(d.date)&&n>=0)H.steps[d.date]=n}}
     if(hcS.granted.includes('exercise')){
       const r=await hcCall('readWorkouts',{from,to});
       for(const w of r.workouts||[]){
         if(typeof w.id!=='string'||!w.id||H.imp[w.id]||!isKey(w.date)||w.date>to)continue;
-        if(!SPORTS.some(q=>q[0]===w.sport)){other++;continue}
-        const a=toAdd(Number(w.end)-Number(w.start));if(!a)continue;
-        const w0=Number(w.start),w1=Number(w.end),had=days[w.date]&&days[w.date][w.sport];
-        // Already in a restored day, or the same workout written by a second app: remember it, but don't add it again.
-        if((had&&H.skip&&w0<H.skip.at&&H.skip.d.includes(w.date))||Object.values(H.imp).some(x=>x.s===w.sport&&x.a<w1&&x.b>w0)){H.imp[w.id]={d:w.date,s:w.sport,m:0,a:w0,b:w1};continue}
-        const li=lvlFromHR(Number(w.bpmAvg)||null),o=days[w.date]?{...days[w.date]}:clean({});
-        const om=o[w.sport],oi=lvl(o[w.sport+'I']),ni=li??oi;
-        o[w.sport]=clampM(om+a);o[w.sport+'I']=lvl(om?Math.round((oi*om+ni*a)/(om+a)):ni);days[w.date]=clean(o);
-        H.imp[w.id]={d:w.date,s:w.sport,m:a,a:w0,b:w1};added++;addM+=a;changed=true;
+        // The app file only knows run, gym and swim; the watch's own type says more. Very short walks are left out.
+        const w0=Number(w.start),w1=Number(w.end),old=BASE.includes(w.sport),sp=HCT[w.type]||(old?w.sport:null);
+        if(!sp||(!old&&w1<=H.more)||(sp==='walk'&&w1-w0<6e5)){other++;continue}
+        const a=toAdd(w1-w0);if(!a)continue;
+        const had=getM(days[w.date],sp)||(old&&getM(days[w.date],w.sport));
+        // Already in a restored day, or the same workout written by a second app (maybe as another type): remember it, but don't add it again.
+        if((had&&H.skip&&w0<H.skip.at&&H.skip.d.includes(w.date))||Object.values(H.imp).some(x=>{const ov=Math.min(x.b,w1)-Math.max(x.a,w0);return ov>0&&(x.s===sp||x.s===w.sport||ov>Math.min(x.b-x.a,w1-w0)/2)})){H.imp[w.id]={d:w.date,s:sp,m:0,a:w0,b:w1};continue}
+        days[w.date]=clean(addTo(days[w.date]||clean({}),sp,a,lvlFromHR(Number(w.bpmAvg)||null)));
+        H.imp[w.id]={d:w.date,s:sp,m:a,a:w0,b:w1};added++;addM+=a;changed=true;
       }
     }
     if(hcS.granted.includes('weight')){
@@ -2967,7 +3218,7 @@ async function hcSync(manual){
     H.last=Date.now();saveH();mirror();
     const bits=[];if(added)bits.push(added+' workout'+(added===1?'':'s')+' added ('+fmtM(addM)+')');if(wAdd)bits.push(wAdd+' weight entr'+(wAdd===1?'y':'ies'));
     if(manual||bits.length)toast('Synced · '+(bits.join(' · ')||'nothing new'));
-    if(other&&manual)setTimeout(()=>toast(other+' other workout'+(other===1?'':'s')+' (like walks or rides) not counted'),2800);
+    if(other&&manual)setTimeout(()=>toast(other+' other workout'+(other===1?'':'s')+' not counted: older walks and rides, walks under 10 min, or an unknown type'),2800);
   }catch(e){hcNote('Sync failed: '+(e&&e.message?e.message:'unknown error'))}
   hcBusy=false;render();renderHC();
 }
@@ -3056,8 +3307,8 @@ const VEXT=VTYPE&&VTYPE.startsWith('video/mp4')?'mp4':'webm',VLEN=7; // seconds
 let SH={kind:'w',off:0,fmt:'p',D:null,run:0,vid:null,err:false};
 // Everything the card shows. kind is 'w' or 'm'; off counts back from the current week or month.
 function cardData(kind,off){
-  const t=today(),tk0=key(t),st=stats(),D={kind,streak:st.s,best:st.best,cells:[],sport:{run:0,gym:0,swim:0},min:0,act:0,kc:0,ses:0};
-  const one=k=>{const o=days[k],a=active(o);if(a){D.act++;D.min+=mins(o);D.kc+=kcal(o,weightOn(k))||0;SPORTS.forEach(([id])=>{if(o[id]){D.sport[id]+=o[id];D.ses++}})}D.cells.push({m:mins(o),a,fut:k>tk0})};
+  const t=today(),tk0=key(t),st=stats(),D={kind,streak:st.s,best:st.best,cells:[],sport:{},min:0,act:0,kc:0,ses:0};
+  const one=k=>{const o=days[k],a=active(o);if(a){D.act++;D.min+=mins(o);D.kc+=kcal(o,weightOn(k))||0;parts(o).forEach(([id,v])=>{D.sport[id]=(D.sport[id]||0)+v;D.ses++})}D.cells.push({m:mins(o),a,fut:k>tk0})};
   if(kind==='w'){
     const m0=add(monday(t),off*7),m6=add(m0,6);for(let i=0;i<7;i++)one(key(add(m0,i)));
     D.range=m0.getDate()+(m0.getMonth()!==m6.getMonth()?' '+MON[m0.getMonth()]:'')+' – '+m6.getDate()+' '+MON[m6.getMonth()]+' '+m6.getFullYear();
@@ -3116,8 +3367,9 @@ function drawCard(cv,D,A){
     D.cells.forEach((q,i)=>{const x=84+i*72,gr=Math.max(0,bk(P(3.3+i*.1,.45))),h=Math.round((q.a?Math.max(14,q.m/mx*bh):14)*gr);al(eo(P(3.1,.3)));box(x,by,48,bh,12,'#121211');tx('MTWTFSS'[i],x+24,by+bh+38,700,24,MONO,q.a?INK:DM,'center');if((!q.fut||q.a)&&h>2){al(1);box(x,by+bh-h,48,h,Math.min(12,h/2),tone(q))}})}
   else D.cells.forEach((q,i)=>{const j=i+D.lead,x=84+(j%7)*66,y=y0+44+Math.floor(j/7)*44,e=P(3.3+i*.03,.22);if(!e)return;const z=.5+.5*bk(e);al(Math.min(1,e*2));c.save();c.translate(x+29,y+18);c.scale(z,z);if(q.fut&&!q.a){rbox(c,-28,-17,56,34,9);c.strokeStyle=OFF;c.stroke()}else box(-29,-18,58,36,10,tone(q));c.restore()});
   // by sport
-  const sm=Math.max(1,...SPORTS.map(([id])=>D.sport[id]));al(eo(P(3.5,.3)));tx('BY SPORT',rx,y0+22,500,22,MONO,DM);
-  SPORTS.forEach(([id,l],i)=>{const y=y0+50+i*86,a=3.7+i*.2,p=eo(P(a,.6)),v=D.sport[id];al(eo(P(a-.1,.3)));tx(l,rx,y+30,600,30,AR,INK);tx(v?fmtM(cnt(v,p,5)):'—',rx+rw,y+30,500,24,MONO,DM,'right');box(rx,y+46,rw,12,6,'#121211');if(v&&p>0)box(rx,y+46,Math.max(12,Math.round(v/sm*rw*p)),12,6,SC[id])});
+  const tl=topOf(D.sport,3),SL=tl.slice(0,tl.length>3?2:3).map(id=>[TY[id].n,D.sport[id]||0,colOf(id)]);if(tl.length>3)SL.push([(tl.length-2)+' others',tl.slice(2).reduce((a,id)=>a+D.sport[id],0),'#A3A39E']);
+  const sm=Math.max(1,...SL.map(q=>q[1]));al(eo(P(3.5,.3)));tx('BY SPORT',rx,y0+22,500,22,MONO,DM);
+  SL.forEach(([l,v,col],i)=>{const y=y0+50+i*86,a=3.7+i*.2,p=eo(P(a,.6));al(eo(P(a-.1,.3)));tx(l,rx,y+30,600,30,AR,INK,'left',rw-130);tx(v?fmtM(cnt(v,p,5)):'—',rx+rw,y+30,500,24,MONO,DM,'right');box(rx,y+46,rw,12,6,'#121211');if(v&&p>0)box(rx,y+46,Math.max(12,Math.round(v/sm*rw*p)),12,6,col)});
   // how it compares
   const df=D.min-D.prev;al(eo(P(4.9,.4)));tx((D.min||D.prev?df>0?'+'+fmtM(df)+' vs '+D.prevName:df<0?'−'+fmtM(-df)+' vs '+D.prevName:'Same time as '+D.prevName:GOAL+' active days a week keeps the streak alive').toUpperCase(),84,1272,500,22,MONO,df>0&&(D.min||D.prev)?OR:DM,'left',912);
   al(1);
@@ -3194,14 +3446,14 @@ snowflake($('fzcv'));renderRem();
 $('age').value=age??'';
 render();renderLive();
 showTab(location.hash.slice(1)||(S?'workout':'today'),null,true);
-if(LATE){const h=new Date(LATE.start),k=key(h);if(k>=key(add(today(),-BACK)))openLog(k,{[LATE.sport]:clampM(clean(days[k])[LATE.sport]+30)},'Your '+sname(LATE.sport).toLowerCase()+' session from '+pad(h.getHours())+':'+pad(h.getMinutes())+' was never stopped. Set how long it was, then save.');else{LATE=null;saveS()}}
+if(LATE){const h=new Date(LATE.start),k=key(h);if(k>=key(add(today(),-BACK)))openLog(k,[LATE.sport,30],'Your '+slow(LATE.sport)+' session from '+pad(h.getHours())+':'+pad(h.getMinutes())+' was never stopped. Set how long it was, then save.');else{LATE=null;saveS()}}
 if(NATIVE)hcRefresh().then(s=>{if(s.granted.length)hcSync(false)});
-if(S){runTimer();lockScreen();lnote('Your '+sname(S.sport).toLowerCase()+' session is still running.')}
+if(S){runTimer();lockScreen();lnote('Your '+slow(S.sport)+' session is still running.')}
 
 // ---------- update log ----------
 // Newest first. NEWS[0].v must be the number in sw.js. Each update adds one entry; it opens once by itself on phones that had an older version.
 const NEWSK='ember.news.v1',NEWS=[
-  {v:21,d:'22 Dec 2026',l:[['Better','A bigger Ember','The scene on Today is about twice as tall and the view moves in close. It backs off as Ember grows.'],['Fixed','Buddies at the edge','A scene no longer stretches them sideways.']]},
+  {v:21,d:'22 Dec 2026',l:[['New','More than 140 workouts','The third row in the log is yours: tap Change and search. Run and Gym stay where they are.'],['New','More from your watch','Rides, walks, badminton, yoga and more now sync too.'],['Better','A bigger Ember','The scene on Today is about twice as tall and the view moves in close. It backs off as Ember grows.'],['Fixed','Buddies at the edge','A scene no longer stretches them sideways.']]},
   {v:20,d:'22 Dec 2026',l:[['New','Ember is a comet','Redrawn in every form, animation and outfit.'],['New','Forms after level 25','Four more on every path, at levels 28, 32, 36 and 40, with new powers.'],['New','One last evolution','At level 70. Only its outline shows until you get there.'],['New','65 achievements on 11 branches','205 medals, up from 54. New ones pay cinders, and what you logged before counts.'],['New','Relics','Ten looks no cinders can buy. Each belongs to a branch and grows with it. The other earned looks are redrawn too.'],['New','30 more looks in the shop','The pricier, the more they do. Legendary ones take over the stage.'],['New','Updates in one tap','A pop-up tells you when a new version is there.'],['New','Sound','Tap the speaker next to Ember for off, soft or full.'],['Better','More to read on every screen','This week’s numbers, quests and closest awards on Today, and tables on Workout and Stats.'],['Better','Faster levels','Your XP stays, so your level goes up. You also see what comes next and how many workouts it takes.']]},
   {v:19,d:'22 Dec 2026',l:[['New','Save button for workouts','Nothing counts until you tap Save, so a stray tap can’t unlock anything.'],['New','Ember stays in view','Watch the strike every time you save.'],['New','Update log','You’re reading it.'],['Better','Less scrolling','Today fits on one screen, and the other tabs are split into short views.'],['Fixed','Safer data','Two open tabs, restored backups, undo and quest rewards no longer mix things up.']]},
   {v:18,d:'21 Dec 2026',l:[['New','Moving share cards','Send your week or month as a short video.']]},

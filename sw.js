@@ -2,8 +2,9 @@
 const VERSION = 'ember-v21';
 // What the update pop-up and the Android notification say about this version: up to five short lines.
 const NOTES = [
-  'Ember fills a much bigger scene on Today',
-  'Buddies are no longer stretched at the edge'
+  'More than 140 workouts, with search',
+  'Your watch adds rides, walks, badminton, yoga and more',
+  'Ember fills a much bigger scene on Today'
 ];
 const FILES = [
   './', './index.html', './manifest.webmanifest',

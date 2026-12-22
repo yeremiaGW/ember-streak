@@ -34,6 +34,9 @@ A separate strawberry-themed app for iPhone, served at /ember-streak/berry/. It 
 
 ## Logging, tabs and the update log (Ember)
 - The log panel (`openLog`, `LOG`) edits a draft of one day. Nothing may change the log, XP, achievements or quests until `saveLog`. The panel closes before Ember's strike plays, so the strike is always in view.
+- `WK` lists every workout with its group, evolution path (`p`), MET values, search words and, for some, the sport whose achievements it counts for (`c`: run, gym or swim). Never change an id. Run and Gym always have their own row in the log and the live session; the owner wants only the third row (`THIRD`) to be a choice, made in `#pick`.
+- A day keeps run, gym and swim as before (`run`, `runI`, …) and every other workout in `x` as `{id:[minutes, intensity]}`. Read days with `parts`, `getM`, `getL` and `bySport`, and change them with `put` or `addTo`. Adding workouts must not change XP, medals or calories of days already logged: compare old and new pages on random days.
+- The watch sync maps Health Connect's own exercise types with `HCT`, in the page, so no new APK is needed. `H.more` keeps workouts that older versions skipped from being added afterwards.
 - On Today, Ember, the buttons, this week's numbers and the week must fit on the first phone screen (checked at 360×740 and up). Quests and the closest awards come below. The owner wants dense information on every screen and turned down a simplified redesign. Extra detail goes in folds (`.fd` sections with `.wx` parts). On phones the Ember, Stats and Awards tabs show one view at a time (`data-v`, `VIEW`); wide screens show everything.
 - `render()` draws only the tab on screen (`CURT`). Call `showTab` or `render` after switching.
 - `NEWS` holds the update log. Every version bump adds one entry at the top, and `NEWS[0].v` must equal the number in `sw.js`.

@@ -2,11 +2,12 @@
 
 A weekly sport streak tracker with a pixel-art ember mascot. It installs on your phone like an app and works offline.
 
-- Log Run, Gym and Swim in 15-minute taps. Set each session as light, moderate or hard.
+- Log workouts in 15-minute taps. Set each one as light, moderate or hard.
 - A week counts when it has 4 active days. Your streak is the run of weeks that hit that goal.
 - Workouts earn XP. Tap **Feed Ember** to give it to your ember, which levels up and evolves. How you train decides which of four paths it takes.
 - 65 achievements on 11 branches track your bests and pay cinders and XP.
 - See estimated calories, monthly totals and your weight history.
+- **More than 140 workouts:** Run and Gym always have a row in the log. The third row is yours: tap **Change** and search. Each workout has its own calorie estimate and feeds one of Ember's evolution paths.
 - **Live session:** times a workout and reads live heart rate over Bluetooth from a watch, chest strap or armband. Each session is saved with a summary: calories, XP, a heart rate graph and time in five heart rate zones.
 - **Insights:** a 12-month activity map, your most active weekday, average days a week and top sport.
 - **Guide:** tap **How Ember Streak works** on the Today tab for a walkthrough of every feature. When you stop, the minutes go to today, with an intensity worked out from your heart rate.
@@ -25,9 +26,9 @@ It's plain HTML, CSS and JavaScript, with no build step.
   | Path | Chosen when | 5 | 10 | 18 | 25 | 28 | 32 | 36 | 40 |
   |---|---|---|---|---|---|---|---|---|---|
   | Sun | balanced mix | Flame | Blaze | Crowned blaze | Sun blaze | Corona | Nova | Eclipse | Supernova |
-  | Wildfire | running is half or more | Dash | Wildfire | Firestorm | Comet | Meteor | Afterburn | Phoenix | Lightspeed |
-  | Forge | gym is half or more | Coal | Forge | Magma | Titan | Golem | Volcano | Obsidian | Worldforge |
-  | Tide | swimming is half or more | Wisp | Tide | Riptide | Maelstrom | Tsunami | Leviathan | Abyss | Tempest |
+  | Wildfire | half or more is running, walking, cycling or other endurance | Dash | Wildfire | Firestorm | Comet | Meteor | Afterburn | Phoenix | Lightspeed |
+  | Forge | half or more is strength or combat | Coal | Forge | Magma | Titan | Golem | Volcano | Obsidian | Worldforge |
+  | Tide | half or more is in or on the water | Wisp | Tide | Riptide | Maelstrom | Tsunami | Leviathan | Abyss | Tempest |
 
   From level 28 the strike ends in the path's own way, from 32 Ember carries a second flame in the colour of your other sport, and from 36 the ground reacts. Levels between forms add circling sparks, and later gold stars. All paths meet in one last evolution at level 70, which stays an outline until you reach it.
 
@@ -96,7 +97,7 @@ The Android app is the same app, plus steps and watch workouts from **Health Con
 
 **What it reads**
 - **Steps:** daily totals for the last 14 days, with a 7-day average, this month's total and your best day.
-- **Workouts:** runs, gym sessions (strength, weights, HIIT, rowing machine, elliptical, stair machine) and swims are added to their day once, rounded to 15 minutes. Other workouts, like walks or rides, are skipped. The first sync looks back 30 days, later syncs 14 days.
+- **Workouts:** the types your watch records, such as runs, strength, swims, rides, walks, badminton, football or yoga, are added to their day once, rounded to 15 minutes. Walks count from 10 minutes. The first sync looks back 30 days, later syncs 14 days. Rides, walks and other new types from before version 21 are not added afterwards.
 - **Heart rate:** the average during each workout sets its intensity, once your age is entered in the Live session panel.
 - **Weight:** added to your weight history on days that have no entry yet.
 
