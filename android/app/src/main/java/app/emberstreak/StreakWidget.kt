@@ -13,6 +13,8 @@ import android.view.View
 import android.widget.RemoteViews
 import java.time.LocalDateTime
 import java.time.ZoneId
+import kotlin.math.min
+import kotlin.math.roundToInt
 
 /**
  * Home screen widget: Ember as it looks right now, the week streak and this week's seven days, in three sizes.
@@ -56,7 +58,13 @@ class StreakWidget : AppWidgetProvider() {
             val saved = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, null)
             val st = WidgetState.from(saved, now.toLocalDate())
             val look = WidgetLook.load(context)
-            val pic = WidgetDraw(context, st, look, now).draw(widthDp, heightDp, context.resources.displayMetrics.density)
+            val screen = context.resources.displayMetrics
+            // Android refuses pictures of more than one and a half screens. Stay at half of that.
+            val most = min(WidgetDraw.MAX_PIXELS, screen.widthPixels * screen.heightPixels * .75f)
+            val pic = WidgetDraw(context, st, look, now).draw(widthDp, heightDp, screen.density, most)
+            // The picture can be coarser than the screen. Its density says so, and the tap areas are scaled up to match.
+            val scale = widthDp * screen.density / pic.bitmap.width
+            pic.bitmap.density = (screen.densityDpi / scale).roundToInt()
             val v = RemoteViews(context.packageName, R.layout.widget_streak)
             v.setImageViewBitmap(R.id.widget_art, pic.bitmap)
             v.setContentDescription(
@@ -69,7 +77,8 @@ class StreakWidget : AppWidgetProvider() {
                 val r = pic.taps[id]
                 v.setViewVisibility(box.first, if (r == null) View.GONE else View.VISIBLE)
                 if (r != null) {
-                    v.setViewPadding(box.first, maxOf(0, r.left), maxOf(0, r.top), maxOf(0, pic.bitmap.width - r.right), maxOf(0, pic.bitmap.height - r.bottom))
+                    fun real(px: Int) = maxOf(0, (px * scale).roundToInt())
+                    v.setViewPadding(box.first, real(r.left), real(r.top), real(pic.bitmap.width - r.right), real(pic.bitmap.height - r.bottom))
                     val day = id.toIntOrNull()
                     val to = if (day == null) id else "day:" + now.toLocalDate().minusDays((st.today - day).toLong())
                     v.setOnClickPendingIntent(box.second, open(context, n + 1, to))

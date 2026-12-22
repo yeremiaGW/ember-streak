@@ -52,10 +52,10 @@ class WidgetDraw(private val context: Context, private val st: WidgetState, priv
 
     private fun dp(v: Float) = (v * d).roundToInt()
 
-    fun draw(widthDp: Float, heightDp: Float, density: Float): Result {
-        // Big widgets are drawn a little coarser: a home screen only takes so much picture data.
+    /** Draws at the resolution of the screen, or a little coarser when that would take more than [most] pixels. */
+    fun draw(widthDp: Float, heightDp: Float, density: Float, most: Float = MAX_PIXELS): Result {
         val px = widthDp * heightDp * density * density
-        d = if (px > MAX_PIXELS) density * sqrt(MAX_PIXELS / px) else density
+        d = if (px > most) density * sqrt(most / px) else density
         val w = max(40, dp(widthDp))
         val h = max(40, dp(heightDp))
         val bitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
@@ -369,7 +369,8 @@ class WidgetDraw(private val context: Context, private val st: WidgetState, priv
     }
 
     companion object {
-        private const val MAX_PIXELS = 1_000_000f
+        /** A home screen only takes so much picture data. */
+        const val MAX_PIXELS = 1_600_000f
         private const val MONO = -.03f
 
         /** How far the page's frame picture reaches outside its box on every side. */

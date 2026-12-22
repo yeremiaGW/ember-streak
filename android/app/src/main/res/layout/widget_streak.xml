@@ -9,7 +9,7 @@
 
     <ImageView
         android:id="@+id/widget_art" android:layout_width="match_parent" android:layout_height="match_parent"
-        android:contentDescription="@string/widget_name" android:scaleType="fitCenter" />
+        android:contentDescription="@string/widget_name" android:scaleType="centerInside" />
 
     <FrameLayout android:id="@+id/widget_log" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone">
         <FrameLayout android:id="@+id/widget_log_tap" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/widget_tap" />

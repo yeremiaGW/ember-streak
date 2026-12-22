@@ -4,6 +4,7 @@ import android.app.Application
 import android.appwidget.AppWidgetManager
 import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.drawable.BitmapDrawable
 import android.view.View
 import android.widget.FrameLayout
 import android.widget.ImageView
@@ -139,7 +140,7 @@ class StreakWidgetTest {
         for ((name, json, now) in states) for ((w, h) in sizes) for (l in listOf(look, null)) {
             if (l == null && name != "empty") continue
             val r = WidgetDraw(ctx, WidgetState.from(json, now.toLocalDate()), l, now).draw(w.toFloat(), h.toFloat(), 2.75f)
-            assertTrue("$name $w×$h uses too much memory", r.bitmap.width * r.bitmap.height < 1_050_000)
+            assertTrue("$name $w×$h uses too much memory", r.bitmap.width * r.bitmap.height < WidgetDraw.MAX_PIXELS * 1.01f)
             for ((id, t) in r.taps) assertTrue("$name $w×$h $id $t", t.left >= 0 && t.top >= 0 && t.right <= r.bitmap.width && t.bottom <= r.bitmap.height && t.width() > 0 && t.height() > 0)
             if (r.kind == WidgetDraw.Kind.LARGE) assertTrue(r.taps.containsKey("live") && r.taps.containsKey("log"))
             assertFalse("tomorrow can't be opened", r.taps.containsKey((now.dayOfWeek.value).toString()))
@@ -168,6 +169,44 @@ class StreakWidgetTest {
         val small = StreakWidget.build(ctx, at(4), 164f, 164f).apply(ctx, FrameLayout(ctx))
         assertEquals(View.GONE, small.findViewById<View>(R.id.widget_log).visibility)
     }
+
+    /** The empty views on top must lie exactly over the buttons in the picture, also when the picture is coarser than the screen. */
+    private fun lineUp() {
+        ctx.getSharedPreferences(StreakWidget.PREFS, Context.MODE_PRIVATE).edit().putString(StreakWidget.KEY, week("1,1,0,1,0,0,0")).commit()
+        WidgetLook.save(ctx, lookJson)
+        val screen = ctx.resources.displayMetrics
+        val ids = mapOf("log" to R.id.widget_log_tap, "live" to R.id.widget_live_tap, "0" to R.id.widget_d0_tap, "6" to R.id.widget_d6_tap)
+        for ((w, h) in listOf(250 to 110, 344 to 164, 344 to 280, 344 to 372, 390 to 560)) {
+            val wide = (w * screen.density).toInt()
+            val high = (h * screen.density).toInt()
+            val root = StreakWidget.build(ctx, at(7), w.toFloat(), h.toFloat()).apply(ctx, FrameLayout(ctx))
+            root.measure(View.MeasureSpec.makeMeasureSpec(wide, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(high, View.MeasureSpec.EXACTLY))
+            root.layout(0, 0, wide, high)
+            val art = root.findViewById<ImageView>(R.id.widget_art).drawable as BitmapDrawable
+            assertTrue("${w}x$h fits the memory Android allows", art.bitmap.byteCount < 6L * screen.widthPixels * screen.heightPixels)
+            assertEquals("${w}x$h fills its space", wide.toFloat(), art.intrinsicWidth.toFloat(), 3f)
+            val scale = wide.toFloat() / art.bitmap.width
+            val taps = WidgetDraw(ctx, WidgetState.from(week("1,1,0,1,0,0,0"), at(7).toLocalDate()), WidgetLook.load(ctx), at(7))
+                .draw(w.toFloat(), h.toFloat(), screen.density, minOf(WidgetDraw.MAX_PIXELS, screen.widthPixels * screen.heightPixels * .75f)).taps
+            for ((id, view) in ids) {
+                val r = taps[id] ?: continue
+                val v = root.findViewById<View>(view)
+                val at = intArrayOf(v.left + (v.parent as View).left, v.top + (v.parent as View).top, v.right + (v.parent as View).left, v.bottom + (v.parent as View).top)
+                listOf(r.left, r.top, r.right, r.bottom).forEachIndexed { i, x -> assertEquals("${w}x$h $id side $i", x * scale, at[i].toFloat(), 3f) }
+            }
+        }
+    }
+
+    @Test
+    fun tapsLieOverTheButtons() = lineUp()
+
+    @Test
+    @Config(sdk = [35], qualifiers = "w360dp-h780dp-xxxhdpi")
+    fun tapsLieOverTheButtonsOnASharperScreen() = lineUp()
+
+    @Test
+    @Config(sdk = [26], qualifiers = "w360dp-h640dp-xhdpi")
+    fun tapsLieOverTheButtonsOnAnOldPhone() = lineUp()
 
     @Test
     fun aWidgetOnTheHomeScreenRedraws() {
