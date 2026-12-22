@@ -1,11 +1,9 @@
 // Ember Streak offline cache. Bump VERSION whenever any file below changes.
-const VERSION = 'ember-v20';
+const VERSION = 'ember-v21';
 // What the update pop-up and the Android notification say about this version: up to five short lines.
 const NOTES = [
-  '65 achievements on 11 branches, with relics that grow',
-  '30 more looks in the shop, up to legendary',
-  'More numbers on every screen',
-  'Updates in one tap'
+  'Ember fills a much bigger scene on Today',
+  'Buddies are no longer stretched at the edge'
 ];
 const FILES = [
   './', './index.html', './manifest.webmanifest',

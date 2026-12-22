@@ -497,7 +497,7 @@ header{padding-bottom:0}
 #updlg ul{margin:0 0 14px;padding:0 0 0 18px;color:var(--ink);font-size:16px;line-height:1.45}#updlg h2{font:900 27px/1.05 Archivo,sans-serif;margin:6px 0 12px}#updlg .go,#updlg .ghost{width:100%;min-height:54px;margin-top:8px}#updlg .ghost{min-height:48px;color:var(--ink)}#updlg .go:disabled{opacity:.6}
 #newsnt{margin-top:10px}
 #updnbtn[aria-pressed=true]{border-color:var(--o);color:var(--o)}
-@media(max-width:879px){.hero .stage{height:clamp(150px,calc(100dvh - 654px - env(safe-area-inset-bottom,0px)),420px)}}
+@media(max-width:879px){.hero .stage{width:auto;margin:-12px -12px 0;border-radius:10px 10px 0 0;height:clamp(210px,calc(100dvh - 511px - env(safe-area-inset-bottom,0px)),440px)}}
 </style>
 </head>
 <body>
@@ -1550,7 +1550,7 @@ function stars(L,t,n=18){STARS.slice(0,n).forEach(([x,y],i)=>{const q=((t>>3)+i)
 function sky(L,cols,to=43){const n=cols.length;for(let y=0;y<=to;y++){const f=y/(to+1)*n,i=Math.min(n-1,Math.floor(f)),d=f-i>.72&&i<n-1;for(let x=0;x<ST;x++)L[y][x]=d&&(x+y)%2?cols[i+1]:cols[i]}}
 const SCENES={
   night(L,t){sky(L,['#0E1228','#111530','#141831','#17192A',BG0]);stars(L,t);
-    const s=Shape();s.disc(45,9,6,6,'#E4E4E2');s.cut(42,7,5,5);s.flush(putOn(L),{oc:'#3A3F5C'});
+    const s=Shape();s.disc(39,12,6,6,'#E4E4E2');s.cut(36,10,5,5);s.flush(putOn(L),{oc:'#3A3F5C'});
     for(let x=0;x<ST;x++){const h=Math.round(41-3*Math.sin(x*.11+1)-2*Math.sin(x*.29));for(let y=h;y<ST;y++)L[y][x]=y===h?'#1B2038':y<46?'#12162A':'#0D1020'}},
   camp(L,t){sky(L,['#0E1228','#12152B','#16182A',BG0]);stars(L,t,12);
     fillL(L,0,44,55,55,'#241A12');for(let x=0;x<ST;x++){L[44][x]=(x*7)%5?'#33261A':'#3E2E1F';if(hash(x,3,1)<.25)L[47+Math.floor(hash(x,1,2)*7)][x]='#1A120C'}
@@ -1661,9 +1661,21 @@ function play(v,id,o){
 }
 // The sport behind the second flame: the one you do most after the sport of Ember's path.
 const secondLine=line=>{const u=(MX||mix()).use,q=SPORTS.map(x=>x[0]).filter(id=>id!==line&&u[id]>0).sort((a,b)=>u[b]-u[a]);return q[0]||line};
+// How many stage pixels fit in the height. Small forms are seen from close by and the camera backs off as Ember grows, so every form fills the stage.
+const NEARBY=[37,41,45,47,50,53];
+function camera(v,line,f,L,an){
+  if(v.item||v.plain||v.still||(v!==VIEWS[0]&&!v.preview))return ST;
+  let n=NEARBY[f]||ST;
+  if(an&&an.to)n=Math.max(n,NEARBY[an.to[1]]||ST);
+  if(L.wear[0]!=='none')n=Math.max(n,(ART.LX['wear:'+L.wear[0]]||{}).crest?ST:45);
+  if(L.pet[0]!=='none')n=Math.max(n,ART.LX['pet:'+L.pet[0]]?64:51);
+  if(L.aura[0]!=='none')n=Math.max(n,ART.LX['aura:'+L.aura[0]]?ST:54);
+  if(v.arr&&v.arr.big)n=Math.max(n,ST);
+  // it moves instead of jumping, except when the stage first shows
+  v.near=!v.near||reduce?n:Math.abs(n-v.near)<1.5?n:v.near+(n-v.near)*.3;return v.near;
+}
 function paint(v){
   const cv=v.cv,cx=v.cx,W=cv.width,H=cv.height;if(W<8)return;
-  const u=Math.max(1,Math.floor(Math.min(W,H)/ST)),gx=Math.round((W-ST*u)/2),gy=Math.round((H-ST*u)/2);
   cx.clearRect(0,0,W,H);
   const still=reduce||v.still;let hs=E.boost>Date.now()?3:E.heat,line=E.line,f=E.f,L=looks();
   // Trying on: shown blazing so spark colours show. Shop thumbnails (v.item) show one look on its own, without motion. The level-up picture (v.plain) wears nothing.
@@ -1686,14 +1698,17 @@ function paint(v){
     if(an.at===an.i&&an.fn)an.fn();
     if(++an.i>=(o.last?COMET.LAST.AN:COMET.ANIM)[an.id].length)v.an=null;
   }
+  // close by, the picture ends just under the ground instead of at the foot of the stage
+  const n=camera(v,line,f,L,an),u=Math.max(1,Math.floor(Math.min(H/n,W/Math.min(ST,n*1.1)))),gx=Math.round((W-ST*u)/2),gy=Math.round(H/2-(ST-(ST-n)*.45-n/2)*u);
   const buf=COMET.stage(o);
   if(!buf.bg&&!(o.last&&o.an)){
-    let B=null;if(scene||aura||(pet&&!o.last)){B=blank();if(scene)scene(B,t);if(aura)aura(B,t,sc,rain);if(pet&&!o.last)pet(B,t,still)}
+    let B=null;if(scene||aura||(pet&&!o.last)){B=blank();if(scene)scene(B,t);if(aura)aura(B,t,sc,rain);if(pet&&!o.last&&(big||!scene))pet(B,t,still)}
     // a new scene fills the stage itself, so older auras and buddies go in front of it
     const ev=o.k==='evolve',use=ev?LS.filter(x=>x[0].startsWith('bg')):LS,ar=!still&&!ev&&v.arr||null;
     ART.dress(buf,use,o,t,o.k==='strike'?o.n:-1,ev?0:o.r||0,B&&big?s=>B.forEach((w,y)=>w.forEach((k,x)=>{if(k)s.back(x,y,k)})):null,ar);
     if(ar&&++ar.i>=(ar.big?34:16))v.arr=null;
     if(B&&!big)blit(cx,B,gx,gy,u,!!scene);
+    if(pet&&!o.last&&scene&&!big){const P=blank();pet(P,t,still);blit(cx,P,gx,gy,u)} // on its own, so the scene's edges don't stretch it
   }
   blit(cx,buf,gx,gy,u);
   if(pet&&o.last&&!o.an){const P=blank();pet(P,t,still);blit(cx,P,gx,gy,u)} // the last form fills the stage, so its buddy stands in front
@@ -3186,6 +3201,7 @@ if(S){runTimer();lockScreen();lnote('Your '+sname(S.sport).toLowerCase()+' sessi
 // ---------- update log ----------
 // Newest first. NEWS[0].v must be the number in sw.js. Each update adds one entry; it opens once by itself on phones that had an older version.
 const NEWSK='ember.news.v1',NEWS=[
+  {v:21,d:'22 Dec 2026',l:[['Better','A bigger Ember','The scene on Today is about twice as tall and the view moves in close. It backs off as Ember grows.'],['Fixed','Buddies at the edge','A scene no longer stretches them sideways.']]},
   {v:20,d:'22 Dec 2026',l:[['New','Ember is a comet','Redrawn in every form, animation and outfit.'],['New','Forms after level 25','Four more on every path, at levels 28, 32, 36 and 40, with new powers.'],['New','One last evolution','At level 70. Only its outline shows until you get there.'],['New','65 achievements on 11 branches','205 medals, up from 54. New ones pay cinders, and what you logged before counts.'],['New','Relics','Ten looks no cinders can buy. Each belongs to a branch and grows with it. The other earned looks are redrawn too.'],['New','30 more looks in the shop','The pricier, the more they do. Legendary ones take over the stage.'],['New','Updates in one tap','A pop-up tells you when a new version is there.'],['New','Sound','Tap the speaker next to Ember for off, soft or full.'],['Better','More to read on every screen','This week’s numbers, quests and closest awards on Today, and tables on Workout and Stats.'],['Better','Faster levels','Your XP stays, so your level goes up. You also see what comes next and how many workouts it takes.']]},
   {v:19,d:'22 Dec 2026',l:[['New','Save button for workouts','Nothing counts until you tap Save, so a stray tap can’t unlock anything.'],['New','Ember stays in view','Watch the strike every time you save.'],['New','Update log','You’re reading it.'],['Better','Less scrolling','Today fits on one screen, and the other tabs are split into short views.'],['Fixed','Safer data','Two open tabs, restored backups, undo and quest rewards no longer mix things up.']]},
   {v:18,d:'21 Dec 2026',l:[['New','Moving share cards','Send your week or month as a short video.']]},

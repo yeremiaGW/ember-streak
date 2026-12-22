@@ -43,6 +43,7 @@ A separate strawberry-themed app for iPhone, served at /ember-streak/berry/. It 
 ## Ember's art
 - Ember is a comet, drawn in code by `COMET` in `index.html`. `F` holds each form's head size and flame tongues, `EXT` the extra parts of the forms after level 25, `WEAR` the outfits and `ANIM` the poses. `COMET.stage(o)` returns one finished frame, `COMET.still(line, form)` a still figure. The stage is 56×56 with the ground at y 44; a frame carries extra room around it (`MX`, `MY`) so flames aren't cut off on wide screens.
 - Animations: `strike` (logging time), `feed`, `evolve` and `tap`, started with `play(view, id)`. With reduced motion nothing plays, Ember stands still, and one sound stands in for the animation.
+- `camera` decides how close the app's stages look at Ember: small forms from close by (`NEARBY`), the full 56 pixels from form 6 on, with a buddy or an aura that needs the room, and for the last form. Share cards, shop pictures and the level-up picture always show the full stage.
 - A frame should stay under about 4 ms on a desktop: up to three stages are drawn every 85 ms on a phone.
 - The five tab icons are meant to stay simple 8×8 one-colour icons. The owner asked for that. Faces shouldn't look evil.
 - App icons, splash screens and the widget and notification icons come from the same drawing: `node scripts/icons/dump.js`, then `python3 scripts/icons/make.py` (needs Pillow). They are native resources, so they only change with a new APK.
