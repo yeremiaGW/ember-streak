@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What the phone's widget list shows before the widget is added. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:layout_width="match_parent" android:layout_height="match_parent"
+        android:contentDescription="@string/widget_name" android:scaleType="fitCenter" android:src="@drawable/widget_preview" />
+</FrameLayout>

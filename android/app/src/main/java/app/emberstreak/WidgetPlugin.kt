@@ -3,16 +3,33 @@ package app.emberstreak
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Context
+import android.content.Intent
 import com.getcapacitor.JSObject
 import com.getcapacitor.Plugin
 import com.getcapacitor.PluginCall
 import com.getcapacitor.PluginMethod
 import com.getcapacitor.annotation.CapacitorPlugin
 
-/** Lets the web page keep the home screen widget up to date, and offer to add it. */
+/** Lets the web page keep the home screen widget up to date, offer to add it, and hear what was tapped on it. */
 @CapacitorPlugin(name = "Widget")
 class WidgetPlugin : Plugin() {
-    /** Saves the page's snapshot ({wk, week, goal, streak, next} as JSON text) and redraws the widget. */
+    override fun load() = tapped(activity?.intent)
+
+    override fun handleOnNewIntent(intent: Intent) = tapped(intent)
+
+    /** A tap on the widget. The page may still be loading, so the event waits until it listens. */
+    private fun tapped(intent: Intent?) {
+        val to = intent?.getStringExtra(StreakWidget.GO) ?: return
+        intent.removeExtra(StreakWidget.GO)
+        // Coming back from the recent apps list repeats the old intent. That isn't a tap.
+        if (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0) return
+        notifyListeners("go", JSObject().put("to", to), true)
+    }
+
+    /**
+     * Saves the page's snapshot as JSON text (see [WidgetState.from]) and redraws the widget. Answers with the
+     * signature of the look it has, so the page knows whether to send a new one.
+     */
     @PluginMethod
     fun set(call: PluginCall) {
         val data = call.getString("data")
@@ -21,12 +38,34 @@ class WidgetPlugin : Plugin() {
             return
         }
         context.getSharedPreferences(StreakWidget.PREFS, Context.MODE_PRIVATE).edit().putString(StreakWidget.KEY, data).apply()
+        redraw()
+        call.resolve(JSObject().put("look", WidgetLook.load(context)?.sig ?: ""))
+    }
+
+    /** Saves Ember's pictures, colours and lines (see [WidgetLook]) and redraws the widget. */
+    @PluginMethod
+    fun look(call: PluginCall) {
+        val data = call.getString("data")
+        if (data == null || data.length > WidgetLook.MAX) {
+            call.reject("data must be a JSON text")
+            return
+        }
+        try {
+            WidgetLook.save(context, data)
+        } catch (e: Exception) {
+            call.reject("The look could not be saved")
+            return
+        }
+        redraw()
+        call.resolve()
+    }
+
+    private fun redraw() {
         try {
             StreakWidget.refresh(context)
         } catch (e: Exception) {
-            // The snapshot is saved; the next scheduled redraw shows it.
+            // What was sent is saved; the next scheduled redraw shows it.
         }
-        call.resolve()
     }
 
     /** Asks the launcher to add the widget. Not every launcher supports this. */

@@ -1,111 +1,49 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/widget_root"
+<!-- One picture, drawn by WidgetDraw, with empty tap areas on top. The background id and clipToOutline tell the launcher
+     to keep its rounded corners off the frame. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@android:id/background"
     android:layout_width="match_parent" android:layout_height="match_parent"
-    android:background="@drawable/widget_bg" android:gravity="center_vertical"
-    android:orientation="vertical" android:padding="10dp">
+    android:clipToOutline="true" tools:targetApi="31">
 
-    <LinearLayout
-        android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="4dp" android:paddingEnd="4dp">
-        <ImageView
-            android:layout_width="26dp" android:layout_height="26dp"
-            android:contentDescription="@null" android:src="@drawable/ic_widget_ember" />
-        <TextView
-            android:id="@+id/widget_streak" android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:includeFontPadding="false" android:paddingStart="8dp" android:paddingEnd="8dp" android:text="0"
-            android:textColor="#F2F2EF" android:textSize="26sp" android:textStyle="bold" />
-        <TextView
-            android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:includeFontPadding="false" android:maxLines="1" android:text="@string/widget_unit"
-            android:textColor="#A3A39E" android:textSize="13sp" />
-    </LinearLayout>
+    <ImageView
+        android:id="@+id/widget_art" android:layout_width="match_parent" android:layout_height="match_parent"
+        android:contentDescription="@string/widget_name" android:scaleType="fitCenter" />
 
-    <LinearLayout
-        android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:layout_marginTop="6dp" android:baselineAligned="false" android:orientation="horizontal">
-        <LinearLayout
-            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-            android:gravity="center_horizontal" android:orientation="vertical">
-            <ImageView
-                android:id="@+id/widget_d0" android:layout_width="16dp" android:layout_height="16dp"
-                android:contentDescription="@null" android:src="@drawable/widget_dot_off" />
-            <TextView
-                android:id="@+id/widget_l0" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:includeFontPadding="false" android:paddingTop="2dp" android:text="M"
-                android:textColor="#8C8C86" android:textSize="11sp" />
-        </LinearLayout>
-        <LinearLayout
-            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-            android:gravity="center_horizontal" android:orientation="vertical">
-            <ImageView
-                android:id="@+id/widget_d1" android:layout_width="16dp" android:layout_height="16dp"
-                android:contentDescription="@null" android:src="@drawable/widget_dot_off" />
-            <TextView
-                android:id="@+id/widget_l1" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:includeFontPadding="false" android:paddingTop="2dp" android:text="T"
-                android:textColor="#8C8C86" android:textSize="11sp" />
-        </LinearLayout>
-        <LinearLayout
-            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-            android:gravity="center_horizontal" android:orientation="vertical">
-            <ImageView
-                android:id="@+id/widget_d2" android:layout_width="16dp" android:layout_height="16dp"
-                android:contentDescription="@null" android:src="@drawable/widget_dot_off" />
-            <TextView
-                android:id="@+id/widget_l2" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:includeFontPadding="false" android:paddingTop="2dp" android:text="W"
-                android:textColor="#8C8C86" android:textSize="11sp" />
-        </LinearLayout>
-        <LinearLayout
-            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-            android:gravity="center_horizontal" android:orientation="vertical">
-            <ImageView
-                android:id="@+id/widget_d3" android:layout_width="16dp" android:layout_height="16dp"
-                android:contentDescription="@null" android:src="@drawable/widget_dot_off" />
-            <TextView
-                android:id="@+id/widget_l3" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:includeFontPadding="false" android:paddingTop="2dp" android:text="T"
-                android:textColor="#8C8C86" android:textSize="11sp" />
-        </LinearLayout>
-        <LinearLayout
-            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-            android:gravity="center_horizontal" android:orientation="vertical">
-            <ImageView
-                android:id="@+id/widget_d4" android:layout_width="16dp" android:layout_height="16dp"
-                android:contentDescription="@null" android:src="@drawable/widget_dot_off" />
-            <TextView
-                android:id="@+id/widget_l4" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:includeFontPadding="false" android:paddingTop="2dp" android:text="F"
-                android:textColor="#8C8C86" android:textSize="11sp" />
-        </LinearLayout>
-        <LinearLayout
-            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-            android:gravity="center_horizontal" android:orientation="vertical">
-            <ImageView
-                android:id="@+id/widget_d5" android:layout_width="16dp" android:layout_height="16dp"
-                android:contentDescription="@null" android:src="@drawable/widget_dot_off" />
-            <TextView
-                android:id="@+id/widget_l5" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:includeFontPadding="false" android:paddingTop="2dp" android:text="S"
-                android:textColor="#8C8C86" android:textSize="11sp" />
-        </LinearLayout>
-        <LinearLayout
-            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-            android:gravity="center_horizontal" android:orientation="vertical">
-            <ImageView
-                android:id="@+id/widget_d6" android:layout_width="16dp" android:layout_height="16dp"
-                android:contentDescription="@null" android:src="@drawable/widget_dot_off" />
-            <TextView
-                android:id="@+id/widget_l6" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:includeFontPadding="false" android:paddingTop="2dp" android:text="S"
-                android:textColor="#8C8C86" android:textSize="11sp" />
-        </LinearLayout>
-    </LinearLayout>
+    <FrameLayout android:id="@+id/widget_log" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone">
+        <FrameLayout android:id="@+id/widget_log_tap" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/widget_tap" />
+    </FrameLayout>
 
-    <TextView
-        android:id="@+id/widget_note" android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:layout_marginTop="4dp" android:ellipsize="end" android:includeFontPadding="false" android:maxLines="1"
-        android:paddingStart="4dp" android:paddingEnd="4dp" android:text="@string/widget_empty"
-        android:textColor="#A3A39E" android:textSize="12sp" />
-</LinearLayout>
+    <FrameLayout android:id="@+id/widget_live" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone">
+        <FrameLayout android:id="@+id/widget_live_tap" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/widget_tap" />
+    </FrameLayout>
+
+    <FrameLayout android:id="@+id/widget_d0" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone">
+        <FrameLayout android:id="@+id/widget_d0_tap" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/widget_tap" />
+    </FrameLayout>
+
+    <FrameLayout android:id="@+id/widget_d1" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone">
+        <FrameLayout android:id="@+id/widget_d1_tap" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/widget_tap" />
+    </FrameLayout>
+
+    <FrameLayout android:id="@+id/widget_d2" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone">
+        <FrameLayout android:id="@+id/widget_d2_tap" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/widget_tap" />
+    </FrameLayout>
+
+    <FrameLayout android:id="@+id/widget_d3" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone">
+        <FrameLayout android:id="@+id/widget_d3_tap" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/widget_tap" />
+    </FrameLayout>
+
+    <FrameLayout android:id="@+id/widget_d4" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone">
+        <FrameLayout android:id="@+id/widget_d4_tap" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/widget_tap" />
+    </FrameLayout>
+
+    <FrameLayout android:id="@+id/widget_d5" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone">
+        <FrameLayout android:id="@+id/widget_d5_tap" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/widget_tap" />
+    </FrameLayout>
+
+    <FrameLayout android:id="@+id/widget_d6" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone">
+        <FrameLayout android:id="@+id/widget_d6_tap" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/widget_tap" />
+    </FrameLayout>
+</FrameLayout>

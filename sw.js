@@ -4,7 +4,9 @@ const VERSION = 'ember-v22';
 const NOTES = [
   'Ember talks, with its own voice in every stage',
   'A theme song for every path',
-  'A short tutorial the first time you open each tab'
+  'A short tutorial the first time you open each tab',
+  'Buttons that spark when you tap them',
+  'Ready for the new home screen widget (Android)'
 ];
 const FILES = [
   './', './index.html', './manifest.webmanifest',

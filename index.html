@@ -19,7 +19,7 @@
 @font-face{font-family:"JetBrains Mono";font-weight:700;font-display:swap;src:url(fonts/jetbrains-mono-latin-700-normal.woff2) format("woff2")}
 :root{color-scheme:light dark;--g:#0B0B0B;--p:#1A1A19;--pl:light-dark(#E4E4E2,#262625);--pi:light-dark(#0B0B0B,#F2F2EF);--pd:light-dark(#55554F,#A3A39E);--pb:light-dark(#CFCFCC,#33332F);--ink:#F2F2EF;--dim:#A3A39E;--o:#EB5A1E;--off:#2B2B29}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--g);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible{outline:2px solid var(--o);outline-offset:2px}
@@ -309,8 +309,6 @@ section[data-tab=stats][hidden]{display:none}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:no-preference){
 main section[data-tab]:not([hidden]){animation:rise .3s cubic-bezier(.2,.7,.2,1) both}
-button{transition:transform .08s}
-button:active:not(:disabled){transform:scale(.97)}
 dialog[open]{animation:rise .22s ease both}
 }
 /* LED-style meters, to match the dot-matrix charts */
@@ -557,6 +555,18 @@ header{padding-bottom:0}
 .jk{display:flex;align-items:center;gap:9px;min-height:56px;text-align:left;background:#121211;border:1px solid #33332F;border-radius:10px;color:var(--ink);padding:6px 9px;min-width:0}.jk i{font:800 15px/1 Archivo,sans-serif;font-style:normal;color:var(--o);width:16px;flex:none;text-align:center}.jk b{display:block;font:800 14.5px/1.15 Archivo,sans-serif}.jk .lb{font-size:11px;letter-spacing:.02em}
 .jk[aria-pressed=true]{border-color:var(--o);background:#2B160D}.jk:disabled{opacity:.6}
 #tutagain{margin-bottom:10px}
+/* taps: things sink in, spring back and throw off a few pixels (tapFx) */
+button,summary,label,.th{-webkit-user-select:none;user-select:none;touch-action:manipulation}
+input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid var(--o);outline-offset:2px}
+.tp{filter:brightness(1.28)}
+#tapfx{position:fixed;inset:auto;margin:0;padding:0;border:0;width:120px;height:120px;background:none;overflow:visible;pointer-events:none;image-rendering:pixelated;z-index:99}
+#tapfx:not(:popover-open){display:none}
+@media(prefers-reduced-motion:no-preference){
+.tp{transform:translateY(2px) scale(.93)!important;transition:transform .05s steps(2)}.tp.tw{transform:translateY(2px) scale(.97)!important}
+.tu{animation:tapup .22s steps(5)!important}.tu.tw{animation-name:tapupw!important}
+@keyframes tapup{0%{transform:translateY(2px) scale(.93)}45%{transform:translateY(-2px) scale(1.05)}100%{transform:none}}
+@keyframes tapupw{0%{transform:translateY(2px) scale(.97)}45%{transform:translateY(-1px) scale(1.012)}100%{transform:none}}
+}
 </style>
 </head>
 <body>
@@ -807,7 +817,7 @@ header{padding-bottom:0}
     <label class="remt" id="remrow" hidden><span class="lb">Remind me at</span><input type="time" id="remtime" value="18:00"></label>
   </div>
   <div class="row wdg" id="updnrow" hidden><div><p class="lb">Updates</p><h3>Tell me about new versions</h3></div><button class="ghost" id="updnbtn" type="button" aria-pressed="false">Turn on</button></div>
-  <div class="row wdg" id="wdgrow" hidden><div><p class="lb">Home screen</p><h3>Streak widget</h3></div><button class="ghost" id="wdgbtn" type="button">Add widget</button></div>
+  <div class="row wdg" id="wdgrow" hidden><div><p class="lb">Home screen</p><h3>Ember widget</h3></div><button class="ghost" id="wdgbtn" type="button">Add widget</button></div>
   <div class="bkrow"><button type="button" class="ghost" id="remx">Close</button></div>
 </dialog>
 <dialog id="bk">
@@ -893,7 +903,7 @@ header{padding-bottom:0}
     <li>A freeze has to be bought before the missed week ends. If you later log the missing days, the freeze comes back.</li></ul></details>
   <details><summary>Reminders and widget (Android app)</summary>
     <ul><li>On <b>Today</b>, tap <b>Reminders</b>, turn them on and pick a time. You get a notification only on days when the week is at risk and you haven’t been active yet.</li>
-    <li>Tap <b>Add widget</b> to put your streak and this week’s days on the home screen, or long-press the home screen and choose Widgets.</li></ul></details>
+    <li>Tap <b>Add widget</b> to put Ember on the home screen, or long-press the home screen and choose Widgets. Hold the widget to resize it: small shows Ember and your streak, medium adds the week and a <b>Log</b> button, large adds minutes, XP and <b>Go live</b>. Its buttons only open the right place. Nothing counts until you save.</li></ul></details>
   <details><summary>Live session and heart rate</summary>
     <ul><li>On <b>Workout</b>, pick a workout and tap <b>Start</b>. Stopping adds the time, rounded to 15 minutes.</li>
     <li>Tap <b>Connect device</b> to read heart rate from a Bluetooth strap, armband or a watch that broadcasts heart rate.</li>
@@ -3398,9 +3408,9 @@ async function remSync(st){
 // The widget shows what it was last told, so it gets the week, the streak, and the streak to show once a new week starts.
 function wdgSync(st){
   if(!WGP)return;
-  const m0=monday(today()),sig=JSON.stringify({wk:st.cw,week:[0,1,2,3,4,5,6].map(i=>active(days[key(add(m0,i))])?1:0),goal:GOAL,streak:st.s,next:st.hitNow||FZ.have.length?st.s:0});
-  if(sig===wdgLast)return;wdgLast=sig;
-  try{WGP.set({data:sig}).catch(()=>{wdgLast=''})}catch(e){wdgLast=''}
+  const m0=monday(today()),sig=JSON.stringify({wk:st.cw,week:[0,1,2,3,4,5,6].map(i=>active(days[key(add(m0,i))])?1:0),goal:GOAL,streak:st.s,next:st.hitNow||FZ.have.length?st.s:0,...wdgNote()});
+  const lk=wdgKey();if(sig+lk===wdgLast)return;wdgLast=sig+lk;
+  try{WGP.set({data:sig}).then(r=>{if(r&&typeof r.look==='string')wdgLook(r.look)}).catch(()=>{wdgLast=''})}catch(e){wdgLast=''}
 }
 function renderRem(){
   if(!NTP&&!WGP)return;
@@ -3811,10 +3821,65 @@ $('tut').addEventListener('close',tutEnd);
 addEventListener('resize',tutPlace);addEventListener('scroll',tutPlace,{passive:true});
 $('tutagain').addEventListener('click',()=>{tutSeen.clear();tutSave();$('guide').close();showTab('today')});
 
+// ---------- taps ----------
+// No browser highlight: what you touch sinks in, springs back, and throws off a few pixels in the colours of Ember's path.
+// The press starts on touch and is dropped when the finger starts to scroll. The pixels only come with a real tap.
+const TAPS='button,summary,label,a[href],select,[role=button]',TPC=document.createElement('canvas');
+let tpEl=null,tpRun=0;
+TPC.id='tapfx';TPC.width=TPC.height=40;TPC.setAttribute('aria-hidden','true');if(TPC.showPopover)TPC.popover='manual';document.body.appendChild(TPC);
+const tapAt=e=>{const el=e.target.closest&&e.target.closest(TAPS);return el&&!el.disabled?el:null};
+function tapUp(spring){const el=tpEl;if(!el)return;tpEl=null;el.classList.remove('tp');if(spring&&!reduce){el.classList.remove('tu');void el.offsetWidth;el.classList.add('tu');setTimeout(()=>el.classList.remove('tu'),240)}}
+addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button)return;tapUp();const el=tapAt(e);if(!el)return;tpEl=el;el.classList.toggle('tw',el.offsetWidth>190);el.classList.add('tp')},{capture:true,passive:true});
+addEventListener('pointerup',()=>tapUp(true),{capture:true,passive:true});
+addEventListener('pointercancel',()=>tapUp(),{capture:true,passive:true});
+addEventListener('click',e=>{if(!e.detail||reduce||!tapAt(e))return;const x=e.clientX,y=e.clientY;if(x||y)requestAnimationFrame(()=>tapFx(x,y))},{capture:true,passive:true});
+function tapFx(x,y){
+  const k=frameKey(E.line,E.f),[A,B,,C]=FPAL[k],g=TPC.getContext('2d'),id=++tpRun,t0=performance.now(),a0=Math.random()*6.28,n=k==='sun'||k==='last'?10:8;
+  // sparks lean back for Run, chips fall for Gym, drops rise for Swim, and rays spread evenly for the rest
+  const P=Array.from({length:n},(_,i)=>{const a=a0+i*6.283/n+(k==='sun'?0:Math.random()*.5),v=.75+Math.random()*.5;return[Math.cos(a)*v,Math.sin(a)*v,i%3?A:C]}),dx=k==='run'?-7:0,dy=k==='gym'?9:k==='swim'?-8:k==='run'?-4:0;
+  TPC.style.left=x-60+'px';TPC.style.top=y-60+'px';
+  try{if(TPC.showPopover){if(TPC.matches(':popover-open'))TPC.hidePopover();TPC.showPopover()}else{(document.querySelector('dialog[open]')||document.body).appendChild(TPC);TPC.style.display='block'}}catch(e){return}
+  let last=-1;const px=(c,u,w,s)=>{g.fillStyle=c;g.fillRect(Math.round(u-s/2),Math.round(w-s/2),s,s)};
+  const step=t=>{if(id!==tpRun)return;const q=Math.max(0,t-t0)/340;if(q>=1){g.clearRect(0,0,40,40);try{TPC.showPopover?TPC.hidePopover():TPC.style.display='none'}catch(e){}return}
+    const f=Math.floor(q*10);if(f!==last){last=f;g.clearRect(0,0,40,40);const z=f/9,r=4+13*(1-(1-z)*(1-z));
+      if(f<2)px(f?A:'#FFFFFF',20,20,f?4:6);
+      if(f>0&&f<6)for(let i=0;i<20;i++){if((i+f)%2)continue;const a=i*6.283/20;px(f<3?A:B,20+Math.cos(a)*(3+f*2),20+Math.sin(a)*(3+f*2),1)}
+      P.forEach(([u,w,c],i)=>{if(f>6&&(i+f)%2)return;px(f<3?'#FFFFFF':f<6?c:B,20+u*r+dx*z*z,20+w*r+dy*z*z,f<5?2:1)})}
+    requestAnimationFrame(step)};requestAnimationFrame(step);
+}
+
+// ---------- home screen widget ----------
+// The widget is drawn by Android while the app is closed, from what the page last gave it: Ember in four moods with its outfit and scene,
+// the frame of its text box, and the lines it can say. It is only sent again when one of those changes.
+// Older app files don't know "look". They answer set with nothing and keep their simple widget.
+const wdgNote=()=>{const L=levelOf(fed),m0=monday(today()),q=questMet();return{lv:L.L,xp:Math.round(L.into/L.need*100),q:q.filter(Boolean).length,qn:q.length,min:[0,1,2,3,4,5,6].map(i=>mins(days[key(add(m0,i))]||{})||0)}};
+const wdgKey=()=>{const L=looks();return JSON.stringify([2,formAt(E.f).name,E.line,E.f,E.marks,E.near,E.stars,E.f>6&&E.f<LASTF?secondLine(E.line):'',Object.keys(L).map(c=>[c,L[c][0],RS[c+':'+L[c][0]]||0])])};
+function wdgArt(){
+  const mk=()=>{const c=document.createElement('canvas');c.width=120;c.height=ST;return c},o={},was=[E.heat,E.boost];E.boost=0;
+  try{[['sleep',0],['risk',1],['calm',2],['blaze',3]].forEach(([n,h])=>{const c=mk();E.heat=h;paint({cv:c,cx:c.getContext('2d'),still:true});o[n]=c.toDataURL('image/png').split(',')[1]})}finally{[E.heat,E.boost]=was}
+  const f=document.createElement('canvas');drawFrame(f,{offsetWidth:FU*200,offsetHeight:FU*200},{line:E.line,f:E.f,t:9});o.frame=f.toDataURL('image/png').split(',')[1];return o;
+}
+function wdgLook(have){
+  const sig=wdgKey();if(have===sig)return;
+  const F=formAt(E.f),k=frameKey(F.line,E.f),v=TKV[voiceOf(F.line,E.f)].split('|'),say=(...a)=>{const l=a.map(n=>v[TKO.indexOf(n)]),s=l.filter(x=>x.length<=46);return s.length?s:l.sort((p,q)=>p.length-q.length).slice(0,1)};
+  WGP.look({data:JSON.stringify({sig,name:F.name,hi:FPAL[k][0],lo:FPAL[k][1],bg:FPAL[k][2],main:FPAL[k][3],fact:k==='start'?'#FFB27A':k==='gym'?'#FFA184':FPAL[k][0],over:E.f>3||k==='last'?FM:1,icon:EMB[k],
+    say:{calm:say('hi','hi2','tap2','tap3'),blaze:say('done','save','save2'),hit:say('hit','done'),risk:say('risk'),sleep:['Zzz.',...say('rest')]},art:wdgArt()})}).catch(()=>{});
+}
+// A tap on the widget opens the right place. It never saves anything by itself.
+function wdgGo(to){
+  if(logDirty()||feeding)return;const d=/^day:(\d{4}-\d\d-\d\d)$/.exec(to||''),t=key(today());
+  document.querySelectorAll('dialog[open]').forEach(x=>{if(!['tut','lvup','logask'].includes(x.id))x.close()});
+  if(to==='log')openLog(t);
+  else if(d&&isKey(d[1])&&d[1]<=t&&d[1]>=key(add(today(),-BACK)))openLog(d[1]);
+  else if(to==='live')showTab('workout');
+  else showTab('today');
+}
+if(WGP&&WGP.addListener)try{WGP.addListener('go',e=>wdgGo(e&&e.to))}catch(e){}
+
 // ---------- update log ----------
 // Newest first. NEWS[0].v must be the number in sw.js. Each update adds one entry; it opens once by itself on phones that had an older version.
 const NEWSK='ember.news.v1',NEWS=[
-  {v:22,d:'22 Dec 2026',l:[['New','Ember talks','It says hello, tells you what the week needs and answers when you tap it. Every stage has its own voice.'],['New','Music','A theme song for every path. It grows with Ember, and the last evolution has its own. Tap the speaker to hear them or turn them off.'],['New','Tutorials','Ember shows you around the first time you open each tab. Help can start them again.']]},
+  {v:22,d:'22 Dec 2026',l:[['New','Ember talks','It says hello, tells you what the week needs and answers when you tap it. Every stage has its own voice.'],['New','Music','A theme song for every path. It grows with Ember, and the last evolution has its own. Tap the speaker to hear them or turn them off.'],['New','Tutorials','Ember shows you around the first time you open each tab. Help can start them again.'],['New','A new home screen widget','Android app: Ember lives on your home screen, in three sizes. It changes with your day and has buttons for logging. It needs the new app file, which the app offers by itself.'],['Better','Taps','Buttons sink in and throw off pixels in the colours of your path. The blue flash is gone.']]},
   {v:21,d:'22 Dec 2026',l:[['New','More than 140 workouts','The third row in the log is yours: tap Change and search. Run and Gym stay where they are.'],['New','More from your watch','Rides, walks, badminton, yoga and more now sync too.'],['Better','A bigger Ember','The scene on Today is about twice as tall and the view moves in close. It backs off as Ember grows.'],['Fixed','Buddies at the edge','A scene no longer stretches them sideways.']]},
   {v:20,d:'22 Dec 2026',l:[['New','Ember is a comet','Redrawn in every form, animation and outfit.'],['New','Forms after level 25','Four more on every path, at levels 28, 32, 36 and 40, with new powers.'],['New','One last evolution','At level 70. Only its outline shows until you get there.'],['New','65 achievements on 11 branches','205 medals, up from 54. New ones pay cinders, and what you logged before counts.'],['New','Relics','Ten looks no cinders can buy. Each belongs to a branch and grows with it. The other earned looks are redrawn too.'],['New','30 more looks in the shop','The pricier, the more they do. Legendary ones take over the stage.'],['New','Updates in one tap','A pop-up tells you when a new version is there.'],['New','Sound','Tap the speaker next to Ember for off, soft or full.'],['Better','More to read on every screen','This week’s numbers, quests and closest awards on Today, and tables on Workout and Stats.'],['Better','Faster levels','Your XP stays, so your level goes up. You also see what comes next and how many workouts it takes.']]},
   {v:19,d:'22 Dec 2026',l:[['New','Save button for workouts','Nothing counts until you tap Save, so a stray tap can’t unlock anything.'],['New','Ember stays in view','Watch the strike every time you save.'],['New','Update log','You’re reading it.'],['Better','Less scrolling','Today fits on one screen, and the other tabs are split into short views.'],['Fixed','Safer data','Two open tabs, restored backups, undo and quest rewards no longer mix things up.']]},
