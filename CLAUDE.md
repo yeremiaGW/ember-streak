@@ -73,6 +73,7 @@ A separate strawberry-themed app for iPhone, served at /ember-streak/berry/. It 
 ## Music, talking and tutorials (Ember)
 - `SONG` holds the songs as notes: 16 steps a bar (12 for Tide), one chord per bar, and every bar of melody must add up to the bar's length. `mstep` plays one step; the tier (1 to 4) adds instruments. `MLEV` levels the songs: after changing one, render it offline and measure it above 250 Hz, as a phone speaker plays it. `musicSync` picks the song; music is off during a live session, in the level-up window, on a hidden page and after 150 seconds without a touch.
 - `TKV` has 19 voices of 13 lines (order in `TKO`), `TKG` a first line for every form. The app adds the facts itself (`weekFact`). Keep Ember cool, never shame anyone for missed days, and never mention weight. The voice and song of the last form are part of the owner's surprise.
+- The text box is `.sayb`, with its frame drawn by `drawFrame` in the material of the path (`FPAL`). It grows at the same forms as the voices. A `|` in a line splits what Ember says from the facts below it. Keep the facts to about 34 characters so they fit one line.
 - `TUT` lists each tab's tutorial steps as a selector and a line. Steps whose target is hidden are skipped. Update them when a screen changes.
 - Per phone, not in backups: `ember.music.v1`, `ember.talk.v1`, `ember.tut.v1`.
 

@@ -521,20 +521,31 @@ header{padding-bottom:0}
 .wk mark{background:none;color:var(--o)}.wk[aria-current=true] b{color:var(--o)}
 @media(max-width:560px){#pick{border:0;border-radius:0;margin:0;height:100dvh}}
 
-/* Ember's text box: a pixel frame, a name tag and up to three answers */
+/* Ember's text box: a pixel frame that grows with it (drawFrame), a name tag, and up to three answers */
 .lvrow{position:relative}
-.sayb{--e:var(--o);background:#0E0E0D;border:3px solid var(--ink);border-radius:0;padding:15px 14px 11px;color:var(--ink);box-shadow:0 0 0 3px #0B0B0B,inset 0 0 0 2px #0B0B0B,inset 0 0 0 3px #3A3A36;clip-path:polygon(-6px 0,0 0,0 -3px,3px -3px,3px -20px,calc(100% - 3px) -20px,calc(100% - 3px) -3px,100% -3px,100% 0,calc(100% + 6px) 0,calc(100% + 6px) 100%,100% 100%,100% calc(100% + 3px),calc(100% - 3px) calc(100% + 3px),calc(100% - 3px) calc(100% + 6px),3px calc(100% + 6px),3px calc(100% + 3px),0 calc(100% + 3px),0 100%,-6px 100%)}
+.sayb{--e:var(--o);--h:#FFB27A;color:var(--ink);padding:21px 17px 16px}
+.sayb .fr{position:absolute;left:-18px;top:-18px;image-rendering:pixelated;pointer-events:none;max-width:none}
 #say{position:absolute;left:0;right:0;bottom:0;z-index:4;min-width:0}
-.sayb .nt{position:absolute;left:12px;top:-14px;background:var(--e);color:#0B0B0B;font:800 13px/1 Archivo,sans-serif;padding:5px 9px}
-.sayb .tx{font:500 15px/1.4 'JetBrains Mono',ui-monospace,monospace;margin:0;letter-spacing:-.01em}
-#say .tx{padding-right:26px}
+.saying .lvrow>:not(#say),.saying .stage #formname{visibility:hidden}
+.sayb .nt{position:absolute;left:15px;top:-12px;display:flex;align-items:center;gap:6px;height:27px;background:var(--e);color:#0B0B0B;font:800 14px/1 Archivo,sans-serif;padding:0 10px 0 8px;clip-path:polygon(0 3px,3px 3px,3px 0,calc(100% - 3px) 0,calc(100% - 3px) 3px,100% 3px,100% calc(100% - 3px),calc(100% - 3px) calc(100% - 3px),calc(100% - 3px) 100%,3px 100%,3px calc(100% - 3px),0 calc(100% - 3px));box-shadow:inset 0 -3px rgba(0,0,0,.22),inset 0 3px rgba(255,255,255,.3)}
+.sayb .nt svg{width:16px;height:16px;flex:none}.sayb .nt em{font:700 12px/1 'JetBrains Mono',monospace;font-style:normal;border-left:2px solid rgba(0,0,0,.35);padding-left:7px}
+.sayb .tx{position:relative;font:500 15px/1.36 'JetBrains Mono',ui-monospace,monospace;margin:0;letter-spacing:-.02em;color:var(--ink)}
+.sayb .ln{display:block}.sayb .fx{color:var(--h);margin-top:3px}
+#say .ln:first-child{padding-right:22px}
 .sayb .un{visibility:hidden}
-.sayb .sx{position:absolute;right:0;top:0;width:44px;height:44px;background:none;border:0;color:var(--dim);font:800 20px/1 Archivo,sans-serif;padding:0 0 4px 6px}
-.sayb .ct{position:absolute;right:14px;top:10px;font-size:12px}
-#tutb .tx{padding-top:18px;color:var(--ink)}
-.sayb .rp{display:flex;gap:7px;margin-top:10px}.sayb .rp[hidden]{display:none}
-.sayb .rp button{flex:1 1 auto;min-height:44px;background:#1D1D1B;border:2px solid #4A4A45;border-radius:0;color:var(--ink);font:700 14px/1.1 Archivo,sans-serif;padding:0 5px}@media(max-width:380px){.sayb .rp button{font-size:13px;padding:0 3px}}
-.sayb .rp button:first-child:not(#tutskip),.sayb .rp .hot{border-color:var(--e);color:var(--e)}
+.sayb .sx{position:absolute;right:3px;top:5px;width:44px;height:44px;background:none;border:0;color:var(--dim);font:800 20px/1 Archivo,sans-serif;padding:0 0 6px 8px;z-index:1}
+.sayb .ct{position:absolute;right:17px;top:15px;font-size:12px}
+#tutb .fc{position:absolute;left:17px;top:24px;width:72px;height:72px;image-rendering:pixelated;background:#1B0D07;border:3px solid var(--e)}
+#tutb .tx{padding:14px 0 0 84px;min-height:78px}
+.sayb .rp{position:relative;display:flex;gap:7px;margin-top:11px}.sayb .rp[hidden]{display:none}
+.sayb .rp button{flex:1 1 auto;min-height:44px;background:#262623;border:0;border-radius:0;color:var(--ink);font:700 14px/1.1 Archivo,sans-serif;padding:0 5px 3px;box-shadow:inset 0 3px #3C3C37,inset 0 -5px #131312;clip-path:polygon(0 3px,3px 3px,3px 0,calc(100% - 3px) 0,calc(100% - 3px) 3px,100% 3px,100% calc(100% - 3px),calc(100% - 3px) calc(100% - 3px),calc(100% - 3px) 100%,3px 100%,3px calc(100% - 3px),0 calc(100% - 3px))}
+.sayb .rp button:active{padding:3px 5px 0;box-shadow:inset 0 5px #131312}
+.sayb .rp button:first-child:not(#tutskip),.sayb .rp .hot{background:var(--e);color:#0B0B0B;box-shadow:inset 0 3px rgba(255,255,255,.35),inset 0 -5px rgba(0,0,0,.28)}
+.sayb .rp button:first-child:not(#tutskip)::before,.sayb .rp .hot::before{content:'';display:inline-block;width:6px;height:10px;margin-right:6px;background:currentColor;clip-path:polygon(0 0,34% 0,34% 20%,67% 20%,67% 40%,100% 40%,100% 60%,67% 60%,67% 80%,34% 80%,34% 100%,0 100%)}
+.sayb .rp button:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+@media(max-width:380px){.sayb .tx{font-size:14px}.sayb .rp button{font-size:13px;padding:0 3px 3px}}
+#say.pop{animation:sayin .2s steps(4)}@keyframes sayin{from{transform:translateY(12px) scaleY(.4);opacity:.3}}
+@media(prefers-reduced-motion:reduce){#say.pop{animation:none}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
 #tut{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:none;overflow:hidden}
 #tut::backdrop{background:none}
@@ -568,7 +579,7 @@ header{padding-bottom:0}
   <section class="hero fd" id="hero" aria-label="Ember" data-tab="today">
     <div class="stage" id="stage"><canvas id="ember" aria-label="Ember mascot"></canvas><button type="button" class="stchip" id="stchip" data-fold="hero" aria-expanded="false"><b class="num" id="streak">0</b><span>week<br>streak</span><i aria-hidden="true">›</i></button><button type="button" class="snd" id="sndbtn" aria-label="Sound"></button><p class="lb" id="formname">Spark</p></div>
     <div class="lvrow">
-      <div id="say" class="sayb" hidden><b class="nt" id="sayn"></b><button type="button" class="sx" id="sayx" aria-label="Close">×</button><p class="tx" id="sayt" aria-hidden="true"></p><p class="sr" id="sayl" role="status"></p><div class="rp" id="sayr"></div></div>
+      <div id="say" class="sayb" hidden><canvas class="fr" id="sayf" width="8" height="8" aria-hidden="true"></canvas><b class="nt" id="sayn"></b><button type="button" class="sx" id="sayx" aria-label="Close">×</button><p class="tx" id="sayt" aria-hidden="true"></p><p class="sr" id="sayl" role="status"></p><div class="rp" id="sayr"></div></div>
       <div>
         <div class="row"><b class="lvn" id="lvn">Level 1</b><p class="lb" id="xpn">0 / 80 XP</p></div>
         <div class="bar xpb"><i id="xpbar" style="width:0"></i></div>
@@ -919,7 +930,7 @@ header{padding-bottom:0}
   <div id="juke"></div>
   <p class="note">Each path has its own song, and it gains instruments as Ember evolves. Here you hear the full version. Music pauses during a live session.</p>
 </dialog>
-<dialog id="tut" aria-labelledby="tutl"><div id="tuth" aria-hidden="true"></div><div id="tutb" class="sayb on"><b class="nt" id="tutn"></b><span class="lb ct" id="tutc"></span><p class="tx" id="tutt" aria-hidden="true"></p><p class="sr" id="tutl" role="status"></p><div class="rp"><button type="button" id="tutskip">Skip</button><button type="button" class="hot" id="tutgo">Next</button></div></div></dialog>
+<dialog id="tut" aria-labelledby="tutl"><div id="tuth" aria-hidden="true"></div><div id="tutb" class="sayb on"><canvas class="fr" id="tutf" width="8" height="8" aria-hidden="true"></canvas><canvas class="fc" id="tutp" width="24" height="24" aria-hidden="true"></canvas><b class="nt" id="tutn"></b><span class="lb ct" id="tutc"></span><p class="tx" id="tutt" aria-hidden="true"></p><p class="sr" id="tutl" role="status"></p><div class="rp"><button type="button" id="tutskip">Skip</button><button type="button" class="hot" id="tutgo">Next</button></div></div></dialog>
 <dialog id="lvup">
   <p class="lb">Level up</p>
   <canvas id="lvcv" width="8" height="8" aria-hidden="true"></canvas>
@@ -2533,7 +2544,7 @@ function feedEmber(){
   const G=game(stats());if(!G.fuel||feeding)return;
   const from=fed,to=fed+G.fuel,l0=levelOf(from).L,L0=G.A.list;
   fed=to;mirror();try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}
-  const done=()=>{const l1=levelOf(to).L;shown=null;feeding=false;E.hold=!reduce&&formOf(l1)>formOf(l0)?formOf(l0):null;render();if(l1>l0)levelUp(l1,formOf(l1)>formOf(l0),formOf(l0));else{toast('Ember ate '+G.fuel.toLocaleString('en')+' XP');const q=levelOf(to);sayLater(()=>say(line1('feed')+' '+(q.need-q.into).toLocaleString('en')+' XP to level '+(q.L+1)+'.',[],6000),500)}sayWon(L0,l1>l0?1200:2800)};
+  const done=()=>{const l1=levelOf(to).L;shown=null;feeding=false;E.hold=!reduce&&formOf(l1)>formOf(l0)?formOf(l0):null;render();if(l1>l0)levelUp(l1,formOf(l1)>formOf(l0),formOf(l0));else{toast('Ember ate '+G.fuel.toLocaleString('en')+' XP');const q=levelOf(to);sayLater(()=>say(line1('feed')+'|'+(q.need-q.into).toLocaleString('en')+' XP to level '+(q.L+1)+'.',[],6000),500)}sayWon(L0,l1>l0?1200:2800)};
   if(reduce){done();return}
   sayHide();feeding=true;shown=from;E.hold=formOf(l0);renderXP(G);E.boost=Date.now()+1700;play(VIEWS[0],'feed');
   const t0=performance.now(),dur=Math.min(2200,900+G.fuel*2);let lt=0,ln=0,ll=l0;
@@ -2977,7 +2988,7 @@ $('shoplink').addEventListener('click',()=>{showTab('ember','shop');if(WIDE.matc
 $('remlink').addEventListener('click',()=>$('remdlg').showModal());
 $('remx').addEventListener('click',()=>$('remdlg').close());
 $('lvok').addEventListener('click',()=>$('lvup').close());
-$('lvup').addEventListener('close',()=>{VIEWS[2].an=null;$('sky').hidden=true;skyR++;unhold();musicSync();const g=GREW;GREW=null;sayLater(()=>g?say(growLine(g[0],g[1]),[],10000):say(line1('feed')+' '+weekFact(stats())),700)});
+$('lvup').addEventListener('close',()=>{VIEWS[2].an=null;$('sky').hidden=true;skyR++;unhold();musicSync();const g=GREW;GREW=null;sayLater(()=>g?say(growLine(g[0],g[1]),[],10000):say(line1('feed')+'|'+weekFact(stats())),700)});
 $('tree').addEventListener('click',e=>{const b=e.target.closest('button[data-path]');if(!b)return;PATHV=b.dataset.path;SFX.play('tab');render();const n=$('tree').querySelector('[data-path='+PATHV+']');if(n)n.focus({preventScroll:true})});
 
 // ---------- tabs ----------
@@ -3564,6 +3575,58 @@ if(LATE){const h=new Date(LATE.start),k=key(h);if(k>=key(add(today(),-BACK)))ope
 if(NATIVE)hcRefresh().then(s=>{if(s.granted.length)hcSync(false)});
 if(S){runTimer();lockScreen();lnote('Your '+slow(S.sport)+' session is still running.')}
 
+// ---------- text box frame ----------
+// Drawn in pixels of 3 px around the box. It takes the material of Ember's path and grows with its forms:
+// a plain line for the first two, then studs, then a moving edge, then a crest with a light that runs around it.
+const FU=3,FM=6,FPAL={start:['#F2F2EF','#A3A39E','#24110A','#EB5A1E'],sun:['#FFE08A','#F0A030','#33180A','#F2B53A'],run:['#FFD07A','#F2801E','#33180A','#F2902E'],gym:['#C9C4CE','#77717F','#2E0D0A','#F0603F'],swim:['#BDEBFF','#3EA6F2','#0A2036','#5CB8F7'],last:['#FFFFFF','#D9B0FF','#1B1030','#FFE9A8']};
+const BAY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],EMB={start:'1038386c7c7c3800',sun:'995a3ce7e73c5a99',run:'10183c7c7e7e3c18',gym:'7e7e7e7e18181818',swim:'0066ff9966ff9900',last:'18183c7eff7e3c18'};
+const frameKey=(line,f)=>f===LASTF?'last':f<2?'start':line||'sun';
+const emblem=k=>{let d='';for(let y=0;y<8;y++){const v=parseInt(EMB[k].slice(y*2,y*2+2),16);for(let x=0;x<8;x++)if(v&(128>>x))d+='M'+x+' '+y+'h1v1h-1z'}return'<svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="'+d+'"/></svg>'};
+function drawFrame(cv,box,o){
+  const W=Math.round(box.offsetWidth/FU)+FM*2,H=Math.round(box.offsetHeight/FU)+FM*2;if(W<30||H<18)return;
+  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}cv.style.width=box.offsetWidth+FM*2*FU+'px';cv.style.height=box.offsetHeight+FM*2*FU+'px';
+  const g=cv.getContext('2d'),k=frameKey(o.line,o.f),T=o.f===LASTF?5:o.f<2?0:o.f>>1,t=o.t||0,[A,B,D,C]=FPAL[k],K='#0B0B0B',L=FM,X=W-FM-1,U=FM,Y=H-FM-1,q=(c,x,y,w=1,h=1)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
+  g.clearRect(0,0,W,H);
+  // corners step in by two pixels
+  const plate=(p,c,c2)=>{const x0=L+p,x1=X-p,y0=U+p,y1=Y-p;for(let y=y0;y<=y1;y++){const e=Math.min(y-y0,y1-y),s=e===0?2:e===1?1:0;q(c,x0+s,y,x1-x0+1-s*2)}if(c2){q(c2,x0+2,y1,x1-x0-3);q(c2,x1,y0+2,1,y1-y0-3);q(c2,x1-1,y1-1);q(c2,x0+1,y1-1)}};
+  plate(-1,K);plate(0,A,B);plate(1,T?B:K);plate(T?2:1,K);plate(T?3:2,'#0E0E0D');
+  // warmth rising from below
+  const n=Math.min(16,H-14);for(let i=0;i<n;i++){const y=Y-(T?4:3)-i,a=(1-i/n)*13;for(let x=L+4;x<=X-4;x++)if(BAY[(x&3)+(y&3)*4]<a)q(D,x,y)}
+  const mid=o.tail?o.tail.x:-99,free=x=>Math.abs(x-mid)>7&&!(o.tag&&x<L+o.tag+3&&x>L+1);
+  const RC=['#FFE08A','#FF9A4A','#FF6A5A','#6CC1FF'];
+  if(k==='last'){const P=(W+H)*2-16,at=i=>{i=((i%P)+P)%P;const w=X-L-3,h=Y-U-3;return i<w?[L+2+i,U]:i<w+h?[X,U+2+i-w]:i<2*w+h?[X-2-(i-w-h),Y]:[L,Y-2-Math.min(h,i-2*w-h)]};for(let i=0;i<P;i++){const [x,y]=at(i);q(RC[((i+t*2)>>3)&3],x,y)}}
+  // the edge of each path
+  const top=(x,h,cs)=>{for(let j=0;j<h;j++)q(cs[Math.min(j,cs.length-1)],x,U-1-j)};
+  if(T>1)for(let x=L+3;x<=X-3;x++){if(!free(x))continue;const am=T>3?4:T-1;
+    if(k==='run'||k==='last'){const h=Math.round(Math.max(0,Math.sin(x*.62+t*.5)*(.6+am*.3)+Math.sin(x*.27-t*.35)*(.8+am*.4)+am*.55));top(x,Math.min(FM,h),['#FFD07A','#F2B040','#F2801E','#D8341E','#7a1f12'])}
+    else if(k==='swim'){const h=Math.round((Math.sin(x*.34-t*.28)+1)*.5*am+.4),h2=Math.round((Math.sin((x+1)*.34-t*.28)+1)*.5*am+.4);top(x,h,[B,B,B]);if(h>0&&(h>=am||h!==h2))q('#EAFBFF',x,U-h)}
+    else if(k==='sun'){const s=(x-L)%(am>2?7:8),p=(((x-L)>>3)+(t>>3))%3;if(s===4)top(x,am+(p===0?1:0),['#FFE08A','#F0A030','#EB5A1E','#8a2f10']);else if((s===3||s===5)&&am>1)top(x,am>>1,['#F0A030','#EB5A1E'])}
+    else if(k==='gym'&&((x-L)>>3)%2===0){top(x,am,['#5a5560','#77717F','#9a94a2','#C9C4CE'].slice(-am));if((x-L)%8===3&&am>1)q(am>2?((t+x)%30<15?'#FF7A3A':'#D8341E'):K,x,U-(am>>1),2)}}
+  if(k==='gym'&&T>1){for(let x=L+9;x<X-6;x+=14){q('#3a363f',x,Y,2,1);q(A,x,Y-1,2,1)}
+    // hot cracks in the steel
+    if(T>2)for(let i=0;i<5;i++){const x=L+12+((i*37)%(W-34)),c=(t+i*7)%20<10?'#FF7A3A':'#D8341E';q(c,x,Y);q(c,x+1,Y-1);q(c,x+2,Y)}}
+  if(k==='swim'&&T>2)for(let i=0;i<5;i++){const y=Y-3-((t*.5+i*11)%(H-16)|0);q(i%2?B:'#EAFBFF',i%2?L-2:X+2,y)}
+  if((k==='run'||k==='sun')&&T>2)for(let i=0;i<5;i++){const z=(t*.7+i*13)%(H-10),x=i%2?X+1+((i+(z>>2))%3):L-1-((i+(z>>2))%3);q(z<(H-10)*.6?'#FFD07A':'#D8341E',x,Y-2-(z|0))}
+  // corner studs
+  if(T)[[L,U,1,1],[X,U,-1,1],[L,Y,1,-1],[X,Y,-1,-1]].forEach(([x,y,a,b])=>{const s=T>2?5:4,p=(i,j,c)=>q(c,x+a*i,y+b*j);
+    for(let i=-1;i<s;i++)for(let j=-1;j<s;j++)if(i+j<s+1&&!(i<0&&j<0))p(i,j,K);
+    for(let i=0;i<s;i++)for(let j=0;j<s;j++)if(i+j<s)p(i,j,i===0||j===0?A:B);
+    p(1,1,C);if(T>1){p(2,1,C);p(1,2,C)}if(t%24<3||T>3&&t%24<5)p(1,1,'#FFFFFF')});
+  // crest in the middle of the lower edge
+  if(T>3){const x=(L+X)>>1,G=k==='gym'?'#F0603F':C;q(K,x-9,Y-2,19,5);q(B,x-8,Y-1,17,3);q(A,x-8,Y-1,17,1);q(K,x-4,Y-3,9,7);q(A,x-3,Y-2,7,5);q(K,x-2,Y-1,5,3);q(G,x-1,Y-1,3,3);q('#FFFFFF',x-1+(t>>2)%3,Y-1);}
+  // a light that runs around the frame
+  if(T>2&&T<5){const w=X-L-9,h=Y-U-9,P=2*(w+h),z=(t*3)%(P+60);for(let i=0;i<6;i++){const s=z-i;if(s<0||s>=P)continue;const [x,y]=s<w?[L+5+s,U]:s<w+h?[X,U+5+s-w]:s<2*w+h?[X-5-(s-w-h),Y]:[L,Y-5-(s-2*w-h)];q(i<3?'#FFFFFF':A,x,y)}}
+  // the pointer
+  if(o.tail){const x=Math.max(L+8,Math.min(X-8,o.tail.x)),up=o.tail.up,e=up?U:Y,s=up?-1:1,ln=T&&k!=='gym'?A:k==='gym'?A:A;[7,6,5,4,3,2].forEach((w,i)=>{const y=e+s*(i-1);q(K,x-w,y,w*2+1);q(ln,x-w+1,y,w*2-1);if(w>2)q('#0E0E0D',x-w+3,y,w*2-5)});q(K,x-1,e+s*5,3)}
+}
+// Keeps the frame moving while its box is on screen.
+let FR=0,frT=0;
+function frameGo(cv,box,opt){clearInterval(FR);const d=()=>{if(!box.offsetWidth){clearInterval(FR);return}const F=formAt(E.f);drawFrame(cv,box,{line:F.line,f:E.f,t:reduce?0:frT++,...opt()})};d();if(!reduce)FR=setInterval(d,110)}
+// The name tag: emblem of the path, the form's name and the level.
+function nameTag(el,F){const k=frameKey(F.line,E.f);el.innerHTML=emblem(k)+'<span></span><em>Lv '+levelOf(fed).L+'</em>';el.children[1].textContent=F.name;el.parentElement.style.setProperty('--e',FPAL[k][3]);el.parentElement.style.setProperty('--h',k==='start'?'#FFB27A':k==='gym'?'#FFA184':FPAL[k][0])}
+// A close-up of Ember's face for boxes on pages where it isn't on stage.
+function face(cv){const c=document.createElement('canvas');c.width=c.height=ST;paint({cv:c,cx:c.getContext('2d'),plain:true,still:true,form:[formAt(E.f).line||'sun',E.f]});cv.width=cv.height=24;const x=cv.getContext('2d');x.clearRect(0,0,24,24);x.drawImage(c,E.f===LASTF?16:23,E.f===LASTF?12:14,24,24,0,0,24,24)}
+
 // ---------- sound panel ----------
 // Sounds, music and Ember's talking each have their own switch. Kept on this phone only.
 const MUSK='ember.music.v1',MVOL=[0,.5,1];
@@ -3632,12 +3695,12 @@ const growLine=(line,f)=>f===LASTF?TKG.z:f<2?TKG.s1:TKG[line||'sun'].split('|')[
 const lastAct=()=>{const t=key(today());let b='';for(const k in days)if(k<=t&&k>b&&active(days[k]))b=k;return b};
 // Where the week stands, in one short sentence.
 function weekFact(st){
-  const left=GOAL-st.week,days7=7-((today().getDay()+6)%7),str=st.s?' Streak: '+plural(st.s,'week')+'.':'';
-  if(left<=0)return st.week+' days this week, goal reached.'+str;
-  if(st.lit)return st.week+' of '+GOAL+' days. '+left+' more by Sunday.';
-  if(left>days7)return st.week+' of '+GOAL+' days this week. Every one still feeds me.';
-  if(left===days7)return left===1?'One workout today makes the week.'+str:left+' days needed, '+days7+' left. Today counts.'+str;
-  return left+' more active '+(left===1?'day':'days')+' by Sunday.'+str;
+  const left=GOAL-st.week,days7=7-((today().getDay()+6)%7),str=st.s?' · streak '+st.s:'';
+  if(left<=0)return'Week done: '+st.week+' days'+str;
+  if(st.lit)return st.week+' of '+GOAL+' days · '+left+' more by Sunday';
+  if(left>days7)return st.week+' of '+GOAL+' days. Each one still feeds me.';
+  if(left===days7)return left===1?'Train today to make the week'+str:left+' days needed, '+days7+' left'+str;
+  return left+' more day'+(left===1?'':'s')+' by Sunday'+str;
 }
 // Something to do today, picked from what you have done lately.
 function idea(){
@@ -3651,19 +3714,23 @@ function idea(){
 }
 function weekLine(st){
   const m=monday(today()),sum=o=>{let a=0,c=0;for(let i=0;i<=((today().getDay()+6)%7);i++){const k=key(add(m,i+o)),x=days[k];if(x){a+=mins(x);c+=kcal(x,weightOn(k))||0}}return[a,c]},[a,c]=sum(0),[b]=sum(-7),d=a-b;
-  return st.week+' of '+GOAL+' days, '+(a?fmtM(a):'0 min')+(c?', about '+c.toLocaleString('en')+' kcal':'')+'. '+(d>0?fmtM(d)+' ahead of last week at this point.':d<0?fmtM(-d)+' behind last week at this point.':'Level with last week.');
+  return st.week+' of '+GOAL+' days, '+(a?fmtM(a):'0 min')+(c?', about '+c.toLocaleString('en')+' kcal':'')+'.|'+(d>0?fmtM(d)+' ahead of last week at this point.':d<0?fmtM(-d)+' behind last week at this point.':'Level with last week.');
 }
 const sayBusy=()=>S||LOG||feeding||document.hidden||CURT!=='today'||!!document.querySelector('dialog[open]');
-function sayHide(){if(!SAY)return;clearInterval(SAY.iv);clearTimeout(SAY.to);SAY=null;$('say').hidden=true;$('sayl').textContent=''}
-// Types a line out with a small voice. The whole text is laid out from the start, so the box never jumps.
+function sayHide(){if(!SAY)return;clearInterval(SAY.iv);clearTimeout(SAY.to);SAY=null;clearInterval(FR);$('say').hidden=true;document.body.classList.remove('saying');$('sayl').textContent=''}
+// Types a line out with a small voice. A | splits what Ember says from the facts, which get their own line and colour.
+// The whole text is laid out from the start, so the box never jumps.
+const plain=t=>t.replace(/\|/g,' ');
+function layText(el,txt){el.replaceChildren(...txt.split('|').map((x,i)=>{const p=document.createElement('span'),a=document.createElement('span'),b=document.createElement('span');p.className=i?'ln fx':'ln';b.className='un';a.textContent=x;p.append(a,b);p.t=[...x];return p}));return[...el.children]}
 function typeOut(el,txt,done){
-  if(reduce){el.textContent=txt;done();return 0}
-  const a=document.createElement('span'),b=document.createElement('span');b.className='un';b.textContent=txt;el.replaceChildren(a,b);let i=0;const L=[...txt];
-  const iv=setInterval(()=>{i=Math.min(L.length,i+1);a.textContent=L.slice(0,i).join('');b.textContent=L.slice(i).join('');if(i%3===1&&/\w/.test(L[i-1]))SFX.play('talk',{line:formAt(E.f).line,f:E.f,i});if(i>=L.length){clearInterval(iv);done()}},24);return iv;
+  const P=layText(el,txt);if(reduce){done();return 0}
+  const show=(p,i)=>{p.children[0].textContent=p.t.slice(0,i).join('');p.children[1].textContent=p.t.slice(i).join('')};P.forEach(p=>show(p,0));let n=0,i=0;
+  const iv=setInterval(()=>{const p=P[n];i++;show(p,i);if(i%3===1&&/\w/.test(p.t[i-1]||''))SFX.play('talk',{line:formAt(E.f).line,f:E.f,i});if(i>=p.t.length){i=0;if(++n>=P.length){clearInterval(iv);done()}}},24);return iv;
 }
 function say(txt,re=[],ms){
   if(!TK.on||sayBusy())return false;sayHide();
-  const F=formAt(E.f);$('sayn').textContent=F.name;$('sayl').textContent=txt;$('sayr').innerHTML=re.map(([n],i)=>'<button type="button" data-r="'+i+'">'+n+'</button>').join('');$('sayr').hidden=!re.length;$('say').hidden=false;$('say').classList.remove('on');
+  const F=formAt(E.f);nameTag($('sayn'),F);$('sayl').textContent=plain(txt);$('sayr').innerHTML=re.map(([n],i)=>'<button type="button" data-r="'+i+'">'+n+'</button>').join('');$('sayr').hidden=!re.length;$('say').hidden=false;$('say').classList.remove('on','pop');void $('say').offsetWidth;$('say').classList.add('pop');document.body.classList.add('saying');
+  frameGo($('sayf'),$('say'),()=>({tail:{x:Math.round($('sayf').width*.64),up:true},tag:Math.round(($('sayn').offsetWidth+12)/FU)}));
   SAY={txt,re,end:false};const me=SAY,done=()=>{if(SAY!==me)return;me.end=true;$('say').classList.add('on');me.to=setTimeout(()=>{if(SAY===me&&!$('say').contains(document.activeElement))sayHide()},ms||(re.length?15000:8000))};
   me.iv=typeOut($('sayt'),txt,done);return true;
 }
@@ -3671,7 +3738,7 @@ $('sayx').addEventListener('click',sayHide);
 $('say').addEventListener('click',e=>{
   const b=e.target.closest('button[data-r]');if(b){const r=SAY&&SAY.re[+b.dataset.r];SFX.play('tab');sayHide();if(r)r[1]();return}
   if(e.target.closest('#sayx')||!SAY)return;
-  if(!SAY.end){clearInterval(SAY.iv);$('sayt').textContent=SAY.txt;SAY.end=true;$('say').classList.add('on');const me=SAY;me.to=setTimeout(()=>{if(SAY===me)sayHide()},9000)}else sayHide();
+  if(!SAY.end){clearInterval(SAY.iv);layText($('sayt'),SAY.txt);SAY.end=true;$('say').classList.add('on');const me=SAY;me.to=setTimeout(()=>{if(SAY===me)sayHide()},9000)}else sayHide();
 });
 const RE={
   log:['Log workout',()=>openLog(key(today()))],
@@ -3687,15 +3754,15 @@ function greet(n=0){
   if(Date.now()-TK.t<72e5||TK.q===t)return;
   if(sayBusy()||tutWait()){setTimeout(()=>greet(n+1),1500);return}
   const b=lastAct(),gone=b?Math.round((today()-parse(b))/864e5):0,left=GOAL-st.week,d7=7-((today().getDay()+6)%7);TK.t=Date.now();tkSave();
-  if(!b)say(line1('hi')+' Log your first workout and watch.',[RE.log,RE.idea]);
-  else if(st.hitNow&&!st.lit)say(line1('hit')+' '+weekFact(st),[RE.week,RE.idea,RE.log]);
-  else if(st.lit)say(line1('done')+' '+weekFact(st),[RE.week,RE.talk]);
-  else if(gone>=4)say(line1('away')+' Last workout: '+gone+' days ago. 15 minutes is enough.',[RE.log,RE.idea,RE.rest]);
-  else say(line1(left===d7?'risk':today().getDate()%2?'hi':'hi2')+' '+weekFact(st),[RE.log,RE.idea,RE.rest]);
+  if(!b)say(line1('hi')+'|Log your first workout and watch.',[RE.log,RE.idea]);
+  else if(st.hitNow&&!st.lit)say(line1('hit')+'|'+weekFact(st),[RE.week,RE.idea,RE.log]);
+  else if(st.lit)say(line1('done')+'|'+weekFact(st),[RE.week,RE.talk]);
+  else if(gone>=4)say(line1('away')+'|Last workout: '+gone+' days ago. 15 minutes is enough.',[RE.log,RE.idea,RE.rest]);
+  else say(line1(left===d7?'risk':today().getDate()%2?'hi':'hi2')+'|'+weekFact(st),[RE.log,RE.idea,RE.rest]);
 }
 // After a save, a meal or an evolution. It waits for the animation.
 const sayLater=(fn,ms)=>setTimeout(()=>{if(!sayBusy())fn()},reduce?200:ms);
-function saySaved(txt,hitNew){const st=stats();TK.t=Date.now();TK.n++;tkSave();sayLater(()=>say(line1(hitNew?'hit':TK.n%2?'save':'save2')+' '+(txt?txt+'. ':'')+weekFact(st),[],7000),E.f===LASTF?3000:1500)}
+function saySaved(txt,hitNew){const st=stats();TK.t=Date.now();TK.n++;tkSave();sayLater(()=>say(line1(hitNew?'hit':TK.n%2?'save':'save2')+'|'+(txt?txt+'. ':'')+weekFact(st),[],7000),E.f===LASTF?3000:1500)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)sayHide();else setTimeout(greet,900)});
 
 // ---------- tutorials ----------
@@ -3724,17 +3791,19 @@ function tutOpen(tab){
 function tutPlace(){
   if(!TT)return;const el=document.querySelector(TT.L[TT.i][0]),H=innerHeight,W=innerWidth,bar=$('tabs').getBoundingClientRect(),low=bar.top>H/2?bar.top:H,b=$('tutb'),bh=b.offsetHeight;
   let r=el.getBoundingClientRect(),top=Math.max(6,r.top-6),end=Math.min(low-6,r.bottom+6);
-  if(end-top>low-bh-40)end=top+Math.max(80,low-bh-40-Math.max(0,top-20)); // a tall one is lit from its top
+  if(end-top>low-bh-60)end=top+Math.max(80,low-bh-60-Math.max(0,top-20)); // a tall one is lit from its top
   const h=$('tuth').style;h.left=Math.max(4,r.left-6)+'px';h.top=top+'px';h.width=Math.min(W-8,r.width+12)+'px';h.height=end-top+'px';
-  const w=b.offsetWidth;b.style.left=Math.max(12,Math.min(W-w-12,r.left+r.width/2-w/2))+'px';b.style.top=Math.max(8,end+12+bh<H-8?end+12:top-12-bh>8?top-12-bh:H-bh-12)+'px';
+  const w=b.offsetWidth;b.style.left=Math.max(12,Math.min(W-w-12,r.left+r.width/2-w/2))+'px';const y=Math.max(20,end+22+bh<H-12?end+22:top-20-bh>20?top-20-bh:H-bh-16);b.style.top=y+'px';
+  // points at what is lit, unless the box had to sit on top of it
+  const tx=Math.round((r.left+Math.min(r.width,W)/2-parseFloat(b.style.left))/FU)+FM;TT.tail=y>=end?{x:tx,up:true}:y+bh<=top?{x:tx,up:false}:null;
 }
 function tutStep(){
   const [q,t]=TT.L[TT.i],el=document.querySelector(q),txt=typeof t==='function'?t():t,F=formAt(E.f),n=TT.L.length,me=TT;
   const r=el.getBoundingClientRect(),low=innerHeight-90;if(r.top<8||r.bottom>low-10)scrollBy(0,r.top-Math.max(16,Math.min(90,(low-r.height)/2)));
-  $('tutn').textContent=F.name;$('tutc').textContent=(TT.i+1)+' / '+n;$('tutl').textContent=txt;$('tutgo').textContent=TT.i===n-1?'Got it':'Next';$('tutskip').hidden=TT.i===n-1;
-  clearInterval(TT.iv);TT.end=false;TT.iv=typeOut($('tutt'),txt,()=>{me.end=true});tutPlace();$('tutgo').focus({preventScroll:true});
+  nameTag($('tutn'),F);face($('tutp'));$('tutc').textContent=(TT.i+1)+' / '+n;$('tutl').textContent=txt;$('tutgo').textContent=TT.i===n-1?'Got it':'Next';$('tutskip').hidden=TT.i===n-1;
+  clearInterval(TT.iv);TT.end=false;TT.iv=typeOut($('tutt'),txt,()=>{me.end=true});tutPlace();frameGo($('tutf'),$('tutb'),()=>({tail:TT&&TT.tail,tag:Math.round(($('tutn').offsetWidth+12)/FU)}));$('tutgo').focus({preventScroll:true});
 }
-function tutEnd(){if(!TT)return;clearInterval(TT.iv);tutSeen.add(TT.tab);tutSave();TT=null;if($('tut').open)$('tut').close();scrollTo(0,0);setTimeout(greet,900)}
+function tutEnd(){if(!TT)return;clearInterval(TT.iv);clearInterval(FR);tutSeen.add(TT.tab);tutSave();TT=null;if($('tut').open)$('tut').close();scrollTo(0,0);setTimeout(greet,900)}
 const tutNext=()=>{if(!TT)return;if(TT.i<TT.L.length-1){TT.i++;SFX.play('tab');tutStep()}else{SFX.play('quest');tutEnd()}};
 $('tutgo').addEventListener('click',tutNext);
 $('tutskip').addEventListener('click',tutEnd);
