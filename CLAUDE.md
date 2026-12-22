@@ -46,7 +46,7 @@ A separate strawberry-themed app for iPhone, served at /ember-streak/berry/. It 
 - Berry still has the older layout; the owner wants to try this one in Ember first.
 
 ## Ember's art
-- Ember is a comet, drawn in code by `COMET` in `index.html`. `F` holds each form's head size and flame tongues, `EXT` the extra parts of the forms after level 25, `WEAR` the outfits and `ANIM` the poses. `COMET.stage(o)` returns one finished frame, `COMET.still(line, form)` a still figure. The stage is 56×56 with the ground at y 44; a frame carries extra room around it (`MX`, `MY`) so flames aren't cut off on wide screens.
+- Ember is a comet, drawn in code by `COMET` in `index.html`. `F` holds each form's head size and flame tongues, `EXT` the extra parts of the forms after level 25, `WEAR` the outfits and `ANIM` the poses. `SP` holds the two forms that stand apart from the paths (10 and 11). They bring their own figure, animations, interactions, sounds and camera (`cam`, `wide`). `COMET.stage(o)` returns one finished frame, `COMET.still(line, form)` a still figure. The stage is 56×56 with the ground at y 44; a frame carries extra room around it (`MX`, `MY`) so flames aren't cut off on wide screens.
 - Animations: `strike` (logging time), `feed`, `evolve` and `tap`, started with `play(view, id)`. With reduced motion nothing plays, Ember stands still, and one sound stands in for the animation.
 - `camera` decides how close the app's stages look at Ember: small forms from close by (`NEARBY`), the full 56 pixels from form 6 on, with a buddy or an aura that needs the room, and for the last form. Share cards, shop pictures and the level-up picture always show the full stage.
 - A frame should stay under about 4 ms on a desktop: up to three stages are drawn every 85 ms on a phone.
@@ -56,17 +56,30 @@ A separate strawberry-themed app for iPhone, served at /ember-streak/berry/. It 
 
 ## Achievements, relics and the shop (Ember)
 - `ACH` lists the achievements with their branch (`BR`), and `gstats` counts what they need from the log. Tiers with XP are the ones from before version 20 and pay 20 cinders; newer ones have XP 0 and pay by `PAY`. Never change a target or a payment that people already have.
-- `game()` counts in two rounds, because two achievements depend on looks owned and cinders earned. Compare medals with `medals()` before and after a change and tell about them with `wonMsg` or `sayWon`.
+- `game()` counts in two rounds, because two achievements depend on looks owned and cinders earned. Compare medals with `medals()` before and after a change and tell about them with `wonMsg` or `sayWon`. Cinder rates are in `COIN`: they may go up, never down.
 - Only the newest 40 live sessions are kept. `LIFE` holds what achievements need from the older ones.
 - The achievements of the Hidden branch are secret: don't name them to the owner, in the update log or in the README.
 - Relics (`COS` items with `'@Branch'`) belong to a branch and have four stages (`RS`), at 25, 50, 75 and 100% of its medals.
+- Looks come in 11 kinds (`COS`): wear, spark, aura, bg, pet, face, back, trail, hit (strike effect), box (text box) and title. Index 2 says how a look is unlocked: `'$'` shop, an achievement id with a tier, `'@Branch'` relic or `'!id'` secret. Never change an id, a price upwards or a condition that people already met.
+- Every look has to sit right on every form, small and large, in every animation. Draw new ones on all forms and look at them before showing the owner.
 - `ART` draws the looks that do more than sit on Ember. `LX` maps a look to its effects, its strike sound (`sd`) and how far Ember moves aside (`x`).
 - Rarity follows the price (`rar`): common looks stand still, rare ones move, epic ones change the strike and have their own sound, legendary ones take over the stage and get a big arrival. Keep to that when adding items. Shop items need a line about what they do (index 5).
 
 ## Levels and forms (Ember)
 - `need(L)` is the XP for a level, `FORM_LV` the levels of the forms (index 10, `LASTF`, is the last evolution at level 70). `marksAt` gives the circling sparks, gold stars and the signs before level 70.
+- The owner wants everything within reach in one year: four half-hour workouts a week, with a missed week now and then, reach level 70 in about ten months. After changing XP, medals, quests or `need`, live through a simulated year with the page's own code and check that. `need` may only get cheaper, so nobody loses a level. When it changes, add the old formula to `PACES`, so people see once which levels they jump.
 - `E.hold` keeps the old form on the page while an evolution plays in the level-up window.
-- **The last evolution is a surprise for the owner.** They asked to see only its outline. Never show or describe its look, name, moves, effects or sounds to them, in messages, screenshots, commit messages, the update log or the README. The app shows only the outline and "???" before level 70. Its code is `LAST`; its sounds start with `z_`. Test it yourself and only report whether it works.
+- **The last evolution (form 10) is a surprise for the owner.** They asked to see only its outline. Never show or describe its name, colours, moves, effects, sounds, song or lines to them: not in messages, commands or their output, screenshots, commit messages, the update log, the README or here. The app shows only the outline and "???" before level 70. Its code is `TOPF`, its sounds start with `y_`, and its words are stored in ROT13 (`r13`) so they can't be read by accident. Its colours are in the page, so don't print those lines or a diff of them, and don't open a picture of it. Test it with numbers and outlines, and only report whether it works.
+- Form 11 (`EGGF`, code `LAST`, sounds `z_`) was the last evolution before version 23. The owner has seen it. Now only secrets wake it.
+
+## Secrets (Ember)
+- `EGGS` lists the twelve secrets, `EGG` what this person found. Six wake form 11, which can then be switched on and off in the evolution view. Each pays `COIN.egg` and unlocks a look with `'!id'`.
+- **Never write down how to find one** in the update log, the README, commit messages or here, and don't tell the owner unless they ask for that one. Settings › Secrets has a riddle for each.
+- A secret must never add to the log, XP or an achievement for training.
+
+## Settings (Ember)
+- The gear in the header opens `#set`. `UI` (`ember.ui.v1`) holds the switches for animations, tap sparks and vibration, per phone and not in backups. Vibration needs an APK from version 23 on.
+- Per phone as well: `ember.pace.v1`, `ember.greet.v1` and `ember.eggday.v1`. Found secrets are in backups.
 
 ## Sound (Ember)
 - `SFX` makes every sound in code (Web Audio, no files). `CUES` says which animation frame plays which sound, `LEVEL` balances loudness. When you add a sound, render it offline and keep its peak in line with the others.
@@ -77,7 +90,7 @@ A separate strawberry-themed app for iPhone, served at /ember-streak/berry/. It 
 
 ## Music, talking and tutorials (Ember)
 - `SONG` holds the songs as notes: 16 steps a bar (12 for Tide), one chord per bar, and every bar of melody must add up to the bar's length. `mstep` plays one step; the tier (1 to 4) adds instruments. `MLEV` levels the songs: after changing one, render it offline and measure it above 250 Hz, as a phone speaker plays it. `musicSync` picks the song; music is off during a live session, in the level-up window, on a hidden page and after 150 seconds without a touch.
-- `TKV` has 19 voices of 13 lines (order in `TKO`), `TKG` a first line for every form. The app adds the facts itself (`weekFact`). Keep Ember cool, never shame anyone for missed days, and never mention weight. The voice and song of the last form are part of the owner's surprise.
+- `TKV` has 20 voices of 13 lines (order in `TKO`), `TKG` a first line for every form. The app adds the facts itself (`weekFact`). Keep Ember cool, never shame anyone for missed days, and never mention weight. The voice and song of the last form are part of the owner's surprise.
 - The text box is `.sayb`, with its frame drawn by `drawFrame` in the material of the path (`FPAL`). It grows at the same forms as the voices. A `|` in a line splits what Ember says from the facts below it. Keep the facts to about 34 characters so they fit one line.
 - `TUT` lists each tab's tutorial steps as a selector and a line. Steps whose target is hidden are skipped. Update them when a screen changes.
 - Per phone, not in backups: `ember.music.v1`, `ember.talk.v1`, `ember.tut.v1`.

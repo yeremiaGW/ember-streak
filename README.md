@@ -20,17 +20,17 @@ It's plain HTML, CSS and JavaScript, with no build step.
 
 - **Earning XP:** every 15 minutes of a sport gives 10 XP (light), 15 (moderate) or 20 (hard). A ticked day with no minutes gives 10. Each week that hits the goal adds 50.
 - **Feeding:** earned XP waits until you tap **Feed Ember** on the Today tab. Fed XP is never lost, even if a streak breaks.
-- **Levels:** level 2 needs 80 XP. Each level after that needs 7 more than the one before, up to 350.
+- **Levels:** level 2 needs 60 XP. Each level after that needs 5 more than the one before, up to 190. Four half-hour workouts a week reach level 70 in about ten months.
 - **Forms:** Spark (level 1) and Flicker (2), then Ember evolves along one of four paths:
 
-  | Path | Chosen when | 5 | 10 | 18 | 25 | 28 | 32 | 36 | 40 |
+  | Path | Chosen when | 5 | 10 | 18 | 25 | 31 | 37 | 43 | 50 |
   |---|---|---|---|---|---|---|---|---|---|
   | Sun | balanced mix | Flame | Blaze | Crowned blaze | Sun blaze | Corona | Nova | Eclipse | Supernova |
   | Wildfire | half or more is running, walking, cycling or other endurance | Dash | Wildfire | Firestorm | Comet | Meteor | Afterburn | Phoenix | Lightspeed |
   | Forge | half or more is strength or combat | Coal | Forge | Magma | Titan | Golem | Volcano | Obsidian | Worldforge |
   | Tide | half or more is in or on the water | Wisp | Tide | Riptide | Maelstrom | Tsunami | Leviathan | Abyss | Tempest |
 
-  From level 28 the strike ends in the path's own way, from 32 Ember carries a second flame in the colour of your other sport, and from 36 the ground reacts. Levels between forms add circling sparks, and later gold stars. All paths meet in one last evolution at level 70, which stays an outline until you reach it.
+  From level 31 the strike ends in the path's own way, from 37 Ember carries a second flame in the colour of your other sport, and from 43 the ground reacts. Levels between forms add circling sparks, and later gold stars. All paths meet in one last evolution at level 70, which stays an outline until you reach it. One more form belongs to no path: only secrets wake it.
 
   The path is picked each time Ember evolves, from your minutes over the last 8 weeks, and that form is then kept. So Ember can change path between stages if your training changes.
 - **Heat:** a 0 to 100 meter. Each day cools Ember by 12. A day with a workout adds 30, plus up to 20 more for long sessions (1 per 3 minutes). Heat sets Ember's mood: Smouldering (under 15), Glowing coals, Steady (40 and up) and Blazing (70 and up). Heat only changes how Ember looks and moves. Levels and forms are never lost.
@@ -39,12 +39,14 @@ It's plain HTML, CSS and JavaScript, with no build step.
 - **Sound and music:** short sounds for saving, feeding, evolving, awards and buttons, and a theme song for every evolution path that gains instruments as Ember evolves. Tap the speaker next to Ember to set sounds and music to off, soft or full. Music pauses during a live session.
 - **Ember talks:** a text box says hello, tells you what the week still needs, reacts to workouts and suggests what to do. Every stage has its own voice.
 - **Tutorials:** Ember shows you around the first time you open each tab. **Help** starts them again.
-- **Looks:** headwear, spark colours, auras and scenes for Ember, on the Ember tab. Some unlock with one achievement tier, for example the Crown with Streak keeper II, and can't be bought. **Relics** belong to a whole branch of achievements: a relic appears when you have a quarter of the branch's medals and grows at half, three quarters and all of them.
+- **Looks:** 375 of them in 11 kinds, on the Ember tab: headwear, faces, back items, spark colours, trails, strike effects, auras, scenes, buddies, text boxes and titles. **Mix** puts on a random outfit and **Undo** takes it back. Some unlock with one achievement tier, for example the Crown with Streak keeper II, and can't be bought. **Relics** belong to a whole branch of achievements: a relic appears when you have a quarter of the branch's medals and grows at half, three quarters and all of them.
 - **Weekly quests:** three quests every Monday, sized to your last four weeks (for example "Run on 2 days" or "Log 2 h 30 min in total"). Each pays cinders and XP when you finish it, with a bonus for all three.
 - **Streak freeze:** bought in the shop for 400 cinders (hold up to two). If a week ends below the goal, a freeze is used by itself and the streak carries on. Log the missing days later and the freeze comes back.
-- **Cinders and shop:** workouts also earn cinders, Ember's shop currency: 5 for every 15 minutes (or a ticked day), 50 for a week on goal and 20 to 250 for each medal. Spend them in the shop on the Ember tab on 54 looks: hats, spark colours, auras, scenes and a buddy for Ember. The price sets the rarity. Common looks stand still, rare ones (400 and up) move, epic ones (1,200 and up) change Ember's strike and have their own sound, and legendary ones (3,500 and up) take over the stage. Cinders are separate from XP, and bought looks are kept in backups.
+- **Cinders and shop:** workouts also earn cinders, Ember's shop currency: 10 for every 15 minutes (or a ticked day), 100 for a week on goal, 25 for each level and 20 to 250 for each medal. Spend them in the shop on the Ember tab, which has 219 looks and filters for kind and rarity. The price sets the rarity. Common looks stand still, rare ones (400 and up) move, epic ones (1,200 and up) change Ember's strike and have their own sound, and legendary ones (3,500 and up) take over the stage. Cinders are separate from XP, and bought looks are kept in backups.
 - **Share card:** tap **Share** on the Today tab (or in Monthly totals on the Stats tab) for a picture of this week, last week, this month or last month: your streak, time, active days, calories and Ember in its current look. **Share** opens your phone's share sheet, so you can send it on WhatsApp; **Save picture** downloads it. Choose **Video** instead of **Picture** for a 7-second clip of the same card: Ember strikes, the streak number lands and the figures count up. The app records it while the preview plays, then the Share button unlocks. In the first week of a month the link reads “November recap” (or whichever month just ended) until you open it.
-- **Achievements:** 65 achievements with 205 medals on 11 branches: Streak, Road, Iron, Deep, Time, Heart, Calendar, Mix, Body, Ember and Hidden. The first 54 medals pay 25 to 1,500 XP and 20 cinders each. The others pay cinders: 20 for bronze, 40 silver, 80 gold, 150 ember and 250 star. Everything you logged before counts. The six hidden ones show up once you find them.
+- **Achievements:** 65 achievements with 206 medals on 11 branches: Streak, Road, Iron, Deep, Time, Heart, Calendar, Mix, Body, Ember and Hidden. The first 54 medals pay 25 to 1,500 XP and 20 cinders each. The others pay cinders: 20 for bronze, 40 silver, 80 gold, 150 ember and 250 star. Everything you logged before counts. The six hidden ones show up once you find them.
+- **Secrets:** twelve are hidden in the app. Each pays 150 cinders and unlocks a look, and six of them wake something old. **Settings → Secrets** has a riddle for each.
+- **Settings:** the gear at the top opens sounds, music, movement, tap effects, vibration, what Ember says, reminders, your details, backup, help and the update log.
 
 ## Install it on your phone
 
