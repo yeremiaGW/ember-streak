@@ -5,7 +5,7 @@ A weekly sport streak tracker with a pixel-art ember mascot. It installs on your
 - Log Run, Gym and Swim in 15-minute taps. Set each session as light, moderate or hard.
 - A week counts when it has 4 active days. Your streak is the run of weeks that hit that goal.
 - Workouts earn XP. Tap **Feed Ember** to give it to your ember, which levels up and evolves. How you train decides which of four paths it takes.
-- Achievements track your bests and pay bonus XP.
+- 65 achievements on 11 branches track your bests and pay cinders and XP.
 - See estimated calories, monthly totals and your weight history.
 - **Live session:** times a workout and reads live heart rate over Bluetooth from a watch, chest strap or armband. Each session is saved with a summary: calories, XP, a heart rate graph and time in five heart rate zones.
 - **Insights:** a 12-month activity map, your most active weekday, average days a week and top sport.
@@ -36,12 +36,12 @@ It's plain HTML, CSS and JavaScript, with no build step.
 - **Moves:** Ember is a small pixel-art comet that reacts to what you do. Logging time makes it leap and slam down, feeding it XP charges it up, a new form bursts out of the old one, and a tap on Ember makes it flare. If your phone is set to reduce motion, Ember stays still and the flashing frames are skipped.
 - **Next form:** under the XP bar you see the dark shape of the next form and how many workouts it takes at the pace of your last four weeks.
 - **Sound:** short sounds for saving, feeding, evolving, awards and buttons. Tap the speaker next to Ember for off, soft or full.
-- **Looks:** headwear, spark colours, auras and scenes for Ember, on the Ember tab. Each one unlocks with an achievement tier, for example the Crown with Streak keeper II.
+- **Looks:** headwear, spark colours, auras and scenes for Ember, on the Ember tab. Some unlock with one achievement tier, for example the Crown with Streak keeper II, and can't be bought. **Relics** belong to a whole branch of achievements: a relic appears when you have a quarter of the branch's medals and grows at half, three quarters and all of them.
 - **Weekly quests:** three quests every Monday, sized to your last four weeks (for example "Run on 2 days" or "Log 2 h 30 min in total"). Each pays cinders and XP when you finish it, with a bonus for all three.
 - **Streak freeze:** bought in the shop for 400 cinders (hold up to two). If a week ends below the goal, a freeze is used by itself and the streak carries on. Log the missing days later and the freeze comes back.
-- **Cinders and shop:** workouts also earn cinders, Ember's shop currency: 5 for every 15 minutes (or a ticked day), 50 for a week on goal and 20 for each achievement tier. Spend them in the shop on the Ember tab on 24 more looks: hats, spark colours, auras, scenes and a buddy for Ember. Cinders are separate from XP, and bought looks are kept in backups.
+- **Cinders and shop:** workouts also earn cinders, Ember's shop currency: 5 for every 15 minutes (or a ticked day), 50 for a week on goal and 20 to 250 for each medal. Spend them in the shop on the Ember tab on 54 looks: hats, spark colours, auras, scenes and a buddy for Ember. The price sets the rarity. Common looks stand still, rare ones (400 and up) move, epic ones (1,200 and up) change Ember's strike and have their own sound, and legendary ones (3,500 and up) take over the stage. Cinders are separate from XP, and bought looks are kept in backups.
 - **Share card:** tap **Share** on the Today tab (or in Monthly totals on the Stats tab) for a picture of this week, last week, this month or last month: your streak, time, active days, calories and Ember in its current look. **Share** opens your phone's share sheet, so you can send it on WhatsApp; **Save picture** downloads it. Choose **Video** instead of **Picture** for a 7-second clip of the same card: Ember strikes, the streak number lands and the figures count up. The app records it while the preview plays, then the Share button unlocks. In the first week of a month the link reads “November recap” (or whichever month just ended) until you open it.
-- **Achievements:** 17 achievements with 54 tiers in total, such as Long run, Streak keeper and Perfect week. Each tier pays 25 to 1,500 XP. The old streak milestones (4, 12, 26 and 52 weeks) are tiers of Streak keeper.
+- **Achievements:** 65 achievements with 205 medals on 11 branches: Streak, Road, Iron, Deep, Time, Heart, Calendar, Mix, Body, Ember and Hidden. The first 54 medals pay 25 to 1,500 XP and 20 cinders each. The others pay cinders: 20 for bronze, 40 silver, 80 gold, 150 ember and 250 star. Everything you logged before counts. The six hidden ones show up once you find them.
 
 ## Install it on your phone
 
@@ -77,7 +77,7 @@ Intensity comes from your average heart rate as a share of your max: under 64 % 
 2. Under **Build and deployment**, pick **Deploy from a branch**, choose `main` and `/ (root)`, and save.
 3. After a minute the app is live at `https://<your-user>.github.io/<repo>/`.
 
-**Updating the app:** after changing any file, change `VERSION` in `sw.js` (for example `ember-v2`). Installed copies then pick up the new files the next time they open while online.
+**Updating the app:** after changing any file, change `VERSION` in `sw.js` (for example `ember-v2`) and the short `NOTES` below it. A pop-up then tells everyone who opens the app that a new version is there, and one tap moves to it.
 
 ## Android app (Health Connect)
 
@@ -111,7 +111,7 @@ Updates are drafted first. Changes go to the `draft` branch, where GitHub builds
 
 The Android app also has **reminders** (a notification on days when the week is at risk; turn them on and pick the time on the Today tab) and a **home screen widget** with your streak and this week's days (Today → Add widget, or long-press the home screen and choose Widgets).
 
-The Android app also updates itself. Each time it opens, it checks the published website and, if there's a newer version, downloads it and shows it in place of the copy inside the APK (your data stays put). If you're already busy in the app, a "New version ready" bar waits at the top until you tap it. So once this app is installed, publishing the website is enough for most updates. A new APK is only needed when the native parts change (Health Connect, Bluetooth heart rate, or the updater itself).
+The Android app also updates itself. It checks the published website when it opens, and about every six hours while it's closed. A newer version is downloaded, and a pop-up (or a notification, if you allow them under Reminders) offers it: **Update now** shows it in place of the copy inside the APK, and your data stays put. So publishing the website is enough for most updates. A new APK is only needed when the native parts change (Health Connect, Bluetooth heart rate, or the updater itself). When you publish one as a release, the app offers that too: it downloads the file and Android asks you to confirm. The first time, Android also asks you to allow Ember Streak as a source.
 
 For each build to install over the previous one and keep your data, the builds must share one signing key. Add it as repository secrets under **Settings → Secrets and variables → Actions**:
 - `EMBER_KEYSTORE_B64`: the keystore file, base64-encoded

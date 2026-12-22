@@ -1,5 +1,12 @@
 // Ember Streak offline cache. Bump VERSION whenever any file below changes.
 const VERSION = 'ember-v20';
+// What the update pop-up and the Android notification say about this version: up to five short lines.
+const NOTES = [
+  '65 achievements on 11 branches, with relics that grow',
+  '30 more looks in the shop, up to legendary',
+  'More numbers on every screen',
+  'Updates in one tap'
+];
 const FILES = [
   './', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png',
@@ -10,7 +17,7 @@ const FILES = [
 ];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
@@ -29,7 +36,8 @@ self.addEventListener('fetch', e => {
     // Only a good copy of the app's own page is ever saved.
     const path = new URL(req.url).pathname, home = new URL('./', location).pathname;
     const own = path === home || path === home + 'index.html';
-    const net = fetch(req).then(res => {
+    // The app's own page is always checked with the server, so an update shows on the first reload.
+    const net = (own ? fetch(req.url, { cache: 'no-cache' }) : fetch(req)).then(res => {
       if (!res.ok || !own) return res;
       const copy = res.clone();
       return caches.open(VERSION).then(c => c.put('./index.html', copy)).then(() => res, () => res);

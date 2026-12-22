@@ -15,10 +15,13 @@ Workflow and docs-only changes that don't change the app can go to `main` with `
 A separate strawberry-themed app for iPhone, served at /ember-streak/berry/. It started as a copy of the Ember page and is now edited on its own in `berry/index.html`. Same approval rules. It has its own `berry/sw.js` (bump its `VERSION`, `berry-vN`), stores data under `berry.` keys, and only clears `berry-` caches; Ember's `sw.js` ignores everything under `berry/` and only clears `ember-` caches. Keep it that way, since both apps share one origin. `scripts/build-www.mjs` doesn't copy `berry/` into the Android app. The Android workflow ignores pushes that only change `berry/`, so Berry drafts make no draft release: show the owner screenshots instead.
 
 ## The Android app updates itself from the website
-`LiveUpdatePlugin.kt` reads `sw.js` from the published site (GitHub Pages, `main`). When its `VERSION` number is higher than the one the app shows, it downloads the files listed in `FILES` and serves them in place of the copy bundled in the APK. So:
+`WebFiles.kt` reads `sw.js` from the published site (GitHub Pages, `main`). When its `VERSION` number is higher than the one the app shows, it downloads the files listed in `FILES` and serves them in place of the copy bundled in the APK. So:
 - Publishing the website (after approval) also updates every installed Android app that has this plugin (APKs built after it was added). A new APK is only needed when native code under `android/` changes.
 - `VERSION` must stay `ember-vN` with N going up, and every web file the page needs must be in `FILES`. A change without a bump never reaches the Android app.
 - The draft APK bundles the draft page. Its number is higher than the live site's, so the app keeps the draft until the site catches up.
+- `NOTES` in `sw.js` holds up to five short lines about the version. The update pop-up and the Android notification show them: rewrite them with every version.
+- The page tells about an update with a pop-up (`updOffer`, `updGo`). It never opens during a live session, while logging or feeding, or over another dialog, and **Later** hides it until the next day. There are three kinds: `web` (reload), `live` (files the Android app has downloaded) and `app` (a newer APK).
+- `UpdateJob.kt` looks for updates about every 6 hours while the app is closed, and `UpdateNotice.kt` announces each version once. `AppFile.kt` installs a newer APK from the latest **published** GitHub release (tag `android-vN`, file `ember-streak.apk`), so publishing a release offers it to every phone. `UpdateTest.kt` covers this.
 - New web code must keep working inside older APKs: check that a native plugin or method exists before relying on it.
 
 ## Native features in the page
@@ -31,10 +34,10 @@ A separate strawberry-themed app for iPhone, served at /ember-streak/berry/. It 
 
 ## Logging, tabs and the update log (Ember)
 - The log panel (`openLog`, `LOG`) edits a draft of one day. Nothing may change the log, XP, achievements or quests until `saveLog`. The panel closes before Ember's strike plays, so the strike is always in view.
-- Today must fit on one phone screen (checked at 360×740 and up). Extra detail goes in folds (`.fd` sections with `.wx` parts). On phones the Ember, Stats and Awards tabs show one view at a time (`data-v`, `VIEW`); wide screens show everything.
+- On Today, Ember, the buttons, this week's numbers and the week must fit on the first phone screen (checked at 360×740 and up). Quests and the closest awards come below. The owner wants dense information on every screen and turned down a simplified redesign. Extra detail goes in folds (`.fd` sections with `.wx` parts). On phones the Ember, Stats and Awards tabs show one view at a time (`data-v`, `VIEW`); wide screens show everything.
 - `render()` draws only the tab on screen (`CURT`). Call `showTab` or `render` after switching.
 - `NEWS` holds the update log. Every version bump adds one entry at the top, and `NEWS[0].v` must equal the number in `sw.js`.
-- Several tabs can be open: `freshen()` runs before every tap and takes over what another tab saved. New saved state must be added to `loadState`, `snapAll` and `putAll`.
+- Several tabs can be open: `freshen()` runs before every tap and takes over what another tab saved. New saved state must be added to `loadState`, `mirror`, `snapAll`, `putAll`, `backup` and `restore`.
 - Berry still has the older layout; the owner wants to try this one in Ember first.
 
 ## Ember's art
@@ -44,6 +47,15 @@ A separate strawberry-themed app for iPhone, served at /ember-streak/berry/. It 
 - The five tab icons are meant to stay simple 8×8 one-colour icons. The owner asked for that. Faces shouldn't look evil.
 - App icons, splash screens and the widget and notification icons come from the same drawing: `node scripts/icons/dump.js`, then `python3 scripts/icons/make.py` (needs Pillow). They are native resources, so they only change with a new APK.
 - Berry (`berry/`) still uses the older 8×8 drawing code.
+
+## Achievements, relics and the shop (Ember)
+- `ACH` lists the achievements with their branch (`BR`), and `gstats` counts what they need from the log. Tiers with XP are the ones from before version 20 and pay 20 cinders; newer ones have XP 0 and pay by `PAY`. Never change a target or a payment that people already have.
+- `game()` counts in two rounds, because two achievements depend on looks owned and cinders earned. Compare medals with `medals()` before and after a change and tell about them with `wonMsg` or `sayWon`.
+- Only the newest 40 live sessions are kept. `LIFE` holds what achievements need from the older ones.
+- The achievements of the Hidden branch are secret: don't name them to the owner, in the update log or in the README.
+- Relics (`COS` items with `'@Branch'`) belong to a branch and have four stages (`RS`), at 25, 50, 75 and 100% of its medals.
+- `ART` draws the looks that do more than sit on Ember. `LX` maps a look to its effects, its strike sound (`sd`) and how far Ember moves aside (`x`).
+- Rarity follows the price (`rar`): common looks stand still, rare ones move, epic ones change the strike and have their own sound, legendary ones take over the stage and get a big arrival. Keep to that when adding items. Shop items need a line about what they do (index 5).
 
 ## Levels and forms (Ember)
 - `need(L)` is the XP for a level, `FORM_LV` the levels of the forms (index 10, `LASTF`, is the last evolution at level 70). `marksAt` gives the circling sparks, gold stars and the signs before level 70.
