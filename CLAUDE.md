@@ -38,11 +38,21 @@ A separate strawberry-themed app for iPhone, served at /ember-streak/berry/. It 
 - Berry still has the older layout; the owner wants to try this one in Ember first.
 
 ## Ember's art
-- Ember is drawn in code in `index.html` (the "pixel drawing" and "animation" blocks). Each form is still an 8×8 grid in `FORMS` and `LINES`; `build` turns it into a 32×32 flame. Everything is laid out on a 56×56 stage: Ember's box is x and y 12 to 43, the ground starts at y 44.
-- Animations are lists of poses in `ANIM` (`hop` for logging time, `feed`, `evolve`, `poke` for a tap), started with `play(view, id)`. With reduced motion nothing plays and Ember stands still.
-- The five tab icons are meant to stay simple 8×8 one-colour icons. The owner asked for that.
-- App icons, splash screens and the widget and notification icons are generated from the same flame: `node scripts/icons/dump.js`, then `python3 scripts/icons/make.py` (needs Pillow). They are native resources, so they only change with a new APK.
+- Ember is a comet, drawn in code by `COMET` in `index.html`. `F` holds each form's head size and flame tongues, `EXT` the extra parts of the forms after level 25, `WEAR` the outfits and `ANIM` the poses. `COMET.stage(o)` returns one finished frame, `COMET.still(line, form)` a still figure. The stage is 56×56 with the ground at y 44; a frame carries extra room around it (`MX`, `MY`) so flames aren't cut off on wide screens.
+- Animations: `strike` (logging time), `feed`, `evolve` and `tap`, started with `play(view, id)`. With reduced motion nothing plays, Ember stands still, and one sound stands in for the animation.
+- A frame should stay under about 4 ms on a desktop: up to three stages are drawn every 85 ms on a phone.
+- The five tab icons are meant to stay simple 8×8 one-colour icons. The owner asked for that. Faces shouldn't look evil.
+- App icons, splash screens and the widget and notification icons come from the same drawing: `node scripts/icons/dump.js`, then `python3 scripts/icons/make.py` (needs Pillow). They are native resources, so they only change with a new APK.
 - Berry (`berry/`) still uses the older 8×8 drawing code.
+
+## Levels and forms (Ember)
+- `need(L)` is the XP for a level, `FORM_LV` the levels of the forms (index 10, `LASTF`, is the last evolution at level 70). `marksAt` gives the circling sparks, gold stars and the signs before level 70.
+- `E.hold` keeps the old form on the page while an evolution plays in the level-up window.
+- **The last evolution is a surprise for the owner.** They asked to see only its outline. Never show or describe its look, name, moves, effects or sounds to them, in messages, screenshots, commit messages, the update log or the README. The app shows only the outline and "???" before level 70. Its code is `LAST`; its sounds start with `z_`. Test it yourself and only report whether it works.
+
+## Sound (Ember)
+- `SFX` makes every sound in code (Web Audio, no files). `CUES` says which animation frame plays which sound, `LEVEL` balances loudness. When you add a sound, render it offline and keep its peak in line with the others.
+- The setting (off, soft, full; soft at first) is in `ember.sound.v1`, per phone, not in backups. Scrolling, typing, syncing and anything in the background stay silent. The share card's preview and video have no sound.
 
 ## Other notes
 - Bump `VERSION` in `sw.js` whenever a web file changes.

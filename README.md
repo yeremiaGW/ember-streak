@@ -19,19 +19,23 @@ It's plain HTML, CSS and JavaScript, with no build step.
 
 - **Earning XP:** every 15 minutes of a sport gives 10 XP (light), 15 (moderate) or 20 (hard). A ticked day with no minutes gives 10. Each week that hits the goal adds 50.
 - **Feeding:** earned XP waits until you tap **Feed Ember** on the Today tab. Fed XP is never lost, even if a streak breaks.
-- **Levels:** level 2 needs 100 XP, and each level after that needs 40 more than the one before.
-- **Forms:** Spark (level 1) and Flicker (2), then Ember evolves at levels 5, 10, 18 and 25 along one of four paths:
+- **Levels:** level 2 needs 80 XP. Each level after that needs 7 more than the one before, up to 350.
+- **Forms:** Spark (level 1) and Flicker (2), then Ember evolves along one of four paths:
 
-  | Path | Chosen when | Level 5 | Level 10 | Level 18 | Level 25 |
-  |---|---|---|---|---|---|
-  | Sun | balanced mix | Flame | Blaze | Crowned blaze | Sun blaze |
-  | Wildfire | running is half or more | Dash | Wildfire | Firestorm | Comet |
-  | Forge | gym is half or more | Coal | Forge | Magma | Titan |
-  | Tide | swimming is half or more | Wisp | Tide | Riptide | Maelstrom |
+  | Path | Chosen when | 5 | 10 | 18 | 25 | 28 | 32 | 36 | 40 |
+  |---|---|---|---|---|---|---|---|---|---|
+  | Sun | balanced mix | Flame | Blaze | Crowned blaze | Sun blaze | Corona | Nova | Eclipse | Supernova |
+  | Wildfire | running is half or more | Dash | Wildfire | Firestorm | Comet | Meteor | Afterburn | Phoenix | Lightspeed |
+  | Forge | gym is half or more | Coal | Forge | Magma | Titan | Golem | Volcano | Obsidian | Worldforge |
+  | Tide | swimming is half or more | Wisp | Tide | Riptide | Maelstrom | Tsunami | Leviathan | Abyss | Tempest |
+
+  From level 28 the strike ends in the path's own way, from 32 Ember carries a second flame in the colour of your other sport, and from 36 the ground reacts. Levels between forms add circling sparks, and later gold stars. All paths meet in one last evolution at level 70, which stays an outline until you reach it.
 
   The path is picked each time Ember evolves, from your minutes over the last 8 weeks, and that form is then kept. So Ember can change path between stages if your training changes.
 - **Heat:** a 0 to 100 meter. Each day cools Ember by 12. A day with a workout adds 30, plus up to 20 more for long sessions (1 per 3 minutes). Heat sets Ember's mood: Smouldering (under 15), Glowing coals, Steady (40 and up) and Blazing (70 and up). Heat only changes how Ember looks and moves. Levels and forms are never lost.
-- **Moves:** Ember is drawn as a 32×32 pixel flame and reacts to what you do. Logging time makes it leap and slam down, feeding it XP charges it up, a new form bursts out of the old one, and a tap on Ember makes it flare. If your phone is set to reduce motion, Ember stays still and the flashing frames are skipped.
+- **Moves:** Ember is a small pixel-art comet that reacts to what you do. Logging time makes it leap and slam down, feeding it XP charges it up, a new form bursts out of the old one, and a tap on Ember makes it flare. If your phone is set to reduce motion, Ember stays still and the flashing frames are skipped.
+- **Next form:** under the XP bar you see the dark shape of the next form and how many workouts it takes at the pace of your last four weeks.
+- **Sound:** short sounds for saving, feeding, evolving, awards and buttons. Tap the speaker next to Ember for off, soft or full.
 - **Looks:** headwear, spark colours, auras and scenes for Ember, on the Ember tab. Each one unlocks with an achievement tier, for example the Crown with Streak keeper II.
 - **Weekly quests:** three quests every Monday, sized to your last four weeks (for example "Run on 2 days" or "Log 2 h 30 min in total"). Each pays cinders and XP when you finish it, with a bonus for all three.
 - **Streak freeze:** bought in the shop for 400 cinders (hold up to two). If a week ends below the goal, a freeze is used by itself and the streak carries on. Log the missing days later and the freeze comes back.
