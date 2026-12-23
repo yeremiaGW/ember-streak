@@ -2591,8 +2591,8 @@ function paint(v){
   // and it moves aside for what stands on the right: a buddy, or the ring of a relic that is fully grown.
   let n=camera(v,line,f,L,an),u=Math.max(1,Math.floor(Math.min(H/n,W/((COMET.SP[o.last]||{}).wide||Math.min(ST,n*1.1)))));
   const wide=ST+2*COMET.MX;if(u*wide<W&&H*wide/W>=47)u=Math.ceil(W/wide);n=Math.min(n,H/u);
-  const right=LS.reduce((a,[k,g])=>Math.max(a,ART.LX[k].r||(ART.LX[k].sd==='relic'&&g>3?66:0)),L.aura[0]==='none'?0:61),gx=Math.round((W-ST*u)/2-Math.min(Math.max(0,(right-28)*u-W/2),Math.max(0,(W-ST*u)/2+13*u))),gy=Math.round(H/2-(ST-(ST-n)*.45-n/2)*u);
-  const buf=COMET.stage(o);
+  const right=LS.reduce((a,[k,g])=>Math.max(a,ART.LX[k].r||(ART.LX[k].sd==='relic'&&g>3?66:0)),L.aura[0]==='none'?0:61),gx=Math.round((W-ST*u)/2-Math.min(Math.max(0,(right-28)*u-W/2),Math.max(0,(W-ST*u)/2+13*u))),dp=devicePixelRatio||1,gy0=Math.round(H/2-(ST-(ST-n)*.45-n/2)*u),lab=v===VIEWS[0]&&f<5?H-Math.round(35*dp)-50*u:1e9,gy=gy0>lab&&L.wear[0]==='none'&&H>300*dp?lab:gy0;/* lab: as low as the ground may be to stay above the name label */
+  const buf=COMET.stage(o);if(gy>lab&&!scene)for(const r of buf)for(let x=0;x<r.length;x++)if(r[x]==='shadow')r[x]=null;
   if(!buf.bg&&!(o.last&&o.an)){
     const ev=o.k==='evolve',use=ev?LS.filter(x=>x[0].startsWith('bg')):LS,ar=!still&&!ev&&v.arr||null;
     ART.dress(buf,use,o,t,o.k==='strike'?o.n:-1,ev?0:o.r||0,ar);
