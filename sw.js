@@ -19,7 +19,8 @@ const FILES = [
 ];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
+  // The film may have just loaded its sound: ask whether it changed instead of downloading it twice.
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES.map(f => new Request(f, { cache: f.startsWith('./film/') ? 'no-cache' : 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
