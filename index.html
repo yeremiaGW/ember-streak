@@ -611,6 +611,24 @@ input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible,c
 @media(prefers-reduced-motion:no-preference){#ingo{animation:ingo .28s steps(5)}@keyframes ingo{from{transform:translateY(40px);opacity:0}}}
 .pay{border-radius:10px;background:#121211;padding:4px 12px;margin-top:14px}.pay .fold h2{font-size:16px}.pay.fd:not(.open)>.fold{margin-bottom:0}.pay+.fz{margin-top:8px}
 .payr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;padding:9px 0;border-top:1px solid #2A2A27}.payr b{font:700 15px/1.25 Archivo,sans-serif}.payr .n{font:800 15px/1.25 Archivo,sans-serif;white-space:nowrap;color:#F2C94C}.payr .lb{grid-column:1/-1;margin:0}.payr.on .lb{color:var(--o)}
+/* new looks */
+#lkb{--p:polygon(0 8px,4px 8px,4px 4px,8px 4px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 4px) calc(100% - 8px),calc(100% - 4px) calc(100% - 4px),calc(100% - 8px) calc(100% - 4px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 8px),0 calc(100% - 8px));position:fixed;inset:auto;left:12px;right:12px;top:calc(10px + max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px)));margin:0 auto;width:auto;max-width:460px;border:0;padding:0;background:none;overflow:visible;color:var(--ink);z-index:61;display:none;touch-action:pan-x;filter:drop-shadow(0 10px 18px rgba(0,0,0,.7))}
+#lkb:popover-open,#lkb.on{display:block}
+#lkb .bx{position:relative;clip-path:var(--p);background:var(--c);padding:4px}
+#lkb .in{position:relative;clip-path:var(--p);background:#131211;padding:12px 12px 14px;display:grid;gap:12px}
+#lkb .in::after{content:'';position:absolute;left:0;bottom:0;height:4px;width:100%;background:var(--c);transform-origin:left;transform:scaleX(var(--l,1))}
+#lkgo{display:grid;grid-template-columns:118px minmax(0,1fr);gap:14px;align-items:center;background:none;border:0;padding:0;text-align:left;color:inherit;width:100%}
+#lkp{display:grid;gap:6px}#lkp canvas{display:block;width:100%;aspect-ratio:22/15;image-rendering:pixelated;background:#1C1B19;clip-path:var(--p)}
+#lkb.many #lkgo{grid-template-columns:minmax(0,1fr)}#lkb.many #lkp{grid-template-columns:repeat(var(--m,4),minmax(0,1fr))}#lkb.many #lkp.two{max-width:230px}
+#lka{display:block;margin:0;color:var(--c);filter:brightness(1.25)}#lkn{display:block;font:900 23px/1.08 Archivo,sans-serif;margin:3px 0 4px;overflow-wrap:anywhere}#lks{display:block;font:600 14.5px/1.3 Archivo,sans-serif;color:var(--dim)}
+#lkb .ac{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}#lkb .ac button{min-height:46px}#lkb .ac .go{font-size:17px}
+#lkl{position:absolute;inset:-10px -12px auto;width:calc(100% + 24px);height:calc(100% + 150px);image-rendering:pixelated;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){#lkb.in .bx{animation:lkin .44s steps(1) both}#lkb.in #lkp canvas{animation:lkpic .44s steps(1) both}#lkb.bye .bx{animation:lkout .16s steps(1) both}
+@keyframes lkin{0%{transform:translateX(-104%) scaleY(.05);filter:brightness(0) invert(1)}14%{transform:scaleY(.05);filter:brightness(0) invert(1)}28%{transform:none;filter:brightness(0) invert(1)}44%{transform:translate(4px,-3px);filter:invert(1) grayscale(1) contrast(3)}60%{transform:translate(-3px,2px);filter:none}76%{transform:translate(2px,-1px)}100%{transform:none}}
+@keyframes lkpic{0%{filter:brightness(0)}60%{filter:brightness(7)}80%{filter:none}}
+@keyframes lkout{0%{filter:brightness(0) invert(1)}40%{transform:scaleY(.05);filter:brightness(0) invert(1)}75%{transform:translateX(104%) scaleY(.05);filter:brightness(0) invert(1)}100%{transform:translateX(110%) scaleY(0)}}}
+.seg2 button{position:relative}.seg2 .nw::after{content:'';position:absolute;top:6px;right:6px;width:7px;height:7px;background:var(--o)}
+#looks .lg button{position:relative}.nwf{position:absolute;left:0;top:0;background:var(--o);color:#0B0B0B;font:900 11px/1 Archivo,sans-serif;font-style:normal;letter-spacing:.02em;padding:5px 7px;z-index:1;clip-path:polygon(0 0,100% 0,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,0 100%)}.chips .nwf{position:static;display:inline-block;margin-left:7px;clip-path:none;vertical-align:1px}
 </style>
 <script id="pre">try{if(localStorage.getItem('ember.intro.v1')!=='1'&&!localStorage.getItem('ember.live.v1')&&!location.hash)document.documentElement.classList.add('pre')}catch(e){}</script>
 </head>
@@ -966,6 +984,7 @@ input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible,c
     <ul><li>On the <b>Ember</b> tab, dress Ember from head to tail: hats, faces, things on its back, spark colours, trails, auras, scenes and a buddy. There are strike effects, text boxes and titles too.</li>
     <li><b>Mix</b> puts on a random outfit from what you have. <b>Undo</b> brings the old one back.</li>
     <li>Some looks can’t be bought. They unlock with an achievement and answer every strike with a ring of light. Tap a locked one to try it on and see what it needs.</li>
+    <li>A banner tells you when you unlock one: <b>Wear it</b> puts it on at once. New looks are marked <b>New</b> until you’ve seen them.</li>
     <li><b>Relics</b> belong to a branch of achievements. A relic appears when you have a quarter of the branch’s medals and grows at half, three quarters and all of them.</li></ul></details>
   <details><summary>Secrets</summary>
     <ul><li>Twelve secrets hide in the app. Open <b>Settings</b>, then <b>Secrets</b>, for a riddle about each one. Sometimes Ember drops a hint.</li>
@@ -1042,6 +1061,8 @@ input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible,c
 <div id="snk" role="status" hidden><div><b id="snkt"></b><small id="snks"></small></div><button type="button" id="snku">Undo</button></div>
 <canvas id="sky" aria-hidden="true" hidden></canvas>
 <div id="eggb" popover="manual" role="status"><canvas id="eggbv" width="8" height="8" aria-hidden="true"></canvas><div><p class="lb" id="eggba"></p><b id="eggbb"></b><small id="eggbc"></small></div></div>
+<div id="lkb" popover="manual"><canvas id="lkl" width="8" height="8" aria-hidden="true"></canvas><div class="bx"><div class="in"><button type="button" id="lkgo" aria-label="Show it in the wardrobe"><span id="lkp"></span><span><small class="lb" id="lka"></small><b id="lkn"></b><small id="lks"></small></span></button><div class="ac"><button type="button" class="go" id="lkw">Wear it</button><button type="button" class="ghost" id="lkx">Later</button></div></div></div></div>
+<p class="sr" id="lksr" role="status"></p>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -2719,6 +2740,7 @@ const S={
  start:(K,t)=>{K.tone(t,440,{v:.2,d:.08,type:'square',cut:2200});K.tone(t+.16,440,{v:.2,d:.08,type:'square',cut:2200});K.tone(t+.32,880,{v:.2,d:.26,type:'square',cut:2600,e:.3})},
  stop:(K,t)=>{K.tone(t,880,{v:.19,d:.08,type:'square',cut:2400});K.tone(t+.13,587,{v:.19,d:.22,type:'square',cut:2200,e:.3})},
  // looks: arriving, and what they add to a strike
+ look:(K,t)=>{K.tone(t,150,{to:46,d:.26,v:.5,type:'sine',k:.5});K.hiss(t,5200,{to:700,d:.12,v:.32,crush:1});K.hiss(t+.09,900,{to:6400,a:.12,d:.06,v:.12,q:1.4});[62,69,74,81,86].forEach((n,i)=>bell(K,t+.17+i*.045,n,.12-.008*i,.5+i*.05));K.tone(t+.17,NOTE(38),{type:'sawtooth',cut:620,v:.13,a:.01,d:.6})},
  relic:(K,t)=>{[55,62,67,71,74].forEach((n,i)=>K.tone(t+i*.05,NOTE(n),{type:'triangle',v:.16,d:.9-i*.08,e:.7}));bell(K,t+.3,86,.14,.8);K.tone(t,98,{to:65,d:.4,v:.3,type:'sine'})},
  arr_epic:(K,t)=>{K.hiss(t,400,{to:5200,a:.16,d:.08,v:.26});K.tone(t+.2,220,{to:55,d:.32,v:.45,type:'sine'});[69,76,81].forEach((n,i)=>K.tone(t+.2+i*.05,NOTE(n),{type:'square',cut:2600,v:.11,d:.5,e:.7}))},
  arr_leg:(K,t)=>{K.hiss(t,180,{to:4200,a:.7,d:.06,v:.28});K.tone(t,55,{to:110,a:.68,d:.06,v:.3,type:'sawtooth',cut:500});K.tone(t+.78,170,{to:32,d:.9,v:.85,type:'sine',k:.5});K.hiss(t+.78,6000,{to:200,d:.7,v:.4,type:'lowpass',crush:1});choir(K,t+.8,[50,57,62,65,69],.06,.05,1.3);[74,77,81,86].forEach((n,i)=>bell(K,t+.95+i*.11,n,.12,.8))},
@@ -2860,7 +2882,7 @@ const S={
  y_level:(K,t)=>{choir(K,t,[52,59,64,68,71],.075,.03,1.3);[76,80,83,88].forEach((n,i)=>bell(K,t+i*.1,n,.13,.9));K.tone(t,82,{to:41,d:.6,v:.4,type:'sine'})}
 };
 // how loud each sound plays, so they all sit at the right level next to each other
-const LEVEL={talk:1,tap:2.73,pull:2.09,launch:2.56,roar:2.43,dive:1.48,impact:1.1,burst:2.06,fin_sun:2.43,fin_run:2.01,fin_gym:1.34,fin_swim:4.39,settle:1.93,bite:1.59,full:2.62,shake:1.43,burn:2.36,flash:1.71,reborn:2.09,level:1.8,star:1.7,award:1.92,quest:2.1,goal:0.6,record:2.22,xp:1.9,more:1.69,less:1.74,tab:3.02,undo:1.91,nope:1.3,buy:1.98,wear:2.21,freeze:2.51,start:1.91,stop:1.99,z_tap:1.28,z_draw:2.42,z_hush:1.84,z_hit:1.12,z_break:1.27,z_sky:1.5,z_sip:1.56,z_fold:1.15,z_open:1.26,z_dread:0.92,z_pass:1.72,z_weave:3.31,z_heart:1.14,z_dawn:1.54,z_crack:1.47,z_theme:0.99,z_xp:1.44,z_level:1.29,relic:1.41,arr_epic:1.08,arr_leg:0.59,samurai:3.29,thunder:0.48,aurora:2.19,neon:0.87,icicle:5.8,plasma:5.26,owl:1.51,astro:1.09,dragon:1.31,hole:0.69,gate:1.15,prism:2.36,frost:0.93,update:1.99,w_gold:1.57,w_ufo:2.94,w_moon:3.73,w_cyber:3.55,w_magma:1.26,w_blade:4.77,w_storm:1.33,w_galaxy:1.63,w_star:5.16,w_third:1.63,w_oni:2,w_laser:1.22,b_spine:1.88,b_mech:2.26,b_fire:2.62,b_tails:3.73,b_blades:2.12,b_wheel:2.17,t_rainbow:4.79,t_runes:2.98,t_helix:2.79,t_comets:2.78,a_flame:2.62,a_volt:3.45,a_tornado:2.66,a_zodiac:2.88,a_koi:2.82,a_shadow:2.42,s_falls:1.82,s_market:3.08,s_cave:2.16,s_roof:1.78,s_matrix:1.47,s_clock:1.88,s_throne:5.37,s_warp:2.03,s_hoard:1.71,p_jelly:2.39,p_golem:0.94,p_wolf:3.52,p_tiger:1.45,p_stag:2.4,p_bird:3.49,h_splash:2.27,h_petal:2.98,h_coinh:5.29,h_comic:1,h_ink:3.01,h_iceh:1.59,h_bolt:1.29,h_quake:1.27,h_combo:2.72,h_firew:1.87,h_cut:1.12,h_glitchh:1.56,h_portal:3.34,h_meteor:1.08,h_dragonr:2.36,h_nova:1.07};
+const LEVEL={look:1.15,talk:1,tap:2.73,pull:2.09,launch:2.56,roar:2.43,dive:1.48,impact:1.1,burst:2.06,fin_sun:2.43,fin_run:2.01,fin_gym:1.34,fin_swim:4.39,settle:1.93,bite:1.59,full:2.62,shake:1.43,burn:2.36,flash:1.71,reborn:2.09,level:1.8,star:1.7,award:1.92,quest:2.1,goal:0.6,record:2.22,xp:1.9,more:1.69,less:1.74,tab:3.02,undo:1.91,nope:1.3,buy:1.98,wear:2.21,freeze:2.51,start:1.91,stop:1.99,z_tap:1.28,z_draw:2.42,z_hush:1.84,z_hit:1.12,z_break:1.27,z_sky:1.5,z_sip:1.56,z_fold:1.15,z_open:1.26,z_dread:0.92,z_pass:1.72,z_weave:3.31,z_heart:1.14,z_dawn:1.54,z_crack:1.47,z_theme:0.99,z_xp:1.44,z_level:1.29,relic:1.41,arr_epic:1.08,arr_leg:0.59,samurai:3.29,thunder:0.48,aurora:2.19,neon:0.87,icicle:5.8,plasma:5.26,owl:1.51,astro:1.09,dragon:1.31,hole:0.69,gate:1.15,prism:2.36,frost:0.93,update:1.99,w_gold:1.57,w_ufo:2.94,w_moon:3.73,w_cyber:3.55,w_magma:1.26,w_blade:4.77,w_storm:1.33,w_galaxy:1.63,w_star:5.16,w_third:1.63,w_oni:2,w_laser:1.22,b_spine:1.88,b_mech:2.26,b_fire:2.62,b_tails:3.73,b_blades:2.12,b_wheel:2.17,t_rainbow:4.79,t_runes:2.98,t_helix:2.79,t_comets:2.78,a_flame:2.62,a_volt:3.45,a_tornado:2.66,a_zodiac:2.88,a_koi:2.82,a_shadow:2.42,s_falls:1.82,s_market:3.08,s_cave:2.16,s_roof:1.78,s_matrix:1.47,s_clock:1.88,s_throne:5.37,s_warp:2.03,s_hoard:1.71,p_jelly:2.39,p_golem:0.94,p_wolf:3.52,p_tiger:1.45,p_stag:2.4,p_bird:3.49,h_splash:2.27,h_petal:2.98,h_coinh:5.29,h_comic:1,h_ink:3.01,h_iceh:1.59,h_bolt:1.29,h_quake:1.27,h_combo:2.72,h_firew:1.87,h_cut:1.12,h_glitchh:1.56,h_portal:3.34,h_meteor:1.08,h_dragonr:2.36,h_nova:1.07};
 Object.assign(LEVEL,{egg:1.81,e_rain:4.14,e_boot:2.93,e_code:1.47,e_chg:2.29,e_boom:0.68,e_dark:1.67,e_wish:2.77,e_sofa:3.43,e_howl:4.48,e_hats:3.14,e_disco:0.91,e_dizzy:3.77,e_tags:2.31});
 Object.assign(LEVEL,{y_tap:1.36,y_bow:1.33,y_mark:1.09,y_chime:0.67,y_spin:1.84,y_greet:0.92,y_draw:3.34,y_hush:0.83,y_cut:1.56,y_break:1.15,y_sky:0.82,y_sip:1.38,y_fold:1.22,y_open:1.08,y_dim:1.2,y_in:1.78,y_call:1.21,y_weave:1.83,y_seed:0.97,y_star:1.37,y_dawn:2.07,y_unfold:1.24,y_crack:1.19,y_theme:1.11,y_xp:1.03,y_level:0.81});
 const hit=(K,n,t,o={})=>{const m=K.m;K.m=LEVEL[n]||1;S[n](K,t,o);K.m=m};
@@ -3326,10 +3348,10 @@ function medal(c,name,m){c.width=c.height=16;const x=c.getContext('2d'),[d,f,l]=
   MICON[name].forEach((r,j)=>[...r].forEach((q,i)=>{if(q==='.')return;x.fillStyle=m<0?'#5d574e':q==='1'?l:f;x.fillRect(4+i,4+j,1,1)}))}
 // Compares the medals before (a0, from medals()) and now: the message to show, or ''.
 const medals=()=>game(stats()).A.list;
-function wonMsg(L0,L1){
+function wonMsg(L0,L1,full){
   const won=[],rws=[];let wx=0,wc=0;L1.forEach((x,i)=>{for(let d=L0[i].d;d<x.d;d++){won.push(tierName(x.a,d+1));wx+=x.a[3][d][1];wc+=payOf(x.a,d);const r=REW[x.a[0]+':'+(d+1)];if(r)rws.push(r+' unlocked')}});
   const r0=relics(L0),r1=relics(L1);BR.forEach(b=>{const k=b[3];if(k&&r1[k]>r0[k])rws.unshift(r0[k]?b[4]+' grew to stage '+r1[k]:'Relic: '+b[4])});
-  return won.length?(won.length===1?'Achievement: '+won[0]:won.length+' achievements unlocked')+(wx?' · +'+wx+' XP':'')+' · +'+wc+' cinders'+(rws.length?' · '+rws[0]:''):''}
+  return won.length?(won.length===1?'Achievement: '+won[0]:won.length+' achievements unlocked')+(wx?' · +'+wx+' XP':'')+' · +'+wc+' cinders'+(full&&rws.length?' · '+rws[0]:''):''}
 // Tells about medals that came from something other than logging a workout.
 function sayWon(L0,ms){const m=wonMsg(L0,medals());if(!m)return;const go=()=>{if(document.querySelector('dialog[open]')){setTimeout(go,900);return}toast(m);ding(m);render()};setTimeout(go,ms||0)}
 const tierName=(a,n)=>a[1]+(a[3].length>1?' '+ROMAN[n-1]:'');
@@ -3544,7 +3566,75 @@ let CURT='today',CAT='wear',PATHV=null; // PATHV: the path picked in the evoluti
 const VIEW={ember:'looks',stats:'month',awards:'next'};
 let SCAT='all',RAR='',SALL=false; // the shop's filters: kind and rarity
 const shopSeg=()=>'<div class="seg2 cats k6" role="group" aria-label="Kind of look">'+[['all','All'],...Object.keys(COS).map(c=>[c,CATN[c]||COS[c][0]])].map(([c,n])=>'<button type="button" data-scat="'+c+'" aria-pressed="'+(c===SCAT)+'">'+n+'</button>').join('')+'</div><div class="seg2 cats rars" role="group" aria-label="Rarity">'+['','common','rare','epic','legendary'].map(q=>'<button type="button" data-rar="'+q+'" aria-pressed="'+(q===RAR)+'"'+(q?' style="--c:'+RARC[q]+'"':'')+'>'+(q?q[0].toUpperCase()+q.slice(1):'Any')+'</button>').join('')+'</div>';
-const catSeg=()=>'<div class="seg2 cats k6" role="group" aria-label="Kind of look">'+Object.keys(COS).map(c=>'<button type="button" data-cat="'+c+'" aria-pressed="'+(c===CAT)+'">'+(CATN[c]||COS[c][0])+'</button>').join('')+'<button type="button" class="mixb" data-mix aria-label="Put on a random outfit"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M0 0h8v8H0zM1 1v6h6V1zM2 2h1v1H2zM5 2h1v1H5zM2 5h1v1H2zM5 5h1v1H5z" fill-rule="evenodd"/></svg>Mix</button></div>',CATN={wear:'Hats',spark:'Spark',pet:'Buddy',box:'Box'},KINDL={wear:'Hat',spark:'Sparks',aura:'Aura',bg:'Scene',pet:'Buddy',face:'Face',back:'Back',trail:'Trail',hit:'Strike',box:'Text box',title:'Title'};
+// ---------- new looks ----------
+// An achievement that brings a look says so in a banner, and the look keeps a mark until it was on screen in the wardrobe.
+// LN: what this phone knows about (k: look and 1, or the stage of a relic) what was not looked at yet (n),
+// and the last banner (b: when, and its looks). Per phone, not in backups.
+const LNK='ember.looks.v1',lnLoad=()=>{try{const j=JSON.parse(localStorage.getItem(LNK));if(j&&j.k&&Array.isArray(j.n))return{k:j.k,n:new Set(j.n),b:j.b}}catch(e){}return null},lnSave=()=>{try{const o=lnLoad(),b=o&&o.b&&!(LN.b&&LN.b[0]>=o.b[0])?o.b:LN.b;localStorage.setItem(LNK,JSON.stringify({k:LN.k,n:[...LN.n],b}))}catch(e){}};
+// what version 20 already had. Someone who comes from there is only told about the rest
+const OLDL=new Set('wear:band,shades,halo,crown,weeks,helm,coral,pulse spark:gold,ice,rose,ghost,green aura:orbit,ring,hours,moons,three bg:night,camp,forge,light,drive,family'.split(' ').flatMap(x=>{const [c,l]=x.split(':');return l.split(',').map(i=>c+':'+i)}));
+const lookIt=k=>{const [c,id]=k.split(':');return COS[c][1].find(q=>q[0]===id)},lnNew=k=>!!LN&&LN.n.has(k);
+let LN=null,LNQ=[],lnOn=[],lnBulk=false,lnQuiet=false,lnT=0,lnS=0,lnW=0;
+// Compares what is unlocked now with what this phone knows. Runs with every render.
+function lookCheck(){
+  const now={};for(const c in COS)COS[c][1].forEach(it=>{const k=c+':'+it[0];if(it.length>2&&it[2]!=='$'&&UNL[k])now[k]=rar(it)==='relic'?RS[k]:1});
+  if(!LN)LN=lnLoad();const first=!LN;
+  if(first){LN={k:{},n:new Set()};for(const k in now)if(OLDL.has(k))LN.k[k]=now[k]}
+  let add=Object.keys(now).filter(k=>now[k]>(LN.k[k]||0));const gone=Object.keys(LN.k).some(k=>(now[k]||0)<LN.k[k]);
+  if(first||gone||add.length){
+    const o=add.length&&!first?lnLoad():null;if(o){add=add.filter(k=>now[k]>(o.k[k]||0));LN.n=o.n} // another tab may have told about it already
+    LN.k=now;for(const k of LN.n)if(!now[k])LN.n.delete(k); // taken back with Undo, or the workout is gone
+    if(!lnQuiet)add.forEach(k=>{LN.n.add(k);if(lookIt(k)[2][0]!=='!')LNQ.push(k)}); // secrets have a banner of their own
+    lnBulk=first&&add.length>0;LNQ=LNQ.filter(k=>now[k]);lnSave();if(lnOn.some(k=>!now[k]))lookBye(true);if(LNQ.length)lookTell(Date.now()-lastTap<15e3?1200:4000)}
+  lnQuiet=false;lnDots();
+}
+function lnDots(){const on=LN.n.size>0;document.querySelector('#tabs [data-t=ember]').classList.toggle('dot',on);document.querySelector('[data-seg=ember] [data-v=looks]').classList.toggle('nw',on)}
+// What is on screen in the wardrobe counts as seen after two seconds. The marks on the tiles stay until you move on.
+function lookSeen(ks){
+  clearTimeout(lnS);const L=ks.filter(lnNew),c=CAT;if(!L.length)return;
+  lnS=setTimeout(()=>{if(CURT!=='ember'||!WIDE.matches&&VIEW.ember!=='looks'||CAT!==c||document.hidden)return;L.forEach(k=>LN.n.delete(k));lnSave();lnDots();const b=$('looks').querySelector('[data-cat="'+c+'"]');if(b)b.classList.remove('nw')},2000);
+}
+// The banner waits for Ember's animation, for open windows and for the end of a workout.
+function lookTell(ms){clearTimeout(lnT);lnT=setTimeout(()=>{
+  if(!LNQ.length)return;if(S||FLM||feeding||lnOn.length||document.hidden||VIEWS[0].an||document.querySelector('dialog[open]')||$('eggb').matches('.on,:popover-open')){lookTell(500);return}
+  // with two tabs open only one of them tells, and the one you just used is faster
+  const o=lnLoad(),L=LNQ.splice(0).filter(k=>!(o&&o.b&&o.b[0]!==(LN.b||[])[0]&&Date.now()-o.b[0]<6e5&&o.b[1].includes(k)));if(L.length)lookBan(L)},ms)}
+function lookBan(L){
+  lnOn=L;LN.b=[Date.now(),L];lnSave();const b=$('lkb'),k=L[0],one=L.length===1,[c,id]=k.split(':'),it=lookIt(k),rel=rar(it)==='relic',a=rel?null:ACH.find(q=>q[0]===it[2]),br=rel?BR.find(x=>x[3]===k):BR[a[5]],st=LN.k[k],nm=k=>{const i=lookIt(k);return k.startsWith('title:')?'“'+i[1]+'”':i[1]};
+  b.style.setProperty('--c',one?br[1]:'#F2C94C');b.classList.toggle('many',!one);$('lkp').style.setProperty('--m',Math.min(4,L.length));$('lkp').classList.toggle('two',L.length===2);
+  $('lkp').innerHTML=L.slice(0,one?1:4).map(k=>'<canvas data-look="'+k+'" width="176" height="120" aria-hidden="true"></canvas>').join('');
+  $('lkp').querySelectorAll('canvas').forEach(cv=>{const [c,id]=cv.dataset.look.split(':');cv.look={c,id,g:RS[cv.dataset.look]||4};thDraw(cv)});
+  $('lka').textContent=one?(rel?st>1?'Relic grew':'New relic':'New look')+' · '+KINDL[c]:'Unlocked';
+  $('lkn').textContent=one?nm(k):L.length+' new looks';
+  $('lks').textContent=one?rel?'Stage '+st+' of 4 · '+br[0]+' branch':'For '+tierName(a,it[3]):lnBulk?'You already earned them with your achievements':L.slice(0,3).map(nm).join(', ')+(L.length>3?' and '+(L.length-3)+' more':'');
+  $('lkw').textContent=!one?'See them':LOOK[c]===id?'See it':'Wear it';lnBulk=false;
+  $('lksr').textContent=$('lka').textContent+': '+$('lkn').textContent+'. '+$('lks').textContent;
+  clearTimeout(b.t);b.classList.remove('bye','in');try{if(b.showPopover){if(!b.matches(':popover-open'))b.showPopover()}else b.classList.add('on')}catch(e){b.classList.add('on')}
+  void b.offsetWidth;b.classList.add('in');SFX.play(one&&rel?'relic':'look');if(!navigator.userActivation||navigator.userActivation.hasBeenActive)buzz([20,40,60]);
+  if(!reduce){lookLines(br[1]);const r=$('lkp').getBoundingClientRect();setTimeout(()=>{if(lnOn===L)tapFx(r.left+r.width/2,r.top+r.height/2)},190)}
+  // it goes by itself after nine seconds, but not under a finger, and at once when a window opens
+  let left=9000,t0=performance.now();clearInterval(lnW);lnW=setInterval(()=>{const t=performance.now(),d=t-t0;t0=t;if(document.querySelector('dialog[open]')||S){lookBye(true);return}if(!document.hidden&&!b.matches(':hover,:focus-within'))left-=d;b.style.setProperty('--l',Math.max(0,Math.ceil(left/9000*30)/30));if(left<=0)lookBye()},120);
+}
+function lookBye(now){
+  clearInterval(lnW);if(!lnOn.length)return;lnOn=[];const b=$('lkb'),off=()=>{b.style.transform='';b.classList.remove('on','bye','in');try{if(b.hidePopover&&b.matches(':popover-open'))b.hidePopover()}catch(e){}$('lksr').textContent=''};
+  if(now===true||reduce)off();else{b.classList.add('bye');b.t=setTimeout(off,170)}if(LNQ.length)lookTell(600);
+}
+// speed lines that shoot out from the picture, in the banner's own coarse pixels
+function lookLines(col){
+  const cv=$('lkl'),r=cv.getBoundingClientRect(),w=cv.width=Math.max(8,Math.round(r.width/4)),h=cv.height=Math.max(8,Math.round(r.height/4)),x=cv.getContext('2d'),P=$('lkp').getBoundingClientRect(),cx=(P.left+P.width/2-r.left)/4,cy=(P.top+P.height/2-r.top)/4,t0=performance.now(),L=Array.from({length:26},(_,i)=>{const a=i*6.283/26+hash(i,3,7)*.2;return[Math.cos(a),Math.sin(a)*.8,hash(i,5,7),hash(i,9,7)]});let last=-1;
+  const step=t=>{const f=Math.floor(Math.max(0,t-t0)/45);if(f>9||!lnOn.length){x.clearRect(0,0,w,h);return}if(f!==last){last=f;x.clearRect(0,0,w,h);if(f>1)L.forEach(([u,v,s,q],i)=>{const a=14+(f-2)*(9+s*8),b=a+7+q*16;x.fillStyle=f<4?'#FFFFFF':i%3?col:'#FFFFFF';for(let d=a;d<b;d++)x.fillRect(Math.round(cx+u*d),Math.round(cy+v*d),f<5&&i%4===0?2:1,1)})}requestAnimationFrame(step)};requestAnimationFrame(step);
+}
+$('lkb').addEventListener('click',e=>{
+  const b=e.target.closest('button'),L=lnOn;if(!b||!L.length)return;if(b.id==='lkx'){SFX.play('less');lookBye();return}
+  const k=L[0],[c,id]=k.split(':');lookBye(true);CAT=c;LALL=false;TRY=null;ARM=null;
+  if(b.id==='lkw'&&L.length===1&&LOOK[c]!==id){LOOK[c]=id;LN.n.delete(k);lnSave();mirror();if(CURT==='today'){render();scrollTo({top:0,behavior:reduce?'auto':'smooth'})}else showTab('ember','looks');arrive(c,lookIt(k),[VIEWS[0],VIEWS[1]]);return}
+  SFX.play('tab');showTab('ember','looks');const n=$('looks').querySelector('[data-c="'+c+'"][data-i="'+id+'"]');if(n){n.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});n.focus({preventScroll:true})}
+});
+// pushed upwards it goes away, like a notification of the phone
+{const b=$('lkb');let y0=null,x0=0;b.addEventListener('pointerdown',e=>{y0=e.clientY;x0=e.clientX});b.addEventListener('pointercancel',()=>{y0=null});
+ b.addEventListener('pointermove',e=>{if(y0===null)return;const d=y0-e.clientY;b.style.transform=d>0&&!reduce?'translateY('+-Math.round(d/4)*4+'px)':'';if(d>44&&d>Math.abs(e.clientX-x0)){y0=null;lookBye()}});
+ for(const n of['pointerup','pointercancel','pointerleave'])b.addEventListener(n,()=>{y0=null;if(!lnOn.length)return;b.style.transform=''})}
+const catSeg=()=>'<div class="seg2 cats k6" role="group" aria-label="Kind of look">'+Object.keys(COS).map(c=>'<button type="button" data-cat="'+c+'" aria-pressed="'+(c===CAT)+'"'+(LN&&[...LN.n].some(k=>k.startsWith(c+':'))?' class="nw"':'')+'>'+(CATN[c]||COS[c][0])+'</button>').join('')+'<button type="button" class="mixb" data-mix aria-label="Put on a random outfit"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M0 0h8v8H0zM1 1v6h6V1zM2 2h1v1H2zM5 2h1v1H5zM2 5h1v1H2zM5 5h1v1H5z" fill-rule="evenodd"/></svg>Mix</button></div>',CATN={wear:'Hats',spark:'Spark',pet:'Buddy',box:'Box'},KINDL={wear:'Hat',spark:'Sparks',aura:'Aura',bg:'Scene',pet:'Buddy',face:'Face',back:'Back',trail:'Trail',hit:'Strike',box:'Text box',title:'Title'};
 let LALL=false; // all looks of the open kind are shown, not only the first twelve
 function render(){
   freezeCheck();
@@ -3554,6 +3644,7 @@ function render(){
   const GM=game(st),heat=heatNow();MX=mix();ensurePaths(levelOf(fed).L);E.heat=heatState(heat);
   UNL={};const AD={};GM.A.list.forEach(x=>{AD[x.a[0]]=x.d});RS=relics(GM.A.list);BR.forEach(b=>{if(b[3])AD['@'+b[0]]=RS[b[3]]});for(const c in COS)COS[c][1].forEach(it=>{if(it.length>2&&(it[2]==='$'?OWN[c+':'+it[0]]:it[2][0]==='!'?eggHas(it[2].slice(1)):AD[it[2]]>=it[3]))UNL[c+':'+it[0]]=1});
   renderXP(GM);const form=EGG.on?formOf(levelOf(fed).L):E.f,hcls=E.heat<2?' dim':E.heat>2?' hot':'';drawEmber();
+  lookCheck();
   $('stage').className='stage'+hcls;$('lookstage').className='stage look'+hcls;{const q=looks(),ti=tryItem();let b='';for(const c in q){const n=rar(ti&&TRY.c===c?ti:q[c]);if(n==='legendary'||(n==='relic'&&b!=='legendary')||(n==='epic'&&!b))b=n}if(b)$('lookstage').classList.add('r-'+b)}
   sprite($('logo'),E.line,E.f,null,true,24);
   $('heatlb').textContent='Heat '+heat+' · '+HEAT[E.heat];$('heatbar').style.width=heat+'%';
@@ -3563,10 +3654,10 @@ function render(){
   // looks
   const LK=looks();let ln=0,lt=0;
   for(const c in COS)COS[c][1].forEach(it=>{if(it.length>2&&it[2]!=='$'){lt++;if(UNL[c+':'+it[0]])ln++}});
-  {const c=CAT,ok=it=>it.length<3||!!UNL[c+':'+it[0]],all=COS[c][1].filter(it=>it[2]!=='$'||OWN[c+':'+it[0]]).sort((a,b)=>ok(b)-ok(a)),M=LALL||all.length<=16?all:all.slice(0,12);
+  {const c=CAT,ok=it=>it.length<3||!!UNL[c+':'+it[0]],all=COS[c][1].filter(it=>it[2]!=='$'||OWN[c+':'+it[0]]).sort((a,b)=>lnNew(c+':'+b[0])-lnNew(c+':'+a[0])||ok(b)-ok(a)),M=LALL||all.length<=16?all:all.slice(0,12);
    $('looks').innerHTML=catSeg()+(all.length<2?'<p class="note">None yet. You can buy one in the shop.</p>':'<div class="'+(c==='title'?'chips':'lg')+'">'+M.map(it=>{
-    const r=rar(it),k=c+':'+it[0],on=LK[c]===it;return'<button type="button" data-c="'+c+'" data-i="'+it[0]+'" aria-pressed="'+on+'" class="'+(r==='relic'?'rl':r==='earned'?'er':'')+(ok(it)?'':' lock')+'"'+(r==='relic'?' style="--c:'+BR.find(b=>b[3]===k)[1]+'"':'')+'>'+(c==='title'?'':(isHid(c,it)?'<i class="hq" aria-hidden="true">?</i>':'<canvas data-look="'+k+'" aria-hidden="true"></canvas>')+'<b>')+(isHid(c,it)?'???':it[1])+(c==='title'?'':'</b>')+(!ok(it)?'<small>'+lockTxt(it)+'</small>':r==='relic'?'<small>Relic · stage '+RS[k]+'</small>':'')+'</button>'}).join('')+'</div>'+(M.length<all.length?'<button type="button" class="ghost" data-lall style="width:100%;margin-top:10px">Show all '+all.length+'</button>':''));
-   $('looks').querySelectorAll('[data-look]').forEach(cv=>{const [c,id]=cv.dataset.look.split(':');thumb(cv,c,id,RS[cv.dataset.look]||4)})}
+    const r=rar(it),k=c+':'+it[0],on=LK[c]===it;return'<button type="button" data-c="'+c+'" data-i="'+it[0]+'" aria-pressed="'+on+'" class="'+(r==='relic'?'rl':r==='earned'?'er':'')+(ok(it)?'':' lock')+'"'+(r==='relic'?' style="--c:'+BR.find(b=>b[3]===k)[1]+'"':'')+'>'+(c==='title'?'':(isHid(c,it)?'<i class="hq" aria-hidden="true">?</i>':'<canvas data-look="'+k+'" aria-hidden="true"></canvas>')+'<b>')+(isHid(c,it)?'???':it[1])+(c==='title'?'':'</b>')+(lnNew(k)?'<i class="nwf">New</i>':'')+(!ok(it)?'<small>'+lockTxt(it)+'</small>':r==='relic'?'<small>Relic · stage '+RS[k]+'</small>':'')+'</button>'}).join('')+'</div>'+(M.length<all.length?'<button type="button" class="ghost" data-lall style="width:100%;margin-top:10px">Show all '+all.length+'</button>':''));
+   $('looks').querySelectorAll('[data-look]').forEach(cv=>{const [c,id]=cv.dataset.look.split(':');thumb(cv,c,id,RS[cv.dataset.look]||4)});lookSeen(M.map(it=>c+':'+it[0]))}
   $('lookcount').textContent=ln+' of '+lt+' unlocked';const ti=tryItem();
   // shop
   $('coinh').innerHTML='<i class="coin"></i>'+coinTxt(GM.bal);
@@ -3676,10 +3767,10 @@ function change(k,fn,how){
   if(empty(o))delete days[k];else days[k]=clean(o);
   questBack(met);save(k);
   const st=render();
-  const G1=game(st),am=wonMsg(a0,G1.A.list),nw=Object.keys(G1.g.first).filter(id=>!G0.g.first[id]);
+  const G1=game(st),am=wonMsg(a0,G1.A.list,how==='full'),nw=Object.keys(G1.g.first).filter(id=>!G0.g.first[id]);
   const say=[];if(!before&&st.hitNow)say.push('Week hit! Streak '+st.s+' · +'+WEEKXP+' XP · +'+(COIN.week+rowPay(st.s))+' cinders'+(rowPay(st.s)?' ('+rowPay(st.s)+' for the streak)':''));if(am)say.push(am);
   if(nw.length)say.push('First time: '+nw.slice(0,2).map(id=>TY[id].n).join(', ')+(nw.length>2?' and '+(nw.length-2)+' more':'')+' · +'+nw.length*COIN.one+' cinders');
-  if(how==='quiet')return say; // the caller shows these itself
+  if(how)return say; // the caller shows these itself
   if(say[0]){toast(say[0]);ding(say[0])}if(say[1])setTimeout(()=>{toast(say[1]);ding(say[1])},2700);
   return say;
 }
@@ -3932,7 +4023,7 @@ function restore(txt){
   // Watch workouts already in the restored days must not be added again. Older backups don't say which, so skip everything up to now on those days.
   if(j.hc&&typeof j.hc==='object')loadH(j.hc);else H.skip={at:Date.now(),d:got};
   saveH();
-  mirror();render();$('age').value=age??'';
+  lnQuiet=true;mirror();render();$('age').value=age??'';
   return'Restored '+n+' day'+(n===1?'':'s')+(w?' and '+w+' weight entr'+(w===1?'y':'ies'):'')+'. Undo reverses it.';
 }
 $('bkgo').addEventListener('click',async()=>{const f=$('bkfile').files[0];let t=$('bktext').value.trim();if(f)t=await f.text();if(!t){bmsg('Choose a file or paste a backup first');return}bmsg(restore(t));$('bkfile').value='';$('bktext').value=''});
@@ -4007,11 +4098,11 @@ function stopS(keep){
   const a=toAdd(Date.now()-q.start),avg=q.n?q.sum/q.n:null,li=lvlFromHR(avg),d=new Date(q.start),k=key(d);
   if(!a){renderLive();toast('Under a minute — nothing added');return}
   const x0=dayXP(days[k]||clean({}));
-  const won=change(k,o=>addTo(o,q.sport,a,li),'quiet').concat(QN.splice(0));
+  const won=change(k,o=>addTo(o,q.sport,a,li),'full').concat(QN.splice(0));
   undoStack[undoStack.length-1].ses=q.start;
   toast('Added '+fmtM(a)+' of '+slow(q.sport)+(li?' · '+LVL[li-1].toLowerCase():''));
   const use=li??getL(null,q.sport),rec={t:q.start,ms:Date.now()-q.start,sport:q.sport,add:a,avg:avg?Math.round(avg):null,max:q.max||null,li:li||null,kc:weight?kcM(q.sport,a,use,weight):null,xp:Math.max(0,dayXP(days[k])-x0),z:(q.z||[]).map(v=>Math.round(v/1000)),hr:shrink(q.hr||[],240)};
-  const L0=medals();sessions.unshift(rec);trimSessions();saveSessions();mirror();{const m=wonMsg(L0,medals());if(m)won.push(m)}renderSessions();renderPatterns(today());showSummary(rec,won);
+  const L0=medals();sessions.unshift(rec);trimSessions();saveSessions();mirror();{const m=wonMsg(L0,medals(),true);if(m)won.push(m)}renderSessions();renderPatterns(today());showSummary(rec,won);
 }
 $('lvsport').addEventListener('click',e=>{if(!S&&e.target.closest('[data-pick]')){pickOpen('live');return}const b=e.target.closest('button[data-ls]');if(!b||S)return;lvSport=b.dataset.ls;renderLive()});
 $('lvgo').addEventListener('click',()=>S?stopS(true):startS());
@@ -5441,7 +5532,7 @@ if(WGP&&WGP.addListener)try{WGP.addListener('go',e=>wdgGo(e&&e.to))}catch(e){}
 // ---------- update log ----------
 // Newest first. NEWS[0].v must be the number in sw.js. Each update adds one entry; it opens once by itself on phones that had an older version.
 const NEWSK='ember.news.v1',NEWS=[
-  {v:23,d:'22 Dec 2026',l:[['New','An opening film','Ember’s story in 45 seconds, with its own phonk soundtrack, the first time you open the app. Skip is always there. Help and Settings play it again.'],['New','Everything within a year','Levels cost less. Four half-hour workouts a week reach level 70 in about ten months. The XP you already fed counts, so Ember may jump some levels.'],['New','A new last evolution','Level 70 has a new form, with its own moves, sounds and song. You only see its outline until you get there.'],['New','Twelve secrets','They hide all over the app. Find six and something old wakes up. Settings has a riddle for each.'],['New','297 more looks','Faces, back items, trails, strike effects, text boxes and titles are new, plus many more of everything else. Of all 375, 219 are in the shop, 142 come from achievements and 14 from secrets.'],['New','Settings','Tap the gear at the top for sounds, movement, reminders, backup and more.'],['Better','Training pays more','20 cinders for every 15 minutes, 200 for a week on goal and 50 for each level. New: up to 200 more a week for a long streak, and 50 the first time you do a workout. What you logged before counts too.'],['Fixed','Looks that sat wrong','Every look is checked on every form, from the smallest flame to the last one.']]},
+  {v:23,d:'22 Dec 2026',l:[['New','An opening film','Ember’s story in 45 seconds, with its own phonk soundtrack, the first time you open the app. Skip is always there. Help and Settings play it again.'],['New','Everything within a year','Levels cost less. Four half-hour workouts a week reach level 70 in about ten months. The XP you already fed counts, so Ember may jump some levels.'],['New','A new last evolution','Level 70 has a new form, with its own moves, sounds and song. You only see its outline until you get there.'],['New','Twelve secrets','They hide all over the app. Find six and something old wakes up. Settings has a riddle for each.'],['New','297 more looks','Faces, back items, trails, strike effects, text boxes and titles are new, plus many more of everything else. Of all 375, 219 are in the shop, 142 come from achievements and 14 from secrets.'],['New','New looks are announced','When an achievement unlocks a look, a banner shows it on Ember. Wear it with one tap, or find it in the wardrobe, where it is marked until you’ve seen it.'],['New','Settings','Tap the gear at the top for sounds, movement, reminders, backup and more.'],['Better','Training pays more','20 cinders for every 15 minutes, 200 for a week on goal and 50 for each level. New: up to 200 more a week for a long streak, and 50 the first time you do a workout. What you logged before counts too.'],['Fixed','Looks that sat wrong','Every look is checked on every form, from the smallest flame to the last one.']]},
   {v:22,d:'22 Dec 2026',l:[['New','Ember talks','It says hello, tells you what the week needs and answers when you tap it. Every stage has its own voice.'],['New','Music','A theme song for every path. It grows with Ember, and the last evolution has its own. Tap the speaker to hear them or turn them off.'],['New','Tutorials','Ember shows you around the first time you open each tab. Help can start them again.'],['New','A new home screen widget','Android app: Ember lives on your home screen, in three sizes. It changes with your day and has buttons for logging. It needs the new app file, which the app offers by itself.'],['Better','Taps','Buttons sink in and throw off pixels in the colours of your path. The blue flash is gone.']]},
   {v:21,d:'22 Dec 2026',l:[['New','More than 140 workouts','The third row in the log is yours: tap Change and search. Run and Gym stay where they are.'],['New','More from your watch','Rides, walks, badminton, yoga and more now sync too.'],['Better','A bigger Ember','The scene on Today is about twice as tall and the view moves in close. It backs off as Ember grows.'],['Fixed','Buddies at the edge','A scene no longer stretches them sideways.']]},
   {v:20,d:'22 Dec 2026',l:[['New','Ember is a comet','Redrawn in every form, animation and outfit.'],['New','Forms after level 25','Four more on every path, at levels 28, 32, 36 and 40, with new powers.'],['New','One last evolution','At level 70. Only its outline shows until you get there.'],['New','65 achievements on 11 branches','205 medals, up from 54. New ones pay cinders, and what you logged before counts.'],['New','Relics','Ten looks no cinders can buy. Each belongs to a branch and grows with it. The other earned looks are redrawn too.'],['New','30 more looks in the shop','The pricier, the more they do. Legendary ones take over the stage.'],['New','Updates in one tap','A pop-up tells you when a new version is there.'],['New','Sound','Tap the speaker next to Ember for off, soft or full.'],['Better','More to read on every screen','This week’s numbers, quests and closest awards on Today, and tables on Workout and Stats.'],['Better','Faster levels','Your XP stays, so your level goes up. You also see what comes next and how many workouts it takes.']]},
