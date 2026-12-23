@@ -14,7 +14,8 @@ const FILES = [
   './icons/apple-touch-icon.png', './icons/favicon-32.png',
   './fonts/archivo-latin-400-normal.woff2', './fonts/archivo-latin-600-normal.woff2',
   './fonts/archivo-latin-800-normal.woff2', './fonts/archivo-latin-900-normal.woff2',
-  './fonts/jetbrains-mono-latin-500-normal.woff2', './fonts/jetbrains-mono-latin-700-normal.woff2'
+  './fonts/jetbrains-mono-latin-500-normal.woff2', './fonts/jetbrains-mono-latin-700-normal.woff2',
+  './film/effects.webm', './film/music.webm'
 ];
 
 self.addEventListener('install', e => {
@@ -51,6 +52,6 @@ self.addEventListener('fetch', e => {
     }));
     return;
   }
-  // Icons and fonts: cache first.
+  // Icons, fonts and the sound of the film: cache first.
   e.respondWith(caches.match(req).then(hit => hit || fetch(req)));
 });

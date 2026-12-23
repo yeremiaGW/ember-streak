@@ -82,7 +82,7 @@ A separate strawberry-themed app for iPhone, served at /ember-streak/berry/. It 
 - Per phone as well: `ember.pace.v1`, `ember.greet.v1` and `ember.eggday.v1`. Found secrets are in backups.
 
 ## Sound (Ember)
-- `SFX` makes every sound in code (Web Audio, no files). `CUES` says which animation frame plays which sound, `LEVEL` balances loudness. When you add a sound, render it offline and keep its peak in line with the others.
+- `SFX` makes the app's sounds in code (Web Audio, no files). Only the opening film has sound files. `CUES` says which animation frame plays which sound, `LEVEL` balances loudness. When you add a sound, render it offline and keep its peak in line with the others.
 - The setting (off, soft, full; soft at first) is in `ember.sound.v1`, per phone, not in backups. Scrolling, typing, syncing and anything in the background stay silent. The share card's preview and video have no sound.
 
 ## Taps (Ember)
@@ -98,10 +98,11 @@ A separate strawberry-themed app for iPhone, served at /ember-streak/berry/. It 
 ## The opening film (Ember)
 - `introPlay` plays 16 shots in about 45 seconds, once, the first time the app opens. `ember.intro.v1` (per phone, not in backups) is `1` when it was seen or skipped and `0` when it was started but never ended, which gives it one more try. It never starts during a live session or when a link asks for a tab, and a tap on the widget stops it and keeps it for later. Help and Settings play it again.
 - There is no video file. `filmMake()` builds the whole film when it starts, and it is thrown away when it ends. `shot(id, seconds, width, still, bake, draw, options)`: pictures are 84 or 126 pixels wide and twice as high. `bake` is a generator whose steps run between the pictures of earlier shots, so keep each step short and `yield` often.
-- Pictures, cuts (`CUT`) and sounds (`EV`: film time, 1 for music or 0 for effects, function) share one clock with a beat every half second. Move one and the others have to follow. The film ends by waiting for the tap on **Light it**.
+- Pictures and sound share one clock with a beat every half second. The film ends by waiting for the tap on **Light it**.
+- The sound is two tracks of a minute, `film/effects.webm` and `film/music.webm` (Opus), so both volumes in Settings count. Each holds the film, then a loop for the wait (48 to 56 s), then the answer to the tap (from 58 s). `sound()` keeps them in step with the picture. The code that makes them is on the branch `film-sounds` (version C, the one the owner chose): after moving a cut, a hit or a line of text in the film, make the tracks again. Without the files the film plays silently.
 - `VIS` says what the screen cuts off. Words near the top move with `below()`, so they stay clear of the status bar and the Skip button. Check 360×640, 390×664, 390×844 and a wide window.
 - No more than two flashes within any second (the accessibility limit is three). With animations off each shot is one still picture and the text appears at once.
-- The gate shot shows only the outline of the last form. Keep it that way. The outline moves with the form's own animation: `GT.pose(t)` says how it stands at every moment, `bake` keeps one outline picture for each time in `GT.T`, and `GT.S` (the strokes) also times the sound.
+- The gate shot shows only the outline of the last form. Keep it that way. The outline moves with the form's own animation: `GT.pose(t)` says how it stands at every moment, and `bake` keeps one outline picture for each time in `GT.T`.
 - The small script after the style sheet keeps the page dark until the film starts. Its conditions must match `introDue`.
 
 ## Other notes
