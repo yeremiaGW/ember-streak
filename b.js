@@ -89,4 +89,4 @@ fx(43.7,I.wind(LIT+1.2-43.7,{v:1,s:3}),{v:.52,hall:.12});fx(44.2,I.fire(LIT-44,{
  [50,57,62,66,69].forEach((n,i)=>tn(t+1,I.horn(n,1.5,{a:.03,r:.9,br:1.3}),{v:.42,hall:.45,pan:i*.12-.24}));tn(t+1,I.choir([50,57,62,66,69],1.7,{a:.04,r:1,vow:'ah'}),{v:.6,hall:.6});crash(t+1,.5);[62,66,69,74,78].forEach((n,i)=>tn(t+1+i*.03,I.bell(midi(n+12),{d:1.8}),{v:.12,hall:.6}));fx(t+1.1,I.gust(1,{f0:400,f1:4800,f2:900,a:.5}),{v:.62,hall:.15})}
 // Ember talks low, in half words
 {const V=['oh','ah','oo','ah','oh'],P=[0,3,-2,5,2,0,-3];for(const[t,a,b,ln]of T.say)for(let k=a,i=0;k<b;k+=3,i++)fx(t+(k-a)/T.cps,I.mum((ln==='start'&&t<1?41:46)+P[i%7]*.8,V[i%5]),{v:.2,room:.2,hall:.06})}
-X.save(D,'/tmp/claude-0/s/557088338576/scratchpad/snd/b_desk');
+X.save(D,__dirname+'/b_desk');
