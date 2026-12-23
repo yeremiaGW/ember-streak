@@ -1,12 +1,8 @@
 // Ember Streak offline cache. Bump VERSION whenever any file below changes.
-const VERSION = 'ember-v23';
+const VERSION = 'ember-v24';
 // What the update pop-up and the Android notification say about this version: up to five short lines.
 const NOTES = [
-  'An opening film for Ember',
-  'Level 70 within a year',
-  'A new last evolution',
-  '297 more looks and twelve secrets',
-  'A Settings button for everything'
+  'The banner for new looks no longer gets pushed away after an update'
 ];
 const FILES = [
   './', './index.html', './manifest.webmanifest',

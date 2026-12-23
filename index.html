@@ -3588,7 +3588,7 @@ const LNK='ember.looks.v1',lnLoad=()=>{try{const j=JSON.parse(localStorage.getIt
 // what version 20 already had. Someone who comes from there is only told about the rest
 const OLDL=new Set('wear:band,shades,halo,crown,weeks,helm,coral,pulse spark:gold,ice,rose,ghost,green aura:orbit,ring,hours,moons,three bg:night,camp,forge,light,drive,family'.split(' ').flatMap(x=>{const [c,l]=x.split(':');return l.split(',').map(i=>c+':'+i)}));
 const lookIt=k=>{const [c,id]=k.split(':');return COS[c][1].find(q=>q[0]===id)},lnNew=k=>!!LN&&LN.n.has(k);
-let LN=null,LNQ=[],lnOn=[],lnBulk=false,lnQuiet=false,lnT=0,lnS=0,lnW=0;
+let LN=null,LNQ=[],lnOn=[],lnBulk=false,lnQuiet=false,lnT=0,lnS=0,lnW=0,lnDlg=0,lnAt=0,lnAll=false;
 // Compares what is unlocked now with what this phone knows. Runs with every render.
 function lookCheck(){
   const now={};for(const c in COS)COS[c][1].forEach(it=>{const k=c+':'+it[0];if(it.length>2&&it[2]!=='$'&&UNL[k])now[k]=rar(it)==='relic'?RS[k]:1});
@@ -3608,13 +3608,15 @@ function lookSeen(ks){
   clearTimeout(lnS);const L=ks.filter(lnNew),c=CAT;if(!L.length)return;
   lnS=setTimeout(()=>{if(CURT!=='ember'||!WIDE.matches&&VIEW.ember!=='looks'||CAT!==c||document.hidden)return;L.forEach(k=>LN.n.delete(k));lnSave();lnDots();const b=$('looks').querySelector('[data-cat="'+c+'"]');if(b)b.classList.remove('nw')},2000);
 }
-// The banner waits for Ember's animation, for open windows and for the end of a workout.
+// The banner waits for Ember's animation, for open windows and for the end of a workout. In the first minute the film, the news, the level jump
+// and the tutorial open one after another, so it also waits until none of them has been open for a while.
 function lookTell(ms){clearTimeout(lnT);lnT=setTimeout(()=>{
-  if(!LNQ.length)return;if(S||FLM||feeding||lnOn.length||document.hidden||VIEWS[0].an||document.querySelector('dialog[open]')||$('eggb').matches('.on,:popover-open')){lookTell(500);return}
+  if(!LNQ.length)return;const now=performance.now(),win=document.querySelector('dialog[open]');if(win)lnDlg=now;
+  if(S||FLM||PACE||feeding||lnOn.length||document.hidden||VIEWS[0].an||win||now-lnDlg<(now<6e4?4300:600)||$('eggb').matches('.on,:popover-open')){lookTell(400);return}
   // with two tabs open only one of them tells, and the one you just used is faster
   const o=lnLoad(),L=LNQ.splice(0).filter(k=>!(o&&o.b&&o.b[0]!==(LN.b||[])[0]&&Date.now()-o.b[0]<6e5&&o.b[1].includes(k)));if(L.length)lookBan(L)},ms)}
 function lookBan(L){
-  lnOn=L;LN.b=[Date.now(),L];lnSave();const b=$('lkb'),k=L[0],one=L.length===1,[c,id]=k.split(':'),it=lookIt(k),rel=rar(it)==='relic',a=rel?null:ACH.find(q=>q[0]===it[2]),br=rel?BR.find(x=>x[3]===k):BR[a[5]],st=LN.k[k],nm=k=>{const i=lookIt(k);return k.startsWith('title:')?'“'+i[1]+'”':i[1]};
+  lnOn=L;lnAt=performance.now();lnAll=lnBulk;LN.b=[Date.now(),L];lnSave();const b=$('lkb'),k=L[0],one=L.length===1,[c,id]=k.split(':'),it=lookIt(k),rel=rar(it)==='relic',a=rel?null:ACH.find(q=>q[0]===it[2]),br=rel?BR.find(x=>x[3]===k):BR[a[5]],st=LN.k[k],nm=k=>{const i=lookIt(k);return k.startsWith('title:')?'“'+i[1]+'”':i[1]};
   b.style.setProperty('--c',one?br[1]:'#F2C94C');b.classList.toggle('many',!one);$('lkp').style.setProperty('--m',Math.min(4,L.length));$('lkp').classList.toggle('two',L.length===2);
   $('lkp').innerHTML=L.slice(0,one?1:4).map(k=>'<canvas data-look="'+k+'" width="176" height="120" aria-hidden="true"></canvas>').join('');
   $('lkp').querySelectorAll('canvas').forEach(cv=>{const [c,id]=cv.dataset.look.split(':');cv.look={c,id,g:RS[cv.dataset.look]||4};thDraw(cv)});
@@ -3626,8 +3628,8 @@ function lookBan(L){
   clearTimeout(b.t);b.classList.remove('bye','in');try{if(b.showPopover){if(!b.matches(':popover-open'))b.showPopover()}else b.classList.add('on')}catch(e){b.classList.add('on')}
   void b.offsetWidth;b.classList.add('in');SFX.play(one&&rel?'relic':'look');if(!navigator.userActivation||navigator.userActivation.hasBeenActive)buzz([20,40,60]);
   if(!reduce){lookLines(br[1]);const r=$('lkp').getBoundingClientRect();setTimeout(()=>{if(lnOn===L)tapFx(r.left+r.width/2,r.top+r.height/2)},190)}
-  // it goes by itself after nine seconds, but not under a finger, and at once when a window opens
-  let left=9000,t0=performance.now();clearInterval(lnW);lnW=setInterval(()=>{const t=performance.now(),d=t-t0;t0=t;if(document.querySelector('dialog[open]')||S){lookBye(true);return}if(!document.hidden&&!b.matches(':hover,:focus-within'))left-=d;b.style.setProperty('--l',Math.max(0,Math.ceil(left/9000*30)/30));if(left<=0)lookBye()},120);
+  // it goes by itself after nine seconds, but not under a finger, and at once when a window opens. If that was too soon to read it, it comes back
+  let left=9000,t0=performance.now();clearInterval(lnW);lnW=setInterval(()=>{const t=performance.now(),d=t-t0;t0=t;if(document.querySelector('dialog[open]')||S){if(t-lnAt<4000){LNQ.unshift(...lnOn);lnBulk=lnAll}lookBye(true);return}if(!document.hidden&&!b.matches(':hover,:focus-within'))left-=d;b.style.setProperty('--l',Math.max(0,Math.ceil(left/9000*30)/30));if(left<=0)lookBye()},120);
 }
 function lookBye(now){
   clearInterval(lnW);if(!lnOn.length)return;lnOn=[];const b=$('lkb'),off=()=>{b.style.transform='';b.classList.remove('on','bye','in');try{if(b.hidePopover&&b.matches(':popover-open'))b.hidePopover()}catch(e){}$('lksr').textContent=''};
@@ -5587,6 +5589,7 @@ if(WGP&&WGP.addListener)try{WGP.addListener('go',e=>wdgGo(e&&e.to))}catch(e){}
 // ---------- update log ----------
 // Newest first. NEWS[0].v must be the number in sw.js. Each update adds one entry; it opens once by itself on phones that had an older version.
 const NEWSK='ember.news.v1',NEWS=[
+  {v:24,d:'23 Dec 2026',l:[['Fixed','New looks after an update','The banner that shows them waits until the other windows are closed, so you don’t miss it.']]},
   {v:23,d:'22 Dec 2026',l:[['New','An opening film','Ember’s story in 45 seconds, with its own phonk soundtrack, the first time you open the app. Skip is always there. Help and Settings play it again.'],['New','Everything within a year','Levels cost less. Four half-hour workouts a week reach level 70 in about ten months. The XP you already fed counts, so Ember may jump some levels.'],['New','A new last evolution','Level 70 has a new form, with its own moves, sounds and song. You only see its outline until you get there.'],['New','Twelve secrets','They hide all over the app. Find six and something old wakes up. Settings has a riddle for each.'],['New','297 more looks','Faces, back items, trails, strike effects, text boxes and titles are new, plus many more of everything else. Of all 375, 219 are in the shop, 142 come from achievements and 14 from secrets.'],['New','New looks are announced','When an achievement unlocks a look, a banner shows it on Ember. Wear it with one tap, or find it in the wardrobe, where it is marked until you’ve seen it.'],['New','Poke Ember in the shop','Tap Ember on the preview, or press Strike or Feed, to see what a look does before you buy it.'],['New','Back asks first','The Back button closes what is open, then goes to Today, and only then asks if you want to exit. Settings can switch the question off.'],['New','Settings','Tap the gear at the top for sounds, movement, reminders, backup and more.'],['Better','Training pays more','20 cinders for every 15 minutes, 200 for a week on goal and 50 for each level. New: up to 200 more a week for a long streak, and 50 the first time you do a workout. What you logged before counts too.'],['Fixed','Looks that sat wrong','Every look is checked on every form, from the smallest flame to the last one.']]},
   {v:22,d:'22 Dec 2026',l:[['New','Ember talks','It says hello, tells you what the week needs and answers when you tap it. Every stage has its own voice.'],['New','Music','A theme song for every path. It grows with Ember, and the last evolution has its own. Tap the speaker to hear them or turn them off.'],['New','Tutorials','Ember shows you around the first time you open each tab. Help can start them again.'],['New','A new home screen widget','Android app: Ember lives on your home screen, in three sizes. It changes with your day and has buttons for logging. It needs the new app file, which the app offers by itself.'],['Better','Taps','Buttons sink in and throw off pixels in the colours of your path. The blue flash is gone.']]},
   {v:21,d:'22 Dec 2026',l:[['New','More than 140 workouts','The third row in the log is yours: tap Change and search. Run and Gym stay where they are.'],['New','More from your watch','Rides, walks, badminton, yoga and more now sync too.'],['Better','A bigger Ember','The scene on Today is about twice as tall and the view moves in close. It backs off as Ember grows.'],['Fixed','Buddies at the edge','A scene no longer stretches them sideways.']]},
