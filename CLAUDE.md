@@ -26,6 +26,7 @@ A separate strawberry-themed app for iPhone, served at /ember-streak/berry/. It 
 
 ## Native features in the page
 - Inside the Android app the page reaches a native plugin through `plug('Name')`, which reads `Capacitor.Plugins.Name`. `Capacitor.registerPlugin` does not exist there, because `@capacitor/core` is not bundled into the page. `plug()` returns null on the web and in APKs that lack the plugin, so always check before use.
+- **Back:** `MainActivity` asks the page first by calling `emberBack()` (`BackKey.kt`, tested by `BackTest.kt`). It closes the banner or the window on top (as a `cancel` event, so the log can ask about unsaved minutes), then goes to Today, then opens `#exit`, and returns true. When it returns false, is missing or takes longer than 0.7 seconds, the app goes to the background as before, so nobody can get stuck. **Exit** calls `LiveUpdate.leave`. An installed web app on Android catches Back with an extra history entry, which Chrome only honours after a touch; a browser tab is left alone. New windows need nothing special as long as they are `<dialog>`s.
 - Reminders use `@capacitor/local-notifications`. The page plans them (`remPlan`) and schedules them as inexact alarms (`isExactNotification:false`), so no exact-alarm permission is needed.
 - The home screen widget works from two things the page hands to `WidgetPlugin`: `set` saves the week's numbers (`wdgSync`, under 2,000 characters, read by `WidgetState`), and `look` saves Ember's pictures in four moods, the frame, the colours and the lines it can say (`wdgLook`, read by `WidgetLook`). `set` answers with the signature of the look it has, so the pictures are only sent when `wdgKey` changes. APKs older than version 22 answer nothing and keep their simple widget.
 - `WidgetDraw` draws the whole widget into one picture (small, medium or large, by its size in dp) and says where the taps go; `StreakWidget` lays empty tap areas over it. The picture has the resolution of the screen up to `MAX_PIXELS`; above that it is coarser, its density says so, and the tap areas are scaled to match. A tap sends `today`, `log`, `live` or `day:YYYY-MM-DD` to the page (`wdgGo`), which only opens things and never saves. Fonts for it are TTF copies of the web fonts in `res/font`.
@@ -64,6 +65,7 @@ A separate strawberry-themed app for iPhone, served at /ember-streak/berry/. It 
 - Looks come in 11 kinds (`COS`): wear, spark, aura, bg, pet, face, back, trail, hit (strike effect), box (text box) and title. Index 2 says how a look is unlocked: `'$'` shop, an achievement id with a tier, `'@Branch'` relic or `'!id'` secret. Never change an id, a price upwards or a condition that people already met.
 - `lookCheck` runs with every render and compares what is unlocked with what this phone knows (`ember.looks.v1`, per phone, not in backups). A look or a relic stage that is new gets a banner (`#lkb`, `lookBan`) and a New mark in the wardrobe until it was on screen. A restored backup stays quiet (`lnQuiet`), secrets have a banner of their own, and `OLDL` holds what version 20 had, so someone who updates hears about the rest once. The banner covers the buttons at the top for up to nine seconds: a push upwards, **Later** or any window that opens sends it away.
 - Every look has to sit right on every form, small and large, in every animation. Draw new ones on all forms and look at them before showing the owner.
+- The preview in the wardrobe and the shop (`VIEWS[1]`) can be poked: `poke('tap'|'strike'|'feed')` plays the animation with the look being tried on. Nothing of it may count for the log, XP, cinders or taps.
 - `ART` draws the looks that do more than sit on Ember. `LX` maps a look to its effects, its strike sound (`sd`) and how far Ember moves aside (`x`).
 - Rarity follows the price (`rar`): common looks stand still, rare ones move, epic ones change the strike and have their own sound, legendary ones take over the stage and get a big arrival. Keep to that when adding items. Shop items need a line about what they do (index 5).
 
@@ -86,7 +88,7 @@ Not started. The owner has the full plan in a private document: ask for the link
 - A secret must never add to the log, XP or an achievement for training.
 
 ## Settings (Ember)
-- The gear in the header opens `#set`. `UI` (`ember.ui.v1`) holds the switches for animations, tap sparks and vibration, per phone and not in backups. Vibration needs an APK from version 23 on.
+- The gear in the header opens `#set`. `UI` (`ember.ui.v1`) holds the switches for animations, tap sparks, vibration and the question before exiting (`ask`), per phone and not in backups. Vibration needs an APK from version 23 on.
 - Per phone as well: `ember.pace.v1`, `ember.greet.v1` and `ember.eggday.v1`. Found secrets are in backups.
 
 ## Sound (Ember)

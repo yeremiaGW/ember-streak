@@ -225,6 +225,13 @@ class LiveUpdatePlugin : Plugin() {
         call.resolve(r)
     }
 
+    /** Sends the app to the background, as Back does on its own. The page has asked the person before (see MainActivity). */
+    @PluginMethod
+    fun leave(call: PluginCall) {
+        call.resolve()
+        activity.runOnUiThread { activity.moveTaskToBack(true) }
+    }
+
     companion object {
         private const val RECHECK_MS = 30 * 60 * 1000L
 

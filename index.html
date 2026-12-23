@@ -629,6 +629,10 @@ input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible,c
 @keyframes lkout{0%{filter:brightness(0) invert(1)}40%{transform:scaleY(.05);filter:brightness(0) invert(1)}75%{transform:translateX(104%) scaleY(.05);filter:brightness(0) invert(1)}100%{transform:translateX(110%) scaleY(0)}}}
 .seg2 button{position:relative}.seg2 .nw::after{content:'';position:absolute;top:6px;right:6px;width:7px;height:7px;background:var(--o)}
 #looks .lg button{position:relative}.nwf{position:absolute;left:0;top:0;background:var(--o);color:#0B0B0B;font:900 11px/1 Archivo,sans-serif;font-style:normal;letter-spacing:.02em;padding:5px 7px;z-index:1;clip-path:polygon(0 0,100% 0,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,0 100%)}.chips .nwf{position:static;display:inline-block;margin-left:7px;clip-path:none;vertical-align:1px}
+.sdr[hidden]{display:none}#exit h2{font:900 27px/1.05 Archivo,sans-serif;margin:14px 0 6px}#exit #exp{margin:0 0 14px;font-size:17px}#exit .go,#exit .ghost{width:100%;min-height:54px;margin-top:10px}#exit .go{color:#0B0B0B;margin-top:16px}#exit .ghost{color:var(--ink);min-height:48px}
+#exf b{font-size:21px;white-space:nowrap}#excv{display:block;width:100%;height:148px;image-rendering:pixelated;border-radius:10px;background:radial-gradient(#2A1509,#141311 70%)}
+#lookcv{cursor:pointer}.pkb{position:absolute;right:8px;top:8px;display:grid;gap:6px;z-index:4}.pkb button{min-width:66px;min-height:44px;border:0;border-radius:10px;background:rgba(11,11,11,.74);color:var(--ink);font:800 13px/1 Archivo,sans-serif;padding:0 10px;display:flex;align-items:center;justify-content:center;gap:6px}.pkb svg{width:12px;height:12px;fill:#F2C94C;shape-rendering:crispEdges;flex:none}.pkb.busy{opacity:0;pointer-events:none}
+#pkh{position:absolute;left:10px;top:12px;bottom:auto;transform:none;margin:0;z-index:3;pointer-events:none;color:#F2C94C}@media(prefers-reduced-motion:no-preference){#pkh{animation:pkh 1.2s steps(2) infinite}@keyframes pkh{50%{transform:translateY(4px)}}}
 </style>
 <script id="pre">try{if(localStorage.getItem('ember.intro.v1')!=='1'&&!localStorage.getItem('ember.live.v1')&&!location.hash)document.documentElement.classList.add('pre')}catch(e){}</script>
 </head>
@@ -811,7 +815,7 @@ input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible,c
 
   <div class="seg2" data-tab="ember" data-seg="ember" role="group" aria-label="Ember view" hidden><button type="button" data-v="looks">Looks</button><button type="button" data-v="shop">Shop</button><button type="button" data-v="evo">Evolution</button></div>
   <section id="lookprev" class="wide" aria-label="Preview" data-tab="ember" data-v="looks shop" hidden>
-    <div class="stage look" id="lookstage"><canvas id="lookcv" aria-label="Ember preview"></canvas><p class="lb" id="lookname">Spark</p><div id="lookbox" class="sayb" hidden><canvas class="fr" id="lookf" width="8" height="8" aria-hidden="true"></canvas><b class="nt" id="lookn"></b><p class="tx">This is how I’ll talk to you.</p></div></div>
+    <div class="stage look" id="lookstage"><canvas id="lookcv" aria-label="Ember preview. Tap to poke it"></canvas><p class="lb" id="pkh" hidden>Poke me</p><div class="pkb" id="pks" role="group" aria-label="See Ember move"><button type="button" data-pk="strike"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M4 0h3L5 3h2L2 8l1-3H1z"/></svg>Strike</button><button type="button" data-pk="feed"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M3 0h1v1h1v2h1v1h1v3H6v1H2V7H1V4h1V2h1z"/></svg>Feed</button></div><p class="lb" id="lookname">Spark</p><div id="lookbox" class="sayb" hidden><canvas class="fr" id="lookf" width="8" height="8" aria-hidden="true"></canvas><b class="nt" id="lookn"></b><p class="tx">This is how I’ll talk to you.</p></div></div>
   </section>
 
   <section aria-label="Looks" data-tab="ember" data-v="looks" hidden>
@@ -850,6 +854,14 @@ input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible,c
   <div class="pks"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M2 0h3v1H2zM1 1h1v1H1zM5 1h1v1H5zM0 2h1v3H0zM6 2h1v3H6zM1 5h1v1H1zM2 6h3v1H2zM5 5h1v1H5zM6 6h1v1H6zM7 7h1v1H7z"/></svg><input id="pickq" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search workouts"></div>
   <div class="pkc" id="pickc" role="group" aria-label="Kind of workout"></div>
   <div class="pkl" id="pickl"></div>
+</dialog>
+<dialog id="exit" aria-labelledby="exh">
+  <canvas id="excv" width="8" height="8" aria-hidden="true"></canvas>
+  <h2 id="exh">Exit Ember Streak?</h2>
+  <p id="exp"></p>
+  <div class="facts" id="exf"></div>
+  <button type="button" class="go" id="exstay" autofocus>Stay</button>
+  <button type="button" class="ghost" id="exgo">Exit</button>
 </dialog>
 <dialog id="logask">
   <p class="lb">Not saved</p>
@@ -896,6 +908,7 @@ input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible,c
     <div class="sdr"><span>Animations<small>Calm: all still</small></span><div class="seg2" id="stmove" role="group" aria-label="Animations"></div></div>
     <div class="sdr"><span>Tap sparks</span><div class="seg2" id="sttap" role="group" aria-label="Tap sparks"></div></div>
     <div class="sdr" id="stvibr"><span>Vibration</span><div class="seg2" id="stvib" role="group" aria-label="Vibration"></div></div>
+    <div class="sdr" id="staskr"><span>Exit with Back</span><div class="seg2" id="stask" role="group" aria-label="Exit with Back"></div></div>
     <h3>Training</h3>
     <div id="sttrain"></div>
     <label class="sdr"><span>Your age<small>For heart rate zones</small></span><input type="number" id="setage" inputmode="numeric" min="10" max="100" placeholder="Age"></label>
@@ -984,6 +997,7 @@ input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible,c
     <ul><li>On the <b>Ember</b> tab, dress Ember from head to tail: hats, faces, things on its back, spark colours, trails, auras, scenes and a buddy. There are strike effects, text boxes and titles too.</li>
     <li><b>Mix</b> puts on a random outfit from what you have. <b>Undo</b> brings the old one back.</li>
     <li>Some looks can’t be bought. They unlock with an achievement and answer every strike with a ring of light. Tap a locked one to try it on and see what it needs.</li>
+    <li>Poke Ember on the preview, or press <b>Strike</b> or <b>Feed</b>, to see how a look moves. It doesn’t count for anything.</li>
     <li>A banner tells you when you unlock one: <b>Wear it</b> puts it on at once. New looks are marked <b>New</b> until you’ve seen them.</li>
     <li><b>Relics</b> belong to a branch of achievements. A relic appears when you have a quarter of the branch’s medals and grows at half, three quarters and all of them.</li></ul></details>
   <details><summary>Secrets</summary>
@@ -1237,8 +1251,8 @@ const GOAL=4,STEP=15,MAXM=600,BACK=14,DOTS=10,BLOCK=30;
 const BODY='#EB5A1E',HI='#F2F2EF',DIM='#A2481B';
 const LVL=['Light','Moderate','Hard'];
 const LS='ember.days.v1',LSW='ember.profile.v1';
-// Animations: calm follows the phone's own setting until it is chosen here. tap: sparks under the finger. vib: short buzzes.
-const UIK='ember.ui.v1',UI={calm:null,tap:1,vib:1};
+// Animations: calm follows the phone's own setting until it is chosen here. tap: sparks under the finger. vib: short buzzes. ask: Back asks before it leaves. pk: Ember was poked on the preview.
+const UIK='ember.ui.v1',UI={calm:null,tap:1,vib:1,ask:1,pk:0};
 try{const r=JSON.parse(localStorage.getItem(UIK)||'{}')||{};for(const k in UI)if(r[k]===0||r[k]===1)UI[k]=r[k]}catch(e){}
 let reduce=UI.calm===null?matchMedia('(prefers-reduced-motion: reduce)').matches:!!UI.calm;
 document.documentElement.classList.toggle('calm',reduce);
@@ -2657,7 +2671,7 @@ VIEWS.forEach(v=>{v.cx=v.cv.getContext('2d');v.ro=new ResizeObserver(()=>{const 
 const boxNow=()=>TRY&&TRY.c==='box'?TRY.id:looks().box[0];
 function boxDraw(){const b=$('lookbox');if(!b.hidden&&b.offsetWidth)drawFrame($('lookf'),b,{line:formAt(E.f).line,f:E.f,t:reduce?0:tk,skin:boxNow(),tag:Math.round($('lookn').offsetWidth/FU)})}
 let lastT=0;
-function loop(t){if(!reduce&&!document.hidden&&t-lastT>85){lastT=t;tk++;drawEmber();boxDraw()}requestAnimationFrame(loop)}
+function loop(t){if(!reduce&&!document.hidden&&t-lastT>85){lastT=t;tk++;drawEmber();boxDraw();if(CURT==='ember')$('pks').classList.toggle('busy',!!(VIEWS[1].an||VIEWS[1].arr))}requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
 function calmSet(){reduce=!!UI.calm;document.documentElement.classList.toggle('calm',reduce);VIEWS.forEach(v=>{v.an=null;v.arr=null;v.near=0});drawEmber()}
 // Tap Ember and it flares back.
@@ -3914,6 +3928,16 @@ $('feed').addEventListener('click',feedEmber);
 // Brings the preview into view if trying something on happened below it.
 function seePrev(){const q=$('lookstage').getBoundingClientRect();if(q.top<0||q.bottom>innerHeight)$('lookstage').scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})}
 $('looks').addEventListener('click',e=>{if(e.target.closest('button[data-mix]')){mixUp();return}if(e.target.closest('button[data-lall]')){LALL=true;SFX.play('tab');render();const n=$('looks').querySelectorAll('.lg button,.chips button')[12];if(n)n.focus({preventScroll:true});return}const b=e.target.closest('button[data-cat]');if(!b)return;CAT=b.dataset.cat;LALL=false;TRY=null;ARM=null;SFX.play('tab');render();const n=document.querySelector('#looks button[data-cat='+CAT+']');if(n)n.focus({preventScroll:true})});
+// The preview answers too: a tap on Ember plays what it plays on Today, with the look that is being tried on. Strike and Feed show the rest. Nothing of it counts.
+let pkN=0;
+function poke(id){
+  const v=VIEWS[1];if(v.an)return;play(v,id==='tap'?tapId():id);
+  if(!UI.pk){UI.pk=1;saveUI();$('pkh').hidden=true}
+  if(id==='tap'&&!$('lookbox').hidden){$('lookbox').querySelector('.tx').textContent=line1(['tap','tap2','tap3'][pkN++%3]);boxDraw()}
+}
+$('lookcv').addEventListener('click',()=>poke('tap'));
+$('pks').addEventListener('click',e=>{const b=e.target.closest('button[data-pk]');if(b)poke(b.dataset.pk)});
+$('pkh').hidden=!!UI.pk;
 // A random outfit out of everything you have. Undo brings the old one back.
 function mixUp(){
   undoStack.push({all:snapAll()});TRY=null;ARM=null;let best=null;
@@ -4771,7 +4795,7 @@ const TUTK='ember.tut.v1',TUT={
  today:[['#stage','I’m Ember. Your workouts keep me burning. Tap me any time and I’ll answer.'],['#logbtn','It starts here. Add what you did, then tap Save. Nothing counts before that.'],['#feed','Workouts turn into XP. Feed it to me and I level up. At some levels I become something else.'],['#weeksec','Four active days between Monday and Sunday make a week. Weeks in a row are your streak.'],['#questsec','Three quests every Monday, sized to how you train. They pay cinders and XP.'],['#sndbtn','My sounds and my music. Every path has its own song. Turn them up or off here.']],
  workout:[['#lvsport','Want me to time it? Pick a workout here. Run and Gym stay, the third one is yours to change.'],['#lvgo','Start and stop here. When you stop, the minutes go into your log.'],['#hrbtn','Got a heart rate strap, or a watch that broadcasts it? Connect it and I’ll show your zones.'],['#bysp','Everything you’ve done, workout by workout: this week, last week and your best.'],['#hc',()=>NATIVE?'Connect your watch through Health Connect here. Its workouts log themselves.':'Steps and watch workouts show up here in the Android app.']],
  stats:[['[data-seg=stats]','Your numbers, four ways: months, the whole year, weight, and the days you train most.'],['#mchart','Each bar is a month. The colours are the paths your minutes went to.'],['#mfig','Time, calories, sessions and days for the month you picked.']],
- ember:[['[data-seg=ember]','This one’s about me. Looks you earned, a shop for cinders, and what I turn into.'],['#lookstage','Try anything on. I wear it here first, even if it’s still locked.'],['#looks','You can’t buy these. Achievements unlock them, and relics grow with a whole branch. Mix picks a random outfit.'],['[data-seg=ember] [data-v=evo]','Evolution shows my four paths. What you train most decides which one I take.']],
+ ember:[['[data-seg=ember]','This one’s about me. Looks you earned, a shop for cinders, and what I turn into.'],['#lookstage','Try anything on, even if it’s locked. Then poke me, or let me strike, and see what it does.'],['#looks','You can’t buy these. Achievements unlock them, and relics grow with a whole branch. Mix picks a random outfit.'],['[data-seg=ember] [data-v=evo]','Evolution shows my four paths. What you train most decides which one I take.']],
  awards:[['[data-seg=awards]','65 achievements on 11 branches. See what’s next, every branch, or what you’ve done.'],['#achs','The closest ones come first. Medals pay cinders. A few stay secret until you find them.']]
 };
 let TT=null,tutSeen=new Set();
@@ -5353,7 +5377,7 @@ const saveUI=()=>{try{localStorage.setItem(UIK,JSON.stringify(UI))}catch(e){}};
 const chev='<i aria-hidden="true">›</i>',strow=(id,n,sub,v)=>'<button type="button" class="str" data-set="'+id+'"><span>'+n+(sub?'<small>'+sub+'</small>':'')+'</span><em>'+(v||'')+'</em>'+chev+'</button>';
 function renderSet(){
   const seg=(id,v,L)=>{$(id).innerHTML=L.map((n,i)=>'<button type="button" data-n="'+i+'" aria-pressed="'+(i===v)+'">'+n+'</button>').join('')},w=curW(),F=formAt(E.f);
-  seg('stsfx',snd,['Off','Soft','Full']);seg('stmus',mus,['Off','Soft','Full']);seg('sttalk',TK.on?1:0,['Off','On']);seg('stmove',reduce?0:1,['Calm','Full']);seg('sttap',UI.tap?1:0,['Off','On']);seg('stvib',UI.vib?1:0,['Off','On']);
+  seg('stsfx',snd,['Off','Soft','Full']);seg('stmus',mus,['Off','Soft','Full']);seg('sttalk',TK.on?1:0,['Off','On']);seg('stmove',reduce?0:1,['Calm','Full']);seg('sttap',UI.tap?1:0,['Off','On']);seg('stvib',UI.vib?1:0,['Off','On']);seg('stask',UI.ask?1:0,['At once','Ask']);$('staskr').hidden=!NATIVE&&!APPWIN();
   $('stsongs').innerHTML=strow('songs','Songs','Hear the song of each path',songName(songOf(F.line,E.f)));
   $('sttrain').innerHTML=strow('third','Third workout','The row under Run and Gym',TY[THIRD].n)+strow('weight','Weight','Makes the calories fit you',w?w+' kg':'Not set')+(NATIVE&&!$('hc').hidden?strow('watch','Watch and steps','From Health Connect',H&&H.on?'On':''):'');
   $('setage').value=age??'';
@@ -5368,6 +5392,37 @@ setN('stsfx',setSnd);setN('stmus',setMus);setN('sttalk',setTalk);
 setN('sttap',n=>{UI.tap=n;saveUI();SFX.play('tab')});
 setN('stvib',n=>{UI.vib=n;saveUI();buzz(40);SFX.play('tab')});
 setN('stmove',n=>{UI.calm=n?0:1;saveUI();calmSet();SFX.play('tab')});
+// ---------- the Back button ----------
+// Back closes the window that is open, then goes to Today, and asks before it leaves. The Android app calls emberBack (see MainActivity).
+// An installed web app on Android notices Back by an extra entry in its history. A browser tab is left alone. UI.ask switches the question off.
+const topDlg=()=>{const L=[...document.querySelectorAll('dialog[open]')];if(L.length<2)return L[0];const at=document.elementFromPoint(innerWidth/2,innerHeight/2),f=document.activeElement;return at&&at.closest('dialog[open]')||f&&f.closest('dialog[open]')||L.pop()};
+function goBack(){
+  if(lnOn.length){lookBye();return true}
+  const d=topDlg();if(d){if(d.dispatchEvent(new Event('cancel',{cancelable:true})))d.close();return true} // some windows answer Back themselves: the log asks about unsaved minutes
+  if(CURT!=='today'){SFX.play('tab');showTab('today');return true}
+  if(!UI.ask)return false;exitAsk();return true;
+}
+window.emberBack=()=>{try{return goBack()}catch(e){console.error(e);return false}};
+function exitAsk(){
+  const st=stats(),G=game(st),left=GOAL-st.week,can=7-((today().getDay()+6)%7)-(st.lit?1:0),f=(l,v)=>'<div><p class="lb">'+l+'</p><b>'+v+'</b></div>',cv=$('excv');
+  $('exp').textContent=S?'Your workout keeps running while you’re gone.':G.fuel>0?'+'+G.fuel.toLocaleString('en')+' XP is still waiting for me.':st.hitNow?'The week is done. Go rest.':left<=can?plural(left,'more day')+' and the week is ours.':'I’ll keep the fire.';
+  $('exf').innerHTML=f('Streak',plural(st.s,'week'))+f('This week',st.week+' of '+GOAL)+f('Cinders',G.bal.toLocaleString('en'));
+  if(!$('exit').open)$('exit').showModal();SFX.play('less');
+  const r=cv.getBoundingClientRect(),q=devicePixelRatio||1;cv.width=Math.round(r.width*q);cv.height=Math.round(r.height*q);paint({cv,cx:cv.getContext('2d'),still:true});
+}
+let exOut=0;
+function leaveApp(){
+  $('exit').close();const P=plug('LiveUpdate');if(P&&typeof P.leave==='function'){P.leave().catch(()=>{});return}
+  exOut=Date.now()+8000;toast('Press Back once more to leave'); // a web app can't close itself
+}
+$('exstay').addEventListener('click',()=>{SFX.play('tab');$('exit').close()});
+$('exgo').addEventListener('click',leaveApp);
+const APPWIN=()=>!NATIVE&&/Android/i.test(navigator.userAgent)&&['standalone','fullscreen','minimal-ui'].some(m=>matchMedia('(display-mode: '+m+')').matches);
+let bkOn=false;
+// Chrome only honours an entry that was added after a touch
+addEventListener('click',e=>{if(bkOn||!UI.ask||Date.now()<exOut||!APPWIN()||e.target.closest&&e.target.closest('#exgo'))return;try{history.pushState({ember:1},'');bkOn=true}catch(e){}},true);
+addEventListener('popstate',()=>{if(!bkOn)return;bkOn=false;try{history.replaceState(null,'','#'+CURT)}catch(e){}if(Date.now()>=exOut)emberBack()});
+setN('stask',n=>{UI.ask=n;saveUI();SFX.play('tab')});
 $('setage').addEventListener('change',e=>{setAge(e.target)});
 const SETGO={songs:()=>{renderSnds();$('snds').showModal()},third:()=>pickOpen('set'),weight:()=>{$('set').close();showTab('stats','weight')},watch:()=>{$('set').close();showTab('workout');const b=$('hc').querySelector('.fold');if(b.getAttribute('aria-expanded')!=='true')b.click();$('hc').scrollIntoView({block:'center'})},
   rem:()=>$('remdlg').showModal(),help:()=>$('guide').showModal(),tut:()=>{$('set').close();$('tutagain').click()},film:()=>{$('set').close();introPlay()},news:()=>newsOpen([NEWS[0]],true)};
@@ -5532,7 +5587,7 @@ if(WGP&&WGP.addListener)try{WGP.addListener('go',e=>wdgGo(e&&e.to))}catch(e){}
 // ---------- update log ----------
 // Newest first. NEWS[0].v must be the number in sw.js. Each update adds one entry; it opens once by itself on phones that had an older version.
 const NEWSK='ember.news.v1',NEWS=[
-  {v:23,d:'22 Dec 2026',l:[['New','An opening film','Ember’s story in 45 seconds, with its own phonk soundtrack, the first time you open the app. Skip is always there. Help and Settings play it again.'],['New','Everything within a year','Levels cost less. Four half-hour workouts a week reach level 70 in about ten months. The XP you already fed counts, so Ember may jump some levels.'],['New','A new last evolution','Level 70 has a new form, with its own moves, sounds and song. You only see its outline until you get there.'],['New','Twelve secrets','They hide all over the app. Find six and something old wakes up. Settings has a riddle for each.'],['New','297 more looks','Faces, back items, trails, strike effects, text boxes and titles are new, plus many more of everything else. Of all 375, 219 are in the shop, 142 come from achievements and 14 from secrets.'],['New','New looks are announced','When an achievement unlocks a look, a banner shows it on Ember. Wear it with one tap, or find it in the wardrobe, where it is marked until you’ve seen it.'],['New','Settings','Tap the gear at the top for sounds, movement, reminders, backup and more.'],['Better','Training pays more','20 cinders for every 15 minutes, 200 for a week on goal and 50 for each level. New: up to 200 more a week for a long streak, and 50 the first time you do a workout. What you logged before counts too.'],['Fixed','Looks that sat wrong','Every look is checked on every form, from the smallest flame to the last one.']]},
+  {v:23,d:'22 Dec 2026',l:[['New','An opening film','Ember’s story in 45 seconds, with its own phonk soundtrack, the first time you open the app. Skip is always there. Help and Settings play it again.'],['New','Everything within a year','Levels cost less. Four half-hour workouts a week reach level 70 in about ten months. The XP you already fed counts, so Ember may jump some levels.'],['New','A new last evolution','Level 70 has a new form, with its own moves, sounds and song. You only see its outline until you get there.'],['New','Twelve secrets','They hide all over the app. Find six and something old wakes up. Settings has a riddle for each.'],['New','297 more looks','Faces, back items, trails, strike effects, text boxes and titles are new, plus many more of everything else. Of all 375, 219 are in the shop, 142 come from achievements and 14 from secrets.'],['New','New looks are announced','When an achievement unlocks a look, a banner shows it on Ember. Wear it with one tap, or find it in the wardrobe, where it is marked until you’ve seen it.'],['New','Poke Ember in the shop','Tap Ember on the preview, or press Strike or Feed, to see what a look does before you buy it.'],['New','Back asks first','The Back button closes what is open, then goes to Today, and only then asks if you want to exit. Settings can switch the question off.'],['New','Settings','Tap the gear at the top for sounds, movement, reminders, backup and more.'],['Better','Training pays more','20 cinders for every 15 minutes, 200 for a week on goal and 50 for each level. New: up to 200 more a week for a long streak, and 50 the first time you do a workout. What you logged before counts too.'],['Fixed','Looks that sat wrong','Every look is checked on every form, from the smallest flame to the last one.']]},
   {v:22,d:'22 Dec 2026',l:[['New','Ember talks','It says hello, tells you what the week needs and answers when you tap it. Every stage has its own voice.'],['New','Music','A theme song for every path. It grows with Ember, and the last evolution has its own. Tap the speaker to hear them or turn them off.'],['New','Tutorials','Ember shows you around the first time you open each tab. Help can start them again.'],['New','A new home screen widget','Android app: Ember lives on your home screen, in three sizes. It changes with your day and has buttons for logging. It needs the new app file, which the app offers by itself.'],['Better','Taps','Buttons sink in and throw off pixels in the colours of your path. The blue flash is gone.']]},
   {v:21,d:'22 Dec 2026',l:[['New','More than 140 workouts','The third row in the log is yours: tap Change and search. Run and Gym stay where they are.'],['New','More from your watch','Rides, walks, badminton, yoga and more now sync too.'],['Better','A bigger Ember','The scene on Today is about twice as tall and the view moves in close. It backs off as Ember grows.'],['Fixed','Buddies at the edge','A scene no longer stretches them sideways.']]},
   {v:20,d:'22 Dec 2026',l:[['New','Ember is a comet','Redrawn in every form, animation and outfit.'],['New','Forms after level 25','Four more on every path, at levels 28, 32, 36 and 40, with new powers.'],['New','One last evolution','At level 70. Only its outline shows until you get there.'],['New','65 achievements on 11 branches','205 medals, up from 54. New ones pay cinders, and what you logged before counts.'],['New','Relics','Ten looks no cinders can buy. Each belongs to a branch and grows with it. The other earned looks are redrawn too.'],['New','30 more looks in the shop','The pricier, the more they do. Legendary ones take over the stage.'],['New','Updates in one tap','A pop-up tells you when a new version is there.'],['New','Sound','Tap the speaker next to Ember for off, soft or full.'],['Better','More to read on every screen','This week’s numbers, quests and closest awards on Today, and tables on Workout and Stats.'],['Better','Faster levels','Your XP stays, so your level goes up. You also see what comes next and how many workouts it takes.']]},
