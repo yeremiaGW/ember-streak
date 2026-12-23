@@ -4,7 +4,7 @@ A weekly workout streak tracker with a pixel-art strawberry that flies, talks an
 
 - **Log:** three rows of your own, picked from 143 workouts with a search. Each tap adds 15 minutes to a draft; nothing counts before Save. There is also a timer that keeps running while the phone is locked.
 - **Streak:** a week counts when it has 4 active days. Consecutive weeks make the streak. A streak freeze from the shop covers a missed week.
-- **Growing:** workouts earn XP. Water Berry with it to level up. She grows from a seed through 35 forms in four flavours: Classic, Wild (running, walking, cycling), Choco (strength) and Cream (yoga, pilates, dance, water). All of them meet in one last form at level 70.
+- **Growing:** workouts earn XP. Water Berry with it to level up. She grows up like in a fairy tale, with a new gown at every step: 35 forms in four flavours. Classic goes from a swaddled bud to the Starlight queen, Wild (running, walking, cycling) from an acorn baby to the Fairy of the woods, Choco (strength) from a cupcake baby to the Sugar queen, and Cream (yoga, pilates, dance, water) from a little egg to the Swan ballerina. All of them meet in one last form at level 70.
 - **Looks:** 375 of them, all drawn for Berry: hats, faces, wings, trails, sparkles, auras, scenes, buddies, cheers, text boxes and titles. 219 are in the shop for petals, the rest come from achievements and secrets.
 - **Achievements:** 65 with 206 medals on 11 branches, three quests every week, and twelve secrets.
 - **Sound:** a song for every flavour, played live by the page (music box, harp, glockenspiel, flute), and soft effects.

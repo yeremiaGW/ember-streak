@@ -300,6 +300,9 @@ dialog input[type=file]{width:100%;padding:8px}
 #lvup{text-align:center}
 #lvup canvas{width:168px;height:168px;border-radius:10px;image-rendering:pixelated;display:block;margin:10px auto}
 #lvup h2{font-size:40px;margin-bottom:6px}
+#lvup h2.nm{font-size:36px;line-height:1.08;color:#e8457d;animation:nmpop .5s cubic-bezier(.3,1.7,.5,1)}
+@keyframes nmpop{from{transform:scale(.6);opacity:0}}
+#lvup #lvp{min-height:3em}
 #lvup .go{width:100%}
 section[hidden]{display:none}
 main{padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px)))}
@@ -486,7 +489,7 @@ header{padding-bottom:0}
 .lastrow .form{padding:14px 8px;background:radial-gradient(circle at 50% 42%,#EFAFC4 0,#FFE9F0 55%,transparent 76%);border-radius:12px;margin-top:6px}.lastrow .form canvas{width:min(180px,60%)}.lastrow .form.no{opacity:1}
 #sky#sky{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;pointer-events:none;image-rendering:pixelated;z-index:60;margin:0!important;border-radius:0!important}
 #lvup[open]{animation-fill-mode:backwards}
-#lvup canvas#lvcv{width:min(280px,70vw);height:min(280px,70vw)}
+#lvup canvas#lvcv{width:min(300px,76vw);height:min(300px,76vw);border-radius:28px;border:3px solid #ffd0e0;box-shadow:0 0 0 4px #fff4f8}
 /* version 20: more information */
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .f4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.f4>div{border-top:1px solid #F9CFDD;padding-top:7px}.f4 .lb{font-size:12px;letter-spacing:0;white-space:nowrap}.f4 b{display:block;font:600 18px/1.15 Fredoka,sans-serif;white-space:nowrap}
@@ -1044,9 +1047,9 @@ input{color-scheme:light!important}input::file-selector-button{border:0;border-r
     <ul><li>Freshness runs from 0 to 100. A workout day adds 30 to 50. Every day fades it by 12.</li>
     <li>Tap your streak on <b>Today</b> to see it. It only changes how Berry looks: Wilting, Fresh, Sweet or Juicy. You never lose levels.</li></ul></details>
   <details><summary>Four flavours</summary>
-    <ul><li>Berry grows at levels 5, 10, 18, 25, 31, 37, 43 and 50. On <b>Today</b> you see the shape of the next form and how many workouts it takes at your pace.</li>
+    <ul><li>Berry grows at levels 5, 10, 18, 25, 31, 37, 43 and 50. Every flavour is a fairy tale of its own, and every step is a new gown. On <b>Today</b> you see the shape of the next form and how many workouts it takes at your pace.</li>
     <li>Your last 8 weeks decide the form. Half or more of your minutes in one flavour picks it: <b>Wild</b> (running, walking, cycling), <b>Choco</b> (strength) or <b>Cream</b> (yoga, pilates, dance and water). Games or a good mix stay <b>Classic</b>. The workout list shows the flavour of each one.</li>
-    <li>From level 31 Berry’s cheer ends in its own way, from 37 its tail carries a second colour for your other workouts, and from 43 the ground joins in.</li>
+    <li>From level 31 Berry’s cheer ends in its own way, from 37 bits of your other favourite flavour drift along with her, and from 43 the ground joins in.</li>
     <li>From level 26, each level between forms adds a sparkle that circles Berry. After level 50, every third level turns them into a gold star.</li>
     <li>At level 70 every flavour ends in the same last form. You only see its outline until you get there. Four half-hour workouts a week take you there in under a year.</li></ul></details>
   <details><summary>Settings</summary>
@@ -1141,10 +1144,10 @@ input{color-scheme:light!important}input::file-selector-button{border:0;border-r
 const NAMES=['Seed','Sprout'];
 // Evolution paths: one per training style, eight forms each. FORM_LV holds their levels; form 10 is the last one and the same for every path.
 const LINES={
-  sun:{name:'Classic',pal:{body:'#FF5578',hi:'#FFF0B0'},names:['Berry bud','Strawberry','Sweetheart','Royal berry','Sunkissed','Full bloom','Moonberry','Berry galaxy']},
-  run:{name:'Wild',pal:{body:'#E84C9C',hi:'#FFE4F1'},names:['Wildling','Wild berry','Bramble','Forest queen','Breeze','Ribbon dancer','Butterfly','Rainbow chaser']},
-  gym:{name:'Choco',pal:{body:'#B9724A',hi:'#FFE3C2'},names:['Dipped','Choco berry','Truffle','Golden truffle','Bonbon','Cupcake','Sugar crystal','Praline queen']},
-  swim:{name:'Cream',pal:{body:'#9A8BF0',hi:'#FFFAF4'},names:['Milky','Strawberry cream','Parfait','Sundae','Milk wave','Mermaid','Pearl','Cloud nine']}
+  sun:{name:'Classic',pal:{body:'#FF5578',hi:'#FFF0B0'},names:['Swaddled bud', 'Little berry', 'Ballerina', 'Rose maiden', 'Princess', 'Fairy princess', 'Rose queen', 'Starlight queen']},
+  run:{name:'Wild',pal:{body:'#E84C9C',hi:'#FFE4F1'},names:['Acorn baby', 'Raspberry girl', 'Little red hood', 'Meadow maiden', 'Fawn princess', 'Butterfly fairy', 'Blossom queen', 'Fairy of the woods']},
+  gym:{name:'Choco',pal:{body:'#B9724A',hi:'#FFE3C2'},names:['Cupcake baby', 'Dipped berry', 'Little baker', 'Candyfloss maiden', 'Macaron princess', 'Honey fairy', 'Chocolate queen', 'Sugar queen']},
+  swim:{name:'Cream',pal:{body:'#9A8BF0',hi:'#FFFAF4'},names:['Little egg', 'Snow berry', 'Snowdrop dancer', 'Mermaid', 'Snow princess', 'Dragonfly fairy', 'Pearl queen', 'Swan ballerina']}
 };
 const FORMN=[2,3,4,5,6,7,8,9],LASTF=10,EGGF=11; // the forms on a path, the last form, and the one that only secrets wake
 const SPORTS=[['run','Cardio'],['gym','Strength'],['swim','Flow']],BASE=SPORTS.map(x=>x[0]); // the three groups with their own medals, named after the first workout in each
@@ -1302,7 +1305,7 @@ const okTy=id=>typeof id==='string'&&Object.hasOwn(TY,id),SOFT={mind:1}; // gent
 // The exercise types of Health Connect that aren't plain runs, gym sessions or swims.
 const HCT={0:'other',2:'badm',4:'baseb',5:'basket',8:'bike',9:'stat',10:'boot',11:'box',13:'calis',14:'cricket',16:'dance',25:'ellip',26:'class',27:'fence',28:'amfoot',29:'aussie',31:'frisbee',32:'golf',34:'gymn',35:'hand',36:'hiit',37:'hike',38:'iceh',39:'ice',44:'marts',46:'canoe',48:'pilates',50:'racq',51:'climb',53:'row',54:'rowm',55:'rugby',57:'tread',58:'sail',59:'scuba',60:'inline',61:'ski',62:'board',63:'shoe',64:'soccer',65:'softb',66:'squash',68:'stairs',69:'stairm',71:'stretch',72:'surf',73:'open',75:'pingp',76:'tennis',78:'volley',79:'walk',80:'polo',82:'wheel',83:'yoga'};
 // The four evolution paths by what feeds them, and their chart colours.
-const PATHS=['run','gym','swim','sun'],PSAY={run:'running, walking, cycling',gym:'strength and combat',swim:'yoga, pilates, dance and water',sun:'games, or a mix'};
+const PATHS=['run','gym','swim','sun'],PSAY={run:'running, walking, cycling',gym:'strength and boxing',swim:'yoga, pilates, dance and water',sun:'games, or a lovely mix'};
 const ROWS0=['run','gym','yoga'],okRows=r=>Array.isArray(r)&&r.length===3&&r.every(okTy)&&new Set(r).size===3;
 let ROWS=[...ROWS0]; // the workouts in the three rows
 const GOAL=4,STEP=15,MAXM=600,BACK=14,DOTS=10,BLOCK=30;
@@ -1506,7 +1509,7 @@ const S=56,GR=44,K='#4a1a3a',W='#ffffff',BG='#fff1f6';
 const PAL={sun:{r:'#cf2355',o:'#ff5578',l:'#ff91a8',p:'#ffe0e4',w:'#ffc6d0',s:'#fff0b0',b:'#ff8099',m:'#cf2355'},run:{r:'#a81d6c',o:'#e84c9c',l:'#ff96c9',p:'#ffe4f1',w:'#ffd0e6',s:'#fff0b0',b:'#ff86b8',m:'#a81d6c'},gym:{r:'#b01e48',o:'#f2476c',l:'#ff8ba0',p:'#ffe2df',w:'#ffc2c8',s:'#ffe9a8',b:'#ff8094',m:'#9c1f40'},swim:{r:'#e08aac',o:'#ffb9d0',l:'#ffdbe7',p:'#fffaf4',w:'#ffffff',s:'#ff86ac',b:'#ffa3c0',m:'#d6568a'},
  seed:{r:'#c98a3a',o:'#f2c46b',l:'#ffe0a0',p:'#fff6dc',w:'#fffbe8',s:'#fff0b0',b:'#ffb39a',m:'#b0702a'},sprout:{r:'#3f9a5f',o:'#86d68f',l:'#bff0bd',p:'#f8fff2',w:'#ffffff',s:'#fff0b0',b:'#ffb0b8',m:'#3f8a58'}};
 const ROCK=['#5a2c18','#7d452b','#9a5c3a','#c98f66']; // chocolate
-const NAMES={sun:['Seed','Sprout','Berry bud','Strawberry','Sweetheart','Royal berry'],run:['Seed','Sprout','Wildling','Wild berry','Bramble','Forest queen'],gym:['Seed','Sprout','Dipped','Choco berry','Truffle','Golden truffle'],swim:['Seed','Sprout','Milky','Strawberry cream','Parfait','Sundae']};
+const NAMES={sun:['Seed', 'Sprout', 'Swaddled bud', 'Little berry', 'Ballerina', 'Rose maiden', 'Princess', 'Fairy princess', 'Rose queen', 'Starlight queen'],run:['Seed', 'Sprout', 'Acorn baby', 'Raspberry girl', 'Little red hood', 'Meadow maiden', 'Fawn princess', 'Butterfly fairy', 'Blossom queen', 'Fairy of the woods'],gym:['Seed', 'Sprout', 'Cupcake baby', 'Dipped berry', 'Little baker', 'Candyfloss maiden', 'Macaron princess', 'Honey fairy', 'Chocolate queen', 'Sugar queen'],swim:['Seed', 'Sprout', 'Little egg', 'Snow berry', 'Snowdrop dancer', 'Mermaid', 'Snow princess', 'Dragonfly fairy', 'Pearl queen', 'Swan ballerina']};
 class G{constructor(w=S,h=w,mx=0,my=0){this.w=w;this.h=h;this.mx=mx;this.my=my;this.c=Array(w*h).fill(null)}
  set(x,y,k){x=Math.floor(x)+this.mx;y=Math.floor(y)+this.my;if(x>=0&&y>=0&&x<this.w&&y<this.h)this.c[y*this.w+x]=k}get(x,y){x=Math.floor(x)+this.mx;y=Math.floor(y)+this.my;return x>=0&&y>=0&&x<this.w&&y<this.h?this.c[y*this.w+x]:null}
  rect(x,y,w,h,k){for(let j=0;j<h;j++)for(let i=0;i<w;i++)this.set(x+i,y+j,k)}
@@ -1530,7 +1533,7 @@ const BW=84,BC=46; // drawing sheet and the head's place on it
 // ---- forms after level 25 ----
 Object.assign(F,{sun6:{r:8.8,t:[[-1,24,7.4,0],[5.4,19,4,1.6],[-6.4,18,3.8,3]]},run6:{r:7.3,t:[[0,29,5.8,0],[5,25,2.8,1.4],[-5,24,2.6,2.8]]},gym6:{r:9.2,t:[[-1,18,7.8,0],[5.6,14,3.8,1.6],[-6.2,13,3.6,3]]},swim6:{r:8,t:[[-1,23,6.6,0],[4.6,18,3.4,1.8],[-5.2,17,3.2,3.4]]}});
 for(const l of ['sun','run','gym','swim'])for(const f of [7,8,9])F[l+f]={r:F[l+6].r,t:F[l+6].t.map(t=>[...t])};
-Object.assign(NAMES,{sun:[...NAMES.sun,'Sunkissed','Full bloom','Moonberry','Berry galaxy'],run:[...NAMES.run,'Breeze','Ribbon dancer','Butterfly','Rainbow chaser'],gym:[...NAMES.gym,'Bonbon','Cupcake','Sugar crystal','Praline queen'],swim:[...NAMES.swim,'Milk wave','Mermaid','Pearl','Cloud nine']});
+
 const rays=(g,c,n,a,b1,b2,k1,k2,cone=.85,spin=.12)=>{for(let i=0;i<n;i++){const q=i/n*tau+c.ph*spin;if(Math.abs(Math.atan2(sin(q-c.wind),cos(q-c.wind)))<cone)continue;const m=g.mask(),b=c.r+a,e=c.r+(i%2?b1:b2);for(let d=b;d<=e;d+=.4)g.disc(m,c.x+cos(q)*d,c.y+sin(q)*d,lerp(1.25,.6,(d-b)/(e-b)));g.fill(m,i%2?k1:k2)}};
 const flare=(g,x,y,l,w,k1,k2,rot=0)=>{const m=g.mask();for(let i=0;i<4;i++){const a=i*PI/2+rot;for(let t=0;t<=1;t+=.02)g.disc(m,x+cos(a)*l*t,y+sin(a)*l*t,Math.max(.55,w*(1-t)**1.5))}g.lay(m,k1,k2)};
 const shell=(g,x,y,R,k,ph,gap=5)=>{for(let i=0;i<140;i++){const a=i/140*tau;if(Math.floor((a+ph*.1)/tau*20)%gap===0)continue;g.set(x+cos(a)*R,y+sin(a)*R,k)}};
@@ -1581,21 +1584,24 @@ const belt=(g,c,front)=>{for(let i=0;i<10;i++){const a=i/10*tau+c.ph*.12;if((sin
 // one spark circles Berry for every level since its last form
 const orbit=(g,x,y,r,n,t,P,front,stars=0)=>{for(let i=0;i<n;i++){const a=i/n*tau+t*.11;if((sin(a)>0)!==front)continue;const X=x+cos(a)*(r+11),Y=y+1+sin(a)*(r*.55+1);if(front){g.rect(X-1,Y,3,1,P.w);g.rect(X,Y-1,1,3,P.w);g.set(X,Y,W)}else g.rect(X,Y,2,1,P.o)}for(let i=0;i<stars;i++){const X=Math.round(28+(i-(stars-1)/2)*8),Y=51;g.rect(X-2,Y,5,1,'#f2c94c');g.rect(X,Y-2,1,5,'#f2c94c');g.rect(X-1,Y-1,3,3,'#f2c94c');g.set(X,Y,'#fff3c8')}};
 // from the third new form, the ground reacts to Berry
-const GROUND={sun(g,x,t,P){const u=sin(t*.25)*.8;for(const [w,h,k] of [[20+u,3.6,'#ffd9e6'],[14+u,2.7,'#ffbdd3'],[8+u,1.7,'#fff0f5']])for(let y=-4;y<=4;y++)for(let i=-22;i<=22;i++)if((i/w)**2+(y/h)**2<=1)g.set(x+i,GR+3+y,k)},
- run(g,x,t,P){for(let i=0;i<5;i++){const o=(t*5+i*13)%52;for(let d=0;d<11;d++)g.set(x+24-o+d,GR+1+i,d<3?P.w:d<7?P.o:P.r)}},
- gym(g,x,t,P){const u=sin(t*.2)*.6;for(const [w,h,k] of [[19+u,3.4,'#8a5034'],[17+u,2.6,'#a9683f']])for(let y=-4;y<=4;y++)for(let i=-22;i<=22;i++)if((i/w)**2+(y/h)**2<=1)g.set(x+i,GR+3+y,k);for(const [i,k] of [[-12,'#ff86b0'],[-5,'#ffd257'],[4,'#8fe0ac'],[11,'#ff86b0'],[-9,'#fff4e6'],[8,'#a5d8ff']])g.rect(x+i,GR+3+(i&1),i&1?1:2,1,k)},
- swim(g,x,t,P){for(let k=0;k<3;k++){const R=((t*.6+k*7)%21)+3;for(let a=0;a<tau;a+=.05)g.set(x+cos(a)*R,GR+3+sin(a)*R*.2,R>16?P.r:P.o)}}};
-// each path ends its strike in its own way from level 30
+const oval=(g,x,y,w,h,col)=>{for(let j=-Math.ceil(h);j<=h;j++)for(let i=-Math.ceil(w);i<=w;i++){const d=(i/w)**2+(j/h)**2;if(d<=1){const k=col(d,i,j);if(k)g.set(x+i,y+j,k)}}};
+// what the ground does under the queens. Classic: a pool of light where petals and stars turn. Wild: a ring of flowers. Choco: a cake plate with a lace rim. Cream: a pond with lily pads
+const GROUND={
+ sun(g,x,t){const Y=GR+3;oval(g,x,Y,21,4.2,d=>d>.8?'#ffb9d3':d>.42?'#ffdbe8':'#fff3f7');for(let n=0;n<10;n++){const a=n/10*tau+t*.05,X=x+cos(a)*17.5,Z=Y+sin(a)*3;n%3?rowsAt(g,X-1,Z-1,n%2?['pp.','.pq']:['.pp','qp.'],{p:'#ff8fb8',q:'#ec5f95'}):rowsAt(g,X-1,Z-1,['.y.','yWy','.y.'],{y:'#ffd257',W})}},
+ run(g,x,t){const Y=GR+3;oval(g,x,Y,21,4.2,(d,i,j)=>d>.8?'#5cb878':(i*5+j*3+99)%7<2?'#a6e6ae':'#86d695');const F=[];for(let n=0;n<13;n++)F.push(n/13*tau);F.sort((a,b)=>sin(a)-sin(b)).forEach((a,n)=>{const X=x+cos(a)*18.5+sin(t*.2+a*3)*.6,Z=Y+sin(a)*3-2;g.rect(x+cos(a)*18.5,Z+1,1,2,'#3fa765');rowsAt(g,X-1,Z-1,['.k.','kyk','.k.'],{k:['#ff8fbd','#ffffff','#cdb0ff','#ff6f7f'][n%4],y:'#ffd257'})})},
+ gym(g,x,t){const Y=GR+3;oval(g,x,Y+1,21.5,4.2,()=>'#e59ab9');for(let n=0;n<30;n++){const a=n/30*tau;g.disc?0:0;g.rect(x+cos(a)*20.6-1,Y+sin(a)*3.7,2,2,'#ffffff')}oval(g,x,Y,19.5,3.6,d=>d>.84?'#f7c3d7':d>.56?'#ffffff':d>.47?'#ffb9d1':'#fff6fa');[[-12,.6,'#ff86b0'],[-7,-1.6,'#ffd257'],[-3,1.4,'#8fe0ac'],[5,1.6,'#a5d8ff'],[9,-1.2,'#ff86b0'],[13,.4,'#cbb0ff']].forEach(([a,b,k],i)=>g.rect(x+a,Y+b,i%2?2:1,i%2?1:2,k))},
+ swim(g,x,t){const Y=GR+3;oval(g,x,Y,22,4.4,d=>{const r=Math.sqrt(d),u=(r*2.2-t*.09)%1,v=u<0?u+1:u;return d>.86?'#8cc0ef':v<.16?'#ffffff':v<.3?'#dff3ff':'#bfe3fb'});for(const [a,b,f] of [[-15,1.4,1],[14.5,-1.2,0],[11,2.6,1]]){oval(g,Math.round(x+a),Math.round(Y+b),3.2,1.3,(d,i,j)=>i>1&&!j?0:d>.7?'#4fae83':'#8fe0b0');if(f)rowsAt(g,x+a-1,Y+b-3,['.p.','pWp','.p.'],{p:'#ff9cc4',W})}}
+};
 const FIN={
  sun(g,x,k,P){const w=11*(1-k);for(let y=0;y<GR+3;y++)for(let i=-w;i<=w;i++){const d=Math.abs(i)/Math.max(1,w);if(d>.72&&(y+Math.round(k*20))%4===0)continue;g.set(x+i,y,d<.35?W:d<.7?P.w:P.l)}for(let i=0;i<10;i++){const a=-PI*(i+.5)/10,b=8+k*16;for(let d=b;d<b+9*(1-k)+2;d++)g.set(x+cos(a)*d*1.2,GR-2+sin(a)*d,P.l)}},
- run(g,x,k,P){[[-1,-24,-20],[1,24,-24],[-1,-26,-4]].forEach(([s,ox,oy],i)=>{const u=cl(k*3.4-i*.55);if(u<=0)return;const L=54*u,w=3.2*(1-cl(k*1.15-i*.12));for(let d=0;d<L;d+=.5){const t=d/54,X=x+ox-s*d*.92,Y=28+oy*.6+d*.62+sin(t*PI)*-6,h=w*sin(t*PI);for(let q=-h;q<=h;q+=.5)g.set(X,Y+q,Math.abs(q)<h*.45?W:i%2?P.o:P.l)}})},
- gym(g,x,k,P){const h=k<.3?k/.3:k<.7?1:1-(k-.7)/.4;[[-20,13,3.6,-3],[-13,19,4,-2],[14,20,4.2,2.4],[21,14,3.6,3.4],[-25,8,2.6,-3],[26,8,2.4,3]].forEach(([o,l,w,t])=>{const H=l*Math.max(0,h),m=g.poly(g.mask(),[[x+o-w,GR+3],[x+o+t,GR+2-H],[x+o+w,GR+3]]);g.lay(m,ROCK[0],ROCK[2]);if(H>5)for(let y=0;y<H*.6;y+=1)g.set(x+o+t*.25*(y/H),GR+2-y,y%3?P.l:P.w)})},
+ run(g,x,k){const up=v=>v<.26?v/.26:v<.7?1:Math.max(0,1-(v-.7)/.3);[[-24,12,0],[-17,18,1],[-11,10,2],[11,12,3],[17,19,0],[24,13,1]].forEach(([o,l,c],i)=>{const H=l*up(cl(k*1.12-(i%3)*.05));if(H<2)return;const X=x+o,bend=y=>sin(y*.24+i*2)*1.2;for(let y=0;y<H;y++){g.set(X+bend(y),GR+3-y,'#3fa765');if(y%6===3)g.rect(X+bend(y)+(y%4?1:-2),GR+3-y,2,1,'#8fe0a0')}bloom(g,X+bend(H),GR+1-H,H>8?3.6:2.4,['#ffb3d0','#ffffff','#cdb0ff','#ff9a9f'][c],['#e0608f','#f27fa5','#9a78e0','#d9485f'][c])})},
+ gym(g,x,k){const up=v=>v<.26?v/.26:v<.7?1:Math.max(0,1-(v-.7)/.3);[[-24,9,'#ff8fb8'],[-17,14,'#8fd0ff'],[-10,8,'#ffd257'],[10,9,'#a0e6a8'],[17,15,'#cdb0ff'],[24,10,'#ff8fb8']].forEach(([o,l,c],i)=>{const H=Math.round(l*up(cl(k*1.12-(i%3)*.05)));if(H<2)return;const X=x+o-1,Y=GR+4-H;g.rect(X-1,Y,5,H,mix(c,'#a84a78',.45));for(let y=0;y<H;y++)g.rect(X,Y+y,3,1,(y+i)%4<2?c:'#ffffff');g.set(X+1,Y-1,'#7a4a5a');const f=Math.round(k*20+i)%2;g.rect(X,Y-5+f,3,3,'#ff9a4d');g.rect(X+1,Y-7+f,1,5,'#ffd257');g.set(X+1,Y-3,'#fff6d6')})},
  swim(g,x,k,P){for(const s of [-1,1]){const X=x+s*(8+k*17),h=17*sin(PI*cl(k*.8+.2)),m=g.mask();for(let t=0;t<=1;t+=.02){const a=lerp(0,2.5,t);g.disc(m,X+s*(sin(a)*5-3),GR+2-h*sin(a*.62),lerp(4.6,1.1,t))}g.lay(m,P.r,P.o);for(let t=.45;t<=1;t+=.03){const a=lerp(0,2.5,t);g.rect(X+s*(sin(a)*5-2),GR+1-h*sin(a*.62)-lerp(3,1,t),2,1,W)}for(let i=0;i<5;i++)g.rect(X-s*i*2,GR+1-h*.3-((i*5+k*20)%9),1,1,P.w)}}};
 const BIG=1.2;for(const k in F){F[k].r*=BIG;F[k].t.forEach(t=>{t[0]*=BIG;t[1]*=1.14;t[2]*=BIG})} // sizes above are for a small stage
 for(const k in F)if(/^run|^swim/.test(k))F[k].r*=k[0]==='r'?1.13:1.09;
 const spec=(line,f)=>F[f<2?f:line+f];
-// ---- Berry's bodies from level 5 on. NEWF['sun2'] is {name,r,pal,wings,under,head,mid,over,top,fdx,fdy,pw,ph,patch}: functions that draw on the sheet g, c tells where the head is,
-// where the wind blows (c.wind), how far soft things stretch (c.len) and the running phase (c.ph). A hat hides what is on top of the head, things on her back replace her own wings.
+// ---- Berry's bodies from level 5 on. NEWF['sun2'] is {name,r,pal,wings,under,head,mid,hair,over,top,fdx,fdy,pw,ph,patch}: functions that draw on the sheet g, c tells where the head is,
+// where the wind blows (c.wind), how far soft things stretch (c.len) and the running phase (c.ph). Order: wings, under, head, mid, face, hair, over, top. A hat hides top unless it sits at the side (HIDE 32), a wig or full hood (HIDE 16) hides hair too, things on her back replace her own wings.
 const NEWF={};
 function nbody(N,line,f,{wind=-2.6,len=1,ph=0,expr='open',mouth='',wear:kit='',hot=0,second=''}={}){const {wear='',face='',back='',tint=null}=kit||{};
  const g=new G(BW),r=N.r,x=BC,y=BC,P=N.pal,c={x,y,r,wind,wd:cos(wind),wy:sin(wind),len,ph,P,line,f,second:second?PAL[second]:null},hide=HIDE[wear]||0,bk={x,y,r,wind,ph},own=BACK[back];
@@ -1605,8 +1611,8 @@ function nbody(N,line,f,{wind=-2.6,len=1,ph=0,expr='open',mouth='',wear:kit='',h
  if(own&&STRAP[back]){own(g,bk)}
  if(N.head)N.head(g,c);else{g.lay(g.disc(g.mask(),x,y,r+.4),P.r,P.o);g.fill(g.disc(g.mask(),x-c.wd*.8,y-c.wy*.4,r-1.2),P.l)}
  if(N.mid)N.mid(g,c);const fx=x-c.wd*r*.22+(N.fdx||0),fy=y-c.wy*r*.24+.5+(N.fdy||0);if(N.patch!==false)g.fill(g.disc(g.mask(),fx,fy,r*(N.pw||.72),r*(N.ph||.64)),P.p);
- const e=mug(g,Math.max(2,f),r,fx,fy,0,P,expr,mouth);if(N.over)N.over(g,c);if(N.top&&!(hide&1))N.top(g,c);
- const hd={x,y,r,fx,fy,wind,ph,dark:false,...e};if(FACE[face])FACE[face](g,hd);if(WEAR[wear])WEAR[wear](g,hd);
+ const e=mug(g,Math.max(2,f),r,fx,fy,0,P,expr,mouth);if(N.hair&&!(hide&16))N.hair(g,c);if(N.over)N.over(g,c);if(N.top&&(!wear||hide&32))N.top(g,c);
+ const hd={x,y,r,fx,fy,wind,ph,dark:false,tale:true,...e};if(FACE[face])FACE[face](g,hd);if(WEAR[wear])WEAR[wear](g,hd);
  // when she is juicy a white glow follows her outline
  if(hot){const R=[];for(let k=0;k<2;k++){R.length=0;for(let n=BW;n<g.c.length-BW;n++)if(!g.c[n]&&(g.c[n-1]||g.c[n+1]||g.c[n-BW]||g.c[n+BW]))R.push(n);for(const n of R)g.c[n]=W}}
  return g}
@@ -1689,7 +1695,7 @@ const LEAFB=['.gg','gGg','gg.'],bitOf=(g,line,f,i,u,X,Y,P)=>{const s=u<.5;if(f<2
  else if(line==='gym')g.rect(X,Y,i%2?2:1,i%2?1:2,['#ff86b0','#ffd257','#8a5034','#8fe0ac','#fff4e6'][i%5]);
  else if(line==='swim'){const k=i%2?'#ffd3e2':'#ffffff';if(s){g.rect(X,Y,2,2,k);g.set(X,Y,W);g.set(X+2,Y+1,'#ffb9d0')}else g.set(X,Y,'#ffb9d0')}
  else if(i%3===0&&s)rowsAt(g,X,Y,HRT[0],{h:P.o});else g.rect(X,Y,s?2:1,s?2:1,i%2?P.l:P.o)};
-function crumbs(g,line,f,x,y,wind,len,t,n,sc){const P0=palOf(line,f),Q=sc&&sc.map(c=>({o:c,l:mix(c,W,.45),r:mix(c,BG,.35)})),q=spec(line,f),R=rng(77),L=q.t[0][1]*len;for(let i=0;i<n;i++){const u=(t/10+R())%1,s=(R()-.5)*(6+q.r),d=L*.55+u*(9+L*.35),X=x+cos(wind)*d-sin(wind)*s,Y=y+sin(wind)*d+cos(wind)*s-u*3;if(u>.88)continue;if(!Q){bitOf(g,line,f,i,u,Math.round(X),Math.round(Y),P0);continue}const P=Q[i%Q.length];g.rect(X,Y,u<.4?2:1,u<.3&&i%2?2:1,i%3?P.o:u<.5?P.l:P.r)}}
+function crumbs(g,line,f,x,y,wind,len,t,n,sc,sec){const P0=palOf(line,f),Q=sc&&sc.map(c=>({o:c,l:mix(c,W,.45),r:mix(c,BG,.35)})),q=spec(line,f),R=rng(77),L=q.t[0][1]*len;for(let i=0;i<n;i++){const u=(t/10+R())%1,s=(R()-.5)*(6+q.r),d=L*.55+u*(9+L*.35),X=x+cos(wind)*d-sin(wind)*s,Y=y+sin(wind)*d+cos(wind)*s-u*3;if(u>.88)continue;if(!Q){bitOf(g,sec&&i%2?sec:line,f,i,u,Math.round(X),Math.round(Y),sec&&i%2?PAL[sec]:P0);continue}const P=Q[i%Q.length];g.rect(X,Y,u<.4?2:1,u<.3&&i%2?2:1,i%3?P.o:u<.5?P.l:P.r)}}
 // spark colours that are worn: bright bits that run back along both sides of the flames
 function glints(g,x,y,r,w,L,t,cs){const R=rng(41),dx=cos(w),dy=sin(w);for(let i=0;i<18;i++){const u=(t/16+R())%1,s=(i%2?1:-1)*(r*.75+R()*5+u*3),d=u*Math.min(L+4,34)-r*.3,X=x+dx*d-dy*s,Y=y+dy*d+dx*s,k=cs[i%cs.length];if(u>.9||Y>GR)continue;if(u<.45){g.rect(X,Y,2,2,k);g.set(X,Y,mix(k,W,.6))}else g.rect(X,Y,u<.7?2:1,1,k)}}
 const FX={
@@ -1827,14 +1833,16 @@ function sky(cx,w,h,ox,oy,k){cx.clearRect(0,0,w,h);const R=rng(3),far=Math.hypot
   for(let i=0;i<40;i++){const a=R()*tau,v=.3+R()*.7,d=far*v*(1-(1-cl(k*1.8))**2);cx.globalAlpha=cl(1-k*1.6);px(ox+cos(a)*d,oy+sin(a)*d,2,PR[i%6])}cx.globalAlpha=1}
 return{name:V?'Starberry':'Angelberry',fig,AN,idle,near,sky,tint(c){mc=c||null},skyAt:{strike:18,evolve:50}}};
 const LAST=mkLast(0),HID=mkLast(1);
+// how high a form reaches: low moves her down on the stage, n is how much of the stage has to be seen
+const ROOM={},room=(line,f)=>{const k=line+f;if(!NEWF[k])return null;if(!ROOM[k]){let up=0;for(const ph of [2,12,22]){const c=body(line,f,{ph}).c;for(let n=0;n<c.length;n++)if(c[n]){up=Math.max(up,BC-(n/BW|0));break}}const low=cl(up-23,0,6);ROOM[k]={low,n:Math.max(46,56-(25+low-up)/.55)}}return ROOM[k]};
 // draws one moment. o: line, f, to (next form), heat, wear, t (clock), p (a pose from ANIM)
 function draw(o){const g=wide(),line=o.p&&o.p.ev&&o.toLine||o.line||'sun',{f=3,heat=2,wear='',t=0}=o,p=o.p,H=HEAT[p?2:heat],ff=p&&p.ev?(o.to??Math.min(9,f+1)):f,P=palOf(line,ff),sec=ff>6?o.second||'':'',nk=p&&p.ev?0:o.marks||0;
- const bob=p?0:sin(t*.42*(heat===3?1.6:1))*(heat===0?.4:1.4),q={x:33,y:H.y+bob,s:[1-bob*.012,1+bob*.012],w:UP+(p?0:sin(t*.3)*.08),l:H.l,e:H.e||(!p&&t%26>23?'closed':'open'),m:H.m||'',hot:H.hot,...(p||{})};if(q.x===undefined)q.x=33;q.x+=1+(o.dx||0);if(o.near)SP[10].near(g,o.near,t);const r=spec(line,ff).r;if(q.y+r*q.s[1]>GR+1)q.y=GR+1-r*q.s[1];
+ const bob=p?0:sin(t*.42*(heat===3?1.6:1))*(heat===0?.4:1.4),q={x:33,y:H.y+bob,s:[1-bob*.012,1+bob*.012],w:UP+(p?0:sin(t*.3)*.08),l:H.l,e:H.e||(!p&&t%26>23?'closed':'open'),m:H.m||'',hot:H.hot,...(p||{})};if(q.x===undefined)q.x=33;q.x+=1+(o.dx||0);{const R=room(line,ff);if(R)q.y+=R.low}if(o.near)SP[10].near(g,o.near,t);const r=spec(line,ff).r;if(q.y+r*q.s[1]>GR+1)q.y=GR+1-r*q.s[1];
  if(q.im){const C=o.hit&&o.hit.im,[a,b]=C?q.im===1?[C[0],C[1]]:[C[2],C[3]]:q.im===1?[W,'#e8457d']:['#ff7fab',W];g.c.fill(a);g.bg=a;if(o.hit&&o.hit.pat)o.hit.pat(g,b,q,q.im);else FX.lines(g,b,q.im===1?26:20,q.im*7+3,q.x,q.y-2,17);place(g,body(line,ff,{wind:q.w,len:q.l,ph:t*.8,expr:'burn',wear}),q.x+(q.sh||0),q.y,q.s[0],q.s[1],()=>b);const z=Math.max(1,Math.round(r*.3)),fx=q.x+r*.25*q.s[0],k=a;for(const s of [-1,1]){heartAt(g,fx+s*r*.5*q.s[0]+.5,q.y+.5,k,1,k)}return g}
  if(!o.bare)shadow(g,q.x-1,Math.round((r+2)*(1-cl((GR-r-q.y)/46)*.75)));if(ff>7&&!o.bare&&heat)GROUND[line](g,q.x-1,t,P);
  if(q.ball){const m=g.disc(g.mask(),33+(o.dx||0),27,q.ball);g.lay(m,P.p,W,1.6);if(q.ball>8)FX.star(g,33+(o.dx||0),27,20,P);return g}
  if(q.sp)FX.speed(g,mix(P.l,BG,.35),9,Math.round(q.y)+3,q.sp);if(q.st)FX.star(g,q.x,q.y+(q.ev||q.y<30?0:3),q.st,P);if(q.r)FX.ring(g,q.x-1,q.r,P);if(q.k){if(p&&!p.ev&&ff>5)FIN[line](g,q.x,q.k,P);FX.shards(g,q.x,q.k,P)}
- if(!p||q.l>.9)crumbs(g,line,ff,q.x,q.y,q.w,q.l,t,heat===0&&!p?0:o.spark?16:q.hot?12:7,o.spark);
+ if(!p||q.l>.9)crumbs(g,line,ff,q.x,q.y,q.w,q.l,t,heat===0&&!p?0:o.spark?16:q.hot?12:7,o.spark,sec);
  const tint=H.dim&&!p?c=>mix(c,'#d9b3b8',H.dim):q.fl?c=>mix(c,W,q.fl):null;orbit(g,q.x,q.y,r,nk,t,P,false,o.stars||0);place(g,body(line,ff,{second:sec,wind:q.w,len:q.l,wave:H.wv,ph:t*H.v,expr:q.e,mouth:q.m,wear,hot:q.hot}),q.x+(q.sh||0),q.y,q.s[0],q.s[1],tint);orbit(g,q.x,q.y,r,nk,t,P,true);if(o.spark&&(heat||p))glints(g,q.x,q.y,r,q.w,spec(line,ff).t[0][1]*q.l,t,o.spark);
  if(q.pu!==undefined)FX.pull(g,q.x,q.y,q.pu,P);return g}
 // One frame as rows of colours ('shadow' marks the shadow, null is empty), MX and MY pixels larger than the stage on each side. For the last form (10) an is the animation's name and i its frame.
@@ -1847,9 +1855,9 @@ function stage(o){
 // A still figure without ground or crumbs, for small pictures. ink draws it as a flat shape.
 for(const q of [LAST,HID])Object.assign(q,{snd:{strike:'z_break',feed:'z_open',evolve:'z_theme',tap:'z_tap',xp:'z_xp',level:'z_level'},face:[16,16],land:2.06,wait:2900,edge:['#FF9CC4','#FFD08F','#CBB0FF','#A5D8FF']});
 const SP={10:LAST,11:HID};
-function still(line,f,ink){const g=new G(S);if(f>9)place(g,SP[f].fig({beat:.8}),28,30);else{const q=spec(line,f),b=body(line,f,{ph:2}),k=f<2?1.5:1.08;place(g,b,28+q.t[0][1]*.32*k,28+q.t[0][1]*.2*k,k,k)}
+function still(line,f,ink){const g=new G(S);if(f>9)place(g,SP[f].fig({beat:.8}),28,30);else if(NEWF[line+f]){const b=body(line,f,{ph:2});let a=BW,z=0,u=BW,w=0;for(let n=0;n<b.c.length;n++)if(b.c[n]){const i=n%BW,j=n/BW|0;a=Math.min(a,i);z=Math.max(z,i);u=Math.min(u,j);w=Math.max(w,j)}const k=Math.min(1,(S-2)/Math.max(z-a+1,w-u+1));place(g,b,28-((a+z+1)/2-BC)*k,28-((u+w+1)/2-BC)*k,k,k)}else{const q=spec(line,f),b=body(line,f,{ph:2}),k=f<2?1.5:1.08;place(g,b,28+q.t[0][1]*.32*k,28+q.t[0][1]*.2*k,k,k)}
   const o=[];for(let y=0;y<S;y++)o.push(g.c.slice(y*S,y*S+S).map(c=>c&&ink?ink:c));return o}
-return{stage,still,ANIM,SP,NAMES,PAL,WEAR,G,mix,GR,F,HEAT,BW,MX,HIDE,FACE,BACK,STRAP}})();
+return{room,stage,still,ANIM,SP,NAMES,PAL,WEAR,G,mix,GR,F,HEAT,BW,MX,HIDE,FACE,BACK,STRAP,NEWF,EXT}})();
 // Looks that do more than sit on Berry: outfits that move, buddies, auras, scenes, relics that grow in four stages, and what each adds to a strike.
 // LX lists them. An effect gets the stage s, Berry's head q (x, y, r), the clock t, the strike frame i (-1 when none), the relic stage g and how far any animation has swung (r, 0 to 1).
 // s.back draws behind what is there already, s.set in front of it.
@@ -2533,7 +2541,7 @@ const h1C=(g,P,k,m)=>{for(const [x,y] of curve(P,12)){const i=floor(x),j=floor(y
 // a pearl, 5, 6 or 4 pixels wide with its outline; the outline is only drawn where the pearl stands out of a hat
 const h1p=(g,x,y,n=1)=>{const q=['ppppp','.pp./pwwp/pwqp/.pp.','.ppp./pwwqp/pwwqp/pqqqp/.ppp.','..pp../.pwwp./pwwwqp/pwwqqp/.pqqp./..pp..'][n].split('/'),z=q.length;x=round(x-z/2);y=round(y-z/2);q.forEach((r,j)=>[...r].forEach((c,i)=>{if(c!=='.'&&(c!=='p'||!g.get(x+i,y+j)))g.set(x+i,y+j,{w:W,q:'#f0bfd6',p:'#d98fb4'}[c])}))};
 // h1v the first n rows of Berry's own leaves, moved by dy, for hats that leave the top free
-const h1v=(g,h,dy=0,n=10)=>rowsG(g,h.x-6,min(h.y-h.r*.5-5,h.ey-10)+dy,'......d....../.....dgd...../.dd..dgd..dd./dGgd.dgd.dgGd/dgGGgdgdgGGgd/.dgGGgggGGgd./.dggGgGgGggd./dggdgggggdggd/.dd.dgggd.dd./.....ddd.....'.split('/').slice(0,n).join('/'),{d:'#2f8f5b',g:'#63c983',G:'#a9eba9'});
+const h1v=(g,h,dy=0,n=10)=>h.tale||rowsG(g,h.x-6,min(h.y-h.r*.5-5,h.ey-10)+dy,'......d....../.....dgd...../.dd..dgd..dd./dGgd.dgd.dgGd/dgGGgdgdgGGgd/.dgGGgggGGgd./.dggGgGgGggd./dggdgggggdggd/.dd.dgggd.dd./.....ddd.....'.split('/').slice(0,n).join('/'),{d:'#2f8f5b',g:'#63c983',G:'#a9eba9'});
 // h1u gives a band or a trim fluffy edges: small bumps, n pixels apart, above and below
 const h1u=(m,n=3,a=0)=>{const [x0,y0,x1,y1]=m.b;for(let x=x0;x<=x1;x++){let t=-1,b=-1;for(let y=y0;y<=y1;y++)if(m[y*BW+x]){if(t<0)t=y;b=y}if(t<0)continue;if((x+a)%n)m[(t-1)*BW+x]=1;if((x+a+1)%n)m[(b+1)*BW+x]=1}m.b[1]--;m.b[3]++;return m};
 // h1R a band around the head between y0 and y1 (pixels from its middle), k wider than the head
@@ -2852,7 +2860,7 @@ Object.assign(WEAR,{
   star(-1.04,-1.1,.3);star(1.06,-1.08,.3);star(-.58,-1.5,.38);star(.6,-1.48,.38);star(0,-1.86,.6);
   h2L(g,h2P(g,h,[[0,-.98],[.2,-.72],[0,-.4],[-.2,-.72]]),['#6a5ed2','#a5b4ff','#cfdcff',W],0,1);for(const k of [-1,1])for(const x of [.4,.72])g.rect(h.x+k*x*R-.5,h.y-(.76-x*.14)*R,2,2,W)},
  // a round glass bowl with water, two goldfish and Berry in it
- fishbowl(g,h){const R=h.r,q=h.ph,go=h2go(h),m=h2D(g,h,[[0,.02,1.56,1.46]]),yt=h.y-1.22*R,yw=h.y-.96*R,lv=R<9,ey=[];for(const e of [h.ex,h.X2])for(let y=h.ey-2;y<h.ey+h.h+1;y++)for(let x=e-1;x<=e+h.wE;x++){const k=g.get(x,y);if(k===K||k==='#f0245e'||k===W)ey.push([x,y,k])}h2cut(m,(x,y)=>y>=yt);rowsG(g,h.x-(lv?5:6),h.y-R*(lv?.6:.52)-(lv?4.4:5),lv?'.....d...../.dd.dgd.dd./dGgddgddgGd/dgGGgggGGgd/.dgGgGgGgd./dggdgggdggd/.dd.dgd.dd./.....d.....':'......d....../.....dgd...../.dd..dgd..dd./dGgd.dgd.dgGd/dgGGgdgdgGGgd/.dgGGgggGGgd./.dggGgGgGggd./dggdgggggdggd/.dd.dgggd.dd./.....ddd.....',{d:'#2f8f5b',g:'#63c983',G:'#a9eba9'});for(const v of ey)g.set(...v);
+ fishbowl(g,h){const R=h.r,q=h.ph,go=h2go(h),m=h2D(g,h,[[0,.02,1.56,1.46]]),yt=h.y-1.22*R,yw=h.y-.96*R,lv=R<9,ey=[];for(const e of [h.ex,h.X2])for(let y=h.ey-2;y<h.ey+h.h+1;y++)for(let x=e-1;x<=e+h.wE;x++){const k=g.get(x,y);if(k===K||k==='#f0245e'||k===W)ey.push([x,y,k])}h2cut(m,(x,y)=>y>=yt);h.tale||rowsG(g,h.x-(lv?5:6),h.y-R*(lv?.6:.52)-(lv?4.4:5),lv?'.....d...../.dd.dgd.dd./dGgddgddgGd/dgGGgggGGgd/.dgGgGgGgd./dggdgggdggd/.dd.dgd.dd./.....d.....':'......d....../.....dgd...../.dd..dgd..dd./dGgd.dgd.dgGd/dgGGgdgdgGGgd/.dgGGgggGGgd./.dggGgGgGggd./dggdgggggdggd/.dd.dgggd.dd./.....ddd.....',{d:'#2f8f5b',g:'#63c983',G:'#a9eba9'});for(const v of ey)g.set(...v);
   const wy=x=>yw+sin(x*.5+q*.8)*(go?1.8:.7)+(x-h.x)*(go?.12*sin(q*1.6):0),d=g.dist(m),face=(x,y)=>((x+.5-h.fx)/(R*.76))**2+((y+.5-h.fy)/(R*.7))**2<1;
   // pebbles and a water plant stand on the ground of the bowl
   for(const [a,k] of [[.5,'#ff9cc4'],[.8,'#cdb0ff'],[1.1,'#fff0b0'],[1.4,'#a5e8c4'],[1.7,'#ff9cc4'],[2.0,'#a5d8ff'],[2.3,'#cdb0ff'],[2.6,'#ffd3a0']]){const x=h.x+cos(a)*R*1.32,y=h.y+sin(a)*R*1.26;for(let j=0;j<9;j++){const n=floor(y-1+(j/3|0))*BW+floor(x-1+j%3);if(!g.c[n]||hd(n))g.c[n]=j%3+(j/3|0)>2?mix(k,'#8a5aa0',.25):k}}
@@ -4999,6 +5007,602 @@ look('spark:unidust',{fx(s,q,t,i,g,r){const h=home(q,i),x0=h.c-2;
   if(((x*73+y*37)%191+191)%191<1)return (t+x>>2)%5?W:'#fff3b8';return skyP(x,y,['#a48ff0','#b69df4','#d0b4f7','#f0cdf2','#ffe0ea'],38)})},crest:'#d6b0ff'});
 }
 
+// ---- Berry's fairy tale: her bodies from level 5 to 50, for each flavour. Every step is a new gown, hair or pair of wings.
+{const EVO={},BC0=46,along=(c,u,side=0,L=c.r*3,amp=1.6)=>{const d=c.r*.4+u*L*c.len,a=c.wind,w=sin(c.ph*1.1-u*4)*amp*u+side;return[c.x+cos(a)*d-sin(a)*w,c.y+sin(a)*d+cos(a)*w]};
+// ---- idea "A fairy tale": a berry bud grows up to be a queen, and her tail is cloth, hair and ribbon. Every step is a new gown.
+// Gowns live in the wind. Along it: u from the neck (0) to the hem (1), or p in pixels from the middle of the head. Across it: s in pixels, above 0 is the sunny side.
+const princessL=c=>1+(c.len-1)*(c.len>1?.5:.68),princessB=c=>1-(c.len-1)*(c.len>1?.35:.1), // how far cloth stretches, how wide it gets
+ princessP=(c,u,s=0,L=28,A=1.6,k=4)=>{const d=c.r*.4+u*L*princessL(c),w=sin(c.ph*1.1-u*k)*A*u+s*princessB(c);return[c.x+c.wd*d-c.wy*w,c.y+c.wy*d+c.wd*w]},
+ princessX=(c,L=26,A=1.6,k=4)=>P=>P.map(([p,s])=>princessP(c,(p-c.r*.4)/L,s,L,A,k)), // a list of [p, s] on the sheet, swaying
+ princessF=c=>[c.x-c.wd*c.r*.22,c.y-c.wy*c.r*.24+.5], // the middle of the face
+ princessCheek=(g,c)=>{const [x,y]=princessF(c);g.rect(round(x+3.4)+2,round(y-2)+3,2,1,c.P.b)}, // the right blush again, so that hair never hides it when she sleeps
+ princessT=(x,y,a,z)=>L=>L.map(([u,v])=>[x+(u*cos(a)-v*sin(a))*z,y+(u*sin(a)+v*cos(a))*z]), // turn and scale a list of points
+ princessSc=(v,n)=>{const t=((v*n+99.5)%1)*2-1;return Math.sqrt(max(0,1-t*t))}, // scallops along a hem
+ princessPoly=(g,P,e,f,rim=1)=>g.lay(g.poly(g.mask(),P),e,f,rim),princessFill=(g,P,f)=>g.fill(g.poly(g.mask(),P),f);
+// cloth, painted pixel by pixel: inn(u,s) says where it is, col(u,s,d) which tone it has; d is how far a pixel lies from the edge, M the widest it can be
+const princessCloth=(g,c,o,inn,col)=>{const {L=28,A=1.6,k=4,e,u0=-.12,u1=1.3,M=23}=o,n=BW*BW,m=g.mask(),U=new Float32Array(n),S=new Float32Array(n),q=1/(L*princessL(c)),z=1/princessB(c),t=c.ph*1.1;let X0=BW,X1=-1,Y0=BW,Y1=-1;
+ for(let y=0;y<BW;y++)for(let x=0;x<BW;x++){const dx=x+.5-c.x,dy=y+.5-c.y,u=(dx*c.wd+dy*c.wy-c.r*.4)*q;if(u<u0||u>u1)continue;const s0=dy*c.wd-dx*c.wy;if(s0>M||s0<-M)continue;const s=(s0-sin(t-u*k)*A*(u>0?u:0))*z;if(inn(u,s)){const i=y*BW+x;m[i]=1;U[i]=u;S[i]=s;if(x<X0)X0=x;if(x>X1)X1=x;if(y<Y0)Y0=y;if(y>Y1)Y1=y}}
+ m.b=[X0,Y0,X1,Y1];const d=g.dist(m);for(let y=Y0;y<=Y1;y++)for(let x=X0;x<=X1;x++){const i=y*BW+x;if(m[i])g.c[i]=d[i]<=1.1?e:col(U[i],S[i],d[i],x,y)}};
+// hair, braids and ribbon: every lock is a curve of [x, y, half width], and the light runs along it. C = e edge, d line between two locks, s shade, h hair, l light, L glint.
+// A lock may bring its own tones as col(t pixels along, q across from -1 to 1, above 0 is lit) and its own width as wf(t, side)
+const princessHair=(g,L,C)=>{const n=BW*BW,id=new Uint8Array(n),Q=new Float32Array(n),T=new Float32Array(n),U=new Float32Array(n),m=g.mask();let X0=BW-2,X1=1,Y0=BW-2,Y1=1;
+ L.forEach((P,k)=>{const V=curve(P,10),N=V.length;let t=0;for(let i=0;i<N-1;i++){const a=V[i],b=V[i+1],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy);if(l<.01)continue;const nx=dy/l,ny=-dx/l,sg=nx*-.45+ny*-.9>=0?1:-1;
+  for(let f=0;f<1;f+=.5/l){const x=a[0]+dx*f,y=a[1]+dy*f,w=max(.55,a[2]+(b[2]-a[2])*f),z=t+l*f;for(let j=-w;j<=w;j+=.4){const v=P.wf?P.wf(z,j<0?-sg:sg):1,X=floor(x+nx*j*v),Y=floor(y+ny*j*v);if(X<1||Y<1||X>BW-2||Y>BW-2)continue;const q=Y*BW+X;m[q]=1;id[q]=k+1;Q[q]=j/w*sg;T[q]=z;U[q]=(i+f)/N;if(X<X0)X0=X;if(X>X1)X1=X;if(Y<Y0)Y0=Y;if(Y>Y1)Y1=Y}}t+=l}});
+ // close small holes, drop single pixels that stick out
+ for(let z=0;z<2;z++)for(let y=Y0;y<=Y1;y++)for(let x=X0;x<=X1;x++){const q=y*BW+x,o=m[q-1]+m[q+1]+m[q-BW]+m[q+BW];if(m[q]){if(o<2)m[q]=0}else if(o>2){const i=m[q-1]?q-1:q+1;m[q]=1;id[q]=id[i];Q[q]=-.6;T[q]=T[i];U[q]=U[i]}}
+ m.b=[X0,Y0,X1,Y1];const d=g.dist(m);for(let y=Y0;y<=Y1;y++)for(let x=X0;x<=X1;x++){const q=y*BW+x;if(!m[q])continue;const k=id[q],e=Q[q],P=L[k-1],u=U[q],under=i=>id[i]&&(id[i]<k||(id[i]===k&&T[i]<T[q]-5));
+  g.c[q]=d[q]<=1.1?C.e:under(q-1)||under(q+1)||under(q-BW)||under(q+BW)?C.d:P.col?P.col(T[q],e):e<-.5?C.s:e>.12&&e<.72?e>.3&&((u>.2&&u<.34)||(u>.52&&u<.6))?C.L:C.l:C.h}};
+// turns a lock into a braid: drops that lie over each other left and right
+const princessPlait=(P,C,per=7,k=.7,W=4)=>{P.wf=(t,z)=>.88+.24*abs(sin((t+(z>0?0:per/2))*PI/per));P.col=(t,q)=>{const v=((q>0?t:t+per/2)-abs(q)*k*W+60)%per;return v<1.1?C.e:v<2.1?C.s:v>per-1.4?C.h:q>0?C.L:C.l};return P};
+// a wing that grows from her back: a its angle to the wind, L long, W wide, m where it is widest, b how far the tip bends; col(t along 0 to 1, q across -1 to 1, d from the edge).
+// o: s how far beside the back it starts, d behind the middle, p how full, t0 where it comes out from behind her, w(t, side) feathers, v veins in vk. Gives back where (t, q) lies
+const princessWing=(g,c,a,L,W,m,b,e,col,{d:back=2,s:side=0,p=.8,t0=.02,w:fe,v,vk}={})=>{const x0=c.x+c.wd*back-c.wy*side,y0=c.y+c.wy*back+c.wd*side,A=c.wind+a,cA=cos(A),sA=sin(A),k=a<0?-1:1,n=BW*BW,M=g.mask(),T=new Float32Array(n),Q=new Float32Array(n),wd=t=>W*Math.pow(sin(PI*Math.pow(t,m)),p);let X0=BW,X1=0,Y0=BW,Y1=0;
+ for(let y=max(0,floor(y0-L));y<min(BW,y0+L);y++)for(let x=max(0,floor(x0-L));x<min(BW,x0+L);x++){const dx=x+.5-x0,dy=y+.5-y0,D=Math.hypot(dx,dy),t=D/L;if(t>1||t<t0||dx*cA+dy*sA<0)continue;const f=Math.atan2(dy*cA-dx*sA,dx*cA+dy*sA)-b*k*t*t,q=sin(f)*D/(wd(t)*(fe?fe(t,f*k):1))*k;if(q<=1&&q>=-1){const i=y*BW+x;M[i]=1;T[i]=t;Q[i]=q;if(x<X0)X0=x;if(x>X1)X1=x;if(y<Y0)Y0=y;if(y>Y1)Y1=y}}
+ M.b=[X0,Y0,X1,Y1];const d=g.dist(M);for(let y=Y0;y<=Y1;y++)for(let i=y*BW+X0,E=y*BW+X1;i<=E;i++)if(M[i])g.c[i]=d[i]<=1.1?e:col(T[i],Q[i],d[i]);
+ const P=(t,q)=>{const f=A+b*k*t*t,w=wd(t);return[x0+cos(f)*t*L-sin(f)*q*w*k,y0+sin(f)*t*L+cos(f)*q*w*k]};if(v)for(const [q0,t0,t1,q1=q0] of v)for(let t=t0;t<t1;t+=.6/L){const [x,y]=P(t,lerp(q0,q1,(t-t0)/(t1-t0)));g.set(x,y,vk)}return P};
+// little things: a leaf from (x,y) towards a (C = edge, fill, light; m where it is widest), a rose in three sizes, a strawberry charm, glitter that comes and goes
+const princessLeafP=(x,y,a,L,H,m=1)=>{const P=[];for(const s of [-1,1])for(let i=0;i<=7;i++){const t=s<0?i/7:1-i/7,b=H*sin(PI*Math.pow(t,m));P.push([x+cos(a)*L*t-sin(a)*b*s,y+sin(a)*L*t+cos(a)*b*s])}return P},
+ princessLeaf=(g,x,y,a,L,H,C=['#2f8f5b','#63c983','#a9eba9'],m=1)=>{princessPoly(g,princessLeafP(x,y,a,L,H,m),C[0],C[1]);if(C[2])for(let d=L*.12;d<L*.75;d+=.7)g.set(x+cos(a)*d,y+sin(a)*d,C[2])},
+ princessRS=['.ddd./dlkkd/dkdld/dkkdd/.ddd.','..ddd../.dllkd./dlkddkd/dkdlkdd/dkkddkd/.dkkkd./..ddd..','..dddd../.dllkkd./dllkddkd/dlkdlkkd/dkkddlkd/dkkkkkdd/.ddkkdd./..dddd..'],
+ princessRose=(g,x,y,n=1,[d,k,l]=['#c9386f','#ff86ae','#ffd0e0'])=>rowsG(g,round(x-[2.5,3.5,4][n]),round(y-[2.5,3.5,4][n]),princessRS[n],{d,k,l}),
+ princessCharm=(g,x,y)=>rowsG(g,round(x)-3,round(y)-3,'..GDG../GgGgG../RPrrR../RryrR../.RrR.../..R....',{D:'#2f8f5b',G:'#3f9f68',g:'#8adf9c',R:'#b81f4a',P:'#ff9aa8',r:'#f4476b',y:'#ffe9a0'}),
+ princessGlit=(g,c,x,y,i,k='#ffffff')=>{const t=(c.ph*.8+i*2.3)%7;if(t<2.6)star4(g,x,y,k,1);else if(t<4.4)g.set(x,y,k)};
+// 5: a baby bud, swaddled in petals. Only the face peeks out of the leaf bonnet
+const princessBUD={e:'#d9588a',p:'#ffb3cd',q:'#ffd6e3',s:'#f792b6',f:'#fff1ee',h:'#ffdde2',D:'#2f8f5b',G:'#5cc488',g:'#8adf9c',L:'#ccf7c2',v:'#8a68d4',b:'#b796f2',w:'#d3bcff',W:'#f6efff'};
+EVO.p5={name:'Swaddled bud',lv:5,r:7.4,patch:false,pal:{r:'#d9588a',o:'#ffb3cd',l:'#ffd3e1',p:'#fff1ee',b:'#ff9db8',m:'#d0507f'},
+ under(g,c){const X=princessX(c,20,1.6),B=princessBUD;
+  princessPoly(g,blob(X([[-3,11.4],[4,11.4],[9.4,10],[13.6,7.6],[17,5.6],[20.6,5.2],[25,7.4],[23.8,3],[20,-1.4],[15.4,-5.4],[10,-9],[4,-11.2],[-3,-11.4]])),B.e,B.p);
+  princessFill(g,blob(X([[0,9.8],[6,9.4],[11,7.2],[16,4],[20.4,3.2],[23,4.6],[19.6,.8],[14,.8],[8,3],[1,5]])),B.q);
+  princessFill(g,blob(X([[0,-9.8],[6,-9],[12,-6],[17,-2],[20,.6],[14,-1.6],[8,-4],[0,-7]])),B.s);
+  for(const [L,k] of [[[[17.6,1.4],[12.6,-1],[7,-4.4],[2,-10]],B.e],[[[12.4,5],[9.6,3.4],[6,2.4],[1,2.4]],B.s]])for(const [x,y] of curve(X(L),14))g.set(x,y,k)},
+ head(g,c){const [fx,fy]=princessF(c);rowsG(g,round(fx)-12,round(fy)-9,[
+  '......eeeeeeeeeeeee.....',
+  '....eeqqqqqqqqqqqppee...',
+  '...eqqqqqqqqqqqqqppppe..',
+  '..eqqqqqqqqqqqqqqqpppse.',
+  '..eqqqqhhhhhhhhhhqpppse.',
+  '.eqqqhhhhhhhhhhhhhqpppse',
+  '.eqqhhffffffffffffhqppse',
+  '.eqqhfffffffffffffhqppse',
+  '.eqqfffffffffffffffsppse',
+  '.eqqfffffffffffffffsppse',
+  '.eqqfffffffffffffffsppse',
+  '.eqpfffffffffffffffsppse',
+  '.eqphffffffffffffhseppse',
+  '.eqppshffffffffhhseqppse',
+  '.eqpppeeshhhhhsseeqqpse.',
+  '..eqpqqqeesssseeqqqppse.',
+  '..eqppqqqqeeeeqqqqpppse.',
+  '...eqppqqqqqqeeqppppse..',
+  '....eqppppqqqpqeppsse...',
+  '.....eesppppppppssee....',
+  '.......eeeeeeeeeee......'].join('/'),princessBUD)},
+ over(g,c){const [fx,fy]=princessF(c);
+  for(const [x,y] of [[-11,1],[-10,2],[-10,3],[-9,4],[-8,5],[-7,6],[10,1],[9,2],[9,3],[8,4],[7,5],[6,6]]){g.set(round(fx)+x,round(fy)+y,'#b796f2');g.set(round(fx)+x,round(fy)+y+1,'#8a68d4')}
+  rowsG(g,round(fx)-7,round(fy)+5,[
+  '..vvv....vvv..',
+  '.vWWwv..vWWwv.',
+  'vWwwbbvvbbwwwv',
+  'vwwbbvWwvbbwwv',
+  'vbwwbvwbvbwwbv',
+  '.vvvvvbbvvvvv.',
+  '..vwbv..vbwv..',
+  '..vwv....vwv..',
+  '..vv......vv..'].join('/'),princessBUD)},
+ hair(g,c){const [fx,fy]=princessF(c);rowsG(g,round(fx)-15,round(fy)-12,[
+  '......DDDDDDDDDDDDDDDDD.......',
+  '....DDgggggggGDGgggggggDD.....',
+  '...DggLLLLLggGDGggLLLLLggD....',
+  '..DggLLggggLgGDGgLggggLLggD...',
+  '.DggLLggGGGGgDDDDgGGGGggLggD..',
+  '.DgLLggGDDDDD....DDDDDGggLgD..',
+  '.DgLggGD..............DGgLgD..',
+  'DggLgGD................DGgLgD.',
+  'DgLggGD................DGgLgD.',
+  'DgLgGD..................DGgLgD',
+  'DLgGGD..................DGGgLD',
+  'DgGDD....................DDGGD',
+  '.DD........................DD.'].join('/'),princessBUD)},
+ top(g,c){const [fx,fy]=princessF(c);rowsG(g,round(fx)-4,round(fy)-18,[
+  '.DD....',
+  'DgLD...',
+  'DgLgD..',
+  '.DLgGD.',
+  '.DLgGD.',
+  'DgLgGGD',
+  'DgLggGD',
+  '.DgLgGD',
+  '.DgLgGD',
+  '..DgGD.',
+  '...DD..'].join('/'),princessBUD)}};
+// 10: a round strawberry girl with a satin bow and a skirt with two ruffles
+const princessBOW={e:'#c9487f',s:'#f2719f',p:'#ff9cc0',l:'#ffd0e0',W:'#fff3f8'},princessBER={E:'#b81f4a',R:'#f4476b',P:'#ff7187',Q:'#ffb6c0',S:'#d92f58',y:'#ffe9a0',f:'#ffeae6',h:'#ffcfd0',D:'#2f8f5b',G:'#5cc488',g:'#8adf9c',L:'#ccf7c2'};
+EVO.p10={name:'Little berry',lv:10,r:8.6,patch:false,pal:{r:'#b81f4a',o:'#f4476b',l:'#ff7187',p:'#ffeae6',b:'#ff8fa6',m:'#cf2355'},
+ under(g,c){const o={L:20,A:1.4},w=(u,a,b)=>a+(b-a)*Math.pow(max(0,u),.62);
+  princessCloth(g,c,{...o,e:'#dc7f9f'},(u,s)=>{const v=s/w(u,6,15);return u>0&&abs(v)<=1&&u<=.9+.17*princessSc(v,2)-.16*v*v},(u,s,d)=>{const v=s/w(u,6,15),t=(v*2+100)%1;return t<.14||t>.94?'#ffc2d2':t<.3||v<-.7?'#ffe4e4':'#fffaf4'});
+  princessCloth(g,c,{...o,e:'#b81f4a'},(u,s)=>{const v=s/w(u,6,13);return u>-.1&&abs(v)<=1&&u<=.6+.17*princessSc(v,1.5)-.14*v*v},(u,s,d)=>{const v=s/w(u,6,13),t=(v*1.5+99.5)%1;return t<.13||t>.93?'#d92f58':t<.62&&v>-.5?'#ff7187':'#f4476b'});
+  const X=princessX(c,20,1.4);for(const [p,s] of [[12.4,1],[12,-6],[12,8.4],[15.6,-2.6],[15.6,4.6]]){const [x,y]=X([[p,s]])[0];g.rect(x,y,1,2,'#ffe9a0')}
+  for(const i of [2,-2,1,-1,0]){const a=c.wind+i*.56;princessLeaf(g,c.x+cos(a)*c.r*.66,c.y+sin(a)*c.r*.66,a+i*.1,c.r*.92,c.r*.36,['#2f8f5b','#6fd08c','#b6efb0'],.85)}},
+ head(g,c){rowsG(g,36,36,[
+  '......EEEEEEEE......',
+  '....EEPPPPRRRREE....',
+  '...EPPPPPRRRRRRRE...',
+  '..EPQQPPPPRRRRRRSE..',
+  '.EPQQPPPRRRRRRRyRSE.',
+  '.EPQPPPRRRRRRRRyRRE.',
+  'EPPPyPRRhhhhhhRRRRSE',
+  'EPPPyRhhffffffhhRRSE',
+  'EPPPRhffffffffffhRSE',
+  'EPPPRfffffffffffhRSE',
+  'EPPRRffffffffffffhSE',
+  'EPyRRffffffffffffhSE',
+  'EPyRRffffffffffffhSE',
+  '.EPRRffffffffffffhE.',
+  '.EPRRhfffffffffffhE.',
+  '..EPRRhfffffffffhE..',
+  '..ERRRRhfffffffhSE..',
+  '...ERyRRhhhhhhhSE...',
+  '....EyRRRyRRRSEE....',
+  '......EEEEEEEE......'].join('/'),princessBER)},
+ hair(g,c){rowsG(g,36,34,[
+  '.......DDDDDD.......',
+  '....DDDgggggLDDD....',
+  '..DDgLLggGggLLggDD..',
+  '.DgLLggGDGgLggGggGD.',
+  'DgLgGDDgLgGDDgLgGDgD',
+  'DgGD.DgLgGD.DgLgGDGD',
+  '.DD..DgGD....DgGD.DD',
+  '......DD......DD....'].join('/'),princessBER)},
+ top(g,c){rowsG(g,32,22+(sin(c.ph*.9)>.55?-1:0),[
+  '...eeeeee...........eeeeee...',
+  '..elllpppe.........epllllse..',
+  '.ellWllppsee.....eepllWllpse.',
+  '.elWlllpppsseeeeesspplllllpse',
+  'elllllpppppssepllesppplllppse',
+  'ellllpppppsseepWllpesspppppse',
+  'elllppppsssseplllpessssppppse',
+  'ellpppssseeeseplppeseeessppse',
+  'elppppsssssssepppesssssspppse',
+  'eppppppppsssseeeeesssspppppse',
+  '.eppppppsssepsepesesspppppse.',
+  '.esppppsseeppsepppeesssppsse.',
+  '..essssseeppsse.epppeesssse..',
+  '...eeeee.eesee...eese.eeee...'
+  ].join('/'),princessBOW)}};
+// 18: a ballerina. The tutu is a plate of tulle, the ribbons end in two little shoes
+const princessCOC={d:'#7d4450',s:'#a2625c',m:'#c4846f',l:'#e2ad90',L:'#f8d8bd',o:'#ffffff',q:'#efb9cc',r:'#ff8fb4',R:'#d9668f',w:'#ffc4d6'};
+// tulle: one wide plate round the waist, three skirts on top of each other; p0 its middle, a deep, b wide, n scallops
+const princessTutu=(g,c,p0,a,b,n,e,C)=>princessCloth(g,c,{L:28,A:1.2,e,u0:-.5},(u,s)=>{const p=c.r*.4+u*28-p0,t=Math.atan2(s/b,p/a)/PI*n,R=1+.14*(princessSc(t,1)-.7);return(p/a)**2+(s/b)**2<=R*R},(u,s,d)=>{const p=c.r*.4+u*28-p0,t=Math.atan2(s/b,p/a)/PI*n,k=(t+100)%1,z=.14*(princessSc(t,1)-.7),r=Math.hypot(p/a,s/b),R=Math.hypot(p,s),o=r<.05?99:R*((1+z)/r-1);
+ if(o<4.2)return k<.09||k>.95?C[1]:s<-b*.45?C[2]:C[3];if(o<5.2)return C[4];if(o<8.6)return k<.12||k>.93?C[1]:s<-b*.45?C[5]:C[0];if(o<9.6)return C[4];return s<0?C[6]:C[5]});
+EVO.p18={name:'Ballerina',lv:18,r:9.4,pal:{r:'#d98a9c',o:'#ffd6d6',l:'#ffe8e4',p:'#fff5ee',b:'#ffa6b8',m:'#c9507a'},
+ under(g,c){const up=-c.wd*5.4;for(const k of [-1,1]){const P=princessX(c,26,2.4)([[8,k*3],[14,k*9+up],[19.4,k*5.4+up],[k>0?24.8:24.4,k*6.8+up]]).map((p,i)=>[...p,i===3?1:1.3]);strand(g,P,'#d9668f','#ff9cbf');
+   const a=P[2],b=P[3],t=Math.atan2(b[1]-a[1],b[0]-a[0])-k*.1,T=princessT(b[0]-cos(t)*1.4,b[1]-sin(t)*1.4,t,10);princessPoly(g,blob(T([[-.02,-.2],[.2,-.34],[.6,-.36],[.98,-.16],[1.04,.04],[.96,.2],[.6,.36],[.2,.34],[-.02,.2]]),4),'#c9507a','#ff9cbf');princessFill(g,blob(T([[.56,-.2],[.86,-.12],[.9,.06],[.6,.06]]),3),'#ffd3e1');princessFill(g,blob(T([[.1,-.12],[.38,-.16],[.44,0],[.38,.16],[.1,.12]]),3),'#b83f6c')}
+  princessTutu(g,c,10.4,11,21,6.5,'#dd8fab',['#ffdbe4','#f6b4c8','#ffe9ea','#fffaf5','#ea94b2','#ffc9d8','#ffb0c8'])},
+ hair(g,c){rowsG(g,34,34,[
+  '.......dddddddddd.......',
+  '.....ddmmmmmmmmmmdd.....',
+  '....dmmllllmmmmmmmsd....',
+  '...dmmllLllmmmmmmmmsd...',
+  '..dmmlLllmmmmmdmmmmmsd..',
+  '..dmlLlmmmmmmsdmmmmmsd..',
+  '.dmmllmmmmmmsd.dmmmmmsd.',
+  '.dmllmmmmmsdd...dmmmmsd.',
+  '.dmlmmmmsdd......dmmmsd.',
+  '.dmmmmsdd.........dmmsd.',
+  '.dmmmsd............dmsd.',
+  '.dmmsd.............dmsd.',
+  '.dmmsd..............dsd.',
+  '.dmsd...............dsd.',
+  '..dsd................dd.',
+  '..ddd...................'].join('/'),princessCOC)},
+ top(g,c){rowsG(g,39,21,[
+  '....ddddd....',
+  '..ddmmmmmdd..',
+  '.dmmlLlmmmsd.',
+  '.dmlLlmmsmmd.',
+  'dmlLlmddsmmsd',
+  'dmllmdmmdsmsd',
+  'dmlmmdmdmsmsd',
+  'dmmmmmsdssmsd',
+  'dsmmmsssmmmsd',
+  '.dsmmmmmmmsd.',
+  '.ddssmmmsssd.',
+  '..oqoqoqoqo..',
+  '.RooqooqooqR.',
+  '.RwwrrrrrrrR.',
+  '..RRRRRRRRR..'].join('/'),princessCOC);princessCharm(g,53,34)}};
+// 25: long hair in strawberry blonde, a loose braid with roses, a collar of lace
+const princessSTR={e:'#b0544f',d:'#dc7d66',s:'#f5a07e',h:'#ffbf96',l:'#ffdab4',L:'#fff4de'};
+EVO.p25={name:'Rose maiden',lv:25,r:10,pal:{r:'#d9825f',o:'#ffdccb',l:'#ffeadd',p:'#fff5ee',b:'#ffa0a6',m:'#cf5570'},
+ under(g,c){const C=princessSTR,L=28,A=2.2,X=P=>P.map(([p,s,w])=>[...princessP(c,(p-c.r*.4)/L,s,L,A),w]);
+  princessHair(g,[[[2,8,4],[9,11.6,4.4],[16,10.4,4.2],[21.4,12.8,3.6],[24.6,15,2.8],[25.4,17.8,2.2],[22.4,19.2,1.9],[20.8,16.8,1.5]],[[2,-7,4],[9,-8,4.6],[16,-6,4.4],[24,-9,3.6],[28,-8.2,2.8],[29.4,-5.4,2.2],[27.6,-2.8,1.8],[26,-4.6,1.4]],[[2,4,5],[10,6.4,5],[18,3.6,4.8],[25,6.6,3.8],[30,10,2.8],[31.4,13.4,2.2],[28,15,1.8],[26.4,12.4,1.4]],[[2,-3,5],[10,-4,5],[18,-1.4,4.8],[26,-2.4,3.8],[30,.4,2.8],[31,4.2,2.2],[28.4,6.2,1.8],[27.6,3.6,1.4]]].map(X),C);
+  // the braid swings free of the rest, a small rose where it starts and one where it is tied
+  const [a,b]=X([[20.2,-17.6],[24.4,-18.2]]);princessPoly(g,princessLeafP(a[0],a[1],Math.atan2(b[1]-a[1],b[0]-a[0]),5.2,2.8,.7),C.e,C.l);princessHair(g,[princessPlait(X([[0,-12,3.4],[4,-13.6,4],[9,-15.6,4.4],[14,-16.9,4.2],[17.6,-17.4,3.6],[20.2,-17.6,2.7]]),C,6.2,.6,4.2)],C);princessRose(g,a[0],a[1],0);
+  for(let i=0;i<7;i++){const a=.42+i*.38;g.lay(g.disc(g.mask(),c.x+cos(a)*c.r*1.04,c.y+sin(a)*c.r*1.04,3.3),'#e39ab2','#fffaf6');g.set(c.x+cos(a)*(c.r+2),c.y+sin(a)*(c.r+2),'#ffb3c8')};
+  const [q]=X([[3.4,-16.6]]);princessLeaf(g,q[0],q[1],c.wind+.7,4.6,1.7);princessRose(g,q[0],q[1],0)},
+ hair(g,c){rowsG(g,33,33,[
+  '.........dddddddd........',
+  '......dddhhhhhhhhee......',
+  '....ddhhhlllhhhhhhhee....',
+  '...dhhhllllhhhhhhhhhse...',
+  '..dhhhllLlhhhhhhshhhhse..',
+  '..dhhllLlhhhhhhshhhhhhse.',
+  '.dhhhlLlhhhhhhsehhhhhhse.',
+  '.dhhllLhhhhhhse.ehhhhhhse',
+  '.dhhlllhhhhhse...esshhhse',
+  '.dhhllhhhhhse......ehhhse',
+  '.dhhlhhhhse.........ehhse',
+  '.dhhlhhsee...........ehse',
+  '.dhhhhse.............ehse',
+  '.ehhhse...............ese',
+  '.ehhhse...............ese',
+  '.ehhhse...............ese',
+  '.ehlhse...............ese',
+  '.ehlhhse..............ee.',
+  '..ehlhse.................',
+  '..ehllhse................',
+  '...ehlhse................',
+  '...eehhse................',
+  '.....eee.................'].join('/'),princessSTR);princessCheek(g,c)},
+ top(g,c){princessLeaf(g,39,38,-2.7,7,2.2);princessLeaf(g,41,36,-1.2,6,2);princessRose(g,40,37,2)}};
+// 31: the first ball. Three puffed tiers with golden trim, a bow at the waist, an updo with ringlets and a small tiara
+const princessRAS={e:'#9c2149',s:'#cc3d65',h:'#ee5f82',l:'#ff8fa6',L:'#ffc9d2',y:'#ffe9a0',G:'#b9761f',g:'#ffcf4d',Y:'#fff3b8',o:'#eda436',p:'#ff5c93',P:'#ffd0e0',W:'#ffffff',b:'#a32a5e',B:'#d94a83',c:'#ff78a8',C:'#ffb3cf',D:'#ffe6ef'};
+// one puffed tier of a ball gown: from p0 to the hem at p1, w0 to b wide, n swags on the hem; C = shade, cloth, light, trim, lace, bead
+const princessTier=(g,c,p0,p1,w0,b,n,cv,e,C,A=1.3)=>{const L=28,at=(u,s)=>{const p=c.r*.4+u*L,z=cl((p-p0)/(p1-p0)),W0=w0+(b-w0)*Math.sqrt(max(0,1-(1-z)*(1-z))),v=s/W0,f=(v*n/2+99+(n%2?.5:0))%1,k=Math.sqrt(max(0,1-(2*f-1)**2));return[p,v,f,p1-cv*v*v+2.8*(k-.7)-p]};
+ return princessCloth(g,c,{L,A,e,u0:-.3},(u,s)=>{const [p,v,f,z]=at(u,s);return p>=p0&&abs(v)<=1&&z>=0},(u,s,d)=>{const [p,v,f,z]=at(u,s),w=f<.5?f:1-f;if(z<4.6){if(d<2.1)return w<.12?C[5]:C[4];if(d<3.1)return C[3]}return w<.15-z*.014&&abs(v)<.94?C[0]:v>.36||(f>.3&&f<.62&&z>3&&z<7&&v>-.4)?C[2]:v<-.62?C[0]:C[1]})};
+EVO.p31={name:'Princess',lv:31,r:10.2,pal:{r:'#d9748f',o:'#ffd6d2',l:'#ffe8e2',p:'#fff6f0',b:'#ffa0b4',m:'#cf4f78'},
+ under(g,c){princessTier(g,c,10,31.6,10,18.6,5,6.4,'#c9487f',['#f07aa6','#ff9cc0','#ffc2d8','#ffcf4d','#fff8ee','#ff5c93']);princessTier(g,c,6,25.6,8,15.6,4,5,'#cf7f9b',['#ffd0d6','#ffeee2','#fffcf6','#ffcf4d','#ffffff','#ff8fb8']);princessTier(g,c,2,18,7,12,3,3.6,'#c9487f',['#e85f93','#ff8ab5','#ffb0cf','#ffcf4d','#fff8ee','#ffd257']);
+  const [x,y]=princessP(c,.46,-11,28,1.3);rowsG(g,round(x)-9,round(y)-5,[
+  '..bbbb.....bbbb..',
+  '.bCCccb...bcCccb.',
+  'bCDCcccb.bccCccBb',
+  'bCCccccBbBcccccBb',
+  'bCccBBBbCbBBBccBb',
+  'bcccccBbcbBcccBBb',
+  '.bccccBbbbBcccBb.',
+  '..bbbbcb.bcbbbb..',
+  '...bccBb.bBccb...',
+  '..bccBb...bBccb..',
+  '..bbbb.....bbbb..'].join('/'),princessRAS)},
+ hair(g,c){rowsG(g,32,33,[
+  '.......eehhhhhhhhee.......',
+  '....eeehhhhhhhhhhhheee....',
+  '...ehhllllhhhhhhhhhhhhe...',
+  '..ehhlLLLlhhhhhhhhhhhhse..',
+  '.ehhlLLllhhhhhhhhhhhhhhse.',
+  '.ehlLLllhhhhhhhshhhhhhhse.',
+  '.ehlLllhhhhhhhseshhhhhhse.',
+  '.ehlllhhhhhhsse.eshhhhhse.',
+  '.ehllhhhhhsee.....eshhhse.',
+  '.eshhhhhsee.........eshse.',
+  '.eeshhsee............eshse',
+  'ehheesee..............eeee',
+  'ehlhhse...............ehhse',
+  'elLhhse...............ehlse',
+  'eshhsse................eshe',
+  '.eeesee................eeee'].join('/'),princessRAS);
+  princessCheek(g,c);
+  // the last curls bounce
+  const w=sin(c.ph*1.1),d=w>.5?1:w<-.5?-1:0;rowsG(g,32+d,49,['ehhhhse','ehlhhse','elLhsse','.eeeee.','.ehhhse','.elLhse','..eshse','...eee.'].join('/'),princessRAS);rowsG(g,54+max(0,d),49,['.ehhe','.ehle','.eshe','.eee.','ehhe.','ehle.','ese..','.e...'].join('/'),princessRAS);
+  for(const [x,y] of [[45,35],[52,35],[41,40],[55,39],[37,41]])g.rect(x,y,1,2,'#ffe9a0')},
+ over(g,c){for(const [x,y] of [[40,54],[43,56],[46,57],[50,57],[53,55],[55,52]]){g.rect(x-1,y-1,2,2,'#ffffff');g.set(x,y,'#f0b6cb')}hrt(g,48.5,60,'#f0457f',0);g.set(47,58,'#ffd0e0')},
+ top(g,c){rowsG(g,39,25,[
+  '........GG........',
+  '.......GpPG.......',
+  '.......GppG.......',
+  '..GG...GggG...GG..',
+  '.GpPG.GYGGgG.GpPG.',
+  '.GppGGYG..GgGGppG.',
+  '..GYGYG.WW.GgGgG..',
+  '..GYYgGGooGGgggG..',
+  '...GYYggggggggG...',
+  '....GGGGGGGGGG....'].join('/'),{...princessRAS,o:'#f0b6cb'})}};
+// 37: a flower fairy. Four glittering wings, a gown of long petals, a petal cap with two feelers
+const princessFAI={e:'#8a68d4',s:'#b392f0',h:'#d0b6ff',l:'#e9dcff',L:'#faf5ff',D:'#2f8f5b',G:'#63c983',g:'#b6efb0',o:'#ffffff',q:'#f3bcd8',r:'#c9609f'};
+EVO.p37={name:'Fairy princess',lv:37,r:10.4,pal:{r:'#c489c9',o:'#fbdcef',l:'#fdeaf6',p:'#fff7f8',b:'#ffa9cc',m:'#b9508f'},
+ wings(g,c){const f=.1*sin(c.ph*1.4),glass=C=>(t,q,d)=>d<2.1&&t>.3?C[0]:t>.78?C[1]:t>.55?C[2]:C[3],U=glass(['#d3bcff','#dfcfff','#efe6ff','#fcfaff']),N=glass(['#a5ecd0','#bdf3dc','#dcfbee','#f8fffc']),V=[[-.12,.26,.8,-.5],[0,.22,.86],[.12,.26,.8,.5]],S=[];
+  for(const k of [-1,1])S.push(princessWing(g,c,k*(2.02-f),sin(c.wind+k*2)>.5?18:25,8,1.35,-.4,'#45a586',N,{v:V,vk:'#a5ecd0',t0:.3}));
+  for(const k of [-1,1])S.push(princessWing(g,c,k*(1.02+f),30.2,9.6,1.35,-.3,'#8a68d4',U,{v:V,vk:'#cdb6ff',t0:.22}));
+  S.forEach((P,j)=>{for(const [i,t,q] of j<2?[[0,.6,.3],[3,.76,-.2]]:[[1,.55,-.4],[4,.7,.35],[6,.84,-.1],[2,.42,.2]]){const [x,y]=P(t,q);princessGlit(g,c,x,y,i+j*2)}})},
+ under(g,c){const X=princessX(c,26,2);for(const [s,l,k] of [[-12,23,1],[12,23,1],[-6.6,28.6,0],[6.6,28.6,0],[0,32,2]]){const P=[[4,s*.2-3.6],[14,s*.72-4.4],[l*.8,s-3],[l,s*1.12],[l*.8,s+3],[14,s*.72+4.4],[4,s*.2+3.6]];princessPoly(g,blob(X(P)),'#b8559c',['#ffbfe2','#f79fd0','#ffd3ec'][k]);princessFill(g,blob(X([[8,s*.4+1],[l*.6,s*.86+2.4],[l*.88,s*1.04+.4],[l*.6,s*.86+.6]])),['#ffe2f3','#ffc4e4','#fff0fa'][k]);const [x,y]=X([[l+1.4,s*1.14]])[0];princessGlit(g,c,x,y,s+13,'#ffd257')}},
+ hair(g,c){rowsG(g,33,33,[
+  '......eeeeDGDDGDeeee......',
+  '....eellllelhhelhhhhee....',
+  '...elLLlhhelhhheshhhhse...',
+  '..elLLlhhelhhhheshhhhhse..',
+  '..elLlhhhelhhhhheshhhhse..',
+  '.elLlhhhselhhhhhheshhhhse.',
+  '.ellhhhhselhhhhhheshhhhse.',
+  '.elhhhhseelhhhhhhsehhhhse.',
+  '.ehhhhse..ehhhhhse.ehhhhse',
+  'elhhhse...eshhhhse..ehhhse',
+  'elhhse.....eshhse....ehhse',
+  'ehhse.......esse.....ehhse',
+  'ehse.........ee.......ese.',
+  'ese....................e..',
+  '.e........................'].join('/'),princessFAI)},
+ top(g,c){const w=sin(c.ph*.9);for(const k of [-1,1]){const x=48+k*(12+w*.8),y=26.4;strand(g,[[48+k*2.4,33,.75],[48+k*(4+w*.2),27,.75],[48+k*(8+w*.5),22.4,.75],[48+k*(11.6+w*.8),22.6,.75],[x,y,.75]],'#8a68d4','#8a68d4');rowsG(g,round(x)-2,round(y)-1,'.rrr./roooq/roWoq/roqqr/.rrr.',{...princessFAI,r:'#c97fb6',W})}
+  rowsG(g,33,30,[
+  '............DDD...........',
+  '...........DgGgD..........',
+  '.........DDgGGgDDD........',
+  '......eeeeDGDDGDeeee......'].join('/'),princessFAI)}};
+// 43: the rose queen. A velvet cape with white fur and roses, a high collar of petals, a golden crown with a heart
+const princessWIN={e:'#6e1d3f',s:'#8f2a55',h:'#b23b68',l:'#d65f87',L:'#f7a6bd',G:'#b9761f',g:'#ffcf4d',Y:'#fff3b0',o:'#eda436',r:'#f0245e',R:'#ff9ab8',W:'#ffffff',p:'#ffd9e6',f:'#c58fa9',F:'#fffafa',q:'#f0dbe6'};
+EVO.p43={name:'Rose queen',lv:43,r:10.6,pal:{r:'#cf6a7c',o:'#ffd2ca',l:'#ffe5dc',p:'#fff4ec',b:'#ff98a6',m:'#b8335f'},
+ under(g,c){const L=24.8,A=1.1,w=u=>7.6+8.9*Math.pow(max(0,u),.75),H=v=>1-.3*v*v;
+  // the fur first, then the velvet on it with deep folds
+  princessCloth(g,c,{L,A,e:'#c58fa9'},(u,s)=>{const W0=w(u)+1.9+.9*abs(sin(u*17)),v=s/W0;return u>-.1&&abs(v)<=1&&u<=H(v)+.12+.035*abs(sin(v*14))},(u,s,d)=>d<2.2&&s<0?'#eed8e4':'#fffafa');
+  princessCloth(g,c,{L,A,e:'#7d1640'},(u,s)=>{const v=s/(w(u)-1.8);return u>-.1&&abs(v)<=1&&u<=H(v)},(u,s)=>{const v=s/(w(u)-1.8),k=cos(v*PI*2.4+.6)+v*.5;return k>.75?'#ec5686':k>.1?'#cf3064':k>-.6?'#b32353':'#961b47'});
+  for(const [u,k] of [[.3,1],[.62,1],[.3,-1],[.62,-1]]){const [x,y]=princessP(c,u,k*(w(u)+.4),L,A);g.rect(x,y,1,2,'#c06a90')}
+  for(const i of [0,4,1,3,2]){const v=(i-2)*.43,[x,y]=princessP(c,H(v)-.03,v*w(1),L,A);princessLeaf(g,x,y,c.wind+PI*.5+v,5.4,2);princessLeaf(g,x,y,c.wind-PI*.5+v,5.4,2);princessRose(g,x,y,i%2?1:2,i%2?['#c9386f','#ff9fc0','#ffe0ea']:['#a81d4c','#ff5c8f','#ffc0d4'])}
+  // the collar: petals open like a rose around her, high at the back and low at the chin
+  for(const i of [4,-4,3,-3,2,-2,1,-1,0]){const a=i*.62,R=1.68+.28*cos(a);princessWing(g,c,-c.wind*.2-.3+a,c.r*R,5.9-abs(i)*.25,2,0,'#a81d4c',(t,q,d)=>d<2.1&&t>.7?'#ffc8d9':t<1.24/R?'#dd3f74':q*(i<0?-1:1)>.1?'#ff7ba5':'#ff97b9',{d:.01,p:.55,t0:.5})}
+  // fur under the chin
+  const m=g.mask();for(let i=0;i<8;i++){const a=.3+i*.37;g.disc(m,c.x+cos(a)*c.r*1.03,c.y+sin(a)*c.r*1.03,3)}g.lay(m,'#c58fa9','#fffafa');for(let i=0;i<7;i++){const a=.48+i*.37;g.set(c.x+cos(a)*(c.r+1.6),c.y+sin(a)*(c.r+1.6),'#e6c3d3')}},
+ hair(g,c){rowsG(g,34,34,[
+  '.......eeeeeeeeee........',
+  '.....eehhhhhhhhhhee......',
+  '....ehlllhhhhhhhhhse.....',
+  '...ehlLLlhhhhhshhhhse....',
+  '..ehlLLlhhhhhhshhhhhse...',
+  '..ehlLlhhhhhhseshhhhhse..',
+  '.ehhllhhhhhse..eshhhhse..',
+  '.ehhlhhhhse......ehhhhse.',
+  '.ehhhhhse.........ehhhse.',
+  '.ehhhse............ehhse.',
+  '.ehhse..............ehse.',
+  '.ehhse...............ese.',
+  '.ehhse...............ese.',
+  '.ehlse...............ese.',
+  '.ehlhse..............ese.',
+  '.ehhlhe..............ese.',
+  '..ehhhe.............ehe..',
+  '...eee..............ee...'].join('/'),princessWIN);princessCheek(g,c)},
+ over(g,c){rowsG(g,46,55,['.GGGG.','GYrRgG','GgrrgG','.GggG.','..GG..'].join('/'),princessWIN)},
+ top(g,c){rowsG(g,36,21,[
+  '.........GG.........',
+  '........GYgG........',
+  '........GggG........',
+  '.G.....GrrrrG.....G.',
+  'GYG...GrRrrrrG...GYG',
+  'GgG...GrRrrrrG...GgG',
+  '.GG..GgGrrrrGgG..GG.',
+  '.GgGGgYgGrrGgggGGgG.',
+  '.GgYggYggGGggggggoG.',
+  '.GgYgggYggggggggooG.',
+  '..GgYggggggggggooG..',
+  '..GWpWWpWWpWWpWWpG..',
+  '...GGGGGGGGGGGGGG...'].join('/'),princessWIN)}};
+// 50: the starlight queen. Her gown is the evening sky, from pink over lilac to dusk blue; moons and stars circle her
+const princessSKY=['#ffcfe2','#fdb4de','#e3a0ec','#c190f3','#9d86ec','#7b7cdf','#5f69c6','#4d56ae'],princessSIL={e:'#7f6cc4',s:'#b9a8ee',h:'#dacdff',l:'#efe7ff',L:'#ffffff',G:'#c98a2b',g:'#ffe08a',Y:'#fffbe2',o:'#f0b550',b:'#a9ccff',w:'#ffffff',p:'#ffb3d6'};
+// upright at rest: x to the right, y down, turned into the frame of the gown
+const princessUp=(p0,s0,x,y)=>[p0-.857*x-.5155*y,s0+.5155*x-.857*y];
+const princessSTARS=[[14,-8,0],[16,9,0],[18.5,-16,2],[20,15,2],[24,20,0],[25,-19,0],[29.6,-11.6,2],[29.4,12,0],[30.5,2,0],[26,24.4,2],[23.4,-24,2],[15,-1,0],[28,-17,0],[18,4,0]],princessHEART=[[0,-2.4],[3.6,-5.2],[6.8,-2],[0,6.6],[-6.8,-2],[-3.6,-5.2]].map(([x,y])=>princessUp(23.6,-1,x,y));
+// what circles her: a strawberry moon, a crescent, a star. f 1 in front of her, 0 behind; in front they pass below her chin
+const princessOrbit=(g,c,f)=>{for(let i=0;i<3;i++){const A=j=>{const a=c.ph*.1+i*2.1+2-j*.14,s=sin(a);return[40.6+cos(a)*20.8,46.4+(s>0?10.6*Math.pow(s,.6):10*s)-cos(a)*3*cl(1-3*s),s>0?1:0]};
+ for(let j=5;j>1;j--){const [x,y,z]=A(j);if(z===f)g.set(x,y,j>3?'#cdb0ff':'#ffd257')}const [x,y,z]=A(0);if(z!==f)continue;const X=round(x),Y=round(y);
+ i===0?rowsG(g,X-4,Y-4,'...DgD.../.eeeeee../eplPPPPe./elyPPyPse/ePPPPPPse/ePyPPyPse/ePPPyPsse/.esssss../..eeeee..',{D:'#2f8f5b',g:'#8adf9c',e:'#d9588a',p:'#ffe3ec',l:'#ffe3ec',P:'#ffb3cd',s:'#f58fb4',y:'#fff3b8'}):i===1?rowsG(g,X-3,Y-3,'..GGG../.GYG.../GYgG.../GYgG..G/GYggGGG/.GggggG/..GGGG.',princessSIL):rowsG(g,X-3,Y-3,'...G.../..GYG../GGGYGGG/GYYYggG/.GYggG./.GgGgG./.GG.GG.',princessSIL)}};
+EVO.p50={name:'Starlight queen',lv:50,r:10.8,pal:{r:'#a58ad8',o:'#f1e0ff',l:'#f9efff',p:'#fff9fb',b:'#ffa9cf',m:'#8f4fa8'},
+ under(g,c){for(const [x,y,i] of [[17,19,0],[62,17,1.6],[22,15,3.1],[64,31,4.6]])princessGlit(g,c,x,y,i,i>3?'#fff3b8':'#ffd257');princessOrbit(g,c,0);
+  const L=28,A=1.2,pol=(u,s)=>{const p=c.r*.4+u*L;return[Math.hypot(p,s),Math.atan2(s,p)]},open=R=>(.5+.5*Math.pow(cl((R-9)/22),1.25))*min(1,.7+.3*c.len);
+  // the lining peeps out between the folds of the hem, then the sky itself
+  princessCloth(g,c,{L,A,e:'#8f7fd8',M:32},(u,s)=>{const [R,t]=pol(u,s),v=t/open(R);return R>8&&abs(v)<=1&&R<=30-1.9*cos(v*PI*3.5)},(u,s,d)=>d<2.1?'#ffe08a':'#efe4ff');
+  princessCloth(g,c,{L,A,e:'#4a50a4',M:32},(u,s)=>{const [R,t]=pol(u,s),v=t/open(R);return R>6&&abs(v)<=1&&R<=29.6+1.8*cos(v*PI*3.5)},(u,s,d,x,y)=>{const [R,t]=pol(u,s),v=t/open(R),f=cos(v*PI*3.5);if(d<2.1&&R>26.4)return'#ffe08a';const k=(R-10)/21*6.9-f*.7*cl((R-13)/9)-v*.5,n=floor(k),q=k-n;return princessSKY[max(0,min(7,n+(q>.72&&(x+y)&1?1:0)))]});
+  const at=([p,s])=>princessP(c,(p-c.r*.4)/L,s,L,A),dots=(a,b,k)=>{const n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1]));for(let j=0;j<=n;j++)g.set(lerp(a[0],b[0],j/n),lerp(a[1],b[1],j/n),k)};
+  princessSTARS.forEach(([p,s,n],i)=>{const [x,y]=at([p,s]),t=(c.ph*.8+i*1.7)%6;if(!g.get(x,y))return;n===2&&t<4?star4(g,x,y,'#ffffff',1):g.set(x,y,t<1?'#fff3b8':'#ffffff')});
+  // the veil: sheer, so the sky shines through
+  const vm=g.poly(g.mask(),blob([[4,10],[10,10.6],[14.8,7.6],[17,2],[17.4,-5],[16.6,-11.6],[13.8,-16.8],[9,-16.6],[5,-12.6],[2,-9]].map(at),5)),vd=g.dist(vm);for(let i=0;i<vm.length;i++)if(vm[i]){const k=g.c[i];g.c[i]=vd[i]<=1.1?(i%5===2?'#ffffff':k?mix(k,'#ffffff',.62):'#d3c3f7'):k?mix(k,'#ffffff',.34):'#f1eaff'}
+  const H=princessHEART.map(at);H.forEach((a,i)=>dots(a,H[(i+1)%6],'#e2d2ff'));H.forEach(([x,y],i)=>star4(g,x,y,(c.ph*.7+i)%6<1.4?'#ffffff':'#ffe08a',1));
+  for(const [p,z,i] of [[13,7,1],[15,-12,3]]){const [x,y]=at([p,z]);princessGlit(g,c,x,y,i)}},
+ hair(g,c){rowsG(g,32,33,[
+  '..........eeeeeeee.........',
+  '.......eeehhhhhhhhee.......',
+  '.....eehhlllhhhhhhhhee.....',
+  '....ehhllLLlhhhhhhhhhse....',
+  '...ehhlLLllhhhhhshhhhhse...',
+  '..ehhlLLllhhhhhhshhhhhhse..',
+  '..ehllLllhhhhhhseshhhhhse..',
+  '.ehhlLllhhhhhhse.eshhhhhse.',
+  '.ehllLlhhhhhsse....ehhhhse.',
+  '.ehllllhhhsse.......ehhhse.',
+  '.ehlllhhse...........ehhse.',
+  '.ehllhhse.............ehse.',
+  '.ehhlhse..............ehse.',
+  '..ehllhe...............ehe.',
+  '...ehlhhe..............ehse',
+  '..eehlhhse.............ehse',
+  '.ehlllhhse.............ehhse',
+  'ehlLlhhse..............ehhse',
+  'ehllhhsee.............ehhse.',
+  'eshhhheshe...........ehhhse.',
+  '.eshhheehhe..........eshhhse',
+  '..eesssehse...........eeshhe',
+  '....eeeese..............eee.',
+  '......eee..................'].join('/'),princessSIL);princessCheek(g,c);for(const [x,y,i] of [[38,41,0],[36,47,2],[40,36,4]]){g.set(x,y,'#ffd257');if((c.ph*.7+i)%6<4)for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]])g.set(x+a,y+b,'#fff3b8')}},
+ over(g,c){princessOrbit(g,c,1)},
+ top(g,c){rowsG(g,37,22,[
+  '.GG..............GG.',
+  '.GYG............GgG.',
+  'GYgG.....GG.....GggG',
+  'GYgG....GwwG....GggG',
+  'GYggG...GwbG...GgggG',
+  'GYggGG...GG...GGgggG',
+  '.GYgggGG.gg.GGggggG.',
+  '.GYYggggGggGgggggoG.',
+  '..GYYggggggggggggG..',
+  '...GGYYggggggggGG...',
+  '.....GGGggggGGG.....',
+  '........GGGG........'].join('/'),princessSIL)}};
+// the wild line at 50: the fairy of the woods. Leaves and blossoms for hair, antlers with lights, butterfly wings, vines for a train
+const princessWOO={D:'#2f7f55',G:'#56b87c',g:'#86d796',L:'#c8f5b8',A:'#a0694a',a:'#dba67c',b:'#f8dab4',n:'#9a6a4c',N:'#c49272',r:'#ff8767',w:'#fff6ea',y:'#ffb84d',k:K};
+const princessBlossom=(g,x,y,r,k=0)=>blm(g,x,y,r,['#ffffff','#ffd3e2','#ffb3d0'][k],['#e58fb4','#e0709f','#d9588a'][k],'#ffc94d',k*.4);
+EVO.pw50={name:'Fairy of the woods',lv:50,r:10.8,pal:{r:'#7fae7a',o:'#eef7dc',l:'#f7fce9',p:'#fffaf1',b:'#ffa9ae',m:'#b0605a'},
+ wings(g,c){const f=.09*sin(c.ph*1.2),lim=(a,L,M)=>{const s=sin(c.wind+a);return s>.4?min(L,M/s):L},dot=(P,L,k='#ffffff')=>L.forEach(([t,q])=>{const [x,y]=P(t,q);g.rect(x-1,y-1,2,2,k)});
+  for(const k of [-1,1]){const a=k*(2.02-f);dot(princessWing(g,c,a,lim(a,23,15.4),8.6,1.7,-.15,'#c9487f',(t,q,d)=>d<3.4&&t>.45?'#ff9cc4':d<4.4&&t>.4?'#f27fae':t<.5?'#fff0f5':'#ffd0e2',{p:.6,t0:.3}),[[.8,-.5],[.86,0],[.8,.5]])}
+  for(const k of [-1,1]){const a=k*(1.08+f),L=lim(a,31,11.6);dot(princessWing(g,c,a,L,12,1.75,-.12,'#2f8f78',(t,q,d)=>d<4&&t>.4?'#7fdcc0':d<5&&t>.36?'#4fb898':t<.44?'#ffd9e8':t<.5?'#ffb3d0':'#c9f6e4',{p:.62,t0:.22,v:[[-.06,.5,.82,-.42],[.04,.5,.84,.04],[.12,.5,.82,.46]],vk:'#8fe0c8'}),[[.64,-.76],[.77,-.66],[.88,-.34],[.92,.06],[.87,.44],[.75,.72]])}},
+ // a train of three big leaves, and one vine with blossoms on it
+ under(g,c){const X=princessX(c,28,2);for(const [s,l,H,k] of [[-8.4,23,4.6,0],[8.4,23,4.6,0],[0,29.4,5.4,1]]){const [a,b]=X([[4,s*.5],[l,s*1.25]]),t=Math.atan2(b[1]-a[1],b[0]-a[0]),n=Math.hypot(b[0]-a[0],b[1]-a[1]);princessPoly(g,princessLeafP(a[0],a[1],t,n,H,.85),'#2f7f55',k?'#8fdc9c':'#6fca88');
+   for(let d=n*.3;d<n*.9;d+=4.2)for(const q of [-1,1])for(let e=.6;e<H*sin(PI*Math.pow(d/n,.85))-1.6;e+=.6)g.set(a[0]+cos(t)*(d+e*.8)-sin(t)*e*q,a[1]+sin(t)*(d+e*.8)+cos(t)*e*q,k?'#6fca88':'#56b87c');
+   for(let d=n*.2;d<n*.92;d+=.6)g.set(a[0]+cos(t)*d,a[1]+sin(t)*d,'#c8f5b8')}
+  const V=X([[7,1],[13,3.6],[19,-1.4],[24,-3],[29,1]]);strand(g,V.map(p=>[...p,.7]),'#3f9a62','#3f9a62');for(const [i,r,k] of [[1,2.6,1],[2,3,0],[4,3.8,1]])princessBlossom(g,V[i][0],V[i][1],r,k);
+  for(const [p,s,n] of [[25,12,0],[30,-8,1],[25,-13,2]]){const [x,y]=X([[p,s]])[0];petal(g,x,y,n)}},
+ hair(g,c){rowsG(g,32,32,[
+  '.........DDDDDDDDDD.........',
+  '......DDDggggGDggggDDD......',
+  '....DDggLLggGDggLLgggGDD....',
+  '...DggLLgggGDggLLgDggggGD...',
+  '..DggLLgggGDDgLLgGDDgLLgGD..',
+  '..DgLLggGDDgDgLggGDgDDgLgGD.',
+  '.DggLggGDgLgDgLgGDgLgDDggGD.',
+  '.DgLLgGDgLLgGDgGDDgLLgDggGGD',
+  '.DgLggGDgLgGD.DD..DgLgGDgGGD',
+  'DgLggGDgLggGD......DggGDgLgD',
+  'DgLgGDDgLgGD........DgGDDgLD',
+  'DggGDgDggGD..........DGDgDgD',
+  'DgGDDgLDGD............DDgLDD',
+  '.DDDgLgDD..............DgLgD',
+  '..DggLgD...............DggLD',
+  '.DggLgGD...............DGgLD',
+  '.DgLggD.................DggD',
+  '.DgLgGD.................DgGD',
+  '.DggGD...................DD.',
+  '..DGGD......................',
+  '...DD.......................'].join('/'),princessWOO)},
+ top(g,c){const AN=[
+  '.......AA....',
+  '......AbA....',
+  '.AA...AaA....',
+  'AbA...AaA....',
+  'AbA..AbaA.AA.',
+  'AaA..AbA.AbA.',
+  '.AbA.AbA.AaA.',
+  '.AabAAbaAbA..',
+  '..AabAAbaaA..',
+  '...AabbaaA...',
+  '....AabaA....',
+  '.....AbaA....',
+  '.....AbaA....',
+  '......AbaA...',
+  '......AbaA...'].join('/');rowsG(g,31,20,AN,princessWOO);spr(g,50,20,AN,princessWOO,0,1);
+  for(const [x,y,i] of [[32,20.6,0],[38.6,17.6,2],[42.4,21.8,4],[55,17.6,3],[51.6,21.8,5]]){const o=(c.ph*.5+i*1.1)%5<3.4;g.rect(x-1,y+1,2,2,o?'#fff6c4':'#ffd257');if(o)for(const [a,b] of [[-2,1],[1,2],[-1,3],[0,0]])g.set(x+a,y+b,'#ffd257')}
+  princessBlossom(g,38,36,3.8,1);princessBlossom(g,55.6,36,3.6,0);princessBlossom(g,42.6,33.4,4,0);princessBlossom(g,51.6,33.4,3.8,2);princessBlossom(g,47,32,4.4,1);princessCharm(g,58,40);
+  rowsG(g,57,14+(sin(c.ph*.7)>.86?1:0),['...nnn...','..nNNNn..','.nkNNNNn.','yrrNNNNNn','.rrrNNnNn','.wrrNnnn.','..wwwn...','...y.y...'].join('/'),princessWOO)}};
+// the choco line at 50: the sugar queen. Her gown is a cake in three tiers, her hair is whipped cream with sprinkles
+const princessCAK={e:'#d9789f',s:'#ffbfd6',h:'#ffe6ef',l:'#ffffff',G:'#c77a2a',g:'#ffbf5a',Y:'#ffe7ad',o:'#e07fa4',W:'#ffffff',E:'#b81f4a',R:'#f4476b',P:'#ff8fa0',Q:'#ffc4cc',S:'#d92f58',y:'#ffe9a0',D:'#2f8f5b',L:'#8adf9c'};
+const princessMaca=(g,x,y,C)=>rowsG(g,round(x)-4,round(y)-3,'..eeeee../.effhhfe./efffffffe/ewwwwwwwe/efffffffe/.efffffe./..eeeee..',{e:C[0],f:C[1],h:C[2],w:'#fffaf0'});
+EVO.pc50={name:'Sugar queen',lv:50,r:10.8,pal:{r:'#c98a70',o:'#ffe2cd',l:'#fff0e0',p:'#fff8ee',b:'#ffa9a6',m:'#b0506a'},
+ under(g,c){const L=28,A=1.1,px=u=>c.r*.4+u*L,at=(p,s)=>princessP(c,(p-c.r*.4)/L,s,L,A);
+  // from the hem up: chocolate, strawberry, vanilla. Icing runs down over every tier, garlands hang on the lower two
+  for(const [p0,p1,w0,w1,e,C,I,n,G] of [[18.8,28.6,14.6,16.4,'#c9487f',['#f07aa6','#ff9cc0','#ffbdd6'],['#5f2d1c','#8a4a30','#b06f50'],2,1],[11.8,21,11,13,'#c98a6a',['#f6cfa8','#ffe8cc','#fff6e6'],['#c9487f','#ff86b0','#ffc0d8'],1.5,0],[3,13.2,7.4,9.6,'#5f2d1c',['#74391f','#96543a','#b9785a'],['#d9a0b8','#fff6f2','#ffffff'],1.5,0]]){
+   const W0=p=>lerp(w0,w1,cl((p-p0)/(p1-p0)));
+   princessCloth(g,c,{L,A,e},(u,s)=>{const p=px(u),v=s/W0(p);return p>p0&&abs(v)<=1&&p<=p1-2.6*v*v*v*v-.6*v*v},(u,s,d)=>{const p=px(u),v=s/W0(p);if(G){const q=(v*1.5+99.5)%1*2-1,z=p-(p1-5.4+(1-q*q)*2.6-1.4*v*v);if(abs(z)<.8)return'#fffafc';if(abs(q)>.8&&abs(z)<1.9)return'#fff3b8'}return v>.42?C[2]:v<-.42?C[0]:C[1]});
+   princessCloth(g,c,{L,A,e:I[0]},(u,s)=>{const p=px(u),v=s/(W0(p)+.7);return p>p0-1.5&&abs(v)<=1&&p<=p0+1.4+2.8*princessSc(v+.11,n+1)-1.2*v*v},(u,s)=>s>W0(px(u))*.2?I[2]:I[1])}
+  // a border of chocolate drops round the hem
+  for(let i=0;i<10;i++){const v=(i-4.5)/4.5,[x,y]=at(28.4-2.6*v*v*v*v-.6*v*v,v*15.8);g.lay(g.disc(g.mask(),x,y,2.1),'#5f2d1c','#a5623f',1);g.set(x-1,y-1,'#e0b294')}
+  for(const [p,s] of [[20,14.6],[20.8,5],[20.8,-5],[20,-14.6]]){const [x,y]=at(p,s);g.lay(g.disc(g.mask(),x,y,2.6),'#9c1238','#f0365e',1);g.set(x-1,y-1,'#ffc0cc')}
+  for(const [p,s,C] of [[12.8,11.4,['#4fae86','#a9f0cf','#dcfff0']],[12.8,-11.4,['#8a68d4','#d3bcff','#f3ebff']],[14.6,-2.4,['#d9922e','#ffe08a','#fff8d8']]]){const [x,y]=at(p,s);princessMaca(g,x,y,C)}},
+ hair(g,c){rowsG(g,32,34,[
+  '..........eeeeeeee.........',
+  '.......eeehhhhhhhhee.......',
+  '.....eehhlllhhhhhhhhee.....',
+  '....ehhlllhhhhsshhhhhse....',
+  '...ehhlllhhhsshhhhhhhhse...',
+  '..ehhllhhhsshhheehhhhhhse..',
+  '..ehllhhhshhhee..eehhhhhse.',
+  '.ehhlhhsshhee......eehhhse.',
+  '.ehhhhshhhe..........ehhse.',
+  '.eehhshhee............ehse.',
+  '..eehhse..............ehhe.',
+  '.ehhhhse...............ehse',
+  'ehhllhhe...............ehse',
+  'ehlhhhse...............ehse',
+  'eshhhhse...............ehhe',
+  '.eshhse................ehse',
+  '..eeehhe..............ehse.',
+  '.....ee...............ee...'].join('/'),princessCAK);princessCheek(g,c)},
+ top(g,c){rowsG(g,36,22,[
+  '..........eeee........',
+  '.........ehhhse.......',
+  '........ehllhhse......',
+  '.......ehllhhhhse.....',
+  '.......eshhhhhsse.....',
+  '......eeesssssseee....',
+  '....eehhheeeeeehhhee..',
+  '...ehhlllhhhhhhhhhhse.',
+  '...ehllhhhhhhhhhhhsse.',
+  '...eshhhhhhhhhhhhssse.',
+  '....eesssssssssssseee.',
+  '..eehhheeeeeeeeeehhhee',
+  '.ehhllllhhhhhhhhhhhhse',
+  '.ehlllhhhhhhhhhhhhhsse',
+  '.ehhhhhhhhhhhhhhhhssse',
+  '..esshhhhhhhhhhhssssee'].join('/'),princessCAK);
+  for(const [x,y,k,v] of [[44,29,'#ff86b0',0],[51,29,'#7fdcae',1],[47,25,'#ffd257',0],[53,31,'#8fc4ff',0],[41,31,'#b796f2',1],[47,30,'#8fc4ff',1]])g.rect(x,y,v?1:2,v?2:1,k);
+  rowsG(g,43,14,'...D..D../..DLDDL../.DLDLLDD./EPPRRRRSE/EQPyRRySE/EPRRRRRSE/.EyRRySE./..ERRSE../...EEE...',princessCAK);
+  rowsG(g,37,29,[
+  '.........oo.........',
+  '........oWWo........',
+  '...oo...oWWo...oo...',
+  '..oWWo.GGYYGG.oWWo..',
+  '..oWWoGYYYYYYGoWWo..',
+  '.GGYYGGYG..GYGGYYGG.',
+  'GYYYYGYG....GYGYYYYG',
+  'GgG.GgGgG..GgGgG.GgG',
+  '.GGGGGGGGGGGGGGGGGG.'].join('/'),princessCAK)}};
+// the cream line at 50: the swan ballerina. Two swan wings, a tail of long feathers, silver ribbons, a feather tiara with a pearl
+const princessSWA={e:'#6f8ccc',s:'#b9d0f3',h:'#dfeafc',l:'#ffffff',G:'#7f90c4',g:'#e3e9f9',Y:'#ffffff',p:'#ffd6e4',o:'#b08fc8',f:'#7f9fd6',F:'#ffffff',q:'#b5cef2',d:'#dbe8fc'};
+EVO.pm50={name:'Swan ballerina',lv:50,r:10.8,pal:{r:'#8fb0dc',o:'#edf5ff',l:'#f8fcff',p:'#fffafa',b:'#ffb3c9',m:'#a0609a'},
+ wings(g,c){const f=.07*sin(c.ph*1.1);
+  // two swan wings: a smooth white shoulder in front, long feathers behind it
+  for(const k of [-1,1])princessWing(g,c,k*(1.14+f),27.6,9.8,1.12,-.6,'#7f9fd6',(t,q,d)=>{const e=.2+.16*princessSc(t*5,1);if(q>e)return t<.62?'#e4eefc':'#ffffff';if(q>e-.15)return'#a9c6ef';if(t<.4)return'#e4eefc';const u=((t+q*.46)*4.6+20)%1;return u<.17?'#a9c6ef':u<.44?'#dce9fc':'#ffffff'},{s:k*4,p:.72,t0:.12,w:(t,z)=>z<0?1.06+.28*(princessSc((t-.3)*4.6+.1,1)-.6)*cl(t*2.4-.3):.9})},
+ // rose satin ribbons, then the tail: plumes in ice blue, the middle one last
+ under(g,c){const X=princessX(c,28,1.8);
+  for(const k of [-1,1])princessHair(g,[X([[8,k*3],[15,k*8.4],[21,k*7],[26,k*11],[29.6,k*9],[28.6,k*6.4]]).map((p,i)=>[...p,[1.6,1.6,1.6,1.5,1.2,.7][i]])],{e:'#d9668f',d:'#d9668f',s:'#ff9cbf',h:'#ffb9d2',l:'#ffe3ee',L:'#ffffff'});
+  for(const [s,l,w] of [[-8.4,20,4.2],[8.4,20,4.2],[-4.8,26,4.6],[4.8,26,4.6],[0,31.6,4.7]]){const P=[[4,s*.3-w*.5],[13,s*.8-w*.9],[l-6,s*1.05-w],[l,s*1.2],[l-6,s*1.05+w],[13,s*.8+w*.9],[4,s*.3+w*.5]];princessPoly(g,blob(X(P)),'#7f9fd6','#c3d8f7');princessFill(g,blob(X([[7,s*.45+.4],[l*.6,s*.95+w*.7],[l-4,s*1.1+w*.5],[l-2.4,s*1.16+.4],[l*.6,s*.95-.4]])),'#ffffff')}},
+ hair(g,c){rowsG(g,34,34,[
+  '.......eeeeeeeeee.......',
+  '.....eehhhhhhhhhhee.....',
+  '....ehllllhhhhhhhhse....',
+  '...ehlllllhhhhhhhhhse...',
+  '..ehllllhhhhhhhshhhhse..',
+  '..ehlllhhhhhhhseshhhse..',
+  '.ehllllhhhhhse..eshhhse.',
+  '.ehlllhhhhse......ehhse.',
+  '.ehlhhhhse.........ehse.',
+  '.ehhhhse............ese.',
+  '.ehhhse.............ese.',
+  '.ehhse..............ese.',
+  '.ehse................ee.',
+  '.ehse................e..',
+  '..ee....................'].join('/'),princessSWA)},
+ over(g,c){g.rect(39,55,3,1,'#d9668f');g.rect(41,56,13,1,'#d9668f');g.rect(53,55,3,1,'#d9668f');g.rect(42,55,11,1,'#ffb9d2');g.rect(44,55,3,1,'#ffe3ee');princessCharm(g,48,59)},
+ top(g,c){rowsG(g,33,18,[
+  '..............e..............',
+  '.............ele.............',
+  '............eslle............',
+  '..eee.......eslle.......eee..',
+  '.ellle.....essllle.....ellle.',
+  '.elllse....essllle....esllle.',
+  '.ellllse...essllle...eslllle.',
+  '..ellllse..essllle..eslllle..',
+  '..elllllse.essllle.esllllle..',
+  '...ellllsseessllleesslllle...',
+  '....ellllsseeslleesslllle....',
+  '.....eelllssesllesslllee.....',
+  '.......eellssooossllee.......',
+  '....GG...eeeoYYYoeee...GG....',
+  '....GgGGG...oYYpo...GGGgG....',
+  '.....GggGGGGoYppoGGGGggG.....',
+  '......GgYYgggoooggggggG......',
+  '.......GGgggYYggggggGG.......',
+  '.........GGGGGGGGGGG.........'].join('/'),{...princessSWA,e:'#6484c8',s:'#cbdcfa'})}};
+// in the dive of a cheer her train gets shorter, so that all of it stays on the sheet; asleep it lies down behind her, not under her
+const princessCalm=c=>c.len>1?{...c,len:.9}:c.len<.6&&c.wind<-2.68?{...c,wind:-2.68,wd:cos(2.68),wy:-sin(2.68)}:c;
+for(const i of ['p5','p10','p18','p25','p31','p37','p43','p50','pw50','pc50','pm50'])for(const k of ['wings','under'])if(EVO[i][k]){const f=EVO[i][k];EVO[i][k]=(g,c)=>f(g,princessCalm(c))}
+
+const TALE={sun:'p5 p10 p18 p25 p31 p37 p43 p50',run:'w5 w10 w18 w25 w31 w37 w43 pw50',gym:'c5 c10 c18 c25 c31 c37 c43 pc50',swim:'m5 m10 m18 m25 m31 m37 m43 pm50'};
+for(const l in TALE)TALE[l].split(' ').forEach((id,i)=>{const N=EVO[id],k=l+(i+2);if(!N)return;COMET.NEWF[k]=N;COMET.F[k].r=N.r;COMET.EXT[k]={pal:{w:W,s:N.pal.l,...N.pal}}})}
 // what a cheer effect draws after Berry lands; u runs 0 to 1
 for(const k in HITS){const f=HITS[k].f;FXS['h_'+k]=(s,q,t,i)=>{if(i>=12)f(s,q,(i-12)/8,t,i-12)};LX['hit:'+k]={fx:['h_'+k],post:HITS[k].post}}
 // ---- draws everything Berry has on into a finished frame b. L is a list of [key, stage]; what stands in front comes first, scenes last.
@@ -5014,6 +5618,7 @@ function dress(b,L,o,t,i,r,arr){
  for(const [k,g] of L)for(const n of LX[k].fx)FXS[n](s,q,t,i,g,r);
  if(i>=0)for(const [k] of L)if(LX[k].post)LX[k].post(b,i);
  for(const [k] of L)if(LX[k].pass)LX[k].pass(b,t)}
+for(const k of ['ballbun','spacebuns','scrunchie','braids','curls','bunnyhood','duckhood','lamb','jellyhat'])HIDE[k]=(HIDE[k]||0)|16;for(const k of ['hshades','starglass','hearteyes','hibiscus','clover','hairpins','wingclip','starstud','butterclip'])HIDE[k]=(HIDE[k]||0)|32;
 return{dress,LX,FXS,HITS,wear(id,g){WS=g||4;return(LX['wear:'+id]||{}).art||id}}})();
 // Draws a stage frame at u screen pixels per stage pixel, joining runs of one colour.
 // On a very wide canvas a scene (ext) runs on from its edge pixels.
@@ -5078,11 +5683,11 @@ function play(v,id,o){
 // The sport behind the second flame: the one you do most after the sport of Berry's path.
 const secondLine=line=>{const u=(MX||mix()).use,q=SPORTS.map(x=>x[0]).filter(id=>id!==line&&u[id]>0).sort((a,b)=>u[b]-u[a]);return q[0]||line};
 // How many stage pixels fit in the height. Small forms are seen from close by and the camera backs off as Berry grows, so every form fills the stage.
-const NEARBY=[37,41,45,47,50,53];
+const NEARBY=[37,41,45];
 function camera(v,line,f,L,an){
   if(v.item||v.plain||v.still||(v!==VIEWS[0]&&!v.preview))return ST;
-  let n=NEARBY[f]||ST;
-  if(an&&an.to)n=Math.max(n,NEARBY[an.to[1]]||ST);
+  const far=(l,k)=>{const R=COMET.room(l||'sun',k);return R?R.n:NEARBY[k]||ST};let n=far(line,f);
+  if(an&&an.to)n=Math.max(n,far(...an.to));
   if(L.wear[0]!=='none')n=Math.max(n,(ART.LX['wear:'+L.wear[0]]||{}).crest?ST:50);
   if(L.pet[0]!=='none')n=Math.max(n,64);
   if(L.aura[0]!=='none'||L.back[0]!=='none'||L.trail[0]!=='none'||(L.hit[0]!=='none'&&an&&an.id==='strike'))n=Math.max(n,ST);
@@ -5091,6 +5696,20 @@ function camera(v,line,f,L,an){
   // it moves instead of jumping, except when the stage first shows
   v.near=!v.near||reduce?n:Math.abs(n-v.near)<1.5?n:v.near+(n-v.near)*.3;return v.near;
 }
+// The stage of the level-up window: soft rays turn behind her, and petals fall when she has a new form.
+const RVP=[['.pp','ppq','pq.'],['pp.','qpp','.qp'],['p.p','ppp','.q.']],RVC=[['#ff9cc4','#ee6d9f'],['#ffc4da','#f39abb'],['#ffffff','#ffcfe0'],['#d9c2ff','#b795ee']];
+function reveal(b,t,many){
+  const cx=b.mx+31,cy=b.my+28,h=n=>{const v=Math.sin(n*12.9898)*43758.5453;return v-Math.floor(v)},free=[];
+  for(let y=0;y<b.length;y++)for(let x=b.mx-12;x<b.mx+68;x++){const c=b[y][x];if(c&&c!=='shadow')continue;
+    const dx=x-cx,dy=y-cy,r=Math.hypot(dx,dy),a=Math.atan2(dy,dx)/6.2832*14+t*.02,ray=a-Math.floor(a)<.5,e=r+(x+y)%2*2.4;
+    b[y][x]=e<14?'#fffdf6':e<24?ray?'#ffeef4':'#fff9ec':ray?'#ffdce8':'#fff0f5';free.push(y*1e3+x)}
+  const F=new Set(free),put=(x,y,k)=>{x=Math.round(x);y=Math.round(y);if(F.has(y*1e3+x))b[y][x]=k};
+  // twinkles
+  for(let n=0;n<7;n++){const p=(t+n*5)%26;if(p>9)continue;const a=n*2.4+Math.floor((t+n*5)/26)*1.7,r=21+h(n+3)*9,x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r*.86,s=p<3||p>6?1:2;for(let j=-s;j<=s;j++){put(x+j,y,'#ffd257');put(x,y+j,'#ffd257')}put(x,y,'#ffffff')}
+  if(many)for(let n=0;n<16;n++){const sp=.55+h(n)*.5,y=(t*sp+h(n+9)*74)%74-6+b.my-4,x=b.mx-6+h(n+20)*70+Math.sin(t*.12+n*1.9)*3.4,[p,q]=RVC[n%4];RVP[(n+(t>>2))%3].forEach((r,j)=>[...r].forEach((c,i)=>{if(c!=='.')put(x+i,y+j,c==='p'?p:q)}))}
+}
+// what a new form means, step by step through the fairy tale
+const GSTEP=['','Her first leaves!','Say hello to the baby!','Now she is a real berry!','She found something she loves.','Her hair grew long!','Time for a crown!','She has wings now!','Long live the queen!','Her grandest gown so far!'];
 function paint(v){
   const cv=v.cv,cx=v.cx,W=cv.width,H=cv.height;if(W<8)return;
   cx.clearRect(0,0,W,H);
@@ -5123,7 +5742,7 @@ function paint(v){
   const CU=v.item&&f<10&&{wear:[3,-11,-2],face:[4,-60,-52],pet:[3,-88,-37]}[X.c]; // close up: size of a pixel and where the stage starts
   const right=LS.reduce((a,[k,g])=>Math.max(a,ART.LX[k].r||(ART.LX[k].sd==='relic'&&g>3?66:0)),L.aura[0]==='none'?0:61);let gx=Math.round((W-ST*u)/2-Math.min(Math.max(0,(right-28)*u-W/2),Math.max(0,(W-ST*u)/2+13*u))),gy=Math.round(H/2-(ST-(ST-n)*.45-n/2)*u);
   if(CU)[u,gx,gy]=CU;
-  const buf=COMET.stage(o);
+  const buf=COMET.stage(o);if(v.cv.id==='lvcv'&&!buf.bg&&!o.last)reveal(buf,t,v.grew);
   if(!buf.bg&&!(o.last&&o.an)){
     const ev=o.k==='evolve',use=ev?LS.filter(x=>x[0].startsWith('bg')):LS,ar=!still&&!ev&&v.arr||null;
     ART.dress(buf,use,o,t,o.k==='strike'?o.n:-1,ev?0:o.r||0,ar);
@@ -5787,7 +6406,7 @@ function renderNext(lv,f){
   if(E.hold!=null&&!feeding){$('nextform').textContent='Berry is about to change';return}
   if(feeding){$('nextform').textContent=n===LASTF?'Last form at level 70':who+' at level '+FORM_LV[n];return}
   xp-=FUEL;const p=pace(),w=Math.ceil(xp/p.each),k7=xp/p.wk;
-  $('nextform').textContent=xp<=0?'Water Berry to reach '+who:who+' · '+(w===1?'1 workout':w<13?w+' workouts':k7<9?'about '+Math.max(2,Math.round(k7))+' weeks':'about '+Math.round(k7/4.35)+' months')+' to go';
+  $('nextform').textContent=xp<=0?'Water Berry to '+(n===LASTF?'reach level 70':'meet the '+who):who+' · '+(w===1?'1 workout':w<13?w+' workouts':k7<9?'about '+Math.max(2,Math.round(k7))+' weeks':'about '+Math.round(k7/4.35)+' months')+' to go';
 }
 // What the new level brought, in one line.
 function levelLine(L,f){
@@ -5800,15 +6419,15 @@ function levelLine(L,f){
 }
 let GREW=null; // the form Berry has just reached, for what it says next
 const unhold=()=>{if(E.hold!=null&&!feeding){E.hold=null;render()}};
-const POWER={6:' Her cheer now ends in its own way.',7:' Her tail carries a second colour now, for your other workouts.',8:' Now the ground joins in.'};
+const POWER={6:' Her cheer now ends in its own way.',7:' Little bits of your other favourite flavour drift along with her now.',8:' Now the ground joins in.'};
 function levelUp(L,grew,f0){
-  const f=formOf(L),F=formAt(f),V=VIEWS[2],end=f===LASTF,m=marksAt(L);V.form=[F.line||'sun',f];V.an=null;
-  const say=()=>{$('lvh').textContent=end&&grew?F.name:'Level '+L;$('lvp').textContent=grew?end?'Berry reached its last form at level '+L+'. '+levelLine(L,f):'Berry grew into '+F.name+'!'+(POWER[f]||(!F.line?'':F.line==='sun'?' Your lovely mix keeps it Classic.':' Your '+{run:'cardio',gym:'strength work',swim:'flow time'}[F.line]+' made it '+LINES[F.line].name+'.')):levelLine(L,f)};
+  const f=formOf(L),F=formAt(f),V=VIEWS[2],end=f===LASTF,m=marksAt(L);V.form=[F.line||'sun',f];V.an=null;V.grew=grew;
+  const say=()=>{$('lvh').textContent=grew?F.name:'Level '+L;$('lvh').className=grew?'nm':'';$('lvlb').textContent=grew?'Level '+L+(F.line?' · '+LINES[F.line].name:''):'Level up';$('lvp').textContent=grew?end?'Berry reached its last form at level '+L+'. '+levelLine(L,f):GSTEP[f]+(POWER[f]||(!F.line?'':F.line==='sun'?' Your lovely mix keeps it Classic.':' Your '+{run:'cardio',gym:'strength work',swim:'flow time'}[F.line]+' made it '+LINES[F.line].name+'.')):levelLine(L,f)};
   say();
-  if(grew){const o={from:[formAt(f0).line||'sun',f0],to:V.form,at:end?COMET.SP[f].skyAt.evolve:8,fn:()=>{unhold();if(end)say()}};if(end&&!reduce){$('lvh').textContent='Level '+L;$('lvp').textContent='…'}play(V,'evolve',o)}
+  if(grew){const o={from:[formAt(f0).line||'sun',f0],to:V.form,at:end?COMET.SP[f].skyAt.evolve:8,fn:()=>{unhold();say()}};if(!reduce){$('lvlb').textContent='Level up';$('lvh').className='';$('lvh').textContent='Level '+L;$('lvp').textContent=end?'…':'Look, something is happening!'}play(V,'evolve',o)}
   else SFX.play(end?COMET.SP[f].snd.level:starAt(L)?'star':'level');
   buzz([30,50,80])
-  $('lvlb').textContent='Level up';sayHide();$('lvup').showModal();GREW=grew?[F.line,f]:null;musicSync();
+  sayHide();$('lvup').showModal();GREW=grew?[F.line,f]:null;musicSync();
 }
 function feedEmber(){
   const G=game(stats());if(!G.fuel||feeding)return;
@@ -7069,38 +7688,73 @@ const TKO=['hi','hi2','risk','done','hit','save','save2','tap','tap2','tap3','re
 const TKV={
  s0:'Hi! I’m tiny. But I’m yours.|You move, I grow. That’s our little secret.|I’m a bit thirsty. One workout would help.|Mmm. Sunshine. Thank you.|We made the week! I felt a wiggle.|Oh! That tickled my roots.|More of that, please. It’s yummy.|Careful, I’m only a seed! Hehe.|What’s a level? Can I have one?|What will I become? You decide, with what you love to do.|Okay! I’ll nap in the soil.|There you are! I saved your spot.|My first sip ever. Delicious.',
  s1:'Good morning! Look, I have leaves!|I had a big stretch today. Did you?|My leaves droop a little. Shall we?|Two leaves up for today!|A whole week! I’m standing taller.|Woohoo! I felt that in my stem.|Straight to my roots. So good.|Hehe, that tickles. Again!|Run, lift, stretch, dance. Whatever you love, I become.|Level 5 is so close. I can smell strawberries.|Resting is growing too. I read that on a leaf.|You’re back! It was quiet without you.|Slurp. I think I just got bigger!',
- sun0:'Hey you. Today looks sweet.|A little bit of everything. That’s our recipe.|One workout and this week turns sweet again.|Done for today? You’re glowing.|Four days! That deserves whipped cream.|Yay! New day, new sparkle.|You never do the same thing twice. I love it.|Boop! I’m made of every sport you touch.|Try something silly this week. I like silly.|Psst. You’re my favourite human.|Take the day. Berries ripen while they rest.|I missed you! Come, the sun’s still out.|Sweeter already. Can you tell?',
- sun1:'Good morning, sunshine. Crown on!|You do the work, I do the sparkle.|This week needs one more pretty moment.|Today is officially ours.|Week complete. Curtsy, please.|That one had shine!|Balanced and beautiful. Just like you.|Yes, my queen?|Sweethearts are strong too, you know.|Your variety made this crown. I only wear it.|Even royals take off their crowns at night.|The palace was so quiet. Welcome home.|The royal treatment! I could get used to this.',
- sun2:'I’m in full bloom today. Come dance in it.|The light is perfect. So are you.|One petal is missing from this week. Let’s add it.|Today has all its petals.|The whole garden is cheering!|Did you see that? Petals everywhere!|You made something bloom today.|Careful, pollen! Achoo. Hehe.|Flowers don’t rush. They still arrive.|Every sport gave me one petal. Count them.|Night garden. Soft steps. Sleep well.|Seasons changed, I waited. You’re here now.|Morning dew. My favourite.',
- sun3:'I was a seed once. Look at us now.|Make a wish. Then lace up.|One star is missing this week. You have it.|Another star is up. I named it after you.|Four stars in a row. That’s a constellation.|They saw that sparkle from the moon!|You built a galaxy out of ordinary days.|Shhh. Listen. The stars are giggling.|Fifteen minutes made all of this. Imagine tomorrow.|I glow because you keep coming back.|Good night. I’ll keep the moon on.|Light years later, still you and me.|Stardust. It tastes like strawberry.',
- run0:'Shoes on? The path is calling!|I packed snacks. Let’s go somewhere.|One little walk and the week is safe.|Good steps today. The breeze agrees.|Four days! We’re basically explorers.|Wheee! Again sometime?|Wind in my leaves. Yes!|I can’t sit still. You noticed?|A walk counts. A slow walk counts too.|Let’s take the pretty way today.|Legs up. I’ll count clouds for us.|The path still remembers your shoes.|Zoom! I feel faster.',
- run1:'The forest is awake. Come see.|Follow me, I know where the flowers are.|One more trail and this week blooms.|Pretty steps today, my queen.|Four days, wild and free!|The birds stopped to watch you.|That was a wild one. I loved it.|Mind the thorns. Just kidding, I’m soft.|The first ten minutes are the hardest. Then it’s magic.|Wildflowers never ask if they’re fast enough.|Even the forest sleeps. You can too.|The trail grew flowers while you were gone.|Mmm. Mountain spring water.',
- run2:'Feel that breeze? That’s our cue.|Ribbons ready. Let’s make today twirl.|One light step and the week is tied with a bow.|Today floated by so nicely.|A full week, wrapped in ribbon!|Twirl! Did you see my ribbons?|You move like a song.|Catch me if you can! Hehe.|Breathe in for four, out for four. Nice, right?|You don’t have to be fast. You just have to be you.|Let the wind carry you today.|The breeze told me you’d come back.|Light as air. Thank you.',
- run3:'Wings out! Where are we flying today?|I was small once. Then you kept moving.|One more flight and this week has all its colours.|What a landing. Perfect ten.|A whole rainbow of a week!|Did you see the colours you left behind?|My wings are fluttering. That was you.|Soft! Butterfly wings. Okay, one more boop.|Nobody sees the caterpillar days. I do.|Changing is just growing with glitter on.|Fold your wings. Tomorrow’s sky is ours too.|I kept a flower warm for you.|Nectar! I’m all sparkly inside.',
- gym0:'Hi, strong one. Ready to lift something?|Chocolate on the outside, muscle on the inside.|One strong session and the week stays sweet.|You lifted, I melted. Perfect day.|Four days! That’s a whole box of chocolates.|Ooh, I felt that in my chocolate.|Strong and sweet. That’s you.|Careful, I melt. Hehe.|Small steps. Big sparkle.|Posture check! Shoulders down. Gorgeous.|Muscles grow while you nap. Science!|I stayed in a cool, dry place. For you.|Extra smooth today.',
- gym1:'Luxury strength, coming right up.|You bring the power, I bring the gold.|The week needs one more strong, shiny day.|Today was handmade by you.|Week complete. Only the finest.|Wow. Sparkles everywhere.|That one was pure gold.|Yes? I’m being fabulous over here.|Strong is a beautiful thing to be.|One more set? Only if you feel like it.|Good truffles need time to set. So do you.|Still golden. Still waiting. Hello!|Rich and smooth. Just like that.',
- gym2:'Good morning! Who ordered a strong cupcake?|Frosting on top, power underneath.|This week is missing its cherry. One workout!|Cherry on top. Today’s done.|Four days! Party hats, everyone!|Sprinkles! That called for sprinkles.|You’re baking something amazing.|Hey, that’s my frosting! Okay, one lick.|Every great cake started with an empty bowl.|Recipe: show up, mix, repeat.|Let it cool on the rack. Rest day!|Still fresh! I knew you’d be back.|Ooh, extra sweet today.',
- gym3:'Shine bright. We have things to lift.|Crystals grow slowly. Look how you shine now.|One more strong day to make this week sparkle.|Polished. Perfect. Today’s done.|A week like a jewel.|Cling! That was a strong one.|You’re stronger than you think. I counted.|Do I sparkle? You sparkle.|Pressure makes crystals. Love makes them pretty.|I was a little dipped berry once. You did this.|Queens rest. It’s in the rules.|Nothing dulls us. Come, let’s shine.|Sugar rush! The elegant kind.',
- swim0:'Breathe in. Breathe out. Hello, lovely.|Soft day? We can be soft and strong.|One gentle session keeps the week flowing.|So calm, so good. Well done today.|Four days of flow. Creamy!|Smooth like strawberry milk.|That stretched my whole day prettier.|Boop. Breathe with me?|Soft isn’t weak. Ask a river.|Shoulders down, chin up, smile.|Float a little. I’ll keep the rhythm.|There’s always a mat waiting for you here.|Creamy. One more sip?',
- swim1:'Layer by layer, you and me.|Roll out the mat, I’ll bring the cherry.|The week needs one more sweet layer.|Today’s layer: perfect.|A four-layer week! With a cherry!|Ooh, that one was graceful.|You moved like music today.|Spoon down! I’m not dessert. Hehe.|Long exhale. There. Isn’t that nice?|Balance is wobbling beautifully, many times.|Stretch, sip some tea, go to bed. Doctor Berry’s orders.|I saved you the cherry.|A topping just for me? You shouldn’t have. More!',
- swim2:'Hello from the lagoon! Come flow.|I grew a tail. What did you do today?|The tide needs one small wave from you.|Smooth waters today. That’s you.|A week the whole reef will talk about.|Splash! Shells for everyone.|You move like water now.|Do mermaids sweat? We glisten.|Follow your breath. It knows the way.|Every wave started as a tiny ripple.|Low tide. Rest on the warm sand.|I sang a little song until you came back.|Sea breeze and strawberries. Perfect.',
- swim3:'Good morning from cloud nine.|A pearl is just patience, polished.|One soft session and the sky clears.|Today feels like a rainbow.|Cloud nine, four days running.|That was so graceful the clouds clapped.|Look, you made a rainbow.|It’s fluffy up here. Come closer.|Calm is a superpower. You have it.|You carried us up here, one breath at a time.|Drift. The sky isn’t going anywhere.|I kept a cloud soft for you.|Like drinking sunshine.',
- y:'You did this. One sweet day at a time.|I have wings now. I still want to walk with you.|Even angels need a hand. One more this week?|Today is written in gold.|The whole sky is throwing petals.|I felt that in every petal I ever had.|Yes. Just like that.|Every Berry you ever grew is still in here.|I remember being a seed. You stayed.|There’s no level above this. There’s only us.|Rest. I’ll hold the light.|I knew you’d come. I always know.|It tastes like the very first drop.',
+ sun0:'Hello, you! I’ve been waiting for our next page.|Once upon a time there was a little berry. That’s me!|One workout and this week gets its happy ending.|Today’s page is full of little stars.|Four days! Twirl me, twirl me!|Yay! I saw that. I saw all of it!|Write that one down. It’s a good part.|Hehe! My bow is ticklish.|When I grow up I want to be like you.|Is it true that berries can be queens?|Rest days are the bedtime pages.|You’re back! I kept our bookmark in.|Slurp! Did I just grow a tiny bit?',
+ sun1:'Good morning! Slippers on. And a one, and a two.|The music is on. Shall we?|This week needs one more dance.|What a pretty step today. Take a bow.|Four days! Roses on the stage, please!|Bravo! Encore!|You make hard things look like dancing.|Mind the curls! Okay, one more.|Wobbly is fine. Even the best ones wobble.|Chin up, shoulders down. There. A rose.|Slippers off, feet up. That’s part of the dance.|The music waited for you. So did I.|Mmm, rose water.',
+ sun2:'Good morning! The castle is awake. So are you.|No dragons today. Just us and a workout.|One more brave deed and the week is ours.|Today’s adventure: done. With style.|The whole kingdom is cheering for you!|Hooray! Throw the petals!|My gown just sparkled. That was you.|Yes, my dear? I was practising my wave.|Princesses save themselves. And do squats.|Happily ever after starts with fifteen minutes.|Even castles close their gates at night.|The gate was open the whole time. Come in!|Fairy dew! It makes me glitter.',
+ sun3:'Welcome back, dear heart.|I was wrapped in a blanket once. Look at us now.|This week’s crown is missing one jewel. You have it.|Today is sewn into my gown. One little gold stitch.|Four stars in a row. I named them after you.|They saw that sparkle from the moon!|Every stitch of this gown is a day you showed up.|Careful with the train. It took us months.|A queen is just a girl who kept going.|Every gown I ever wore was a few weeks of you.|Good night. I’ll keep the moon on.|The throne felt big without you.|Stardust. It tastes like strawberry.',
+ run0:'Peekaboo! Is it outside time?|I found a leaf! It looks like you.|One little walk and the week is safe.|Good steps today. The squirrels agree.|Four days! We know every tree by name now.|Wheee! Again, again!|You smell like fresh air. I love it.|Boop! I rolled a little.|How far is far? Can we go there?|A walk counts. A slow walk counts too.|Curl up under a leaf. It’s nap weather.|I waited under our tree. Hi!|Dew drops! My favourite kind.',
+ run1:'My basket’s packed. Where are we going?|I know the pretty way. Follow me.|One more stroll and this week is full of flowers.|We came home with flowers today.|Four days! The meadow is clapping.|Look how far your feet carried you!|I picked a daisy for that one.|I know a shortcut. It’s longer, but prettier.|Every long walk starts at your own front door.|The first ten minutes are the hardest. Then it’s birdsong.|Lie in the grass. Let the clouds do the running.|The flowers kept asking about you.|Spring water! With a hint of clover.',
+ run2:'The forest is awake. Come quietly. Then run!|Soft steps, big heart. Ready?|One more trail and this week has all its colours.|What a lovely way to wear out your shoes.|Four days, wild and free!|The birds stopped to watch you.|My heart is fluttering. That was you.|Soft, right? Okay, one more pat.|You don’t have to be fast. Just be you.|Nobody sees the quiet mornings. I do.|Even the forest sleeps. You can too.|The breeze told me you’d come back.|Nectar! I’m all sparkly inside.',
+ run3:'Every tree is bowing. They heard you lace up.|I lived in an acorn once. Then you took me outside.|One branch of this week is still bare. Let’s make it bloom.|Today opened like a blossom.|Four days! It’s raining petals!|The whole wood felt that. Listen.|You leave flowers wherever you step.|Careful, you’ll shake the petals down.|Wildflowers never ask if they’re fast enough.|Big trees grow in tiny rings. One day at a time.|Roots do their best work at night.|The woods kept your trail soft for you.|Mountain water. The trees say thank you.',
+ gym0:'Hi, strong one! Carry me?|It smells like a bakery in here. You’re welcome.|One strong session and the week stays sweet.|You lifted, I melted. Perfect day.|Four days! That’s a whole box of chocolates.|Ooh! My sprinkles popped!|Strong and sweet. That’s you.|Careful, I’m soft inside.|How many cupcakes can you lift? Asking for me.|Posture check! Shoulders down. Gorgeous.|Muscles rise like cake. You have to let them rest.|I stayed in a cool, dry place. For you.|Mmm! Is that vanilla?',
+ gym1:'Aprons on! What are we making today?|Today’s recipe: one of you, one dumbbell, a smile.|This week is missing one ingredient. You.|Today came out of the oven perfectly.|Four days! The whole tray turned out golden.|Ding! That one’s done. Beautiful.|You’re baking something amazing.|No tasting before it cools! Okay, one bite.|Every great cake started with an empty bowl.|Lift, breathe, repeat. Fluffy, isn’t it?|Let it cool on the rack. Rest day!|Still warm! I knew you’d be back.|Ooh, extra sweet today.',
+ gym2:'Good morning, sweetness. Let’s be strong and pretty.|Crisp outside, soft inside. Balance!|One more strong day to fill the box.|Handmade by you. Today was a good one.|Four days! Only the finest.|Stronger and sweeter. Both at once.|You carried that like it was nothing.|Yes? I’m being fabulous over here.|Strong is a beautiful thing to be.|Sweet isn’t the opposite of strong.|Good things need time to set. So do you.|I saved you the prettiest one. Hello!|Liquid gold! Thank you, sugar.',
+ gym3:'Rise and shine, darling. The kingdom needs lifting.|I was a cupcake once. You did this.|One more layer and this week is a masterpiece.|The cherry is on top. Today’s done.|Four days! Cut the cake!|Magnificent. Did you feel that? I did.|You’re stronger than you think. I counted.|Don’t lick the gown. Everyone tries.|Queens lift each other up. Also heavy things.|Layer by layer. That’s how all of this was built.|Queens rest. It’s in the rules.|I saved you the corner piece.|Sugar rush! The elegant kind.',
+ swim0:'Good morning! Slow and soft, okay?|Let’s start slow and soft.|One gentle session keeps the week warm.|So calm, so good. Well done today.|Four days! I’m so proud, I wobble.|Ooh, that was soft and strong.|That stretched my whole day prettier.|Hehe! That tickles.|What’s your favourite kind of cloud?|Breathe in. Breathe out. See? We’re good at this.|Snuggle in. Tomorrow comes by itself.|I kept your spot warm.|Warm milk! Just right.',
+ swim1:'Good morning! Listen, the water’s humming.|Roll out the mat. I’ll hum along.|The week needs one small wave from you.|Smooth and easy today. That’s you.|Four days! Flowers for everyone!|You move like music.|That was so graceful. I held my breath.|Hehe! Point your toes.|Follow your breath. It knows the way.|Balance is just wobbling beautifully.|Quiet day. Float a little.|I sang a little song until you came back.|Fresh and cool. Perfect.',
+ swim2:'Hush. Everything is quiet and sparkling. Let’s move.|Long neck, soft shoulders. Ready when you are.|One soft session and the week shines.|Today shines like still water. Pretty.|Four days! Look how it sparkles!|That was graceful. Even the pond held still.|You move like water now.|Hello, lovely.|Soft isn’t weak. Ask a river.|Long exhale. There. Isn’t that nice?|Still water is beautiful too. Rest.|I kept the water still for you.|Melted snow! Fresh and a bit fancy.',
+ swim3:'The curtain is up. Shall we dance?|I came out of an egg, you know. Look at us now.|One more movement makes this week complete.|That was today’s most beautiful moment.|Four days! Take a bow!|So graceful the moon leaned in.|You make the water jealous.|Yes, my dear?|Slow is just another word for graceful.|Calm is a superpower. You have it.|The lake is asleep. You can be, too.|I kept your place right next to me.|Like drinking moonlight.',
+ y:'You did this. One sweet day at a time.|I have everything now. I still want to walk with you.|Even angels need a hand. One more this week?|Today is written in gold.|All four fairy tales are cheering.|I felt that all the way back to the seed.|Yes. Just like that.|Every Berry you ever grew is still in here.|I remember being a seed. You stayed.|There’s no level above this. There’s only us.|Rest. I’ll hold the light.|I knew you’d come. I always know.|It tastes like the very first drop.',
  z:'You found me. I was hiding behind the stars.|Secrets look good on you.|The night is long, the week is short. One more?|Quietly perfect.|The stars lined up just for you.|A shooting star just waved at us.|Shh. That was magic.|Not many have seen me. Hello.|Curious hearts find the best things.|Let’s keep this between us.|Night is my time. Sleep, I’ll watch over you.|Stars don’t leave. They wait for the dark.|Moon milk. Rare, and so good.'
 };
 // What it says the moment it reaches a form.
 const TKG={s1:'I have leaves! Real ones! Look, look!',
- sun:'I’m pink! I’m a tiny berry bud!|Strawberry. A real one! Smell me.|Sweetheart. Someone tucked a daisy in my leaves.|Royal berry. Is this crown really mine?|Sunkissed. I glow all the way around now.|Full bloom. Every petal is a day you showed up.|Moonberry. I drank the moonlight. Shh.|Berry galaxy. Look what your ordinary days became.',
- run:'Wildling! I can’t stop wiggling.|Wild berry. No fences for us.|Bramble. Pretty, with a bit of attitude.|Forest queen. The flowers crowned me.|Breeze. I barely touch the ground.|Ribbon dancer. Watch me twirl!|Butterfly. So that’s what the cocoon was for.|Rainbow chaser. And we caught it.',
- gym:'Dipped! In real chocolate!|Choco berry. Sweet and strong.|Truffle. Handle with care.|Golden truffle. Too fancy? Never.|Bonbon. All wrapped up with a bow.|Cupcake. With a cherry. You earned it.|Sugar crystal. All that work, and now I sparkle.|Praline queen. A little curtsy, please.',
- swim:'Milky. So soft, so calm.|Strawberry cream. Whipped to perfection.|Parfait. Layers! I have layers!|Sundae. There’s a cherry on me!|Milk wave. I flow now.|Mermaid. I have a tail!|Pearl. You opened the shell.|Cloud nine. We live here now.',
+ sun:'Look, I’m a bud! All wrapped up like a present.|Little berry! With the biggest bow in the garden.|Ballerina! Watch my toes. No, watch my bun!|Rose maiden. My hair takes all morning now.|Princess! Do I get a castle? Or snacks?|Fairy princess. Wings! Real ones! I’m never walking again.|Rose queen. Every rose here is a day you came.|Starlight queen. You gave me the whole night sky.',
+ run:'Acorn baby! This is my hat. And my house.|Raspberry girl! Curls for days.|Little red hood. The woods are ours now.|Meadow maiden. I’m wearing spring!|Fawn princess. I have ears! Soft ones! Feel!|Butterfly fairy. So that’s what all the steps were for.|Blossom queen. I bloom when you lace up.|Fairy of the woods. The forest knows your name.',
+ gym:'Cupcake baby! Fresh, warm and a bit crumbly.|Dipped berry! In real chocolate!|Little baker. Strong arms come from stirring.|Candyfloss maiden. My hair is a snack!|Macaron princess. Four flavours, one crown.|Honey fairy. Sweet wings, strong heart.|Chocolate queen. Seventy percent cocoa, all royal.|Sugar queen. I’m the cake now!',
+ swim:'Little egg! Crack. Hello, world!|Snow berry! White as milk, sweet as you.|Snowdrop dancer. The first flower that dares to dance.|Mermaid! I have a tail! Look at it go!|Snow princess. There’s a tiny village on my skirt!|Dragonfly fairy. I can stand still in the air.|Pearl queen. You opened the shell.|Swan ballerina. So this is what grace feels like.',
  y:'So this is what you were growing all along.',
  z:'Shhh. Only you know.'};
 const TALKK='berry.talk.v1',TK={on:true,t:0,q:'',n:0,b:''};
 try{const r=JSON.parse(localStorage.getItem(TALKK)||'{}')||{};TK.on=r.on!==false;TK.t=+r.t||0;TK.q=''+(r.q||'');TK.n=+r.n||0;TK.b=''+(r.b||'')}catch(e){}
 const tkSave=()=>{try{localStorage.setItem(TALKK,JSON.stringify(TK))}catch(e){}};
 const voiceOf=(line,f)=>f===LASTF?'y':f===EGGF?'z':f<2?'s'+f:(line||'sun')+((f-2)>>1);
-const line1=k=>{const F=formAt(E.f),i=TKO.indexOf(k);return TKV[voiceOf(F.line,E.f)].split('|')[i]};
+// what every form says in its own words
+const TKF={
+sun2:{hi:'Hello, you! I’m all wrapped up and ready.',tap:'Hehe! Careful, I might unwrap.',hit:'Four days! I wiggled out of my blanket!',feed:'Slurp! Did I just grow a tiny bit?',rest:'A rest day? Tuck me in, please.'},
+sun3:{hi:'Good morning! My bow is on straight. Let’s go!',tap:'Hehe! My bow is ticklish.',hit:'Four days! Twirl me, twirl me!',feed:'Yum! I can feel my seeds tingle.',rest:'Rest days are the bedtime pages.'},
+sun4:{hi:'Good morning! Slippers on. And a one, and a two.',tap:'Mind the bun! Okay, one more.',hit:'Four days! Roses on the stage, please!',feed:'Mmm! That puts a spring in my toes.',rest:'Slippers off, feet up. That’s part of the dance.'},
+sun5:{hi:'I brushed my hair a hundred times. Shall we?',tap:'Mind the curls! Okay, one more.',hit:'Four days! A rose opened for every one of them.',feed:'Mmm, rose water.',rest:'Let your hair down today. I’ll show you how.'},
+sun6:{hi:'Good morning! The castle is awake. So are you.',tap:'Yes, my dear? I was practising my wave.',hit:'Four days! The whole kingdom is cheering for you!',feed:'Strawberry tea! My favourite.',rest:'Even castles close their gates at night.'},
+sun7:{hi:'Good morning! I flew one loop around the castle already.',tap:'Make a wish. I know a fairy. It’s me.',hit:'Four days! My wings are glittering all by themselves!',feed:'Fairy dew! It makes me glitter.',rest:'Even wings need folding sometimes.'},
+sun8:{hi:'Welcome, dear heart. The roses are open.',tap:'Every rose here has a story. Most of them are about you.',hit:'Four days! The whole garden is in bloom!',feed:'Rose water. A queen could get used to this.',rest:'Roses close at night. So should you.'},
+sun9:{hi:'Welcome back, dear heart. The stars are set.',tap:'Careful with the train. It took us months.',hit:'Four stars in a row. I named them after you.',feed:'Stardust. It tastes like strawberry.',rest:'Good night. I’ll keep the moon on.'},
+run2:{hi:'Peekaboo! Is it outside time?',tap:'Boop! I rolled a little.',hit:'Four days! I’m the happiest nut in the woods.',feed:'Dew drops! My favourite kind.',rest:'Hat down, eyes closed. It’s nap weather.'},
+run3:{hi:'Good morning! Curls fluffed, shoes on. Let’s go!',tap:'Boing! That was a curl.',hit:'Four days! We know every tree by name now.',feed:'Dew drops! My curls love them.',rest:'Curl up under a leaf. I know all about curls.'},
+run4:{hi:'My basket’s packed. Where are we going?',tap:'Grandma says hi. She likes you.',tap2:'The wolf? He jogs with us now.',hit:'Four days! The basket is full of flowers.',feed:'Spring water! One sip for me, one for Grandma.',rest:'Hood up, kettle on. Today we stay in.'},
+run5:{hi:'Good morning! I braided half the meadow into my hair.',tap:'Hehe! That tickles the poppies.',hit:'Four days! The meadow is clapping.',feed:'Spring water! With a hint of clover.',rest:'Lie in the grass. Let the clouds do the running.'},
+run6:{hi:'The forest is awake. Come quietly. Then run!',tap:'Soft, right? Okay, one more pat.',hit:'Four days, wild and free!',feed:'Clover tea! My ears are wiggling.',rest:'Even the forest sleeps. You can too.'},
+run7:{hi:'Good morning! The wind is soft and so are we.',tap:'I’m fluttering. My heart or my wings. Both.',hit:'Four days! I drew a heart in the air for you.',feed:'Nectar! I’m all sparkly inside.',rest:'Butterflies rest on flowers. Pick a soft one.'},
+run8:{hi:'Good morning, dear heart. I opened early for you.',tap:'Careful, you’ll shake the petals down.',hit:'Four days! It’s raining petals!',feed:'Spring rain. My buds say thank you.',rest:'Every tree has quiet days. Have one too.'},
+run9:{hi:'Every tree is bowing. They heard you lace up.',tap:'The little bird likes you. She doesn’t sing for everyone.',hit:'Four days! The whole wood is singing.',feed:'Mountain water. The trees say thank you.',rest:'Roots do their best work at night.'},
+gym2:{hi:'Hi, strong one! I’m fresh from the oven.',tap:'Careful, I’m still warm.',hit:'Four days! I rose! Did you see me rise?',feed:'Mmm! Is that vanilla?',rest:'Muscles rise like cake. You have to let them rest.'},
+gym3:{hi:'Hi, strong one! Carry me?',tap:'Careful, I’m soft inside.',hit:'Four days! That’s a whole box of chocolates.',feed:'Mmm! Warm chocolate milk?',rest:'Chocolate needs time to set. So do muscles.'},
+gym4:{hi:'Aprons on! What are we making today?',tap:'No tasting before it cools! Okay, one bite.',hit:'Four days! The whole tray turned out golden.',feed:'A pinch of sugar! Just like that.',rest:'Let it cool on the rack. Rest day!'},
+gym5:{hi:'Good morning! My hair is extra fluffy today.',tap:'Don’t eat my hair! Okay, just the tip.',hit:'Four days! Spin me, spin me!',feed:'Ooh, extra sweet today.',rest:'Soft day, soft socks. That’s the rule.'},
+gym6:{hi:'Good morning, sweetness. Let’s be strong and pretty.',tap:'Yes? I’m being fabulous over here.',hit:'Four days! One for every colour in the box.',feed:'Pistachio! How did you know?',rest:'Good things need time to set. So do you.'},
+gym7:{hi:'Good morning! The bees are up. So are we.',tap:'The bees are impressed. And they lift a lot.',hit:'Four days! That was pure gold!',feed:'Liquid gold! Thank you, sugar.',rest:'Honey never hurries. It gets there.'},
+gym8:{hi:'Rise and shine, darling. The kingdom needs lifting.',tap:'Seventy percent cocoa, a hundred percent yours.',hit:'Four days! Open the gold box!',feed:'Hot chocolate. The royal recipe.',rest:'Queens rest. It’s in the rules.'},
+gym9:{hi:'Good morning, darling. The cake is up. Me, I mean.',tap:'Don’t lick the gown. Everyone tries.',hit:'Four days! Cut the cake!',feed:'Sugar rush! The elegant kind.',rest:'Even the tallest cake rests before the party.'},
+swim2:{hi:'Tap, tap. Is it morning out there?',tap:'Careful, eggshell! Hehe.',tap2:'What’s outside? Tell me about the sky.',hit:'Four days! I did a happy little crack.',feed:'Warm milk! Just right.',rest:'Snuggle in. Tomorrow will hatch by itself.'},
+swim3:{hi:'Good morning! Soft and fresh, just like us.',tap:'Hehe! You’ve got cream on your finger.',tap2:'White berries are berries too. Just a bit shy.',hit:'Four days! With cream on top!',feed:'Warm milk! With a drop of honey.',rest:'Soft blanket, soft socks. Soft everything.'},
+swim4:{hi:'Good morning! I came up through the snow just for you.',tap:'Ting! That’s the sound of a snowdrop.',tap2:'The first flower of the year is never late. Neither are you.',hit:'Four days! Spring came early!',feed:'Melted snow! Fresh and a bit fancy.',rest:'Petals closed, lights off. Good night.'},
+swim5:{hi:'Good morning! Listen, the water’s humming.',tap:'Splash! Oops. That was my tail.',tap2:'Do mermaids sweat? We glisten.',hit:'Four days! The whole reef will talk about it!',feed:'Sea breeze and strawberries. Perfect.',rest:'Low tide. Float a little.'},
+swim6:{hi:'Hush. Everything is quiet and sparkling. Let’s move.',tap:'Cold nose, warm heart. Hello!',tap2:'The tiny village on my skirt? They’re all cheering for you.',hit:'Four days! Snow angels for everyone!',feed:'Snowflakes! They melt on my tongue.',rest:'Snow day! Nobody has to go anywhere.'},
+swim7:{hi:'Good morning! The pond is a mirror today. You look lovely.',tap:'I can stand still in the air. Want to see?',tap2:'Soft isn’t weak. Ask a river.',hit:'Four days! The lilies all opened at once!',feed:'Lily dew. So that’s what calm tastes like.',rest:'Still water is beautiful too. Rest.'},
+swim8:{hi:'Good morning, dear heart. The shell is open.',tap:'Mind the pearls, dear. They took years.',tap2:'A pearl is just patience, polished.',hit:'Four days! A whole string of pearls!',feed:'Sea water and moonlight. A queen’s breakfast.',rest:'The tide goes out. Let it.'},
+swim9:{hi:'The curtain is up. Shall we dance?',tap:'Careful with the feathers. They’re for the last act.',tap2:'Under every swan there are busy little feet. I see yours.',hit:'Four days! A standing ovation!',feed:'Like drinking moonlight.',rest:'The lake is asleep. You can be, too.'}
+};
+const sayOf=(line,f,k)=>{const o=TKF[line+f];return o&&o[k]||TKV[voiceOf(line,f)].split('|')[TKO.indexOf(k)]},line1=k=>sayOf(formAt(E.f).line,E.f,k);
 const growLine=(line,f)=>f===LASTF?TKG.y:f===EGGF?TKG.z:f<2?TKG.s1:TKG[line||'sun'].split('|')[f-2];
 const lastAct=()=>{const t=key(today());let b='';for(const k in days)if(k<=t&&k>b&&active(days[k]))b=k;return b};
 // Where the week stands, in one short sentence.
@@ -7446,7 +8100,7 @@ function wdgArt(){
 }
 function wdgLook(have){
   const sig=wdgKey();if(have===sig)return;
-  const F=formAt(E.f),k=frameKey(F.line,E.f),v=TKV[voiceOf(F.line,E.f)].split('|'),say=(...a)=>{const l=a.map(n=>v[TKO.indexOf(n)]),s=l.filter(x=>x.length<=46);return s.length?s:l.sort((p,q)=>p.length-q.length).slice(0,1)};
+  const F=formAt(E.f),k=frameKey(F.line,E.f),say=(...a)=>{const l=a.map(n=>sayOf(F.line,E.f,n)),s=l.filter(x=>x.length<=46);return s.length?s:l.sort((p,q)=>p.length-q.length).slice(0,1)};
   WGP.look({data:JSON.stringify({sig,name:F.name,...(SK=>SK?{hi:SK.p[0],lo:SK.p[1],bg:SK.p[2],main:SK.e,fact:SK.ink?SK.p[0]:SK.h,over:FM}:{hi:FPAL[k][0],lo:FPAL[k][1],bg:FPAL[k][2],main:FPAL[k][3],fact:k==='start'?'#FFB27A':k==='gym'?'#FFA184':FPAL[k][0],over:E.f>3?FM:1})(SKIN[looks().box[0]]),icon:EMB[k],
     say:{calm:say('hi','hi2','tap2','tap3'),blaze:say('done','save','save2'),hit:say('hit','done'),risk:say('risk'),sleep:['Zzz.',...say('rest')]},art:wdgArt()})}).catch(()=>{});
 }
@@ -7466,7 +8120,7 @@ if(WGP&&WGP.addListener)try{WGP.addListener('go',e=>wdgGo(e&&e.to))}catch(e){}
 // ---------- update log ----------
 // Newest first. NEWS[0].v must be the number in sw.js. Each update adds one entry; it opens once by itself on phones that had an older version.
 const NEWSK='berry.news.v1',NEWS=[
-  {v:8,d:'24 Dec 2026',l:[['New','A brand-new Berry','She flies now, with a tail that streams in the wind. She grows from a tiny seed through 35 forms in four flavours, all the way to level 70.'],
+  {v:8,d:'24 Dec 2026',l:[['New','A brand-new Berry','She grows up like in a fairy tale: from a tiny seed to a queen, with a new gown at every step. Four flavours, 35 forms, all the way to level 70.'],
    ['New','375 looks to dress up','Bows, tiaras, wings, trails, scenes and little friends, all drawn just for Berry. 219 are in the shop, the rest come from achievements and secrets.'],
    ['New','Berry talks to you','She says hello, cheers when you save a workout and tells you what the week still needs. Tap her any time.'],
    ['New','Music and sounds','Every flavour has its own soft song. Tap the speaker next to Berry for off, soft or full.'],
@@ -7588,7 +8242,7 @@ function paceDue(){
   if(S||feeding||document.hidden||document.querySelector('dialog[open]')){setTimeout(paceDue,900);return}
   const {L0,f0}=PACE,L1=levelOf(fed).L,f1=formOf(L1);PACE=null;paceDone();
   if(CURT!=='today')showTab('today');levelUp(L1,f1>f0,f0);
-  if(f1<LASTF)$('lvp').textContent='Levels are faster now, so the XP you already poured takes Berry from level '+L0+' to '+L1+'.'+(f1>f0?' She grew into '+formAt(f1).name+'.':'')+(()=>{const G=game(stats()),x=G.coins-QST.c-G.A.co-eggN()*COIN.egg-blocks(G.g)*5-G.g.hits*50;return x>0?' Training pays more too: '+x.toLocaleString('en')+' extra petals for what you already did.':''})();
+  if(f1<LASTF)$('lvp').textContent='Levels are faster now, so the XP you already poured takes Berry from level '+L0+' to '+L1+'.'+(f1>f0?' Say hello to the '+formAt(f1).name+'!':'')+(()=>{const G=game(stats()),x=G.coins-QST.c-G.A.co-eggN()*COIN.egg-blocks(G.g)*5-G.g.hits*50;return x>0?' Training pays more too: '+x.toLocaleString('en')+' extra petals for what you already did.':''})();
 }
 paceDue();
 }
