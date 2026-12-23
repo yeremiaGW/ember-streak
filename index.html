@@ -609,6 +609,8 @@ input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible,c
 #inb.top{bottom:auto;top:max(76px,calc(env(safe-area-inset-top,0px) + 72px),calc(var(--safe-area-inset-top,0px) + 72px))}#inb.up{bottom:max(122px,calc(env(safe-area-inset-bottom,0px) + 114px),calc(var(--safe-area-inset-bottom,0px) + 114px))}
 #ingo{position:absolute;left:20px;right:20px;width:auto;max-width:412px;margin:0 auto;bottom:max(26px,calc(env(safe-area-inset-bottom,0px) + 18px),calc(var(--safe-area-inset-bottom,0px) + 18px));min-height:60px;font-size:20px}
 @media(prefers-reduced-motion:no-preference){#ingo{animation:ingo .28s steps(5)}@keyframes ingo{from{transform:translateY(40px);opacity:0}}}
+.pay{border-radius:10px;background:#121211;padding:4px 12px;margin-top:14px}.pay .fold h2{font-size:16px}.pay.fd:not(.open)>.fold{margin-bottom:0}.pay+.fz{margin-top:8px}
+.payr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;padding:9px 0;border-top:1px solid #2A2A27}.payr b{font:700 15px/1.25 Archivo,sans-serif}.payr .n{font:800 15px/1.25 Archivo,sans-serif;white-space:nowrap;color:#F2C94C}.payr .lb{grid-column:1/-1;margin:0}.payr.on .lb{color:var(--o)}
 </style>
 <script id="pre">try{if(localStorage.getItem('ember.intro.v1')!=='1'&&!localStorage.getItem('ember.live.v1')&&!location.hash)document.documentElement.classList.add('pre')}catch(e){}</script>
 </head>
@@ -802,9 +804,10 @@ input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible,c
 
   <section aria-label="Shop" data-tab="ember" data-v="shop" id="shopsec" hidden>
     <div class="row"><h2 class="sh" id="coinh">0 cinders</h2><p class="lb" id="shopcount"></p></div>
+    <div class="fd pay" id="paysec"><button type="button" class="fold" data-fold="paysec" aria-expanded="false"><h2>What pays</h2><span class="lb" id="payw"></span></button><div class="wx" id="payt"></div></div>
     <div class="fz" id="fzcard"><canvas id="fzcv" width="8" height="8" aria-hidden="true"></canvas><div><b>Streak freeze</b><p class="lb" id="fzhave">Holding 0 of 2</p></div><button type="button" class="buy" id="fzbuy"></button></div>
     <div id="shop"></div>
-    <p class="note">Tap a picture to try a look on, tap its price twice to buy it. You earn 10 cinders for every 15 minutes, 100 for a week on goal, 25 for each level, 20 to 250 for each medal, and more from quests. The pricier a look, the more it does: rare ones move, epic ones change the strike and have their own sound, legendary ones take over the stage. A streak freeze covers one missed week by itself; you can hold two.</p>
+    <p class="note">Tap a picture to try a look on, tap its price twice to buy it. The pricier a look, the more it does: rare ones move, epic ones change the strike and have their own sound, legendary ones take over the stage. A streak freeze covers one missed week by itself; you can hold two.</p>
   </section>
 
   <section aria-label="Evolution" data-tab="ember" data-v="evo" hidden>
@@ -972,7 +975,7 @@ input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible,c
     <li>New medals pay cinders: 20 for bronze, 40 silver, 80 gold, 150 ember, 250 star. The older ones pay XP and 20 cinders.</li>
     <li>Everything you logged before counts. Six achievements are secret until you find them.</li></ul></details>
   <details><summary>Cinders and the shop</summary>
-    <ul><li>Workouts also earn <b>cinders</b>: 10 for every 15 minutes (or a ticked day), 100 for each week on goal, 25 for each level and 20 to 250 for each medal. Everything you logged before counts too.</li>
+    <ul><li>Workouts also earn <b>cinders</b>: 20 for every 15 minutes (or a ticked day), 200 for each week on goal, 50 for each level and 20 to 250 for each medal. Every week in a row adds 20 to the goal, up to 200 more. The first time you do a workout pays 50. Everything you logged before counts too, and <b>What pays</b> in the shop shows it all.</li>
     <li>Spend them in the <b>shop</b> on the Ember tab: <span id="shopn"></span> looks in four rarities. Common ones stand still, rare ones move by themselves, epic ones change Ember’s strike and have their own sound, and legendary ones take over the stage.</li>
     <li>Tap a picture to try a look on. Tap its price, then <b>Buy?</b>, to buy it. Bought looks are yours for good and are saved in backups.</li>
     <li>Cinders are separate from XP: spending them never slows Ember’s levels.</li></ul></details>
@@ -1350,9 +1353,9 @@ function stats(){
   let s=0,w=monday(t);
   if(!hit(key(w)))w=add(w,-7);
   for(;;){const k=key(w);if(hit(k))s++;else if(!frz(k))break;w=add(w,-7)}
-  let best=0,run=0,prev=null;
-  for(const k of Object.keys(counts).filter(hit).sort()){let p=prev?key(add(parse(prev),7)):'';while(p&&p<k&&frz(p))p=key(add(parse(p),7));run=p===k?run+1:1;best=Math.max(best,run);prev=k}
-  return{s,best,counts,cw,week:counts[cw]||0,hitNow:hit(cw),lit:active(days[key(t)]),hit,frz};
+  let best=0,run=0,prev=null;const seq=[];
+  for(const k of Object.keys(counts).filter(hit).sort()){let p=prev?key(add(parse(prev),7)):'';while(p&&p<k&&frz(p))p=key(add(parse(p),7));run=p===k?run+1:1;seq.push(run);best=Math.max(best,run);prev=k}
+  return{s,best,seq,counts,cw,week:counts[cw]||0,hitNow:hit(cw),lit:active(days[key(t)]),hit,frz};
 }
 
 // ---------- pixel drawing ----------
@@ -2974,7 +2977,7 @@ function renderSnd(){
 addEventListener('click',()=>SFX.wake(),{capture:true});
 // The sound that goes with a message on screen.
 const RECS=/Long run|Iron hour|Deep water|Big day/;
-function ding(m){SFX.play(/^Week hit|^All three/.test(m)?'goal':/ Relic: |grew to stage/.test(m)?'relic':/^Achievement|achievements unlocked/.test(m)?RECS.test(m)?'record':'award':/^Relic|grew to stage/.test(m)?'relic':/^Quest done/.test(m)?'quest':/freeze/.test(m)?'freeze':'')}
+function ding(m){SFX.play(/^Week hit|^All three/.test(m)?'goal':/ Relic: |grew to stage/.test(m)?'relic':/^Achievement|achievements unlocked/.test(m)?RECS.test(m)?'record':'award':/^Relic|grew to stage/.test(m)?'relic':/^Quest done|^First time/.test(m)?'quest':/freeze/.test(m)?'freeze':'')}
 
 // ---------- game: XP, levels, achievements ----------
 const XPB=[10,15,20],WEEKXP=50,FORM_LV=[1,2,5,10,18,25,31,37,43,50,70],ROMAN=['I','II','III','IV','V'];
@@ -2988,14 +2991,14 @@ const starAt=L=>L>50&&L<66&&(L-50)%3===0,marksAt=L=>({marks:L<26||L>65?0:L<50?L-
 const dayXP=o=>{if(!active(o))return 0;let x=0;parts(o).forEach(([,m,l])=>{x+=m/STEP*XPB[l-1]});return x||10};
 function gstats(st){
   const g={act:0,run:0,gym:0,swim:0,day:0,tot:0,hard:0,mod:0,easy:0,tri:0,triw:0,row:0,wdays:0,mdays:0,kc:0,xp:0,tk:0,hits:0,back:0,fmon:0,fqtr:0,wkM:0,moM:0,mond:0,wend:0,seven:0,two:0,dbl:0,bal:0,s3:0,s4:0,s6:0};
-  const wk={},mo={},wd=[0,0,0,0,0,0,0],yr=new Set(),sr={},sp={},ks=Object.keys(days).filter(k=>active(days[k])).sort(),t=today();let run=0,prev=null;
+  g.first={};const wk={},mo={},wd=[0,0,0,0,0,0,0],yr=new Set(),sr={},sp={},ks=Object.keys(days).filter(k=>active(days[k])).sort(),t=today();let run=0,prev=null;
   SPORTS.forEach(([id])=>{g[id+'T']=g[id+'D']=g[id+'H']=g[id+'R']=g[id+'W']=0;sr[id]=0;sp[id]=''});
   for(const k of ks){
     const o=days[k],d=parse(k),w=key(monday(d)),m=k.slice(0,7),n=mins(o),i=(d.getDay()+6)%7;let kinds=0;
     g.act++;g.xp+=dayXP(o);g.tot+=n;if(!n)g.tk++;g.day=Math.max(g.day,n);wd[i]++;yr.add(k.slice(5,7));
     if(k.endsWith('-01-01'))g.s3=1;if(k.endsWith('-13')&&i===4)g.s4=1;
     const W=wk[w]=wk[w]||{c:0,m:0,s:{},e:0},M=mo[m]=mo[m]||{c:0,m:0,s:{}},y=key(add(d,-1));W.c++;W.m+=n;M.c++;M.m+=n;if(i>4)W.e++;
-    const B=bySport(o);
+    const B=bySport(o);parts(o).forEach(q=>{if(q[1]>=STEP&&!g.first[q[0]])g.first[q[0]]=k});
     for(const id in B){const [v,L]=B[id];kinds++;if(L===3)g.hard++;else if(L===2)g.mod++;else g.easy++;W.s[id]=(W.s[id]||0)+v;M.s[id]=(M.s[id]||0)+v;
       if(BASE.includes(id)){g[id]=Math.max(g[id],v);g[id+'T']+=v;g[id+'D']++;if(L===3)g[id+'H']++;sr[id]=sp[id]===y?sr[id]+1:1;sp[id]=k;g[id+'R']=Math.max(g[id+'R'],sr[id])}}
     if(kinds>1)g.dbl++;if(B.run&&B.gym&&B.swim)g.tri++;
@@ -3012,7 +3015,7 @@ function gstats(st){
     if(M.m&&M.c>=4&&new Date(y,n,1,12)<=t&&Math.max(...Object.values(M.s))*2<=M.m)g.bal++}
   if(ks.length){const f=ks[0];if(active(days[(+f.slice(0,4)+1)+f.slice(4)]))g.s6=1}
   g.mond=wd[0];g.each=Math.min(...wd);g.year=yr.size;
-  g.best=st.best;g.xp+=g.hits*WEEKXP;g.weigh=Object.keys(wlog).length;
+  g.best=st.best;g.seq=st.seq;g.xp+=g.hits*WEEKXP;g.weigh=Object.keys(wlog).length;
   const sv=Object.values(H.steps);g.steps=Math.max(0,...sv);g.st10=sv.filter(v=>v>=10000).length;g.stT=sv.reduce((a,b)=>a+b,0);
   const L=sessions.reduce((a,x)=>x.t>LIFE.to?lifeAdd(a,x):a,{...LIFE});g.long=L.long;g.hrN=L.hr;g.z5=L.z5;g.z2=L.z2;g.s1=L.early;g.s2=L.late;g.s5=LIFE.taps>=50?1:0;
   g.lv=levelOf(fed).L;const f=formOf(g.lv),ps=FORMN.filter(n=>n<=f&&paths[n]).map(n=>paths[n]);g.forms=f+1;g.lines=new Set(ps).size;g.qn=QST.n||0;g.qs=QST.sn||0;g.fedx=fed;
@@ -3194,10 +3197,13 @@ const lockTxt=it=>it[2][0]==='@'?it[2].slice(1)+' branch 25%':it[2][0]==='!'?'Se
 // What each medal unlocks, in words: 'Laurel wreath and the title Keeper of Months'
 const KINDN={bg:' scene',spark:' sparks',aura:' aura',box:' text box',trail:'',hit:' strike'},rewN=(c,it)=>c==='title'?'the title “'+it[1]+'”':it[1]+(KINDN[c]||'');
 const REW={};for(const c in COS)COS[c][1].forEach(it=>{if(it.length>2&&!'$@!'.includes(it[2][0])){const k=it[2]+':'+it[3];REW[k]=REW[k]?REW[k]+' and '+rewN(c,it):rewN(c,it)}});
-// Cinders (the shop currency, 'coins' in the code): 5 for every 15 minutes (or a ticked day), 50 for a week on goal, 20 to 250 for each medal (payOf).
+// Cinders (the shop currency, 'coins' in the code). COIN: every 15 minutes or a ticked day (blk), a week on goal (week), more for every week in a row (row, up to rowN times),
+// the first time someone does a workout for 15 minutes (one), a level (lv) and a secret (egg). Medals pay by payOf, quests by QR. Rates may go up, never down.
 // The balance is worked out from the log, minus what the owned shop looks cost, so it survives backups and edits.
-const COIN={blk:10,week:100,lv:25,egg:150,max:440},SHOP=[];for(const c in COS)COS[c][1].forEach(it=>{if(it[2]==='$')SHOP.push({c,it,k:c+':'+it[0]})});
-const coinsOf=(g,A)=>(Math.floor(g.tot/STEP)+g.tk)*COIN.blk+g.hits*COIN.week+Math.max(0,g.lv-1)*COIN.lv+eggN()*COIN.egg+A.co;
+const COIN={blk:20,week:200,row:20,rowN:10,one:50,lv:50,egg:150},SHOP=[];for(const c in COS)COS[c][1].forEach(it=>{if(it[2]==='$')SHOP.push({c,it,k:c+':'+it[0]})});
+// The streak bonus of a week that is the nth on goal in a row
+const rowPay=n=>COIN.row*Math.min(COIN.rowN,Math.max(0,n-1)),blocks=g=>Math.floor(g.tot/STEP)+g.tk;
+const coinsOf=(g,A)=>blocks(g)*COIN.blk+g.hits*COIN.week+g.seq.reduce((a,n)=>a+rowPay(n),0)+Object.keys(g.first).length*COIN.one+Math.max(0,g.lv-1)*COIN.lv+eggN()*COIN.egg+A.co;
 const spentCoins=()=>SHOP.reduce((a,x)=>a+(OWN[x.k]?x.it[3]:0),0);
 const coinTxt=n=>n.toLocaleString('en')+' cinder'+(n===1?'':'s');
 // ---------- weekly quests ----------
@@ -3347,12 +3353,19 @@ function renderXP(GM){
 }
 // XP a week and XP per workout at the pace of the last four weeks (all time if those are empty). The weekly bonus and quests count too.
 function pace(){
-  const ks=Object.keys(days).filter(k=>active(days[k])).sort();if(!ks.length)return{wk:200,each:50};
+  const ks=Object.keys(days).filter(k=>active(days[k])).sort();if(!ks.length)return{wk:200,each:50,bl:8,hit:1,q:60};
   const t=today(),t0=key(add(t,-27)),rec=ks.filter(k=>k>=t0),use=rec.length?rec:ks,span=k=>Math.max(1,Math.min(rec.length?4:1e4,(t-parse(k))/6048e5+.15)),n=span(use[0]),c={};
-  use.forEach(k=>{const w=key(monday(parse(k)));c[w]=(c[w]||0)+1});const hit=Object.values(c).filter(v=>v>=GOAL).length;
+  let bl=0;use.forEach(k=>{const w=key(monday(parse(k))),m=mins(days[k]);c[w]=(c[w]||0)+1;bl+=m?m/STEP:1});const hit=Object.values(c).filter(v=>v>=GOAL).length;
   const all=Math.max(1,(t-parse(ks[0]))/6048e5+.15),x=use.reduce((a,k)=>a+dayXP(days[k]),0)+hit*WEEKXP+Math.min(140,QST.x/all)*n;
-  return{wk:Math.max(20,x/n),each:Math.max(10,x/use.length),n:use.length/n};
+  return{wk:Math.max(20,x/n),each:Math.max(10,x/use.length),n:use.length/n,bl:bl/n,hit:hit/n,q:Math.min(220,QST.c/all)};
 }
+// Cinders a week at that pace: minutes, goal with its streak bonus, and quests
+function payWeek(st){const p=pace();return Math.max(60,p.bl*COIN.blk+Math.min(1,p.hit)*(COIN.week+rowPay(st.hitNow?st.s:st.s+1))+p.q)}
+// Cinders this week has paid so far. Levels and medals have no date, so they are not in it.
+function weekPay(st,g){
+  let m=0,t=0;const m0=monday(today());for(let i=0;i<7;i++){const o=days[key(add(m0,i))];if(active(o)){const n=mins(o);if(n)m+=n;else t++}}
+  const first=Object.values(g.first).filter(k=>key(monday(parse(k)))===st.cw).length,q=QST.w===st.cw?QST.list.reduce((a,x,i)=>a+(QST.done[i]?QR[qTier(x)][0]:0),0)+(QST.sw?SWEEP[0]:0):0;
+  return(Math.floor(g.tot/STEP)-Math.floor((g.tot-m)/STEP)+t)*COIN.blk+(st.hitNow?COIN.week+rowPay(st.s):0)+first*COIN.one+q}
 // The next form as a dark shape, and what it still takes at that pace: workouts when it is close, weeks or months when it is not.
 let nextKey='',FUEL=0;
 function renderNext(lv,f){
@@ -3558,14 +3571,21 @@ function render(){
   // shop
   $('coinh').innerHTML='<i class="coin"></i>'+coinTxt(GM.bal);
   $('shopcount').textContent=SHOP.filter(x=>OWN[x.k]).length+' of '+SHOP.length+' owned';
+  {const s=st.hitNow?st.s:st.s+1,left=GOAL-st.week,L=[['15 minutes, or a ticked day',COIN.blk,''],
+    ['Week on goal',COIN.week,st.hitNow?'Paid this week':plural(left,'more day')+' this week '+(left>1?'pay ':'pays ')+(COIN.week+rowPay(s)),st.hitNow],
+    ['Every week in a row','+'+COIN.row,'Up to +'+COIN.row*COIN.rowN+' a week'+(rowPay(s)?'. You’re at +'+rowPay(s):', from week 2 on'),rowPay(s)>0],
+    ['First time you do a workout',COIN.one,'15 minutes or more. '+Object.keys(GM.g.first).length+' of '+WK.length+' tried'],
+    ['Quest',QR[1][0]+' to '+QR[3][0],'All three in a week: '+SWEEP[0]+' more'],['Level',COIN.lv,'You’re at level '+GM.g.lv],['Medal',PAY[0]+' to '+PAY[4],GM.A.n+' of '+GM.A.tot+' won'],['Secret',COIN.egg,eggN()+' of 12 found']];
+    $('payw').innerHTML='This week <i class="coin" style="margin-left:.3em"></i>'+weekPay(st,GM.g).toLocaleString('en');
+    $('payt').innerHTML=L.map(([n,p,x,on])=>'<div class="payr'+(on?' on':'')+'"><b>'+n+'</b><span class="n">'+p+'</span>'+(x?'<p class="lb">'+x+'</p>':'')+'</div>').join('')}
   const fzn=FZ.have.length,fzb=$('fzbuy'),fza=ARM&&ARM.k==='fz',fzfull=fzn>=FZMAX;
   $('fzhave').textContent='Holding '+fzn+' of '+FZMAX;$('fzhave').classList.toggle('ice',fzn>0);
   fzb.className='buy'+(fza?' arm':!fzfull&&GM.bal>=FZP?' can':'');fzb.innerHTML=fzfull?'Full':fza?'Buy?':'<i class="coin"></i>'+FZP;
-  $('shop').innerHTML=shopSeg()+'<p class="lb" style="margin-top:10px">You can earn up to '+COIN.max+' a week, and more from levels and medals</p>'+(()=>{
+  $('shop').innerHTML=shopSeg()+(()=>{const PW=payWeek(st);
     const L=SHOP.filter(x=>(SCAT==='all'||x.c===SCAT)&&(!RAR||rar(x.it)===RAR)).sort((a,b)=>(!!OWN[a.k]-!!OWN[b.k])||b.it[3]-a.it[3]);
     const M=SALL||L.length<=12?L:L.slice(0,10);
     return'<div class="sg">'+(M.map(x=>{
-      const own=!!OWN[x.k],on=LK[x.c]===x.it,p=x.it[3],can=GM.bal>=p,arm=ARM&&ARM.k===x.k,tr=TRY&&TRY.c===x.c&&TRY.id===x.it[0],r=rar(x.it),wks=Math.ceil((p-GM.bal)/COIN.max);
+      const own=!!OWN[x.k],on=LK[x.c]===x.it,p=x.it[3],can=GM.bal>=p,arm=ARM&&ARM.k===x.k,tr=TRY&&TRY.c===x.c&&TRY.id===x.it[0],r=rar(x.it),wks=Math.ceil((p-GM.bal)/PW);
       return'<div class="si '+r+(own?' own':'')+(tr?' try':'')+(on?' on':'')+'" style="--c:'+RARC[r]+'"><button type="button" class="th" data-c="'+x.c+'" data-i="'+x.it[0]+'" aria-label="'+(own?'Wear ':'Try on ')+x.it[1]+'"><canvas data-look="'+x.k+'" aria-hidden="true"></canvas></button><b>'+x.it[1]+'</b>'+
         '<button type="button" class="buy'+(arm?' arm':!own&&can?' can':'')+'" data-k="'+x.k+'"'+(own?' aria-pressed="'+on+'"':'')+'>'+(own?(on?'Wearing':'Wear'):arm?'Buy?':'<i class="coin"></i>'+p.toLocaleString('en'))+'</button>'+
         '<p class="lb"><span class="rr">'+r+'</span> · '+KINDL[x.c]+'</p><p class="lb ds">'+x.it[5]+(own||can?'':'. <span>'+(p-GM.bal).toLocaleString('en')+' to go, about '+plural(wks,'week')+'</span>')+'</p></div>'}).join('')||'<p class="note">Nothing here.</p>')+'</div>'+(M.length<L.length?'<button type="button" class="ghost" data-all style="width:100%;margin-top:10px">Show all '+L.length+'</button>':'')})();
@@ -3650,14 +3670,15 @@ function status(msg){$('status').textContent=msg}
 
 // ---------- changes ----------
 function change(k,fn,how){
-  const met=questMet(),s0=stats(),before=s0.hitNow,prev=days[k]?{...days[k]}:null,a0=game(s0).A.list;
+  const met=questMet(),s0=stats(),before=s0.hitNow,prev=days[k]?{...days[k]}:null,G0=game(s0),a0=G0.A.list;
   const o=fn(days[k]?{...days[k]}:clean({}));
   undoStack.push({k,prev});if(undoStack.length>40)undoStack.shift();
   if(empty(o))delete days[k];else days[k]=clean(o);
   questBack(met);save(k);
   const st=render();
-  const am=wonMsg(a0,game(st).A.list);
-  const say=[];if(!before&&st.hitNow)say.push('Week hit! Streak '+st.s+' · +'+WEEKXP+' XP · +'+COIN.week+' cinders');if(am)say.push(am);
+  const G1=game(st),am=wonMsg(a0,G1.A.list),nw=Object.keys(G1.g.first).filter(id=>!G0.g.first[id]);
+  const say=[];if(!before&&st.hitNow)say.push('Week hit! Streak '+st.s+' · +'+WEEKXP+' XP · +'+(COIN.week+rowPay(st.s))+' cinders'+(rowPay(st.s)?' ('+rowPay(st.s)+' for the streak)':''));if(am)say.push(am);
+  if(nw.length)say.push('First time: '+nw.slice(0,2).map(id=>TY[id].n).join(', ')+(nw.length>2?' and '+(nw.length-2)+' more':'')+' · +'+nw.length*COIN.one+' cinders');
   if(how==='quiet')return say; // the caller shows these itself
   if(say[0]){toast(say[0]);ding(say[0])}if(say[1])setTimeout(()=>{toast(say[1]);ding(say[1])},2700);
   return say;
@@ -3702,14 +3723,14 @@ function askLog(){
 }
 function saveLog(){
   if(!logDirty())return;
-  const hit0=stats().hitNow,{k,base,o}=LOG,ids=logIds(),diff=logDiff(),x0=dayXP(days[k]||clean({})),up=mins(o)>mins(base)||(o.tick&&!base.tick);
+  const hit0=stats().hitNow,{k,base,o}=LOG,ids=logIds(),diff=logDiff(),x0=dayXP(days[k]||clean({})),b0=blocks(gstats(stats())),up=mins(o)>mins(base)||(o.tick&&!base.tick);
   // Only what you changed is applied, in case the watch or another tab logged this day meanwhile.
   const won=change(k,c=>{let n={...c};if(o.tick!==base.tick)n.tick=o.tick;ids.forEach(id=>{const l=getL(o,id)!==getL(base,id);if(l||diff.includes(id))n=put(n,id,clampM(getM(n,id)+getM(o,id)-getM(base,id)),l?getL(o,id):getL(n,id))});return n},'quiet').concat(QN.splice(0));
   closeLog();
-  const now=days[k]||clean({}),dx=dayXP(now)-x0,w=weightOn(k),st=stats(),wkNow=key(monday(parse(k)))===st.cw,said=diff.map(id=>{const a=getM(o,id),b=getM(base,id);return TY[id].n+' '+(b?(a>b?'+':'−')+fmtM(Math.abs(a-b)):fmtM(a))});
+  const now=days[k]||clean({}),dx=dayXP(now)-x0,w=weightOn(k),st=stats(),dc=(blocks(gstats(st))-b0)*COIN.blk,wkNow=key(monday(parse(k)))===st.cw,said=diff.map(id=>{const a=getM(o,id),b=getM(base,id);return TY[id].n+' '+(b?(a>b?'+':'−')+fmtM(Math.abs(a-b)):fmtM(a))});
   if(up){setTimeout(()=>play(VIEWS[0],'strike'),reduce?0:120);buzz(30)}
   else SFX.play('less');
-  snack('Saved'+(said.length?': '+said.join(', '):o.tick&&!base.tick?': active day':''),[dx?(dx>0?'+':'−')+Math.abs(dx)+' XP':'',w&&mins(now)?kcal(now,w).toLocaleString('en')+' kcal':'',wkNow?'Day '+st.week+' of '+GOAL:dlabel(k)].filter(Boolean).join(' · '));
+  snack('Saved'+(said.length?': '+said.join(', '):o.tick&&!base.tick?': active day':''),[dx?(dx>0?'+':'−')+Math.abs(dx)+' XP':'',dc?(dc>0?'+':'−')+Math.abs(dc)+' cinders':'',w&&mins(now)?kcal(now,w).toLocaleString('en')+' kcal':'',wkNow?'Day '+st.week+' of '+GOAL:dlabel(k)].filter(Boolean).join(' · '));
   if(up&&wkNow)saySaved(diff.filter(id=>getM(o,id)>getM(base,id)).map(id=>TY[id].n+' '+fmtM(getM(o,id)-getM(base,id))).slice(0,2).join(', '),st.hitNow&&!hit0);
   won.forEach((m,i)=>LATER.push(setTimeout(()=>{toast(m);ding(m)},(up&&!reduce?E.f>9?COMET.SP[E.f].wait:2100:400)+i*2800)));
 }
@@ -5420,7 +5441,7 @@ if(WGP&&WGP.addListener)try{WGP.addListener('go',e=>wdgGo(e&&e.to))}catch(e){}
 // ---------- update log ----------
 // Newest first. NEWS[0].v must be the number in sw.js. Each update adds one entry; it opens once by itself on phones that had an older version.
 const NEWSK='ember.news.v1',NEWS=[
-  {v:23,d:'22 Dec 2026',l:[['New','An opening film','Ember’s story in 45 seconds, with its own phonk soundtrack, the first time you open the app. Skip is always there. Help and Settings play it again.'],['New','Everything within a year','Levels cost less. Four half-hour workouts a week reach level 70 in about ten months. The XP you already fed counts, so Ember may jump some levels.'],['New','A new last evolution','Level 70 has a new form, with its own moves, sounds and song. You only see its outline until you get there.'],['New','Twelve secrets','They hide all over the app. Find six and something old wakes up. Settings has a riddle for each.'],['New','297 more looks','Faces, back items, trails, strike effects, text boxes and titles are new, plus many more of everything else. Of all 375, 219 are in the shop, 142 come from achievements and 14 from secrets.'],['New','Settings','Tap the gear at the top for sounds, movement, reminders, backup and more.'],['Better','More cinders','10 for every 15 minutes, 100 for a week on goal and 25 for each level.'],['Fixed','Looks that sat wrong','Every look is checked on every form, from the smallest flame to the last one.']]},
+  {v:23,d:'22 Dec 2026',l:[['New','An opening film','Ember’s story in 45 seconds, with its own phonk soundtrack, the first time you open the app. Skip is always there. Help and Settings play it again.'],['New','Everything within a year','Levels cost less. Four half-hour workouts a week reach level 70 in about ten months. The XP you already fed counts, so Ember may jump some levels.'],['New','A new last evolution','Level 70 has a new form, with its own moves, sounds and song. You only see its outline until you get there.'],['New','Twelve secrets','They hide all over the app. Find six and something old wakes up. Settings has a riddle for each.'],['New','297 more looks','Faces, back items, trails, strike effects, text boxes and titles are new, plus many more of everything else. Of all 375, 219 are in the shop, 142 come from achievements and 14 from secrets.'],['New','Settings','Tap the gear at the top for sounds, movement, reminders, backup and more.'],['Better','Training pays more','20 cinders for every 15 minutes, 200 for a week on goal and 50 for each level. New: up to 200 more a week for a long streak, and 50 the first time you do a workout. What you logged before counts too.'],['Fixed','Looks that sat wrong','Every look is checked on every form, from the smallest flame to the last one.']]},
   {v:22,d:'22 Dec 2026',l:[['New','Ember talks','It says hello, tells you what the week needs and answers when you tap it. Every stage has its own voice.'],['New','Music','A theme song for every path. It grows with Ember, and the last evolution has its own. Tap the speaker to hear them or turn them off.'],['New','Tutorials','Ember shows you around the first time you open each tab. Help can start them again.'],['New','A new home screen widget','Android app: Ember lives on your home screen, in three sizes. It changes with your day and has buttons for logging. It needs the new app file, which the app offers by itself.'],['Better','Taps','Buttons sink in and throw off pixels in the colours of your path. The blue flash is gone.']]},
   {v:21,d:'22 Dec 2026',l:[['New','More than 140 workouts','The third row in the log is yours: tap Change and search. Run and Gym stay where they are.'],['New','More from your watch','Rides, walks, badminton, yoga and more now sync too.'],['Better','A bigger Ember','The scene on Today is about twice as tall and the view moves in close. It backs off as Ember grows.'],['Fixed','Buddies at the edge','A scene no longer stretches them sideways.']]},
   {v:20,d:'22 Dec 2026',l:[['New','Ember is a comet','Redrawn in every form, animation and outfit.'],['New','Forms after level 25','Four more on every path, at levels 28, 32, 36 and 40, with new powers.'],['New','One last evolution','At level 70. Only its outline shows until you get there.'],['New','65 achievements on 11 branches','205 medals, up from 54. New ones pay cinders, and what you logged before counts.'],['New','Relics','Ten looks no cinders can buy. Each belongs to a branch and grows with it. The other earned looks are redrawn too.'],['New','30 more looks in the shop','The pricier, the more they do. Legendary ones take over the stage.'],['New','Updates in one tap','A pop-up tells you when a new version is there.'],['New','Sound','Tap the speaker next to Ember for off, soft or full.'],['Better','More to read on every screen','This week’s numbers, quests and closest awards on Today, and tables on Workout and Stats.'],['Better','Faster levels','Your XP stays, so your level goes up. You also see what comes next and how many workouts it takes.']]},
@@ -5545,7 +5566,7 @@ function paceDue(){
   if(S||feeding||document.hidden||document.querySelector('dialog[open]')){setTimeout(paceDue,900);return}
   const {L0,f0}=PACE,L1=levelOf(fed).L,f1=formOf(L1);PACE=null;paceDone();
   if(CURT!=='today')showTab('today');levelUp(L1,f1>f0,f0);
-  if(f1<LASTF)$('lvp').textContent='Levels are faster now, so the XP you already fed takes Ember from level '+L0+' to '+L1+'.'+(f1>f0?' It grew into '+formAt(f1).name+'.':'');
+  if(f1<LASTF)$('lvp').textContent='Levels are faster now, so the XP you already fed takes Ember from level '+L0+' to '+L1+'.'+(f1>f0?' It grew into '+formAt(f1).name+'.':'')+(()=>{const G=game(stats()),x=G.coins-QST.c-G.A.co-eggN()*COIN.egg-blocks(G.g)*5-G.g.hits*50;return x>0?' Training pays more too: '+x.toLocaleString('en')+' extra cinders for what you already did.':''})();
 }
 paceDue();
 }

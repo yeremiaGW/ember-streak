@@ -56,7 +56,8 @@ A separate strawberry-themed app for iPhone, served at /ember-streak/berry/. It 
 
 ## Achievements, relics and the shop (Ember)
 - `ACH` lists the achievements with their branch (`BR`), and `gstats` counts what they need from the log. Tiers with XP are the ones from before version 20 and pay 20 cinders; newer ones have XP 0 and pay by `PAY`. Never change a target or a payment that people already have.
-- `game()` counts in two rounds, because two achievements depend on looks owned and cinders earned. Compare medals with `medals()` before and after a change and tell about them with `wonMsg` or `sayWon`. Cinder rates are in `COIN`: they may go up, never down.
+- `game()` counts in two rounds, because two achievements depend on looks owned and cinders earned. Compare medals with `medals()` before and after a change and tell about them with `wonMsg` or `sayWon`. Cinder rates are in `COIN`: they may go up, never down. `coinsOf` works everything out from the log: minutes, weeks on goal, the streak bonus (`rowPay` for every place in `stats().seq`), first tries (`gstats().first`), levels, medals and secrets. **What pays** in the shop (`#paysec`), Help and the README name the rates, so change them together.
+- With these rates four half-hour workouts a week earn about 34,000 cinders a year, and the 219 looks in the shop cost 209,000. The owner wants to sell things for real money later, so don't make training pay much more without asking.
 - Only the newest 40 live sessions are kept. `LIFE` holds what achievements need from the older ones.
 - The achievements of the Hidden branch are secret: don't name them to the owner, in the update log or in the README.
 - Relics (`COS` items with `'@Branch'`) belong to a branch and have four stages (`RS`), at 25, 50, 75 and 100% of its medals.
@@ -64,6 +65,13 @@ A separate strawberry-themed app for iPhone, served at /ember-streak/berry/. It 
 - Every look has to sit right on every form, small and large, in every animation. Draw new ones on all forms and look at them before showing the owner.
 - `ART` draws the looks that do more than sit on Ember. `LX` maps a look to its effects, its strike sound (`sd`) and how far Ember moves aside (`x`).
 - Rarity follows the price (`rar`): common looks stand still, rare ones move, epic ones change the strike and have their own sound, legendary ones take over the stage and get a big arrival. Keep to that when adding items. Shop items need a line about what they do (index 5).
+
+## Google Play (planned by the owner, not started)
+The owner wants to put Ember on Google Play and earn real money with it. Nothing is decided yet. What to keep in mind until then:
+- Digital things sold inside the Play version have to go through Google Play Billing (or another system Google has approved for that country).
+- The Play version may not update or install itself: leave out `AppFile.kt`, the APK part of the update pop-up and the permissions `REQUEST_INSTALL_PACKAGES` and `UPDATE_PACKAGES_WITHOUT_USER_ACTION`. Google makes an exception for web code that runs in a web view.
+- Google gives back one-time purchases on a new phone, but not used-up ones like a pack of cinders. Those would need a server. Cinders are worked out from a log that people type in themselves, on their own phone.
+- Health Connect needs the health declaration in the Play Console and a privacy policy.
 
 ## Levels and forms (Ember)
 - `need(L)` is the XP for a level, `FORM_LV` the levels of the forms (index 10, `LASTF`, is the last evolution at level 70). `marksAt` gives the circling sparks, gold stars and the signs before level 70.
