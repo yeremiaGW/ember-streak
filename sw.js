@@ -2,10 +2,10 @@
 const VERSION = 'ember-v23';
 // What the update pop-up and the Android notification say about this version: up to five short lines.
 const NOTES = [
+  'An opening film for Ember',
   'Level 70 within a year',
   'A new last evolution',
-  'Twelve secrets to find',
-  '297 more looks',
+  '297 more looks and twelve secrets',
   'A Settings button for everything'
 ];
 const FILES = [
