@@ -96,12 +96,12 @@ A separate strawberry-themed app for iPhone, served at /ember-streak/berry/. It 
 - Per phone, not in backups: `ember.music.v1`, `ember.talk.v1`, `ember.tut.v1`.
 
 ## The opening film (Ember)
-- `introPlay` plays 16 shots in 45 seconds, once, the first time the app opens. `ember.intro.v1` (per phone, not in backups) is `1` when it was seen or skipped and `0` when it was started but never ended, which gives it one more try. It never starts during a live session or when a link asks for a tab, and a tap on the widget stops it and keeps it for later. Help and Settings play it again.
+- `introPlay` plays 16 shots in about 45 seconds, once, the first time the app opens. `ember.intro.v1` (per phone, not in backups) is `1` when it was seen or skipped and `0` when it was started but never ended, which gives it one more try. It never starts during a live session or when a link asks for a tab, and a tap on the widget stops it and keeps it for later. Help and Settings play it again.
 - There is no video file. `filmMake()` builds the whole film when it starts, and it is thrown away when it ends. `shot(id, seconds, width, still, bake, draw, options)`: pictures are 84 or 126 pixels wide and twice as high. `bake` is a generator whose steps run between the pictures of earlier shots, so keep each step short and `yield` often.
 - Pictures, cuts (`CUT`) and sounds (`EV`: film time, 1 for music or 0 for effects, function) share one clock with a beat every half second. Move one and the others have to follow. The film ends by waiting for the tap on **Light it**.
 - `VIS` says what the screen cuts off. Words near the top move with `below()`, so they stay clear of the status bar and the Skip button. Check 360×640, 390×664, 390×844 and a wide window.
 - No more than two flashes within any second (the accessibility limit is three). With animations off each shot is one still picture and the text appears at once.
-- The gate shot shows only the outline of the last form. Keep it that way.
+- The gate shot shows only the outline of the last form. Keep it that way. The outline moves with the form's own animation: `GT.pose(t)` says how it stands at every moment, `bake` keeps one outline picture for each time in `GT.T`, and `GT.S` (the strokes) also times the sound.
 - The small script after the style sheet keeps the page dark until the film starts. Its conditions must match `introDue`.
 
 ## Other notes
