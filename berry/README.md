@@ -1,17 +1,16 @@
 # Berry Streak
 
-A weekly workout streak tracker with a pixel-art strawberry that grows as you move. Made for iPhone as an installable web app: open it in Safari, tap Share, then "Add to Home Screen".
+A weekly workout streak tracker with a pixel-art strawberry that flies, talks and grows as you move. Made for iPhone as an installable web app: open it in Safari, tap Share, then "Add to Home Screen". It works without a connection.
 
-- Pick three activities (Run, Gym, Yoga, Pilates, Walk, Swim, Cycle, Dance, Hike, Tennis, Badminton, HIIT, Skipping).
-- Log minutes in 15-minute taps, or run the timer in the Workout tab.
-- A week counts when it has 4 active days. Consecutive weeks make the streak.
-- Workouts earn XP. Water Berry with it to level up; Berry changes form at levels 2, 5, 10, 18 and 25 and takes the Classic, Wild, Choco or Cream path depending on the activity mix.
-- Three weekly quests pay petals and XP. A streak freeze from the shop (400 petals, hold up to two) covers a missed week.
-- Freshness drops a little each day and comes back when you work out.
-- Achievements unlock bows, shades, sparkles and scenes.
-- Workouts also earn petals (5 for every 15 minutes, 50 for a week on goal, 20 for each achievement tier) to spend in the shop on the Berry tab: 25 more looks, including hats, sparkle colours, auras, scenes and a buddy for Berry.
-- Everything is saved on the phone. Use Backup to keep a copy.
+- **Log:** three rows of your own, picked from 143 workouts with a search. Each tap adds 15 minutes to a draft; nothing counts before Save. There is also a timer that keeps running while the phone is locked.
+- **Streak:** a week counts when it has 4 active days. Consecutive weeks make the streak. A streak freeze from the shop covers a missed week.
+- **Growing:** workouts earn XP. Water Berry with it to level up. She grows from a seed through 35 forms in four flavours: Classic, Wild (running, walking, cycling), Choco (strength) and Cream (yoga, pilates, dance, water). All of them meet in one last form at level 70.
+- **Looks:** 375 of them, all drawn for Berry: hats, faces, wings, trails, sparkles, auras, scenes, buddies, cheers, text boxes and titles. 219 are in the shop for petals, the rest come from achievements and secrets.
+- **Achievements:** 65 with 206 medals on 11 branches, three quests every week, and twelve secrets.
+- **Sound:** a song for every flavour, played live by the page (music box, harp, glockenspiel, flute), and soft effects.
+- **Share:** a card of the week or month as a picture or a short video.
+- Everything is saved on the phone. Settings has a backup file to keep or to move to a new phone.
 
-Plain HTML, CSS and JavaScript in `index.html`; no build step. `sw.js` keeps it working offline: bump `VERSION` there whenever a file changes.
+Plain HTML, CSS and JavaScript in `index.html`; no build step. `sw.js` keeps it working offline: bump `VERSION` there whenever a file changes, rewrite `NOTES`, and add an entry to `NEWS` in the page.
 
-Fonts: Fredoka and Nunito (SIL Open Font Licence, see `fonts/`).
+Fonts: Fredoka and Nunito (SIL Open Font Licence, see `fonts/`). All drawings, songs and sounds were made for this app.

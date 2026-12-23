@@ -12,7 +12,13 @@ The owner approves every update before it goes live. Never push app changes stra
 Workflow and docs-only changes that don't change the app can go to `main` with `[skip ci]`; say so to the owner.
 
 ## Berry Streak (berry/)
-A separate strawberry-themed app for iPhone, served at /ember-streak/berry/. It started as a copy of the Ember page and is now edited on its own in `berry/index.html`. Same approval rules. It has its own `berry/sw.js` (bump its `VERSION`, `berry-vN`), stores data under `berry.` keys, and only clears `berry-` caches; Ember's `sw.js` ignores everything under `berry/` and only clears `ember-` caches. Keep it that way, since both apps share one origin. `scripts/build-www.mjs` doesn't copy `berry/` into the Android app. The Android workflow ignores pushes that only change `berry/`, so Berry drafts make no draft release: show the owner screenshots instead.
+A separate strawberry-themed app for iPhone, served at /ember-streak/berry/. Since version 8 it is a rebuild of Ember's page (version 24) with its own mascot, words, looks, sounds and style; it is edited on its own in `berry/index.html`. Same approval rules. It has its own `berry/sw.js` (bump its `VERSION`, `berry-vN`), stores data under `berry.` keys, and only clears `berry-` caches; Ember's `sw.js` ignores everything under `berry/` and only clears `ember-` caches. Keep it that way, since both apps share one origin. `scripts/build-www.mjs` doesn't copy `berry/` into the Android app. The Android workflow ignores pushes that only change `berry/`, so Berry drafts make no draft release: show the owner screenshots instead.
+- **iPhone only:** no native plugins, heart rate, watch, widget, reminders or vibration. The code for them is still there but hidden; don't bring them back. Fields need at least 16 px text or Safari zooms in. Test at 320 to 430 px wide, and with popovers missing (older iOS).
+- **Look:** girly on purpose: pink, round, bows, hearts and flowers, never dark. Nothing may look like a recoloured Ember: every look, box, sound and song is Berry's own.
+- **Data:** version 7 and older saved under `berry.*.v1`. `OLD` in the page turns that into `berry.*.v2` once and leaves the old copy alone; it also converts old backup files. `LK` says which new look stands for each old one. `berry.xp0` pays the difference so nobody lost XP. Never remove any of this.
+- **Rows:** all three rows are free to choose (`ROWS`). Strength workouts feed Choco, cardio feeds Wild, yoga, pilates, dance and water feed Cream (`TY[id].p`, and `.c` for the medals).
+- **Drawing:** `COMET` draws her body, `ART` everything she wears. `look('bg:id', {fx, crest})` puts something on the stage; `bg:none` is the strawberry meadow whose sky follows the time of day. `HIDE` says what a hat covers. `INS` holds the instruments, `SONG` the songs, `S` the effects; `LEVEL` and `MLEV` are measured, so measure again after changing a sound.
+- Her last form is a surprise too: show only its outline and "???".
 
 ## The Android app updates itself from the website
 `WebFiles.kt` reads `sw.js` from the published site (GitHub Pages, `main`). When its `VERSION` number is higher than the one the app shows, it downloads the files listed in `FILES` and serves them in place of the copy bundled in the APK. So:
@@ -31,7 +37,7 @@ A separate strawberry-themed app for iPhone, served at /ember-streak/berry/. It 
 - The home screen widget works from two things the page hands to `WidgetPlugin`: `set` saves the week's numbers (`wdgSync`, under 2,000 characters, read by `WidgetState`), and `look` saves Ember's pictures in four moods, the frame, the colours and the lines it can say (`wdgLook`, read by `WidgetLook`). `set` answers with the signature of the look it has, so the pictures are only sent when `wdgKey` changes. APKs older than version 22 answer nothing and keep their simple widget.
 - `WidgetDraw` draws the whole widget into one picture (small, medium or large, by its size in dp) and says where the taps go; `StreakWidget` lays empty tap areas over it. The picture has the resolution of the screen up to `MAX_PIXELS`; above that it is coarser, its density says so, and the tap areas are scaled to match. A tap sends `today`, `log`, `live` or `day:YYYY-MM-DD` to the page (`wdgGo`), which only opens things and never saves. Fonts for it are TTF copies of the web fonts in `res/font`.
 - `android/app/src/test` draws every state at many sizes with Robolectric and leaves the pictures in `android/app/build/widget`: look at them after a change. The Android workflow runs those tests. `res/drawable-nodpi/widget_preview.png`, shown in the phone's widget list, is one of them.
-- Quests and streak freezes are in both `index.html` and `berry/index.html`: keep the two in step.
+- Rules for streaks, XP, petals and cinders, quests and freezes are in both `index.html` and `berry/index.html`: keep the two in step.
 - `ShareCardPlugin.file` also saves backups, because an Android web view can't download files. APKs older than version 19 don't have it, so the page points to Copy there.
 - The share card (the "share card" block) is in both pages too. It draws a 1080×1350 canvas and sends it with the Web Share API. The video version animates the same drawing (`drawCard` with a time) on the preview canvas at 720×900 and records it with `MediaRecorder` before the user taps Share, because the share sheet only opens straight from a tap. Inside the Android app that API doesn't exist, so the page calls `ShareCardPlugin.kt` (`plug('ShareCard').image` or `.video`), which writes the file to the app's cache and opens the share sheet. APKs older than the plugin show a message asking to install the newest app.
 
@@ -44,7 +50,6 @@ A separate strawberry-themed app for iPhone, served at /ember-streak/berry/. It 
 - `render()` draws only the tab on screen (`CURT`). Call `showTab` or `render` after switching.
 - `NEWS` holds the update log. Every version bump adds one entry at the top, and `NEWS[0].v` must equal the number in `sw.js`.
 - Several tabs can be open: `freshen()` runs before every tap and takes over what another tab saved. New saved state must be added to `loadState`, `mirror`, `snapAll`, `putAll`, `backup` and `restore`.
-- Berry still has the older layout; the owner wants to try this one in Ember first.
 
 ## Ember's art
 - Ember is a comet, drawn in code by `COMET` in `index.html`. `F` holds each form's head size and flame tongues, `EXT` the extra parts of the forms after level 25, `WEAR` the outfits and `ANIM` the poses. `SP` holds the two forms that stand apart from the paths (10 and 11). They bring their own figure, animations, interactions, sounds and camera (`cam`, `wide`). `COMET.stage(o)` returns one finished frame, `COMET.still(line, form)` a still figure. The stage is 56×56 with the ground at y 44; a frame carries extra room around it (`MX`, `MY`) so flames aren't cut off on wide screens.
@@ -53,7 +58,6 @@ A separate strawberry-themed app for iPhone, served at /ember-streak/berry/. It 
 - A frame should stay under about 4 ms on a desktop: up to three stages are drawn every 85 ms on a phone.
 - The five tab icons are meant to stay simple 8×8 one-colour icons. The owner asked for that. Faces shouldn't look evil.
 - App icons, splash screens and the widget and notification icons come from the same drawing: `node scripts/icons/dump.js`, then `python3 scripts/icons/make.py` (needs Pillow). They are native resources, so they only change with a new APK.
-- Berry (`berry/`) still uses the older 8×8 drawing code.
 
 ## Achievements, relics and the shop (Ember)
 - `ACH` lists the achievements with their branch (`BR`), and `gstats` counts what they need from the log. Tiers with XP are the ones from before version 20 and pay 20 cinders; newer ones have XP 0 and pay by `PAY`. Never change a target or a payment that people already have.
