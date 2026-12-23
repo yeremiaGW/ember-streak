@@ -19,6 +19,14 @@ const far=(x,o)=>new Promise((ok,no)=>{const w=new Worker(__filename,{workerData
 exports.stem=async(D,k,{hall={},room={},ech={},rh=1,rr=1,re=1}={})=>{const o=D.bus(k),out=[o[0].slice(),o[1].slice()];if(D.b[k+'.echo']){const e=echo(D.bus(k+'.echo'),ech);into(out,e,re);if(D.b[k+'.hall'])into(D.bus(k+'.hall'),e,.25)}
  const[h,r]=await Promise.all([D.b[k+'.hall']?far(D.bus(k+'.hall'),{rt:2.6,damp:4800,size:1.25,pre:.024,...hall}):null,D.b[k+'.room']?far(D.bus(k+'.room'),{rt:.7,damp:6500,size:.55,pre:.006,seed:9,...room}):null]);if(h)into(out,h,rh);if(r)into(out,r,rr);return out};
 exports.master=(X,{hs=0,ls=0,drive=1,ex=.5,glueTh=.22,ratio=1.8,top=.89,gain=1}={})=>{for(const c of[0,1])X[c]=hp(X[c],27,.7);if(ex)harm(X,ex);mono(X,130);if(hs)shelf(X,3800,hs);glue(X,{th:glueTh,ratio});for(const x of X)for(let i=0;i<x.length;i++)x[i]=tanh(x[i]*gain*drive)/drive;return limit(X,top)};
+// the same for tracks that are played side by side: every step is worked out on their sum and shared between them, so together they are exactly what master() makes of the sum
+exports.masterSplit=(S,{hs=0,drive=1,ex=.5,glueTh=.22,ratio=1.8,top=.89,gain=1}={})=>{const n=S[0][0].length,sum=()=>{const o=[new Float32Array(n),new Float32Array(n)];for(const s of S)into(o,s);return o};
+ for(const s of S)for(const c of[0,1])s[c]=hp(s[c],27,.7);
+ if(ex){const a=sum(),b=a.map(x=>x.slice());harm(b,ex);const a_=1-exp(-1/(.03*SR)),E=S.map(s=>{const m=new Float32Array(n);for(let i=0;i<n;i++)m[i]=(s[0][i]+s[1][i])*.5;const l=lp(m,130,.7);let e=0;for(let i=0;i<n;i++){e+=(l[i]*l[i]-e)*a_;l[i]=e}return l});
+  S.forEach((s,k)=>{for(let i=0;i<n;i++){let t=1e-12;for(const e of E)t+=e[i];const w=(E[k][i]+1e-12/S.length)/t;for(const c of[0,1])s[c][i]+=(b[c][i]-a[c][i])*w}})}
+ for(const s of S){mono(s,130);if(hs)shelf(s,3800,hs)}
+ const a=sum(),b=a.map(x=>x.slice());glue(b,{th:glueTh,ratio});for(const x of b)for(let i=0;i<n;i++)x[i]=tanh(x[i]*gain*drive)/drive;const G=limit(b,top);
+ for(const s of S)for(const c of[0,1])for(let i=0;i<n;i++)s[c][i]*=abs(a[c][i])>1e-6?b[c][i]/a[c][i]:G[i]*gain;return G};
 Object.assign(exports,{line,times,into,harm,shelf,eq});
 // keep the unmixed tracks on disk, so the balance can be changed without playing everything again
 const fs=require('fs');
