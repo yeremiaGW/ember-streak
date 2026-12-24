@@ -1,12 +1,8 @@
 // Berry Streak offline cache. Bump VERSION whenever any file below changes.
-const VERSION = 'berry-v8';
+const VERSION = 'berry-v9';
 // What the update pop-up says about this version: up to five short lines.
 const NOTES = [
-  'A brand-new Berry who grows up like in a fairy tale, with a little storybook film',
-  'A closet for her gowns and 375 looks: bows, tiaras, wings, scenes and little friends',
-  'Soft music and sounds for every flavour',
-  'Pick your own three workouts from 143',
-  'Everything you logged and earned came along'
+  'A small update behind the scenes. Everything stays where it was'
 ];
 const FILES = [
   './', './index.html', './manifest.webmanifest',
@@ -14,7 +10,8 @@ const FILES = [
   './icons/apple-touch-icon.png', './icons/favicon-32.png',
   './fonts/fredoka-latin-500-normal.woff2', './fonts/fredoka-latin-600-normal.woff2', './fonts/fredoka-latin-700-normal.woff2',
   './fonts/nunito-latin-400-normal.woff2', './fonts/nunito-latin-600-normal.woff2',
-  './fonts/nunito-latin-700-normal.woff2', './fonts/nunito-latin-800-normal.woff2'
+  './fonts/nunito-latin-700-normal.woff2', './fonts/nunito-latin-800-normal.woff2',
+  './duo/scene.js', './duo/ember.js'
 ];
 
 self.addEventListener('install', e => {

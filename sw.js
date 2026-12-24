@@ -1,12 +1,11 @@
 // Ember Streak offline cache. Bump VERSION whenever any file below changes.
-const VERSION = 'ember-v25';
+const VERSION = 'ember-v26';
 // What the update pop-up and the Android notification say about this version: up to five short lines.
 const NOTES = [
-  'Sleep: Ember sleeps when you do, and a good night makes the next workout worth more',
-  'A heart rate report for every workout from your watch, and your resting heart rate over the months',
-  'Ember as a watch face, in the exact size of your watch',
-  'Backups by themselves, and the vault with every form Ember ever had',
-  'A second move when you tap Ember twice, and own words for every form'
+  'Ember and Berry visit each other: send Ember over in a chat message',
+  'Tap the guest for a greeting, marshmallows, a flower crown and a night light',
+  'A bridge between their worlds: one part for every week you both reach your goal',
+  'Three gifts only the two of you can earn'
 ];
 const FILES = [
   './', './index.html', './manifest.webmanifest',
@@ -15,7 +14,8 @@ const FILES = [
   './fonts/archivo-latin-400-normal.woff2', './fonts/archivo-latin-600-normal.woff2',
   './fonts/archivo-latin-800-normal.woff2', './fonts/archivo-latin-900-normal.woff2',
   './fonts/jetbrains-mono-latin-500-normal.woff2', './fonts/jetbrains-mono-latin-700-normal.woff2',
-  './film/effects.webm', './film/music.webm'
+  './film/effects.webm', './film/music.webm',
+  './duo/scene.js', './duo/berry.js'
 ];
 
 self.addEventListener('install', e => {

@@ -668,6 +668,18 @@ input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible,c
 .wft{position:absolute;left:0;right:0;top:9%;display:grid;justify-items:center;color:#fff;text-shadow:0 1px 6px #000a;pointer-events:none}.wft b{font:800 clamp(38px,11vw,46px)/1 Archivo,sans-serif;letter-spacing:-.02em}.wft small{font:600 12px/1.6 'JetBrains Mono',monospace;text-transform:uppercase}.wft.lo{top:auto;bottom:8%}.wft.dk{color:#111;text-shadow:none}.round .wft{top:13%}.round .wft.lo{top:auto;bottom:12%}
 #wfs{margin-top:6px}#wfm{max-width:62%;height:46px;padding:0 6px 0 10px;border-radius:10px;border:1px solid #55554F;background:#121211;color:var(--ink);font:700 14px Archivo,sans-serif;color-scheme:dark}.wfs{margin:12px 0 0;font:700 15px/1.4 Archivo,sans-serif;color:#7fe0a0}.wfs[hidden]{display:none}.wfh{margin:16px 0 0;padding-left:22px;list-style:decimal}.wfh li{margin-top:4px}#hc .bkrow{flex-wrap:wrap}
 #hcmore{width:100%;margin-top:14px}#hc .facts b{font-size:clamp(19px,5.6vw,26px);letter-spacing:-.01em}
+#tg{width:min(430px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:16px}#tg h2{margin:0}#tg .row{flex-wrap:nowrap}#tg .note{margin-top:6px}
+#tg .pv{display:block;width:100%;height:auto;aspect-ratio:156/92;margin-top:10px;border-radius:12px;image-rendering:pixelated;background:#141a44}#tg .pv.off{opacity:.4}
+.tgr{margin-top:10px}.tgr>b{font:800 20px/1.1 Archivo,sans-serif}.tg2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}.tg2 b{display:block;margin:3px 0 6px;font:800 19px/1.1 Archivo,sans-serif}
+.tg2 .lb{white-space:nowrap;letter-spacing:0}.tgd{display:flex;gap:4px}.tgd i{flex:1;height:9px;border-radius:3px;background:#2A2A27}.tgd .a{background:#ff8a2b}.tgd .b{background:#ff7fae}
+.tgn{margin:10px 0 0;font:600 14px/1.35 Archivo,sans-serif;color:#FFB27A}.tgb{display:flex;gap:8px;margin-top:12px}.tgb .go{min-height:50px;font-size:17px}.tgb .ghost{min-height:50px;flex:0 0 auto}.tgl{margin:12px 0 0;font:600 15px/1.35 Archivo,sans-serif;color:var(--ink)}.tgq{color:#FFB27A}
+.tgg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.tgg button{min-width:0;padding:5px 5px 8px;border:1px solid #33332F;border-radius:12px;background:#121211;color:var(--ink);text-align:center}.tgg canvas{display:block;width:100%;height:auto;border-radius:8px;image-rendering:pixelated}.tgg button:not(.on) canvas{opacity:.55}.tgg b{display:block;margin-top:6px;font:800 12.5px/1.15 Archivo,sans-serif}.tgg small{display:block;margin-top:3px;font:500 11px/1.2 'JetBrains Mono',monospace;color:var(--dim)}.tgg .on{border-color:#ff8a2b}.tgg .on small{color:#FFB27A}
+.tgc{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.tgc button{min-height:44px;padding:0 13px;border:1px solid #33332F;border-radius:12px;background:#121211;color:var(--ink);font:700 15px/1.1 Archivo,sans-serif}.tgc button[aria-pressed=true]{background:#F2F2EF;border-color:#F2F2EF;color:#0b0b0b}
+#tgown,#tgin{display:block;width:100%;margin-top:12px;padding:13px;border:1px solid #55554F;border-radius:12px;background:#121211;color:var(--ink);font:600 16px/1.4 Archivo,sans-serif}#tgin{min-height:104px;resize:none}#tg .tgm{min-height:19px;margin:8px 0 0;font:600 14px/1.35 Archivo,sans-serif;color:#FFB27A}#tgv>.go{width:100%;margin-top:8px}#tgv>.ghost{width:100%;margin-top:10px}
+.stage .tgchip{position:absolute;right:10px;bottom:9px;min-height:32px;padding:0 12px;border:0;border-radius:10px;background:rgba(11,11,11,.78);color:#ffb3cf;font:800 13px/1 Archivo,sans-serif;z-index:2}.stage .tgchip::after{content:'';position:absolute;inset:-7px}.stage.tgh #formname{left:10px;transform:none;max-width:calc(100% - 142px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.saying .stage .tgchip{visibility:hidden}
+.stage.tgp>:not(canvas){opacity:0;pointer-events:none}.link.nw::after{content:'';display:inline-block;width:7px;height:7px;margin-left:6px;border-radius:50%;background:#ff8a2b;vertical-align:2px}
+@keyframes tgsh{0%{transform:translate(0,9px)}14%{transform:translate(-6px,-7px)}28%{transform:translate(6px,5px)}42%{transform:translate(-4px,-3px)}58%{transform:translate(3px,3px)}76%{transform:translate(-2px,-1px)}100%{transform:none}}.tgsh main{animation:tgsh .6s steps(1) both}.calm .tgsh main{animation:none}
+@media(max-width:360px){.tgb{flex-wrap:wrap}.tgb .ghost{width:100%}}
 </style>
 <script id="pre">try{if(localStorage.getItem('ember.intro.v1')!=='1'&&!localStorage.getItem('ember.live.v1')&&!location.hash)document.documentElement.classList.add('pre')}catch(e){}</script>
 </head>
@@ -689,7 +701,7 @@ input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible,c
 
 <main>
   <section class="hero fd" id="hero" aria-label="Ember" data-tab="today">
-    <div class="stage" id="stage"><canvas id="ember" aria-label="Ember mascot"></canvas><button type="button" class="stchip" id="stchip" data-fold="hero" aria-expanded="false"><b class="num" id="streak">0</b><span>week<br>streak</span><i aria-hidden="true">›</i></button><button type="button" class="snd" id="sndbtn" aria-label="Sound"></button><button type="button" class="rst" id="rstchip" hidden></button><p class="lb" id="formname">Spark</p></div>
+    <div class="stage" id="stage"><canvas id="ember" aria-label="Ember mascot"></canvas><button type="button" class="stchip" id="stchip" data-fold="hero" aria-expanded="false"><b class="num" id="streak">0</b><span>week<br>streak</span><i aria-hidden="true">›</i></button><button type="button" class="snd" id="sndbtn" aria-label="Sound"></button><button type="button" class="tgchip" id="tgchip" hidden></button><button type="button" class="rst" id="rstchip" hidden></button><p class="lb" id="formname">Spark</p></div>
     <div class="lvrow">
       <div id="say" class="sayb" hidden><canvas class="fr" id="sayf" width="8" height="8" aria-hidden="true"></canvas><b class="nt" id="sayn"></b><button type="button" class="sx" id="sayx" aria-label="Close">×</button><p class="tx" id="sayt" aria-hidden="true"></p><p class="sr" id="sayl" role="status"></p><div class="rp" id="sayr"></div></div>
       <div>
@@ -748,7 +760,7 @@ input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible,c
     <div id="cls"></div>
   </section>
 
-  <div class="links" data-tab="today"><button type="button" class="link" id="shoplink">Shop</button><button type="button" class="link" id="sharelink">Share</button><button type="button" class="link" id="remlink" hidden>Reminders</button><button type="button" class="link" id="help">Help</button><button type="button" class="link" id="newslink">What’s new</button></div>
+  <div class="links" data-tab="today"><button type="button" class="link" id="shoplink">Shop</button><button type="button" class="link" id="tglink">Together</button><button type="button" class="link" id="sharelink">Share</button><button type="button" class="link" id="remlink" hidden>Reminders</button><button type="button" class="link" id="help">Help</button><button type="button" class="link" id="newslink">What’s new</button></div>
 
   <section aria-label="Live session" id="live" data-tab="workout" hidden>
     <div class="row"><div><p class="lb">Live session</p><h2 id="lvtitle">Track a workout</h2></div><button class="ghost" id="hrbtn" type="button">Connect device</button></div>
@@ -1031,6 +1043,7 @@ input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible,c
   <button type="button" class="go" id="wbgo">Bring it back</button>
   <button type="button" class="ghost" id="wbno">Start from zero</button>
 </dialog>
+<dialog id="tg" aria-labelledby="tgh"><div class="row"><h2 id="tgh">Together</h2><button type="button" class="ghost" id="tgx">Close</button></div><div id="tgv"></div></dialog>
 <dialog id="share" aria-labelledby="shh">
   <h2 id="shh">Share card</h2>
   <div class="seg" id="shkind" role="group" aria-label="What the card covers"><button type="button" data-k="w" data-o="0">This week</button><button type="button" data-k="w" data-o="-1">Last week</button><button type="button" data-k="m" data-o="0">This month</button><button type="button" data-k="m" data-o="-1">Last month</button></div>
@@ -1108,6 +1121,12 @@ input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible,c
     <ul><li><span id="achn"></span> achievements with <span id="medn"></span> medals grow on 11 branches. <b>Awards</b> has a <b>Branches</b> view: tap a branch to see every target.</li>
     <li>New medals pay cinders: 20 for bronze, 40 silver, 80 gold, 150 ember, 250 star. The older ones pay XP and 20 cinders.</li>
     <li>Everything you logged before counts. Six achievements are secret until you find them.</li></ul></details>
+  <details><summary>Ember and Berry together</summary>
+    <ul><li>Tap <b>Together</b> on Today, then <b>Send a visit</b>. Ember travels inside a chat message, in what it wears right now, and brings your words.</li>
+    <li>On the other side, copy the whole message, open Berry Streak, tap the pink bow above the picture and paste it. When Berry visits you, tap <b>I got a visit</b> and paste her message here.</li>
+    <li>The guest stays until midnight, and at least ten hours. Tap the guest to see what they do together.</li>
+    <li>Every week you both reach your goal adds one part to the <b>bridge</b> and pays 100 cinders. The apps only learn about each other’s weeks from visits. One a week from each side is enough, and nothing is lost if one comes late.</li>
+    <li>A message carries the looks, your words, the level, the streak and which weeks reached the goal. Never your weight, sleep or heart rate. There is no account and no server.</li></ul></details>
   <details><summary>Cinders and the shop</summary>
     <ul><li>Workouts also earn <b>cinders</b>: 20 for every 15 minutes (or a ticked day), 200 for each week on goal, 50 for each level, 10 for a workout after a good night and 20 to 250 for each medal. Every week in a row adds 20 to the goal, up to 200 more. The first time you do a workout pays 50. Everything you logged before counts too, and <b>What pays</b> in the shop shows it all.</li>
     <li>Spend them in the <b>shop</b> on the Ember tab: <span id="shopn"></span> looks in four rarities. Common ones stand still, rare ones move by themselves, epic ones change Ember’s strike and have their own sound, and legendary ones take over the stage.</li>
@@ -2732,7 +2751,102 @@ Object.assign(FXS,{
   else{s.set(x,y,c);if(u<.6){s.set(x+1,y,mix(c,BG,.25));if(i%2)s.set(x,y+1,mix(c,BG,.4))}}})},
 });
 Object.assign(LX,{'bg:giant':{fx:['giant'],crest:'#a9b8ee',sd:'relic'},'aura:crescent':{r:60,fx:['crescent'],crest:'#ffe9a6'},'trail:moondust':{fx:['t_moondust'],crest:'#dfe8ff'}});
+// ---- gifts only Ember and Berry can earn together ----
+// A small picture out of letters: one row after another, each letter a colour.
+const gspr=(s,x,y,rows,pal,fl,w)=>rows.split('/').forEach((r,j)=>{for(let i=0;i<r.length;i++)if(r[i]!=='.')s.set(x+(fl?w-1-i:i),y+j,pal[r[i]])});
+// The finished bridge: his half of black stone, hers of white, under the moon they share. Worked out once, then only the lights move.
+let BRB=null;const brMix=(a,b,u)=>{const h=k=>[1,3,5].map(i=>parseInt(k.slice(i,i+2),16)),A=h(a),B=h(b);u=Math.round(Math.max(0,Math.min(1,u))*16)/16;return'#'+A.map((c,i)=>Math.round(c+(B[i]-c)*u).toString(16).padStart(2,'0')).join('')};
+FXS.bridgeS=(s,q,t)=>{
+ const by=(x,y)=>([0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5][(y&3)*4+(x&3)]+.5)/16,hz=n=>{const v=Math.abs(Math.sin(n*12.9898)*43758.5453);return v-Math.floor(v)},D=46;
+ // torches on his side, rose lamps on hers, and stars that blink
+ for(const [x,k] of [[-30,1],[-13,1],[4,1],[64,0],[81,0]]){const f=(t>>1)%2;if(k){s.back(x,D-14-f,'#fff4c8');s.back(x,D-13,'#ffd873');s.back(x,D-12,'#ff8a2b');s.back(x-1,D-12,'#ff8a2b');s.back(x+1,D-12,'#d8541a')}else{s.back(x,D-13,'#ffffff');s.back(x-1,D-12,'#ffd3e2');s.back(x,D-12,'#ff8fb4');s.back(x+1,D-12,'#ffd3e2');s.back(x,D-11,'#ffb3cf')}}
+ for(let i=0;i<7;i++){const x=-34+i*9+(i*5)%7,y=-5+(i*11)%24;if((t+i*13)%46<5){s.back(x-1,y,'#8f9fe0');s.back(x+1,y,'#8f9fe0');s.back(x,y-1,'#8f9fe0');s.back(x,y+1,'#8f9fe0');s.back(x,y,'#ffffff')}}
+ for(let i=0;i<6;i++){const u=((t*.006+i*.167)%1+1)%1,x=94-u*52,y=-6+u*46+Math.sin(u*9+i)*3;s.back(x,y,i%2?'#ff9ec0':'#ffffff');s.back(x+1,y,'#ff7fae')}
+ if(!BRB){BRB=[];for(let y=-12;y<70;y++){const R=[];for(let x=-44;x<100;x++){let k;const u=(x+44)/140,v=(y+12)/70,m=Math.hypot(x-28,(y-10));
+   {const A=['#080a1e','#141a44','#3a2a72','#8a4a9a','#ff9ec0','#ffd3df'],c=Math.max(0,Math.min(4.99,(u*.8+v*.16+by(x,y)*.15-.06)*5)),i=Math.floor(c);k=brMix(A[i],A[i+1],Math.floor((c-i)*4)/4)}
+   if(x<30&&hz(x*7+y*131+900)<.016)k=hz(x+y)>.6?'#ffffff':'#7f8fd6';
+   if(m<17){const c=[[-.4,-.3,.2],[.3,.35,.24],[.1,-.55,.14],[-.35,.5,.13]].some(([a,b,r])=>Math.hypot((x-28)/17-a,(y-10)/17-b)<r);k=x<28?c?'#aeb8da':'#e8ecfb':c?'#f0a8c2':'#ffdbe6'}else if(m<30&&(30-m)/13*.5>by(x,y))k=brMix(k,'#ffe9f2',.4);
+   // far away: his volcano and her castle
+   const vl=Math.abs(x+20)*1.15;if(y>16+vl*.9&&x<14&&y<D+2){k=x<-20?'#2a1430':'#1c0e24';if(y<20+vl*.9&&Math.abs(x+20)<6)k='#ff8a2b';if(Math.abs(x+20-Math.sin(y*.45)*2-(y>30?(y-30)*.3:0))<1.2)k=y%4?'#ff6a1e':'#ffb03b'}
+   for(const [cx,h,w] of [[66,17,4],[75,27,5],[84,16,4]]){const e=D-h;if(Math.abs(x+.5-cx)<w&&y>=e&&y<D)k=x>cx+w-3?'#f0b9cf':'#ffe9f1';const r=(y-e)+w*1.7;if(y<e&&r>0&&Math.abs(x+.5-cx)<r*.62)k=x<cx?'#ff9ec0':'#e0709c';if(Math.abs(x+.5-cx)<1&&y>e+4&&y<e+9)k='#8a4a7a'}if(x>62&&x<88&&y>=D-9&&y<D)k=(y===D-9&&x%4<2)?k:'#fff4f8';
+   // the bridge: a flat walk with rails, blocks under it, and the arch with the fog of the gap
+   const his=x<28,X=((x-28)%9+9)%9;
+   if(y>=D-9&&y<D&&X===(his?4:5))k=his?'#5a4a66':'#ffffff';if(y===D-9||y===D-8&&his)k=his?(x&1?'#9a8aa8':'#54465f'):'#5cb870';if(!his&&y===D-8&&X===2)k='#ff5f8f';if(!his&&y===D-7&&X===7)k='#ff9ec0';
+   if(y>=D&&y<D+9){const w=X===0;k=his?w?'#120c18':y===D?'#7a6a8a':y===D+1?'#54465f':y===D+8?'#1a1220':(x+y*2)%9===4&&y===D+4?'#ff7a1e':'#3a3048':w?'#e0b4c8':y===D?'#ffffff':y===D+8?'#d79ab4':(x+y*2)%9===4&&y===D+4?'#ffb3cf':'#fff0f6'}
+   if(y>=D+9){const a=Math.hypot((x-28)/46,(y-D-26)/17)<1;if(!a){k=his?hz((x>>2)*31+(y>>1)*17)<.2?'#40284a':'#241830':hz((x>>2)*31+(y>>1)*17)<.2?'#ffd9e6':'#f4c9da'}else k=brMix(brMix('#3a2a72','#ffc4dc',(x+10)/76+by(x,y)*.12-.06),'#ffffff',Math.max(0,(y-D-14)/22)*.4)}
+   R.push(k)}BRB.push(R)}}
+ s.all((x,y)=>{const r=BRB[y+12];return r&&r[x+44]||(x<28?'#080a1e':'#ffd3df')})};
+LX['bg:bridge']={fx:['bridgeS']};
+const LILBERRYP={'a':'#63c983','b':'#2f8f5b','c':'#b0702c','d':'#3fa765','e':'#ffcb74','f':'#a9eba9','g':'#ffe8b0','h':'#f0b25a','i':'#bff0bd','j':'#ff8f9f','k':'#d9588a','l':'#ffffff','m':'#ffc4d8','n':'#ff8fb4','o':'#86d68f','p':'#e0803f','q':'#8fe0a0','r':'#d2f9c8','s':'#e4f8d4','t':'#fcfff4','u':'#4a1a3a','v':'#ffa9b8','w':'#c9507a'},LILBERRYF=['/...............a/............bbbabbb/..ccccc.....bdaaaaabb...............a/..ceeeecccc.bfdfaaaaab...........bbba/...ceeeeeeecbffdfaaaaab.......bbbaaaabbb/....ceeeeggebffddafaaaab.....baaaaaaaddb/....cceeeeggbffffdfafaabcc...baaafaddff/....chceeeeebffffddafaabgeccbaafafddfff/....iccejejebaffffddfkkkggekkkffaddfffb/.....chcjjjeebfffffdklmnkgklmnkfdfffffb/.....chhcjeeebafffffkmnnkkkmnnkdfffffb/......chhceeeebaffffknnknmnknnkffffffb/.....ochhhceeeebbffffkkkknkkkkfffffab/......cphphcceeeeeeebfknkqknkfffffbb/.......ppphhhceeeeebrrkkqqqkkqqab/.......cphhhhhceeebrrqqssssssqqqab/.......chhhhhhhccebrqqsttttttsqqab/........chhphphhhbrqqsttttttttsqaab/........chhppphhhbrqqttuttttuttqaab/.........chhphhhhbrqqttuttttuttqaab/..........chhhhhhbrqqtvttttttvtqaab/...........chhhhhbrqqstttwwtttsqaab/............cchhhhbrqqsttttttsqaab/..............chhhbrqqqssssssqqaab/...............chhhbaqqqqqqqqaaab/................chhhbbaaaaaaaabb/.................cchccbbbbbbbb/...................c', '/...............a/...........bbbbab/..........cbaaaaaabbb...............a/.....cccccebfdaaaaaaab..............a/..ccceeeeggbffddfaaaaab........bbbababbb/cceeeeeeeeegfffdaffaaabc......baaaaaaddb/..cccceeeeeebfffdffafaabcc...baaaaafddfb/...chhccejejbffffddafaabeeccbaaaaffddffb/....chhhcjjjbfffffdffkkkggekkkffaddfffb/.....chhhcjebafffffdklmnkgklmnkfddffffb/......chhhceebffffffkmnnkkkmnnkddffffab/.......cphpcebafffffknnknmnknnkffffffb/........ppphccbbfffffkkkknkkkkffffffb/........cphhhhceeebfffknkqknkfffffbb/........chhhhhhceeebrrkkqqqkkqqab/.........chhhhhhcebrrqqssssssqqqab/.........chhhhhhhcbrqqsttttttsqqab/.........chphphhhbrqqsttttttttsqaab/..........cppphhhbrqqttuttttuttqaab/..........chphhhhbrqqttuttttuttqaab/...........chhhhhbrqqtvttttttvtqaab/............chhhhbrqqstttwwtttsqaab/.............chhhhbrqqsttttttsqaab/..............chhhbrqqqssssssqqaab/...............chhhbaqqqqqqqqaaab/................cchhbbaaaaaaaabb/..................ccc.bbbbbbbb/', '................a/.............bbba/.............baaabbb...............a/.............fddaaaabb.............a/.............ffdffaaaab........bbababbb/..........cccfffdaffaaab......baaaaaadb/.....ccccceeebfffdffaaabc....baaaaffdff/ccccceeegggggbffffdfafabec..baaaffadffb/.ceeeeeeeeeeebffffdaffabgeccbaaaffdfffb/..cceeeejejeebfffffdfkkkgggkkkfaddffffb/..chcceejjjeebafffffklmnkgklmnkddffffb/...chhcccjeeeebfffffkmnnkkkmnnkdfffffb/....chhhhccceeebffffknnknmnknnkfffffb/.....chphphhcceebbfffkkkknkkkkfffffbb/......cppphhhhceeeeebrknkqknkffffbb/.......cphhhhhhceeebrrkkqqqkkqqab/.......chhhhhhhhccbrrqqssssssqqqab/........chhhphphhhbrqqsttttttsqqab/.........chhppphhbrqqsttttttttsqaab/..........chhphhhbrqqttuttttuttqaab/...........chhhhhbrqqttuttttuttqaab/............chhhhbrqqtvttttttvtqaab/............chhhhbrqqstttwwtttsqaab/.............chhhhbrqqsttttttsqaab/..............cchhbrqqqssssssqqaab/................chhbaqqqqqqqqaaab/.................chhbbaaaaaaaabb/..................ccccbbbbbbbb/', '/...............a/............bbbabbb/..ccccc.....bdaaaaabb...............a/..ceeeecccc.bfdfaaaaab...........bbba/...ceeeeeeecbffdfaaaaab.......bbbaaaabbb/....ceeeeggebffddafaaaab.....baaaaaaaddb/....cceeeeggbffffdfafaabcc...baaafaddff/....chceeeeebffffddafaabgeccbaafafddfff/....iccejejebaffffddfkkkggekkkffaddfffb/.....chcjjjeebfffffdklmnkgklmnkfdfffffb/.....chhcjeeebafffffkmnnkkkmnnkdfffffb/......chhceeeebaffffknnknmnknnkffffffb/.....ochhhceeeebbffffkkkknkkkkfffffab/......cphphcceeeeeeebfknkqknkfffffbb/.......ppphhhceeeeebrrkkqqqkkqqab/.......cphhhhhceeebrrqqssssssqqqab/.......chhhhhhhccebrqqsttttttsqqab/........chhphphhhbrqqsttttttttsqaab/........chhppphhhbrqqttttttttttqaab/.........chhphhhhbrqqttuttttuttqaab/..........chhhhhhbrqqtvtuttutvtqaab/...........chhhhhbrqqstttwwtttsqaab/............cchhhhbrqqsttttttsqaab/..............chhhbrqqqssssssqqaab/...............chhhbaqqqqqqqqaaab/................chhhbbaaaaaaaabb/.................cchccbbbbbbbb/...................c'];
+// Little Berry sits next to Ember, sways, blinks, and gives away a heart now and then
+FXS.lilberry=(s,q,t,i)=>{const u=t%64,up=i>=9&&i<16?Math.sin((i-9)/7*Math.PI)*7:0,n=u<4||u>30&&u<34||up?3:[0,1,2,1][(t>>2)%4],x=58-40/2,y=48-29-Math.round(up)+(Math.sin(t*.2)>0?0:1);gspr(s,x,y,LILBERRYF[n],LILBERRYP,1,40);
+ const h=t%64;if(h<24||up){const v=up?.4:h/24,X=Math.round(58+Math.sin(v*7)*2),Y=Math.round(y-2-v*13),k=v>.7?'#c2708f':'#ff7fae';for(const [a,b] of [[-1,0],[1,0],[-1,1],[0,1],[1,1],[0,2]])s.set(X+a,Y+b,k)}};
+LX['pet:lilberry']={fx:['lilberry'],x:-10,r:74};
+// Her bow, tied to the back of the head. The ribbons flutter, the knot is a strawberry.
+COMET.HIDE.berrybow=0;
+COMET.WEAR.berrybow=(g,h)=>{const r=h.r,k=Math.max(.72,Math.min(1.12,r/10)),x=h.x-r*.66,y=h.y-r*1.0,w=sin((h.ph||0)*.6)*.9,E='#8a1c44',P=(a,b)=>[x+a*k,y+b*k];
+ for(const s of [-1,1])g.lay(g.poly(g.mask(),[P(s*.6-1.3,2),P(s*.6+1.5,2),P(s*(3.6+w*.3)+2,11+s),P(s*(3.6+w*.3)-.2,9+s),P(s*(3.6+w*.3)-2.2,11+s)]),E,'#e0447a',.9);
+ for(const s of [-1,1]){g.lay(g.poly(g.mask(),[P(0,-.5),P(s*4,-5.4),P(s*9.4,-6.4+w*.4),P(s*10.4,-1),P(s*9.2,4.2+w*.3),P(s*4,3.2),P(0,1.6)]),E,'#ff6f9f',.95);for(let i=0;i<4;i++)g.rect(x+s*(3.6+i*1.3)*k-(s<0?1:0),y-(3.6+i*.55)*k,1,1,'#ffd3e2');for(let i=0;i<4;i++)g.rect(x+s*(2.4+i*1.5)*k-(s<0?1:0),y+(.2+i*.1)*k,1,1,'#c2305e')}
+ g.lay(g.disc(g.mask(),x+.4,y+.6*k,2.5*k,2.9*k),'#a0142e','#ff3f5a',.8);g.rect(x-1.6*k,y-2.6*k,Math.max(3,4*k),1,'#4fae5e');g.rect(x-.4,y-3.4*k,1,1,'#7fd08a');for(const [a,b] of [[-1,.2],[1,1],[0,2.2]])g.set(x+a*k,y+b*k,'#ffe9a6')};
+COMET.WEAR.berrybow.top=1;
 return{dress,night,LX,FXS,HITS,wear(id,g){WS=g||4;return(LX['wear:'+id]||{}).art||id}}})();
+// ---------- together ----------
+// Ember and Berry visit each other. A visit is a short code inside a chat message: no account, no server. It carries how the visitor looks, a few words, and which weeks
+// reached their goal. Never weight, sleep, heart rate or a name. The drawing code of the other one is a file of its own (duo/), loaded only when it is needed.
+// TG. id: a random number for this app. w0: the week it began. pw: the other one's weeks on goal. br: weeks both made, one bridge part each, never taken away again. pd: how far the other one's week was.
+// n, s: visits received and sent. got: codes already used. told: own weeks the other one knows of. bn: parts the bridge has already shown. v: the last visit, c its code, u until when the guest stays.
+const TGK='ember.duo.v1',ME='E',YOU=ME==='E'?'B':'E',TNM={E:'Ember',B:'Berry'},TPARTS=12,TGIFT=100;
+const TGW={E:['See you at the gym.','Go get it.','Proud of you.','Rest well.','Race you to Sunday.'],B:['Save me a marshmallow.','Miss you!','You can do it!','Sleep tight.','Look at my gown!']};
+const TCAT=['wear','face','back','aura','pet','trail','spark'],T62='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+const tg0=()=>({id:0,w0:'',pw:{},br:[],pd:null,n:0,s:0,got:[],told:[],bn:0,v:null});
+let TG=tg0(),TGA=null,TGT='',tgNew=0,tgP=null,tgOK=false,tgHop=0; // TGA: the scene that plays on the stage. TGT: whose voice the text box uses
+// numbers instead of text, so a code stays short. Only letters and digits, because a chat turns some signs into formatting
+const h16=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return((h>>>16)^h)&0xffff};
+const to62=b=>{const d=[0];for(const x of b){let c=x;for(let i=0;i<d.length;i++){c+=d[i]*256;d[i]=c%62;c=Math.floor(c/62)}while(c){d.push(c%62);c=Math.floor(c/62)}}return d.reverse().map(x=>T62[x]).join('')};
+const un62=s=>{const b=[0];for(const q of s){let c=T62.indexOf(q);for(let i=0;i<b.length;i++){c+=b[i]*62;b[i]=c&255;c>>=8}while(c){b.push(c&255);c>>=8}}return b.reverse()};
+const tgDn=d=>Math.round((d-new Date(2026,0,1,12))/864e5),tgWk=i=>key(add(new Date(2025,11,29,12),i*7)),tgWi=k=>Math.round((parse(k)-new Date(2025,11,29,12))/6048e5);
+function tgClean(o){
+  const q=tg0(),n=(v,m=1e9)=>Math.max(0,Math.min(m,Math.round(Number(v)||0))),K=a=>[...new Set((Array.isArray(a)?a:[]).filter(isKey))].sort();if(!o||typeof o!=='object')return q;
+  q.id=n(o.id,16777215);if(isKey(o.w0))q.w0=o.w0;for(const k in o.pw&&typeof o.pw==='object'?o.pw:{})if(isKey(k))q.pw[k]=1;q.br=K(o.br);q.told=K(o.told);q.n=n(o.n);q.s=n(o.s,65535);q.bn=n(o.bn,q.br.length);
+  if(o.pd&&isKey(o.pd.w)&&isKey(o.pd.d))q.pd={w:o.pd.w,n:n(o.pd.n,7),d:o.pd.d};q.got=(Array.isArray(o.got)?o.got:[]).map(x=>n(x,1e13)).filter(Boolean).slice(-80);
+  if(o.v&&typeof o.v.c==='string'&&isKey(o.v.d)&&tgDec(o.v.c))q.v={c:o.v.c,d:o.v.d,u:n(o.v.u,9e15),t:n(o.v.t,1e4),x:n(o.v.x,1)};return q}
+const tgSave=()=>{try{localStorage.setItem(TGK,JSON.stringify(TG))}catch(e){}},tgLoad0=()=>{try{TG=tgClean(JSON.parse(localStorage.getItem(TGK)||'null'))}catch(e){TG=tg0()}};
+// a backup only ever adds: visits, weeks and gifts can't get lost by restoring an old one
+function tgMerge(o){const q=tgClean(o);if(!q.n&&!q.s)return;TG={...TG,id:TG.id||q.id,w0:[TG.w0,q.w0].filter(Boolean).sort()[0]||'',pw:{...q.pw,...TG.pw},br:[...new Set([...TG.br,...q.br])].sort(),n:Math.max(TG.n,q.n),s:Math.max(TG.s,q.s),got:[...new Set([...q.got,...TG.got])].slice(-80),told:[...new Set([...TG.told,...q.told])].sort(),bn:Math.max(TG.bn,q.bn),pd:!TG.pd||q.pd&&q.pd.d>TG.pd.d?q.pd:TG.pd,v:!TG.v||q.v&&q.v.d>TG.v.d?q.v:TG.v};tgSave()}
+// one of the two as the scenes need it: this app's own, as it stands on Today
+const tgMe=()=>{const L=looks(),l={};for(const c of TCAT)l[c]=[L[c][0],RS[c+':'+L[c][0]]||4];const k=L.spark[4];l.spark[2]=['rainbow','prism','unidust'].includes(L.spark[0])?RB:k?[].concat(k):null;return{app:ME,line:E.line||'sun',f:E.f,second:E.f>6?secondLine(E.line):'sun',marks:E.marks||0,L:l,bg:L.bg[0]}};
+// the code of a visit: version and app, who, which one, the day, the form, level, sparks and days this week, streak, the first week, the last 16 weeks on goal, seven looks, their stages, spark colours, the words, a checksum
+function tgCode(w){
+  const me=tgMe(),st=stats(),cw=tgWi(st.cw),LK=Object.keys(LINES),b=[],u8=(...x)=>x.forEach(v=>b.push(v&255)),u16=v=>u8(v>>8,v);
+  if(!TG.id)TG.id=1+Math.floor(Math.random()*16777214);if(!TG.w0)TG.w0=st.cw;TG.s=TG.s%65535+1;let m=0;for(let i=0;i<16;i++)if((st.counts[tgWk(cw-i)]||0)>=GOAL)m|=1<<i;
+  u8(16|(ME==='B'?1:0),TG.id>>16,TG.id>>8,TG.id);u16(TG.s);u16(Math.max(0,tgDn(today())));u8(Math.max(0,LK.indexOf(me.line))|Math.max(0,LK.indexOf(me.second))<<2|me.f<<4,Math.min(255,levelOf(fed).L),Math.min(15,me.marks)|Math.min(7,st.week)<<4);u16(Math.min(65535,st.s));u16(Math.max(0,tgWi(TG.w0)));u16(m);
+  let g=0;TCAT.forEach((c,i)=>{const [id,q]=me.L[c];u16(id==='none'?0:h16(id)||1);g|=(Math.max(1,Math.min(4,q))-1)<<i*2});u16(g);const sk=me.L.spark[2];if(sk===RB)u8(128);else{const C=(sk||[]).slice(0,7);u8(C.length);C.forEach(k=>{const h=parseInt(k.slice(1),16);u8(h>>16,h>>8,h)})}
+  const i=TGW[ME].indexOf(w);if(i>=0)u8(i);else{u8(255);for(const x of new TextEncoder().encode(w))u8(x)}u16(h16(String.fromCharCode(...b)));return to62(b)}
+function tgDec(s){
+  try{const b=un62(s);if(b.length<30)return null;const c=b.pop()|b.pop()<<8;if(h16(String.fromCharCode(...b))!==c)return null;let i=0;const u8=()=>b[i++]||0,u16=()=>u8()<<8|u8(),A=u8(),ver=A>>4,app=A&1?'B':'E';if(ver>1)return{ver,app};
+  const id=u8()<<16|u8()<<8|u8(),sn=u16(),dn=u16(),q=u8(),lv=u8(),z=u8(),st=u16(),w0=u16(),m=u16(),LK=Object.keys(LINES),L=TCAT.map(()=>[u16(),4]),g=u16();L.forEach((x,j)=>{x[1]=(g>>j*2&3)+1});const kn=u8();let sk=null;if(kn===128)sk=RB;else if(kn){sk=[];for(let j=0;j<Math.min(7,kn);j++)sk.push('#'+[u8(),u8(),u8()].map(v=>v.toString(16).padStart(2,'0')).join(''))}
+  const k=u8(),day=add(new Date(2026,0,1,12),dn),cw=tgWi(key(monday(day))),weeks=[];for(let j=0;j<16;j++)if(m>>j&1)weeks.push(tgWk(cw-j));
+  return{ver,app,id,sn,day:key(day),line:LK[q&3],second:LK[q>>2&3],f:q>>4,lv,marks:z&15,wd:z>>4&7,st,w0:tgWk(w0),weeks,L,sk,w:k===255?new TextDecoder().decode(new Uint8Array(b.slice(i))).slice(0,80):TGW[app][k]||''}}catch(e){return null}}
+// finds the code in whatever was pasted: the whole message, a part of it, or a message broken into lines
+function tgFind(t){t=String(t||'');const L=(t.match(/[0-9A-Za-z]{38,}/g)||[]).concat([...t.matchAll(/(?:ember|berry)\s*[·•.:*-]\s*([0-9A-Za-z][0-9A-Za-z\s]{37,})/gi)].flatMap(m=>{const w=m[1].trim().split(/\s+/);return w.map((_,i)=>w.slice(0,i+1).join(''))}));for(const s of L){const v=tgDec(s);if(v)return{...v,c:s}}return null}
+const tgHere=()=>!!TG.v&&Date.now()<TG.v.u,tgV=()=>{const c=TG.v&&TG.v.c;if(!c)return null;if(!tgV.m||tgV.m.c!==c)tgV.m={...tgDec(c),c};return tgV.m};
+// the guest as the scenes need it, or null while nobody is here or the drawing code is still on its way
+function tgGuest(){if(!tgOK||!tgHere()||TGA&&TGA.k==='arrive')return null;const v=tgV();if(!tgGuest.w||tgGuest.c!==v.c){tgGuest.w=TGS.who(v.app,v);tgGuest.c=v.c}return tgGuest.w}
+const tgYou=()=>{const v=tgV();if(v&&v.app===YOU)return TGS.who(v.app,v);return{app:YOU,line:'sun',f:3,second:'gym',marks:0,L:Object.fromEntries(TCAT.map(c=>[c,['none',4]]))}};
+const tgScript=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{s.remove();no(new Error(src))};document.head.append(s)});
+const tgLoad=()=>tgP||(tgP=(async()=>{const D=window.DUO=window.DUO||{};D[ME]={COMET,ART};if(!D[YOU])await tgScript('duo/'+(YOU==='B'?'berry':'ember')+'.js');if(!window.TGS)await tgScript('duo/scene.js');Object.assign(SFX.S,TGS.snd);Object.assign(SFX.LEVEL,TGS.LV);tgOK=true})().catch(e=>{tgP=null;throw e}));
+// Weeks both reached their goal become parts of the bridge. The first week counts from the first visit on.
+function tgSync(st){
+  if(!TG.w0||!TG.n)return;const L=Object.keys(TG.pw).filter(w=>w>=TG.w0&&(st.counts[w]||0)>=GOAL&&!TG.br.includes(w));if(!L.length)return;
+  TG.br=[...TG.br,...L].sort();tgSave();tgNew+=L.length;clearTimeout(tgSync.t);tgSync.t=setTimeout(function f(){if(!tgNew)return;if(TGA||S||feeding||SAY||document.hidden||VIEWS[0].an||document.querySelector('dialog[open]')){tgSync.t=setTimeout(f,900);return}
+    const n=tgNew,p=Math.min(TPARTS,TG.br.length);tgNew=0;toast((n>1?'You both made '+n+' weeks':'You both made the week')+' · '+(TG.br.length>TPARTS?'':'the bridge has '+p+' of '+TPARTS+' parts · ')+'+'+n*TGIFT+' cinders');SFX.play('goal')},3200)}
+const tgWon=n=>TG.n>0&&TG.br.length>=n,tgHid=it=>it[2]==='&'&&ME==='B'&&!TG.n,tgNeed=it=>it[3]?'Together · '+it[3]+' bridge parts':'Together · the first visit',tgPay=()=>TG.br.length*TGIFT;
+// own weeks on goal the other one hasn't heard of yet
+const tgOwe=st=>TG.w0&&TG.n?Object.keys(st.counts).filter(w=>w>=TG.w0&&st.counts[w]>=GOAL&&!TG.told.includes(w)):[];
+function tgRender(st){
+  const on=ME==='E'||TG.n>0,h=tgHere();$('tglink').hidden=!on;$('tglink').classList.toggle('nw',on&&(TG.bn<Math.min(TPARTS,TG.br.length)||tgOwe(st).length>0));$('tgchip').hidden=!h||!!TGA;$('tgchip').textContent=TNM[YOU]+' is here';$('stage').classList.toggle('tgh',h&&!TGA);$('stage').classList.toggle('tgp',!!TGA);document.querySelectorAll('[data-tg]').forEach(x=>{x.hidden=!on});
+  if(h&&!tgOK)tgLoad().then(()=>drawEmber(),()=>{})}
+tgLoad0();
 // Draws a stage frame at u screen pixels per stage pixel, joining runs of one colour.
 // On a very wide canvas a scene (ext) runs on from its edge pixels.
 function blit(cx,buf,gx,gy,u,ext){
@@ -2799,7 +2913,7 @@ const secondLine=line=>{const u=(MX||mix()).use,q=SPORTS.map(x=>x[0]).filter(id=
 const NEARBY=[37,41,45,47,50,53];
 function camera(v,line,f,L,an){
   const big=f>9&&COMET.SP[f].cam||ST;if(v.item||v.plain||v.still||(v!==VIEWS[0]&&!v.preview))return big;
-  let n=NEARBY[f]||big;
+  let n=NEARBY[f]||big;if(v===VIEWS[0]&&tgGuest())n=Math.max(n,72,88*v.cv.height/Math.max(1,v.cv.width));
   if(an&&an.to)n=Math.max(n,NEARBY[an.to[1]]||big);
   if(L.wear[0]!=='none')n=Math.max(n,(ART.LX['wear:'+L.wear[0]]||{}).crest?ST:50);
   if(L.pet[0]!=='none')n=Math.max(n,64);
@@ -2811,8 +2925,8 @@ function camera(v,line,f,L,an){
 }
 function paint(v){
   const cv=v.cv,cx=v.cx,W=cv.width,H=cv.height;if(W<8)return;
-  cx.clearRect(0,0,W,H);
-  const still=reduce||v.still;let hs=E.boost>Date.now()?3:E.heat,line=E.line,f=E.f,L=looks();const FC=v.face;if(FC){hs=3;if(FC.black){L=Object.assign({},L);L.bg=COS.bg[1][0]}else if(L.bg[0]==='none'){L=Object.assign({},L);L.bg=COS.bg[1].find(q=>q[0]==='night')}}
+  cx.clearRect(0,0,W,H);if(v===VIEWS[0]&&TGA&&tgOK&&!reduce){tgFrame(v);return}
+  const still=reduce||v.still;let hs=E.boost>Date.now()?3:E.heat,line=E.line,f=E.f,L=looks();const gu=v===VIEWS[0]&&!(v.an&&v.an.id==='evolve')?tgGuest():null;if(gu&&L.pet[0]!=='none'){L=Object.assign({},L);L.pet=COS.pet[1][0]}const FC=v.face;if(FC){hs=3;if(FC.black){L=Object.assign({},L);L.bg=COS.bg[1][0]}else if(L.bg[0]==='none'){L=Object.assign({},L);L.bg=COS.bg[1].find(q=>q[0]==='night')}}
   // Trying on: shown blazing so spark colours show. Shop thumbnails (v.item) show one look on its own, without motion. The level-up picture (v.plain) wears nothing.
   const X=v.item||(v.preview&&TRY?{c:TRY.c,it:tryItem()}:null);
   if(X||v.plain){if(v.item||v.plain){L={};for(const c in COS)L[c]=COS[c][1][0]}else L=Object.assign({},L);hs=v.item&&X.c!=='spark'?2:3}
@@ -2823,7 +2937,7 @@ function paint(v){
   const zz=ZZ&&v===VIEWS[0]&&(!an||v.an.id==='stir');if(zz)hs=0;
   // what each look adds, with the stage of the relics; a relic you don't have yet is tried on fully grown
   const wst=c=>RS[c+':'+L[c][0]]||4,LS=[];for(const c in L)if(ART.LX[c+':'+L[c][0]])LS.push([c+':'+L[c][0],wst(c)]);
-  const aside=LS.reduce((a,[k])=>a+(ART.LX[k].x||0),0),scene=L.bg[0]!=='none';
+  const aside=LS.reduce((a,[k])=>a+(ART.LX[k].x||0),0)-(gu?15:0),scene=L.bg[0]!=='none';
   const o={line,f,heat:hs,t:FC?FC.t:still?4:zz?tk*.3:tk,zz,wear:{wear:L.wear[0]==='none'?'':ART.wear(L.wear[0],wst('wear')),face:L.face[0],back:L.back[0],tint:rain?RB:sk?[].concat(sk):null},hit:ART.HITS[L.hit[0]],spark:rain?RB:sk?[].concat(sk):null,scene,dx:aside,last:f>9?f:0};
   if(v.item&&X.c==='hit'&&!o.last){const n=(o.hit||{}).th||13;o.p=COMET.ANIM.strike[n];o.k='strike';o.n=n} // a strike effect is shown at its best frame
   if(FC){if(FC.pose&&!o.last)o.p={y:27,...FC.pose};else if(o.last&&FC.an>=0){o.an='strike';o.i=FC.an}}
@@ -2841,7 +2955,7 @@ function paint(v){
   // and it moves aside for what stands on the right: a buddy, or the ring of a relic that is fully grown.
   let n=camera(v,line,f,L,an),u=Math.max(1,Math.floor(Math.min(H/n,W/((COMET.SP[o.last]||{}).wide||Math.min(ST,n*1.1)))));
   const wide=ST+2*COMET.MX;if(u*wide<W&&H*wide/W>=47)u=Math.ceil(W/wide);n=Math.min(n,H/u);
-  const right=LS.reduce((a,[k,g])=>Math.max(a,ART.LX[k].r||(ART.LX[k].sd==='relic'&&g>3?66:0)),L.aura[0]==='none'?0:61),gx=Math.round((W-ST*u)/2-Math.min(Math.max(0,(right-28)*u-W/2),Math.max(0,(W-ST*u)/2+13*u))),dp=devicePixelRatio||1,gy0=Math.round(H/2-(ST-(ST-n)*.45-n/2)*u),lab=v===VIEWS[0]&&f<5?H-Math.round(35*dp)-50*u:1e9,gy=gy0>lab&&L.wear[0]==='none'&&H>300*dp?lab:gy0;/* lab: as low as the ground may be to stay above the name label */
+  const right=LS.reduce((a,[k,g])=>Math.max(a,ART.LX[k].r||(ART.LX[k].sd==='relic'&&g>3?66:0)),L.aura[0]==='none'?0:61),gx=gu?Math.round(W/2-(o.last?47:41)*u):Math.round((W-ST*u)/2-Math.min(Math.max(0,(right-28)*u-W/2),Math.max(0,(W-ST*u)/2+13*u))),dp=devicePixelRatio||1,gy0=Math.round(H/2-(ST-(ST-n)*.45-n/2)*u),lab=v===VIEWS[0]&&f<5?H-Math.round(35*dp)-50*u:1e9,gy=gy0>lab&&L.wear[0]==='none'&&H>300*dp?lab:gy0;/* lab: as low as the ground may be to stay above the name label */
   const buf=COMET.stage(o);if(gy>lab&&!scene)for(const r of buf)for(let x=0;x<r.length;x++)if(r[x]==='shadow')r[x]=null;
   const own=zz?buf.map(r=>r.map(k=>k&&k!=='shadow'?1:0)):null;
   if(!buf.bg&&!(o.last&&o.an)){
@@ -2849,9 +2963,10 @@ function paint(v){
     ART.dress(buf,use,o,t,o.k==='strike'?o.n:-1,ev?0:o.r||0,ar);
     if(ar&&++ar.i>=(ar.big?34:16))v.arr=null;
   }
+  if(gu)TGS.guest(buf,gu,t,{x:o.last?70:60,zz,hop:an&&an.id==='strike'&&o.n>8&&o.n<17?(o.n-8)/9:an&&an.id==='feed'&&o.n>5&&o.n<14?(o.n-5)/9:tgHop>0?1-tgHop--/9:0});
   if(zz)ART.night(buf,own,o,t,scene);
   if(FC){FC.post(buf,o);const [a,b,c]=FC.at(buf);blit(cx,buf,a,b,c,scene&&!FC.black);return}
-  v.gx=gx;v.gy=gy;v.u=u;blit(cx,buf,gx,gy,u,scene||zz);
+  if(gu)TGS.tall(buf,H/u);v.gx=gx;v.gy=gy;v.u=u;blit(cx,buf,gx,gy,u,scene||zz);
 }
 // Light that leaves the stage and crosses the whole screen. Only the forms in COMET.SP use it.
 let skyR=0;
@@ -2886,7 +3001,7 @@ VIEWS.forEach(v=>{v.cx=v.cv.getContext('2d');v.ro=new ResizeObserver(()=>{const 
 const boxNow=()=>TRY&&TRY.c==='box'?TRY.id:looks().box[0];
 function boxDraw(){const b=$('lookbox');if(!b.hidden&&b.offsetWidth)drawFrame($('lookf'),b,{line:formAt(E.f).line,f:E.f,t:reduce?0:tk,skin:boxNow(),tag:Math.round($('lookn').offsetWidth/FU)})}
 let lastT=0;
-function loop(t){if(!reduce&&!document.hidden&&t-lastT>85){lastT=t;tk++;drawEmber();boxDraw();if(CURT==='ember')$('pks').classList.toggle('busy',!!(VIEWS[1].an||VIEWS[1].arr))}requestAnimationFrame(loop)}
+function loop(t){if(!reduce&&!document.hidden&&t-lastT>85){lastT=t;tk++;drawEmber();if(TGX)tgMix();boxDraw();if(CURT==='ember')$('pks').classList.toggle('busy',!!(VIEWS[1].an||VIEWS[1].arr))}requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
 function calmSet(){reduce=!!UI.calm;document.documentElement.classList.toggle('calm',reduce);VIEWS.forEach(v=>{v.an=null;v.arr=null;v.near=0});drawEmber()}
 // Tap Ember and it flares back.
@@ -3468,20 +3583,22 @@ const EGL={wear:[['stack','Tower of hats','!mix',1]],face:[['dark','Eyes in the 
   title:[['playerone','Player One','!code',1],['overch','the Overcharged','!hold',1],['wishm','the Wishmaker','!wish',1],['keeper','Keeper of Secrets','!all',1]]};
 for(const c in EGL)(typeof MORE[c][0]==='string'?MORE[c][1]:MORE[c]).push(...EGL[c]);
 for(const c in MORE)if(COS[c])COS[c][1].push(...MORE[c]);else COS[c]=typeof MORE[c][0]==='string'?MORE[c]:[{face:'Face',back:'Back',trail:'Trail'}[c],[['none','None'],...MORE[c]]];
+// Gifts of the visits. '&': earned together, the number is how many bridge parts it takes, 0 is the first visit.
+COS.wear[1].push(['berrybow','Berry’s bow','&',0]);COS.pet[1].push(['lilberry','Little Berry','&',6]);COS.bg[1].push(['bridge','The bridge','&',12]);
 // Rarity follows the price: common looks stand still, rare ones move, epic ones change the strike, legendary ones take over the stage.
 const rar=it=>it.length<3?'':it[2][0]==='@'?'relic':it[2]!=='$'?'earned':it[3]<400?'common':it[3]<1200?'rare':it[3]<3500?'epic':'legendary',RARC={common:'#a3a39e',rare:'#4ab4ff',epic:'#c48bff',legendary:'#f2c04a'};
 const isHid=(c,it)=>it.length>2&&/^(s\d$|!)/.test(it[2])&&!UNL[c+':'+it[0]];
-const lockTxt=it=>it[2][0]==='@'?it[2].slice(1)+' branch 25%':it[2][0]==='!'?'Secret':/^s\d$/.test(it[2])?'Hidden':tierName(ACH.find(q=>q[0]===it[2]),it[3]);
+const lockTxt=it=>it[2]==='&'?tgNeed(it):it[2][0]==='@'?it[2].slice(1)+' branch 25%':it[2][0]==='!'?'Secret':/^s\d$/.test(it[2])?'Hidden':tierName(ACH.find(q=>q[0]===it[2]),it[3]);
 // What each medal unlocks, in words: 'Laurel wreath and the title Keeper of Months'
 const KINDN={bg:' scene',spark:' sparks',aura:' aura',box:' text box',trail:'',hit:' strike'},rewN=(c,it)=>c==='title'?'the title “'+it[1]+'”':it[1]+(KINDN[c]||'');
-const REW={};for(const c in COS)COS[c][1].forEach(it=>{if(it.length>2&&!'$@!'.includes(it[2][0])){const k=it[2]+':'+it[3];REW[k]=REW[k]?REW[k]+' and '+rewN(c,it):rewN(c,it)}});
+const REW={};for(const c in COS)COS[c][1].forEach(it=>{if(it.length>2&&!'$@!&'.includes(it[2][0])){const k=it[2]+':'+it[3];REW[k]=REW[k]?REW[k]+' and '+rewN(c,it):rewN(c,it)}});
 // Cinders (the shop currency, 'coins' in the code). COIN: every 15 minutes or a ticked day (blk), a week on goal (week), more for every week in a row (row, up to rowN times),
 // the first time someone does a workout for 15 minutes (one), a level (lv) and a secret (egg). Medals pay by payOf, quests by QR. Rates may go up, never down.
 // The balance is worked out from the log, minus what the owned shop looks cost, so it survives backups and edits.
 const COIN={blk:20,week:200,row:20,rowN:10,one:50,rest:10,lv:50,egg:150},SHOP=[];for(const c in COS)COS[c][1].forEach(it=>{if(it[2]==='$')SHOP.push({c,it,k:c+':'+it[0]})});
 // The streak bonus of a week that is the nth on goal in a row
 const rowPay=n=>COIN.row*Math.min(COIN.rowN,Math.max(0,n-1)),blocks=g=>Math.floor(g.tot/STEP)+g.tk;
-const coinsOf=(g,A)=>blocks(g)*COIN.blk+g.hits*COIN.week+g.seq.reduce((a,n)=>a+rowPay(n),0)+Object.keys(g.first).length*COIN.one+g.sw*COIN.rest+Math.max(0,g.lv-1)*COIN.lv+eggN()*COIN.egg+A.co;
+const coinsOf=(g,A)=>tgPay()+blocks(g)*COIN.blk+g.hits*COIN.week+g.seq.reduce((a,n)=>a+rowPay(n),0)+Object.keys(g.first).length*COIN.one+g.sw*COIN.rest+Math.max(0,g.lv-1)*COIN.lv+eggN()*COIN.egg+A.co;
 const spentCoins=()=>SHOP.reduce((a,x)=>a+(OWN[x.k]?x.it[3]:0),0)+vaultSpent();
 const coinTxt=n=>n.toLocaleString('en')+' cinder'+(n===1?'':'s');
 // ---------- weekly quests ----------
@@ -3615,7 +3732,7 @@ function achieve(g){let xp=0,n=0,tot=0,co=0;const list=ACH.map(a=>{const v=g[a[0
 function game(st){
   // Looks owned and cinders earned depend on the other medals, so those two are counted in a second round.
   const g=gstats(st);let A=achieve(g);const D={};A.list.forEach(x=>{D[x.a[0]]=x.d});
-  g.looks=SHOP.filter(x=>OWN[x.k]).length+Object.values(relics(A.list)).filter(Boolean).length;for(const c in COS)if(c!=='title')COS[c][1].forEach(it=>{if(rar(it)==='earned'&&(it[2][0]==='!'?eggHas(it[2].slice(1)):D[it[2]]>=it[3]))g.looks++});
+  g.looks=SHOP.filter(x=>OWN[x.k]).length+Object.values(relics(A.list)).filter(Boolean).length;for(const c in COS)if(c!=='title')COS[c][1].forEach(it=>{if(rar(it)==='earned'&&(it[2]==='&'?tgWon(it[3]):it[2][0]==='!'?eggHas(it[2].slice(1)):D[it[2]]>=it[3]))g.looks++});
   g.rich=coinsOf(g,A)+QST.c;A=achieve(g);
   const earned=g.xp+A.xp+QST.x,coins=coinsOf(g,A)+QST.c;
   return{g,A,earned,fuel:Math.max(0,earned-fed),coins,bal:Math.max(0,coins-spentCoins()-FZ.n*FZP)}}
@@ -3855,17 +3972,17 @@ function lookSeen(ks){
 // and the tutorial open one after another, so it also waits until none of them has been open for a while.
 function lookTell(ms){clearTimeout(lnT);lnT=setTimeout(()=>{
   if(!LNQ.length)return;const now=performance.now(),win=document.querySelector('dialog[open]');if(win)lnDlg=now;
-  if(S||FLM||PACE||feeding||lnOn.length||document.hidden||VIEWS[0].an||win||now-lnDlg<(now<6e4?4300:600)||$('eggb').matches('.on,:popover-open')){lookTell(400);return}
+  if(S||FLM||PACE||feeding||lnOn.length||document.hidden||VIEWS[0].an||TGA||TGT&&SAY||win||now-lnDlg<(now<6e4?4300:600)||$('eggb').matches('.on,:popover-open')){lookTell(400);return}
   // with two tabs open only one of them tells, and the one you just used is faster
   const o=lnLoad(),L=LNQ.splice(0).filter(k=>!(o&&o.b&&o.b[0]!==(LN.b||[])[0]&&Date.now()-o.b[0]<6e5&&o.b[1].includes(k)));if(L.length)lookBan(L)},ms)}
 function lookBan(L){
-  lnOn=L;lnAt=performance.now();lnAll=lnBulk;LN.b=[Date.now(),L];lnSave();const b=$('lkb'),k=L[0],one=L.length===1,[c,id]=k.split(':'),it=lookIt(k),rel=rar(it)==='relic',a=rel?null:ACH.find(q=>q[0]===it[2]),br=rel?BR.find(x=>x[3]===k):BR[a[5]],st=LN.k[k],nm=k=>{const i=lookIt(k);return k.startsWith('title:')?'“'+i[1]+'”':i[1]};
+  lnOn=L;lnAt=performance.now();lnAll=lnBulk;LN.b=[Date.now(),L];lnSave();const b=$('lkb'),k=L[0],one=L.length===1,[c,id]=k.split(':'),it=lookIt(k),rel=rar(it)==='relic',a=rel?null:ACH.find(q=>q[0]===it[2]),br=rel?BR.find(x=>x[3]===k):a?BR[a[5]]:['Together',ME==='E'?'#ff7fae':'#ff9a3b'],st=LN.k[k],nm=k=>{const i=lookIt(k);return k.startsWith('title:')?'“'+i[1]+'”':i[1]};
   b.style.setProperty('--c',one?br[1]:'#F2C94C');b.classList.toggle('many',!one);$('lkp').style.setProperty('--m',Math.min(4,L.length));$('lkp').classList.toggle('two',L.length===2);
   $('lkp').innerHTML=L.slice(0,one?1:4).map(k=>'<canvas data-look="'+k+'" width="176" height="120" aria-hidden="true"></canvas>').join('');
   $('lkp').querySelectorAll('canvas').forEach(cv=>{const [c,id]=cv.dataset.look.split(':');cv.look={c,id,g:RS[cv.dataset.look]||4};thDraw(cv)});
   $('lka').textContent=one?(rel?st>1?'Relic grew':'New relic':'New look')+' · '+KINDL[c]:'Unlocked';
   $('lkn').textContent=one?nm(k):L.length+' new looks';
-  $('lks').textContent=one?rel?'Stage '+st+' of 4 · '+br[0]+' branch':'For '+tierName(a,it[3]):lnBulk?'You already earned them with your achievements':L.slice(0,3).map(nm).join(', ')+(L.length>3?' and '+(L.length-3)+' more':'');
+  $('lks').textContent=one?rel?'Stage '+st+' of 4 · '+br[0]+' branch':(it[2]==='&'?it[3]?it[3]+' weeks you both made':'A gift from '+TNM[YOU]:'For '+tierName(a,it[3])):lnBulk?'You already earned them with your achievements':L.slice(0,3).map(nm).join(', ')+(L.length>3?' and '+(L.length-3)+' more':'');
   $('lkw').textContent=!one?'See them':LOOK[c]===id?'See it':'Wear it';lnBulk=false;
   $('lksr').textContent=$('lka').textContent+': '+$('lkn').textContent+'. '+$('lks').textContent;
   clearTimeout(b.t);b.classList.remove('bye','in');try{if(b.showPopover){if(!b.matches(':popover-open'))b.showPopover()}else b.classList.add('on')}catch(e){b.classList.add('on')}
@@ -3900,11 +4017,12 @@ function render(){
   const t=today(),tkey=key(t),st=stats(),QW=questCheck();
   if(ARM&&ARM.t<=Date.now())ARM=null;
   clearTimeout(andT);andT=setTimeout(()=>{remSync(st);wdgSync(st)},900);
-  const GM=game(st),heat=heatNow();MX=mix();ensurePaths(levelOf(fed).L);E.heat=heatState(heat);
-  UNL={};const AD={};GM.A.list.forEach(x=>{AD[x.a[0]]=x.d});RS=relics(GM.A.list);BR.forEach(b=>{if(b[3])AD['@'+b[0]]=RS[b[3]]});for(const c in COS)COS[c][1].forEach(it=>{if(it.length>2&&(it[2]==='$'?OWN[c+':'+it[0]]:it[2][0]==='!'?eggHas(it[2].slice(1)):AD[it[2]]>=it[3]))UNL[c+':'+it[0]]=1});
+  tgSync(st);const GM=game(st),heat=heatNow();MX=mix();ensurePaths(levelOf(fed).L);E.heat=heatState(heat);
+  UNL={};const AD={};GM.A.list.forEach(x=>{AD[x.a[0]]=x.d});RS=relics(GM.A.list);BR.forEach(b=>{if(b[3])AD['@'+b[0]]=RS[b[3]]});for(const c in COS)COS[c][1].forEach(it=>{if(it.length>2&&(it[2]==='$'?OWN[c+':'+it[0]]:it[2]==='&'?tgWon(it[3]):it[2][0]==='!'?eggHas(it[2].slice(1)):AD[it[2]]>=it[3]))UNL[c+':'+it[0]]=1});
   renderXP(GM);const form=EGG.on?formOf(levelOf(fed).L):formOn()?E.hold??formOf(levelOf(shown??fed).L):E.f,hcls=E.heat<2?' dim':E.heat>2?' hot':'';drawEmber();
   lookCheck();
   $('stage').className='stage'+hcls+(ZZ?' zz':'');$('lookstage').className='stage look'+hcls;{const q=looks(),ti=tryItem();let b='';for(const c in q){const n=rar(ti&&TRY.c===c?ti:q[c]);if(n==='legendary'||(n==='relic'&&b!=='legendary')||(n==='epic'&&!b))b=n}if(b)$('lookstage').classList.add('r-'+b)}
+  tgRender(st);
   sprite($('logo'),E.line,E.f,null,true,24);
   $('heatlb').textContent='Heat '+heat+' · '+HEAT[E.heat];$('heatbar').style.width=heat+'%';
   $('heathint').textContent=active(days[tkey])?'Stoked today':heat?'Cools 12 a day':'Work out to light it';
@@ -3912,8 +4030,8 @@ function render(){
   if(CURT==='ember'){
   // looks
   const LK=looks();let ln=0,lt=0;
-  for(const c in COS)COS[c][1].forEach(it=>{if(it.length>2&&it[2]!=='$'){lt++;if(UNL[c+':'+it[0]])ln++}});
-  {const c=CAT,ok=it=>it.length<3||!!UNL[c+':'+it[0]],all=COS[c][1].filter(it=>it[2]!=='$'||OWN[c+':'+it[0]]).sort((a,b)=>lnNew(c+':'+b[0])-lnNew(c+':'+a[0])||ok(b)-ok(a)),M=LALL||all.length<=16?all:all.slice(0,12);
+  for(const c in COS)COS[c][1].forEach(it=>{if(it.length>2&&it[2]!=='$'&&!tgHid(it)){lt++;if(UNL[c+':'+it[0]])ln++}});
+  {const c=CAT,ok=it=>it.length<3||!!UNL[c+':'+it[0]],all=COS[c][1].filter(it=>(it[2]!=='$'||OWN[c+':'+it[0]])&&!tgHid(it)).sort((a,b)=>lnNew(c+':'+b[0])-lnNew(c+':'+a[0])||ok(b)-ok(a)),M=LALL||all.length<=16?all:all.slice(0,12);
    $('looks').innerHTML=catSeg()+(all.length<2?'<p class="note">None yet. You can buy one in the shop.</p>':'<div class="'+(c==='title'?'chips':'lg')+'">'+M.map(it=>{
     const r=rar(it),k=c+':'+it[0],on=LK[c]===it;return'<button type="button" data-c="'+c+'" data-i="'+it[0]+'" aria-pressed="'+on+'" class="'+(r==='relic'?'rl':r==='earned'?'er':'')+(ok(it)?'':' lock')+'"'+(r==='relic'?' style="--c:'+BR.find(b=>b[3]===k)[1]+'"':'')+'>'+(c==='title'?'':(isHid(c,it)?'<i class="hq" aria-hidden="true">?</i>':'<canvas data-look="'+k+'" aria-hidden="true"></canvas>')+'<b>')+(isHid(c,it)?'???':it[1])+(c==='title'?'':'</b>')+(lnNew(k)?'<i class="nwf">New</i>':'')+(!ok(it)?'<small>'+lockTxt(it)+'</small>':r==='relic'?'<small>Relic · stage '+RS[k]+'</small>':'')+'</button>'}).join('')+'</div>'+(M.length<all.length?'<button type="button" class="ghost" data-lall style="width:100%;margin-top:10px">Show all '+all.length+'</button>':''));
    $('looks').querySelectorAll('[data-look]').forEach(cv=>{const [c,id]=cv.dataset.look.split(':');thumb(cv,c,id,RS[cv.dataset.look]||4)});lookSeen(M.map(it=>c+':'+it[0]))}
@@ -3924,6 +4042,7 @@ function render(){
   {const s=st.hitNow?st.s:st.s+1,left=GOAL-st.week,L=[['15 minutes, or a ticked day',COIN.blk,''],
     ['Week on goal',COIN.week,st.hitNow?'Paid this week':plural(left,'more day')+' this week '+(left>1?'pay ':'pays ')+(COIN.week+rowPay(s)),st.hitNow],
     ['Every week in a row','+'+COIN.row,'Up to +'+COIN.row*COIN.rowN+' a week'+(rowPay(s)?'. You’re at +'+rowPay(s):', from week 2 on'),rowPay(s)>0],
+     ...(ME==='E'||TG.n?[['A week you and '+TNM[YOU]+' both make','+'+TGIFT,'Together. One part of the bridge each time, '+TG.br.length+' so far',TG.br.includes(st.cw)]]:[]),
     ['Workout after a good night','+'+COIN.rest,fmtS(sleepGoal())+' of sleep or more, seen by your watch',goodNight(key(today()))],
     ['First time you do a workout',COIN.one,'15 minutes or more. '+Object.keys(GM.g.first).length+' of '+WK.length+' tried'],
     ['Quest',QR[1][0]+' to '+QR[3][0],'All three in a week: '+SWEEP[0]+' more'],['Level',COIN.lv,'You’re at level '+GM.g.lv],['Medal',PAY[0]+' to '+PAY[4],GM.A.n+' of '+GM.A.tot+' won'],['Secret',COIN.egg,eggN()+' of 12 found']];
@@ -4286,7 +4405,7 @@ $('looks').addEventListener('click',e=>{
   if(isHid(c,it)){SFX.play('nope');toast('Hidden. It shows up once you find its secret');return}
   if(it.length>2&&!UNL[c+':'+it[0]]){
     const rel=it[2][0]==='@',a=ACH.find(q=>q[0]===it[2]),same=TRY&&TRY.c===c&&TRY.id===it[0];TRY=same?null:{c,id:it[0]};
-    if(same)SFX.play('less');else{toast(rel?'Locked relic · win a quarter of the '+it[2].slice(1)+' medals':'Locked · '+tierName(a,it[3])+': '+a[2].toLowerCase()+', '+a[4](a[3][it[3]-1][0]));arrive(c,it,[VIEWS[1]])}
+    if(same)SFX.play('less');else{toast(it[2]==='&'?'Locked · '+tgNeed(it):rel?'Locked relic · win a quarter of the '+it[2].slice(1)+' medals':'Locked · '+tierName(a,it[3])+': '+a[2].toLowerCase()+', '+a[4](a[3][it[3]-1][0]));arrive(c,it,[VIEWS[1]])}
     render();if(TRY)seePrev();return}
   TRY=null;LOOK[c]=it[0];mirror();render();if(it.length<3)SFX.play('wear');else arrive(c,it,[VIEWS[0],VIEWS[1]]);
 });
@@ -4359,7 +4478,7 @@ $('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t]'
 addEventListener('hashchange',()=>showTab(location.hash.slice(1),null,true));
 
 // ---------- backup ----------
-const backup=()=>JSON.stringify({app:'ember-streak',version:2,goal:GOAL,weightKg:curW(),weightLog:wlog,age,third:THIRD,fed,life:LIFE,paths,look:LOOK,own:Object.keys(OWN),...qfOut(),sessions,hc:{steps:H.steps,imp:H.imp,last:H.last,more:H.more||0,sl:H.sl,rh:H.rh,rk:H.rk,sg:H.sg},days},null,1);
+const backup=()=>JSON.stringify({app:'ember-streak',version:2,goal:GOAL,weightKg:curW(),weightLog:wlog,age,third:THIRD,fed,life:LIFE,paths,look:LOOK,own:Object.keys(OWN),duo:TG,...qfOut(),sessions,hc:{steps:H.steps,imp:H.imp,last:H.last,more:H.more||0,sl:H.sl,rh:H.rh,rk:H.rk,sg:H.sg},days},null,1);
 const bmsg=m=>{$('bkmsg').textContent=m};
 $('bkopen').addEventListener('click',()=>{bmsg('');$('bk').showModal();$('bk').scrollTop=0;abShow();abCopies();const P=abP();if(P)P.status().then(s=>{ABS=s;abShow()},()=>{})});
 $('bkclose').addEventListener('click',()=>$('bk').close());
@@ -4381,7 +4500,7 @@ function restore(txt){
   if(clampAge(j.age)&&!age)age=clampAge(j.age);
   if(Number(j.fed)>fed)fed=Math.round(Number(j.fed));
   if(Array.isArray(j.sessions)){const have=new Set(sessions.map(x=>x.t));j.sessions.filter(okSes).map(cleanSes).forEach(x=>{if(!have.has(x.t))sessions.push(x)});sessions.sort((a,b)=>b.t-a.t);loadLife(j);trimSessions();saveSessions()}
-  loadLook(j);loadQF(j);
+  loadLook(j);tgMerge(j.duo);loadQF(j);
   // Watch workouts already in the restored days must not be added again. Older backups don't say which, so skip everything up to now on those days.
   if(j.hc&&typeof j.hc==='object'){loadH(j.hc);USU.at=0;SLV++}else H.skip={at:Date.now(),d:got};
   saveH();
@@ -5390,8 +5509,8 @@ function weekLine(st){
   const m=monday(today()),sum=o=>{let a=0,c=0;for(let i=0;i<=((today().getDay()+6)%7);i++){const k=key(add(m,i+o)),x=days[k];if(x){a+=mins(x);c+=kcal(x,weightOn(k))||0}}return[a,c]},[a,c]=sum(0),[b]=sum(-7),d=a-b;
   return st.week+' of '+GOAL+' days, '+(a?fmtM(a):'0 min')+(c?', about '+c.toLocaleString('en')+' kcal':'')+'.|'+(d>0?fmtM(d)+' ahead of last week at this point.':d<0?fmtM(-d)+' behind last week at this point.':'Level with last week.');
 }
-const sayBusy=()=>S||LOG||feeding||document.hidden||CURT!=='today'||!!document.querySelector('dialog[open]');
-function sayHide(){if(!SAY)return;clearInterval(SAY.iv);clearTimeout(SAY.to);SAY=null;clearInterval(FR);$('say').hidden=true;document.body.classList.remove('saying');$('sayl').textContent=''}
+const sayBusy=()=>TGA||S||LOG||feeding||document.hidden||CURT!=='today'||!!document.querySelector('dialog[open]');
+function sayHide(){if(!SAY)return;clearInterval(SAY.iv);clearTimeout(SAY.to);SAY=null;TGT='';clearInterval(FR);$('say').hidden=true;document.body.classList.remove('saying');$('sayl').textContent=''}
 // Types a line out with a small voice. A | splits what Ember says from the facts, which get their own line and colour.
 // The whole text is laid out from the start, so the box never jumps.
 const plain=t=>t.replace(/\|/g,' ');
@@ -5399,7 +5518,7 @@ function layText(el,txt){el.replaceChildren(...txt.split('|').map((x,i)=>{const 
 function typeOut(el,txt,done){
   const P=layText(el,txt);if(reduce){done();return 0}
   const show=(p,i)=>{p.children[0].textContent=p.t.slice(0,i).join('');p.children[1].textContent=p.t.slice(i).join('')};P.forEach(p=>show(p,0));let n=0,i=0;
-  const iv=setInterval(()=>{const p=P[n];i++;show(p,i);if(i%3===1&&/\w/.test(p.t[i-1]||''))SFX.play('talk',{line:formAt(E.f).line,f:E.f,i});if(i>=p.t.length){i=0;if(++n>=P.length){clearInterval(iv);done()}}},24);return iv;
+  const iv=setInterval(()=>{const p=P[n];i++;show(p,i);if(i%3===1&&/\w/.test(p.t[i-1]||''))SFX.play(TGT||'talk',{line:formAt(E.f).line,f:E.f,i});if(i>=p.t.length){i=0;if(++n>=P.length){clearInterval(iv);done()}}},24);return iv;
 }
 function say(txt,re=[],ms){
   if(!TK.on||sayBusy())return false;sayHide();
@@ -5440,6 +5559,83 @@ function greet(n=0){
 const sayLater=(fn,ms)=>setTimeout(()=>{if(!sayBusy())fn()},reduce?200:ms);
 function saySaved(txt,hitNew){const st=stats();TK.t=Date.now();TK.n++;tkSave();sayLater(()=>say(line1(hitNew?'hit':TK.n%2?'save':'save2')+'|'+(txt?txt+'. ':'')+weekFact(st),[],7000),E.f>9?3000:1500)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)sayHide();else setTimeout(greet,900)});
+
+// ---- on the stage
+function tgFrame(v){
+  const a=TGA,me=tgMe(),A=ME==='E'?[me,a.w]:[a.w,me],id=a.k==='arrive'?ME==='E'?'float':'fall':a.k,t=a.t;
+  const g=id==='float'?TGS.float(A[0],A[1],t):id==='fall'?TGS.fall(A[1],A[0],t):TGS.M[id](A[0],A[1],t),cv=v.cv;g.paint(cv,Math.max(1,Math.floor(cv.width/92),Math.ceil(cv.height/g.h)));if(a.hold)return;
+  const c=(TGS.CUE[id]||{})[t];if(c){SFX.play(c);if(c==='tg_crash'||c==='tg_bump'||c==='tg_float')SFX.music.duck(c==='tg_float'?3:1.6);if(c==='tg_crash'){buzz([90,40,60,30,40]);tgShake()}else if(c==='tg_bump')buzz([40,30,70])}
+  if(++a.t>=TGS.LEN[id])tgEnd()}
+// One picture falls apart into blocks and the next one comes through: at the start and at the end of a scene
+let TGX=null;function tgCut(){const c=VIEWS[0].cv;if(reduce||c.width<9)return;const o=document.createElement('canvas');o.width=c.width;o.height=c.height;o.getContext('2d').drawImage(c,0,0);TGX={o,t:0}}
+function tgMix(){const c=VIEWS[0].cv,o=TGX.o,x=c.getContext('2d'),n=Math.max(8,Math.round(c.width/22)),k=++TGX.t/8;if(k>=1||o.width!==c.width||o.height!==c.height){TGX=null;return}for(let j=0,i=0;j*n<c.height;j++)for(let q=0;q*n<c.width;q++,i++){const v=Math.sin(i*12.9898+j)*43758.5453;if(v-Math.floor(v)>k)x.drawImage(o,q*n,j*n,n,n,q*n,j*n,n,n)}}
+function tgShake(){document.body.classList.remove('tgsh');void document.body.offsetWidth;document.body.classList.add('tgsh');setTimeout(()=>document.body.classList.remove('tgsh'),650)}
+function tgEnd(){const a=TGA;tgCut();TGA=null;render();drawEmber();if(a&&a.fn)a.fn()}
+function tgPlay(k,fn){const w=tgGuest()||tgYou();if(reduce){if(fn)fn();return}sayHide();tgCut();TGA={k,t:0,w,fn};render()}
+const TGL={bump:[['B','Boop! You’re warm.'],['E','Careful. I’m hot.'],['B','Again! Again!'],['E','That was the gentle version.']],marsh:[['E','I’m the fire here. Respect the fire.'],['B','Yours is the golden one. I ate the other four.'],['E','It’s not burnt. It’s toasted.'],['B','Best campfire ever. And it talks!']],
+  crown:[['E','Say one word. I dare you.'],['B','Now you’re royal too!'],['E','It’s armour. Made of flowers.'],['B','Don’t shake your head. It’s perfect.']],night:[['E','Sleep. I’ve got the light.'],['B','Zzz… don’t go out…'],['E','Nothing gets past me tonight.'],['B','Five more minutes…']]};
+// The greeting first, then the moment this visit brought. Every visit brings another one, and late in the evening it is the night light.
+function tgTap(){
+  if(TGA||VIEWS[0].an)return;const L=['marsh','crown','night'].slice(0,Math.min(3,TG.n)),h=new Date().getHours(),late=(h>=21||h<5)&&L.includes('night'),r=(TG.n-1)%L.length,M=['bump',...(late?['night',...L.filter(x=>x!=='night')]:[...L.slice(r),...L.slice(0,r)])],n=TG.v.t++,k=M[n%M.length];tgSave();
+  tgPlay(k,()=>{const [w,x]=TGL[k][(TG.n*2+n)%4];tgSay(w,x,[],7000)})}
+$('stage').addEventListener('click',e=>{
+  if(TGA){SWP=null;e.stopPropagation();e.preventDefault();return}if(e.target.id!=='ember')return;const w=tgGuest();if(!w)return;const v=VIEWS[0],r=v.cv.getBoundingClientRect(),x=((e.clientX-r.left)*v.cv.width/r.width-v.gx)/v.u;
+  if(x>(E.f>9?50:43)){SWP=null;e.stopPropagation();e.preventDefault();tgTap()}else tgHop=8},true);
+// The text box, with the guest's own name, colours and voice
+SKIN.tg={p:['#8a1c44','#ff8fb4','#ffd3e2','#ffffff'],bg:'#fff4f8',ink:'#5a1030',dim:'#a8648a',h:'#d8346e',e:'#e0447a',ring:3,rc:(i,j)=>((i+j)>>2)&1?'#ff8fb4':'#ffffff',edge(){}};
+function tgSay(app,txt,re=[],ms){
+  if(sayBusy())return false;if(app===ME)return TK.on?say(txt,re,ms):false;sayHide();const v=tgV(),el=$('sayn');nameTag(el,{line:v?v.line:'sun',name:TNM[app]},'tg');el.innerHTML='<svg viewBox="0 0 9 8" width="18" height="16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="'+(app==='B'?'M1 0h2v1h1v1h1V1h1V0h2v1h1v3H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V1h1z':'M4 0h1v2h1v1h1v1h1v3H7v1H2V7H1V4h1V3h1V2h1z')+'"/></svg><b></b><small>'+(v?'Lv '+v.lv:'')+'</small>';el.children[1].textContent=TNM[app];
+  $('sayl').textContent=plain(txt);$('sayr').innerHTML=re.map(([n],i)=>'<button type="button" data-r="'+i+'">'+n+'</button>').join('');$('sayr').hidden=!re.length;$('say').hidden=false;$('say').classList.remove('on','pop');void $('say').offsetWidth;$('say').classList.add('pop');document.body.classList.add('saying');
+  frameGo($('sayf'),$('say'),()=>({skin:'tg',tail:{x:Math.round($('sayf').width*.8),up:true},tag:Math.round(($('sayn').offsetWidth+12)/FU)}));
+  SAY={txt,re,end:false};const me=SAY,done=()=>{if(SAY!==me)return;me.end=true;$('say').classList.add('on');me.to=setTimeout(()=>{if(SAY===me&&!$('say').contains(document.activeElement))sayHide()},ms||16000)};TGT='tg_talk'+app;me.iv=typeOut($('sayt'),txt,done);return true}
+// ---- the window: home with the bridge, sending, and opening the door
+let TGWIN='home',tgIv=0,tgTk=0,TGD=null,tgWord='';
+const tgDots=(n,c)=>'<div class="tgd">'+Array.from({length:GOAL},(_,i)=>'<i class="'+(i<n?c:'')+'"></i>').join('')+'</div>',tgErr=m=>{const p=$('tgmsg');if(p)p.textContent=m||''},TGG=[['wear:berrybow','Berry’s bow',0],['pet:lilberry','Little Berry',6],['bg:bridge','The bridge',12]];
+function tgOpen(w){TGWIN=w;if(w==='send')tgWord=TGW[ME][0];tgView();if(!$('tg').open)$('tg').showModal();$('tg').scrollTop=0;const f=$('tgv').querySelector(w==='got'?'#tgin':'.go');if(f&&w!=='got')f.focus({preventScroll:true})}
+function tgView(){
+  clearInterval(tgIv);const w=TGWIN,first=ME==='B'&&!TG.n,st=stats(),X=$('tgv');$('tgh').textContent=w==='send'?'Send a visit':w==='got'?'Knock, knock!':'Together';$('tgx').textContent=w==='home'||first?'Close':'Back';
+  if(w==='got'){X.innerHTML='<p class="note">'+(first?'Did somebody send you a message for Berry? Copy all of it and paste it here.':'Copy the whole message from '+TNM[YOU]+' and paste it here.')+'</p><textarea id="tgin" rows="4" placeholder="Paste the message here" aria-label="The message" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea><p class="tgm" id="tgmsg" role="status"></p><button type="button" class="go" data-tg-a="door">Open the door</button>';return}
+  if(w==='send'){X.innerHTML='<p class="note">Ember goes over in what it wears right now and brings a few words.</p><div class="tgc" role="group" aria-label="Words">'+TGW[ME].map(x=>'<button type="button" aria-pressed="'+(x===tgWord)+'" data-tg-w="'+esc(x)+'">'+x+'</button>').join('')+'</div><input id="tgown" type="text" maxlength="60" placeholder="Or write your own…" aria-label="Your own words" autocomplete="off"><p class="tgm" id="tgmsg" role="status"></p><button type="button" class="go" data-tg-a="send">Send on WhatsApp</button><button type="button" class="ghost" data-tg-a="copy">Copy it</button>';return}
+  const n=Math.min(TPARTS,TG.br.length),v=tgV(),here=tgHere(),pd=TG.pd&&TG.pd.w===st.cw?TG.pd:null,owe=tgOwe(st).length,quote=v&&v.w?' <span class="tgq"></span>':'';
+  X.innerHTML='<canvas class="pv" id="tgcv" width="468" height="276" role="img" aria-label="The bridge between two worlds, '+n+' of '+TPARTS+' parts"></canvas><div class="row tgr"><b>The bridge</b><span class="lb">'+n+' of '+TPARTS+' parts</span></div><p class="note">'+(!TG.n?'Berry lives in Berry Streak, the sister app. Send her a visit to begin. Then every week you both reach your goal adds one part.':n<TPARTS?'Every week you both reach your goal adds one part and pays '+TGIFT+' cinders.':'You did it. Every week you both reach your goal still pays '+TGIFT+' cinders.')+'</p>'+
+    '<div class="tg2"><div><p class="lb">You, this week</p><b>'+Math.min(st.week,7)+' of '+GOAL+' days</b>'+tgDots(st.week,'a')+'</div><div><p class="lb">'+TNM[YOU]+(pd&&pd.d!==key(today())?', '+DAY[parse(pd.d).getDay()]:'')+'</p><b>'+(pd?Math.min(pd.n,7)+' of '+GOAL+' days':'No visit yet')+'</b>'+tgDots(pd?pd.n:0,'b')+'</div></div>'+
+    (owe?'<p class="tgn">'+(TG.told.length||TG.s?'You made '+(owe>1?owe+' weeks':'the week')+'. Send a visit, so '+TNM[YOU]+' knows.':'')+'</p>':'')+'<div class="tgb"><button type="button" class="go" data-tg-a="tosend">Send a visit</button><button type="button" class="ghost" data-tg-a="togot">I got a visit</button></div>'+
+    (v?'<p class="tgl"><b>'+(here?TNM[YOU]+' is here.':'Last visit, '+dlabel(TG.v.d)+'.')+'</b>'+quote+'</p>':'')+'<div class="tgg">'+TGG.map(([k,nm,q])=>'<button type="button" data-tg-g="'+k+'" class="'+(tgWon(q)?'on':'')+'"><canvas data-look="'+k+'" aria-hidden="true"></canvas><b>'+nm+'</b><small>'+(tgWon(q)?'Yours':q?q+' parts':'First visit')+'</small></button>').join('')+'</div>';
+  if(quote)X.querySelector('.tgq').textContent='“'+v.w+'”';X.querySelectorAll('[data-look]').forEach(cv=>{const [c,id]=cv.dataset.look.split(':');thumb(cv,c,id)});
+  tgLoad().then(()=>{if(TGWIN==='home'&&$('tg').open)tgBridge()},()=>{const m=$('tgcv');if(m)m.classList.add('off')})}
+// The bridge moves. Parts that are new since it was last looked at fall into place one after another.
+function tgBridge(){
+  clearInterval(tgIv);const cv=$('tgcv');if(!cv)return;const n=Math.min(TPARTS,TG.br.length),me=tgMe(),yo=tgYou(),A=ME==='E'?[me,yo]:[yo,me],dim=TG.n?'':YOU;TGD=null;
+  const d=()=>{const c=$('tgcv');if(!c||!$('tg').open||document.hidden&&tgTk){if(!c||!$('tg').open)clearInterval(tgIv);return}tgTk++;let b=Math.min(TG.bn,n);const o={dim,wait:b<n};
+    if(b<n&&!reduce){if(!TGD)TGD={t:-7};const q=++TGD.t;if(q>=0){b++;if(q<7)o.drop=1-q/7;else o.hit=q-6;if(q===7){SFX.play('tg_stone',{i:b-1});buzz(30)}if(q>=11){TG.bn=b;tgSave();TGD=b<n?{t:-2}:null;if(b===TPARTS){SFX.play('tg_fire');SFX.music.duck(3);render()}else if(b===n)render()}}}else if(b<n){TG.bn=b=n;o.wait=false;tgSave();render()}
+    TGS.bridge(b,A[0],A[1],reduce?20:tgTk,o).paint(c,3)};d();if(!reduce)tgIv=setInterval(d,95)}
+function tgText(w,c){const S=ME==='E'?'Ember is on the way to you! ☄️':'Berry is on her way to you! 🍓',H=ME==='E'?'Open Berry Streak, tap the pink bow above the picture and paste this whole message.':'Open Ember Streak, tap Together and paste this whole message.';return S+'\n“'+w+'”\n\n'+H+'\n\n'+(ME==='E'?'ember':'berry')+'·'+c}
+async function tgCopy(t){try{await navigator.clipboard.writeText(t);return true}catch(e){}try{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;left:0;top:0;opacity:0';$('tg').append(a);a.select();const ok=document.execCommand('copy');a.remove();return ok}catch(e){return false}}
+async function tgSend(copy){
+  const own=[...$('tgown').value.replace(/\s+/g,' ').trim()].slice(0,60).join(''),w=own||tgWord||TGW[ME][0],st=stats(),t=tgText(w,tgCode(w)),done=m=>{TG.told=[...new Set([...TG.told,...Object.keys(st.counts).filter(k=>k>=TG.w0&&st.counts[k]>=GOAL)])].sort();tgSave();SFX.play('tg_send');toast(m);render();TGWIN='home';tgView()};
+  if(copy){if(await tgCopy(t))done('Copied. Paste it into your chat');else tgErr('Copying was blocked. Use the other button.');return}
+  if(false){try{await navigator.share({text:t});done('Ember is on its way')}catch(e){if(e&&e.name==='AbortError')return;window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener');done('Ember is on its way')}return}
+  window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener');done('Ember is on its way')}
+async function tgDoor(){
+  const el=$('tgin');let t=el.value;if(!t.trim()){try{t=await navigator.clipboard.readText()||'';if(tgFind(t))el.value=t}catch(e){t=''}if(!t.trim()){tgErr('Paste the message first: press and hold the field, then tap Paste.');el.focus();return}}
+  const v=tgFind(t),say=m=>{tgErr(m);SFX.play('nope')};if(!v)return say('There is no visit in this text. Copy the whole message, from the first word to the last.');if(v.ver>1)return say('This visit comes from a newer version. Update this app first.');
+  if(v.app===ME)return say(v.id===TG.id?'This is your own visit. It has to be opened on '+TNM[YOU]+'’s side.':'Only '+TNM[YOU]+' can visit here.');const k=v.id*65536+v.sn;if(TG.got.includes(k))return say(tgHere()&&TG.v.c===v.c?TNM[YOU]+' is already here.':'This visit was here before. Every visit counts once.');
+  const b=$('tgv').querySelector('.go');b.disabled=true;SFX.play('tab');try{await tgLoad()}catch(e){b.disabled=false;return say('Berry couldn’t come in. Check your internet and try again.')}
+  const st=stats(),n=new Date(),end=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1).getTime(),first=!TG.n;TG.got.push(k);TG.got=TG.got.slice(-80);TG.n++;for(const w of v.weeks)if(w>=v.w0)TG.pw[w]=1;TG.w0=[TG.w0||st.cw,v.w0].sort()[0];
+  if(!TG.pd||v.day>=TG.pd.d)TG.pd={w:key(monday(parse(v.day))),n:v.wd,d:v.day};TG.v={c:v.c,d:key(today()),u:Math.max(end,Date.now()+36e6),t:0,x:0};tgSave();if(!reduce){tgCut();TGA={k:'arrive',t:0,w:TGS.who(v.app,v),hold:1}}$('tg').close();SFX.play('tg_knock');showTab('today'); // the scene is set before the stage is drawn, so nobody sees the guest too early
+ 
+  const grew=()=>TG.bn<Math.min(TPARTS,TG.br.length),after=()=>{const go=()=>tgSay(YOU,v.w||'Hi!',[grew()?['See the bridge',()=>tgOpen('home')]:['Visit her back',()=>tgOpen('send')]],20000);if(!go())setTimeout(go,1200)};
+  if(reduce){render();drawEmber();after();return}TGA.fn=after;setTimeout(()=>{if(TGA)TGA.hold=0},650)}
+$('tg').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;if(b.id==='tgx'){if(TGWIN==='home'||ME==='B'&&!TG.n)$('tg').close();else{SFX.play('tab');tgOpen('home')}return}
+  if(b.dataset.tgW){tgWord=b.dataset.tgW;$('tgown').value='';SFX.play('tab');$('tgv').querySelectorAll('[data-tg-w]').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
+  if(b.dataset.tgG){const [c,id]=b.dataset.tgG.split(':');$('tg').close();CAT=c;LALL=true;const it=lookIt(c+':'+id);showTab('ember','looks');if(UNL[c+':'+id]){if(LOOK[c]!==id){LOOK[c]=id;mirror()}}else TRY={c,id};render();arrive(c,it,[VIEWS[1]]);return}
+  const a=b.dataset.tgA;if(a==='tosend'||a==='togot'){SFX.play('tab');tgOpen(a.slice(2))}else if(a==='send'||a==='copy')tgSend(a==='copy');else if(a==='door')tgDoor()});
+$('tg').addEventListener('input',e=>{if(e.target.id==='tgown'){const own=!!e.target.value.trim();$('tgv').querySelectorAll('[data-tg-w]').forEach(x=>x.setAttribute('aria-pressed',!own&&x.dataset.tgW===tgWord))}else if(e.target.id==='tgin'){const ok=!!tgFind(e.target.value);tgErr(ok?'That’s Berry. Open the door!':'');if(ok)e.target.blur()}}); // the keyboard goes, so the button shows
+$('tg').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='tgown'){e.preventDefault();$('tgv').querySelector('[data-tg-a=send]').click()}});
+$('tg').addEventListener('close',()=>{clearInterval(tgIv);TGD=null});
+$('tglink').addEventListener('click',()=>{SFX.play('tab');tgOpen('home')});$('tgchip').addEventListener('click',()=>{SFX.play('tab');tgOpen('home')});
+addEventListener('storage',e=>{if(e.key===TGK){tgLoad0();render()}});
 
 // ---------- tutorials ----------
 // The first time a tab opens, Ember walks through it: [what to light up, what it says]. Kept on this phone, and can be started again from Help.
@@ -6240,6 +6436,7 @@ if(WGP&&WGP.addListener)try{WGP.addListener('go',e=>wdgGo(e&&e.to))}catch(e){}
 // ---------- update log ----------
 // Newest first. NEWS[0].v must be the number in sw.js. Each update adds one entry; it opens once by itself on phones that had an older version.
 const NEWSK='ember.news.v1',NEWS=[
+  {v:26,d:'25 Dec 2026',l:[['New','Ember and Berry together','Send Ember over to Berry in a chat message. It lands on her meadow in the outfit it wears that day, says your words and stays. Berry visits you the same way. Tap Together on Today.'],['New','What they do together','Tap the guest: a greeting, marshmallows, a flower crown and a night light. Every visit brings another one.'],['New','The bridge','Every week you both reach your goal adds one of twelve parts and pays 100 cinders. A missed week takes nothing away.'],['New','Three gifts','Berry’s bow, Little Berry as a buddy, and the bridge as a scene. Only the two of you can earn them.']]},
   {v:25,d:'24 Dec 2026',l:[['New','A report for every watch workout','Your heart rate as a wall of fire, your highest beat, your time in five zones, and how it compares with the last ones. It opens by itself when a workout comes in. The awards for heart rate count them too.'],['New','Sleep','Ember sleeps when you do. Stats, Body shows your nights with all their stages, and a good night makes your next workout worth 10 XP and 10 cinders more. A short one costs nothing.'],['New','Resting heart rate','A line over the months. It usually falls slowly as you get fitter.'],['New','Ember as a watch face','Your Ember in the exact size of your watch, in four styles. On the Ember tab: Wear this Ember on your watch.'],['New','A branch for rest','Seven achievements, a relic that wakes up, and looks that only good sleepers get.'],['Better','The widget sleeps when you do','Once Ember knows your nights, it no longer goes by fixed hours.']]},
   {v:24,d:'24 Dec 2026',l:[['New','Backups by themselves','The app keeps a copy of everything after every change, in Downloads and, if you like, in Google Drive. It needs the newest app file. Settings, Backup shows when the last one was made.'],['New','A second move','Tap Ember twice. From level 5 on, every path answers in its own way: a wheel of fire, a dash through the whole picture, rocks that rise and fall, or a dive into the floor.'],['New','Every form has its own words','32 forms, and each one says hello, cheers and rests in its own way.'],['New','The vault','Every form Ember grew through burns in an alcove of its own and can be worn again. The forms of the other paths stand there as stone, and cinders wake them for good.'],['Fixed','New looks after an update','The banner that shows them waits until the other windows are closed, so you don’t miss it.']]},
   {v:23,d:'22 Dec 2026',l:[['New','An opening film','Ember’s story in 45 seconds, with its own phonk soundtrack, the first time you open the app. Skip is always there. Help and Settings play it again.'],['New','Everything within a year','Levels cost less. Four half-hour workouts a week reach level 70 in about ten months. The XP you already fed counts, so Ember may jump some levels.'],['New','A new last evolution','Level 70 has a new form, with its own moves, sounds and song. You only see its outline until you get there.'],['New','Twelve secrets','They hide all over the app. Find six and something old wakes up. Settings has a riddle for each.'],['New','297 more looks','Faces, back items, trails, strike effects, text boxes and titles are new, plus many more of everything else. Of all 375, 219 are in the shop, 142 come from achievements and 14 from secrets.'],['New','New looks are announced','When an achievement unlocks a look, a banner shows it on Ember. Wear it with one tap, or find it in the wardrobe, where it is marked until you’ve seen it.'],['New','Poke Ember in the shop','Tap Ember on the preview, or press Strike or Feed, to see what a look does before you buy it.'],['New','Back asks first','The Back button closes what is open, then goes to Today, and only then asks if you want to exit. Settings can switch the question off.'],['New','Settings','Tap the gear at the top for sounds, movement, reminders, backup and more.'],['Better','Training pays more','20 cinders for every 15 minutes, 200 for a week on goal and 50 for each level. New: up to 200 more a week for a long streak, and 50 the first time you do a workout. What you logged before counts too.'],['Fixed','Looks that sat wrong','Every look is checked on every form, from the smallest flame to the last one.']]},
