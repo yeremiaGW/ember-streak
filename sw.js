@@ -1,12 +1,12 @@
 // Ember Streak offline cache. Bump VERSION whenever any file below changes.
-const VERSION = 'ember-v27';
+const VERSION = 'ember-v28';
 // What the update pop-up and the Android notification say about this version: up to five short lines.
 const NOTES = [
-  'A space journey: every kilometre you move takes Ember further out',
-  'Twelve places from the Moon to the edge of the map, each a scene of its own',
-  'Stamped postcards you can send, and up to 1,000 cinders at a stop',
-  'Every place can be worn as a scene behind Ember',
-  'The flight day by day, a map of the whole way, and a song for it'
+  'Ember has left the card: the whole screen is its world now',
+  'Zoom in and out with two fingers, until only the land is left',
+  'The sky follows your clock, with the real moon of that night',
+  'Every evolution lights the fire on one more tower',
+  'Places from the shop, awards and the journey fill the screen too'
 ];
 const FILES = [
   './', './index.html', './manifest.webmanifest',

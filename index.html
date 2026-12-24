@@ -694,6 +694,30 @@ input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible,c
 #jrn.film{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;border-radius:0;padding:0;background:#030409 var(--sk) 0 0/252px 252px;image-rendering:pixelated;overflow:hidden;animation:jrsky 42s steps(84) infinite}@keyframes jrsky{to{background-position:-252px 84px}}.calm #jrn.film{animation:none}#jrn.film #jrv{height:100%;display:grid;align-content:center;justify-items:center}.jf{position:relative;width:min(100vw,calc((100dvh - 230px)*1.56));display:grid}.jf #jrcv{display:block;width:100%;height:auto;aspect-ratio:156/100;image-rendering:pixelated;box-shadow:0 0 0 1px #11131f}
 #jrb{position:relative;margin:34px 24px 0;min-height:74px;cursor:pointer}@media(min-width:700px){#jrb{width:460px;margin:34px auto 0}}.jn{position:absolute;right:16px;bottom:13px;width:0;height:0;border:6px solid transparent;border-top-color:var(--h);border-bottom:0;visibility:hidden}#jrb.on .jn{visibility:visible;animation:jrn .8s steps(2) infinite}@keyframes jrn{50%{transform:translateY(3px)}}.calm #jrb.on .jn{animation:none}
 .jskip{position:absolute;right:14px;top:max(14px,env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px));z-index:2;background:rgba(3,4,9,.7)}#jrn.film.card{overflow:auto}#jrn.film.card #jrv{height:auto;min-height:100%;width:min(460px,calc(100vw - 32px));margin:0 auto;padding:max(20px,env(safe-area-inset-top,0px)) 0 max(20px,env(safe-area-inset-bottom,0px));box-sizing:border-box;justify-items:stretch}#jrn.film .jcard{margin:0;transform:rotate(-1.6deg)}#jrn.film .jb2{margin-top:18px}#jrn.film .ghost{background:#0c0d14}.jcard.in{animation:jrin .5s steps(7) both}@keyframes jrin{from{transform:translateY(105vh) rotate(16deg)}70%{transform:translateY(-10px) rotate(-3.4deg)}to{transform:rotate(-1.6deg)}}#jrn.film .jpay{visibility:hidden}#jrn.film .jpay.on,.calm #jrn.film .jpay{visibility:visible;animation:jrpop .3s steps(4)}@keyframes jrpop{from{transform:scale(1.8);opacity:0}}.calm .jcard.in,.calm #jrn.film .jpay{animation:none}
+
+/* version 28: Ember's world. On phones the stage has no card: the world fills the first screen, from behind the title to behind the cards */
+#wshade,#zmchip,#wback{display:none}
+@media(max-width:879px){
+header{position:relative;z-index:3}header .ghost{background:rgba(11,11,11,.86)}header .ghost:disabled{opacity:1;background:rgba(11,11,11,.9);color:#6d6d67;border-color:#2c2c2a}header #upd{background:linear-gradient(rgba(235,90,30,.15),rgba(235,90,30,.15)),#0d0b0a}header .brand h1{text-shadow:2px 0px 0 #0b0b0b,-2px 0px 0 #0b0b0b,0px 2px 0 #0b0b0b,0px -2px 0 #0b0b0b,1.5px 1.5px 0 #0b0b0b,-1.5px 1.5px 0 #0b0b0b,1.5px -1.5px 0 #0b0b0b,-1.5px -1.5px 0 #0b0b0b,0px 4px 0 #0b0b0b,1.5px 3.5px 0 #0b0b0b,-1.5px 3.5px 0 #0b0b0b}
+.hero{background:none;border:0;border-radius:0;padding:0;overflow:visible;--mx:max(16px,4vw,env(safe-area-inset-right,0px),env(safe-area-inset-left,0px))}
+.hero .stage,.hero .stage.hot,.hero .stage.dim,.hero .stage.zz{margin:calc(-1*var(--hh,66px)) calc(-1*var(--mx)) 0;border-radius:0;background:none;height:calc(clamp(210px,calc(100dvh - 499px - env(safe-area-inset-bottom,0px)),452px) + var(--hh,66px))}
+.hero .stage::before{display:none}
+.hero .stage #ember{inset:0 0 auto 0;height:100%}
+.hero .stage #wshade{display:block;inset:auto;left:0;pointer-events:none;border-radius:0}
+.hero>:not(.stage),main>:not(.hero){position:relative;z-index:1}.hero>.lvrow{z-index:3}
+.hero .stchip,.hero .snd{top:calc(var(--hh,66px) - 4px)}.hero .stchip{left:var(--mx)}.hero .snd{right:var(--mx)}
+.hero .rst{top:calc(var(--hh,66px) + 48px);right:var(--mx)}.hero .tgchip{right:var(--mx)}
+#zmchip{display:grid;place-items:center;position:absolute;left:var(--mx);bottom:6px;width:38px;height:38px;padding:0;border:0;border-radius:11px;background:rgba(11,11,11,.62);color:var(--ink);z-index:2}#zmchip::after{content:'';position:absolute;inset:-6px}#zmchip svg{width:18px;height:18px;display:block}
+.saying .stage #zmchip{visibility:hidden}.stage.tgh #zmchip{display:none}
+/* the cards slide away while two fingers zoom out. --wp: how far, 0 to 1 */
+.wmove .hero>:not(.stage),.wmove main>:not(.hero){translate:0 calc(var(--wp)*46vh);opacity:calc(1 - var(--wp)*1.15);animation:none}
+.wmove #tabs{translate:0 calc(var(--wp)*115%)}
+.wmove header,.wmove .stage>:not(canvas){opacity:calc(1 - var(--wp)*1.5);pointer-events:none}.wmove #wshade{opacity:calc(1 - var(--wp))}
+.wfull .hero>:not(.stage),.wfull main>:not(.hero),.wfull #tabs,.wfull header,.wfull .stage>:not(canvas){visibility:hidden}
+.wfull,.wfull body{overflow:hidden}.wfull #ember{touch-action:none}
+.wfull #wback{display:flex;white-space:nowrap;align-items:center;gap:9px;position:fixed;left:50%;translate:-50% 0;bottom:max(26px,calc(env(safe-area-inset-bottom,0px) + 14px),calc(var(--safe-area-inset-bottom,0px) + 14px));height:46px;padding:0 18px 0 15px;border:0;border-radius:23px;background:rgba(11,11,11,.66);color:var(--ink);font:800 15px/1 Archivo,sans-serif;z-index:5}#wback svg{width:14px;height:14px}
+}
+@media(max-width:879px) and (prefers-reduced-motion:no-preference){.wfull #wback{animation:wbk .4s .5s both}@keyframes wbk{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}}
 </style>
 <script id="pre">try{if(localStorage.getItem('ember.intro.v1')!=='1'&&!localStorage.getItem('ember.live.v1')&&!location.hash)document.documentElement.classList.add('pre')}catch(e){}</script>
 </head>
@@ -705,6 +729,7 @@ input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible,c
   <button class="ghost gear" id="setopen" type="button" aria-label="Settings"><svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M3 0h2v1H3zM1 1h1v1H1zM6 1h1v1H6zM3 1h2v1H3zM2 2h4v1H2zM0 3h3v2H0zM5 3h3v2H5zM2 5h4v1H2zM3 6h2v2H3zM1 6h1v1H1zM6 6h1v1H6z"/></svg></button>
   <button id="upd" type="button" hidden>New version ready · Tap to update</button>
 </header>
+<button type="button" id="wback"><svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M3 1h2v1H3zM2 2h4v1H2zM1 3h6v1H1zM0 4h2v1H0zM6 4h2v1H6zM3 4h2v3H3z"/></svg>Back to your day</button>
 <nav id="tabs" aria-label="Sections">
   <button type="button" data-t="today" aria-current="page">Today</button>
   <button type="button" data-t="workout">Workout</button>
@@ -715,7 +740,7 @@ input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible,c
 
 <main>
   <section class="hero fd" id="hero" aria-label="Ember" data-tab="today">
-    <div class="stage" id="stage"><canvas id="ember" aria-label="Ember mascot"></canvas><button type="button" class="stchip" id="stchip" data-fold="hero" aria-expanded="false"><b class="num" id="streak">0</b><span>week<br>streak</span><i aria-hidden="true">›</i></button><button type="button" class="snd" id="sndbtn" aria-label="Sound"></button><button type="button" class="tgchip" id="tgchip" hidden></button><button type="button" class="rst" id="rstchip" hidden></button><p class="lb" id="formname">Spark</p></div>
+    <div class="stage" id="stage"><canvas id="ember" aria-label="Ember mascot"></canvas><canvas id="wshade" width="1" height="1" aria-hidden="true"></canvas><button type="button" class="stchip" id="stchip" data-fold="hero" aria-expanded="false"><b class="num" id="streak">0</b><span>week<br>streak</span><i aria-hidden="true">›</i></button><button type="button" class="snd" id="sndbtn" aria-label="Sound"></button><button type="button" class="tgchip" id="tgchip" hidden></button><button type="button" class="rst" id="rstchip" hidden></button><p class="lb" id="formname">Spark</p><button type="button" id="zmchip" aria-label="Zoom out"><svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M0 0h3v1H1v2H0zM5 0h3v3H7V1H5zM0 5h1v2h2v1H0zM7 5h1v3H5V7h2z"/></svg></button></div>
     <div class="lvrow">
       <div id="say" class="sayb" hidden><canvas class="fr" id="sayf" width="8" height="8" aria-hidden="true"></canvas><b class="nt" id="sayn"></b><button type="button" class="sx" id="sayx" aria-label="Close">×</button><p class="tx" id="sayt" aria-hidden="true"></p><p class="sr" id="sayl" role="status"></p><div class="rp" id="sayr"></div></div>
       <div>
@@ -1139,6 +1164,13 @@ input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible,c
     <ul><li><span id="achn"></span> achievements with <span id="medn"></span> medals grow on 11 branches. <b>Awards</b> has a <b>Branches</b> view: tap a branch to see every target.</li>
     <li>New medals pay cinders: 20 for bronze, 40 silver, 80 gold, 150 ember, 250 star. The older ones pay XP and 20 cinders.</li>
     <li>Everything you logged before counts. Six achievements are secret until you find them.</li></ul></details>
+  <details><summary>Ember’s world</summary>
+    <ul><li>On a phone Ember lives on the whole screen. <b>Two fingers</b> zoom in and out. The small frame at the edge of the picture takes you all the way out with one tap.</li>
+    <li>Far out, the cards slide away. Zoom in, press Back or tap <b>Back to your day</b>, and they come back. Your zoom is remembered.</li>
+    <li>You see the ridge where Ember fell when it wears no other place. Its sky goes by the clock of your phone, and the moon is tonight’s.</li>
+    <li>Ember’s light reaches further with every evolution, and further still when it’s hot. Each evolution lights the fire on one more tower. The stone counts the weeks of your streak.</li>
+    <li>A place from the shop, an award or the space journey fills the screen as well. Choose it in <b>Ember</b>, under <b>Looks</b>.</li></ul>
+  </details>
   <details><summary>The space journey</summary>
     <ul><li>Tap the row under the week on <b>Today</b>. <b>Flight</b> shows how near the next stop is and what today added, <b>Map</b> the whole way, <b>Postcards</b> what you have so far.</li>
     <li>1,400 steps are 1 km. Every 15 minutes of anything that makes no steps, like gym, water or bike, add 1 km. A week on goal adds 5 km.</li>
@@ -3069,7 +3101,7 @@ JRN=jrRead();
 // jrLoad(true) asks again at once; otherwise a failed attempt rests for five seconds, as the stage asks with every picture
 let jrOK=false,jrP=null,jrBad=false;
 const jrLoad=now=>{if(jrP&&!(now&&jrBad))return jrP;jrBad=false;return jrP=(async()=>{const D=window.DUO=window.DUO||{};D.E={COMET,ART};if(!window.TGS)await tgScript('duo/scene.js');if(!window.JRS)await tgScript('journey/scene.js');Object.assign(SFX.S,JRS.snd);Object.assign(SFX.LEVEL,JRS.LV);jrOK=true;for(const k of [...TH.keys()])if(k.startsWith('bg j'))TH.delete(k)})().catch(e=>{jrBad=true;setTimeout(()=>{if(jrBad){jrP=null;jrBad=false}},5000);throw e})};
-JRL.forEach(([id])=>{ART.LX['bg:j'+id]={fx:['j_'+id]};ART.FXS['j_'+id]=(s,q,t,i,g,r)=>{if(!jrOK){jrLoad().then(()=>drawEmber(),()=>{});s.all(()=>'#05060f');return}const G=JRS.bg(id,t,i,r);s.all((x,y)=>G.get(x,y)||'#05060f')}});
+JRL.forEach(([id])=>{ART.LX['bg:j'+id]={fx:['j_'+id]};ART.FXS['j_'+id]=(s,q,t,i,g,r)=>{if(!jrOK){jrLoad().then(()=>drawEmber(),()=>{});s.all(()=>'#05060f');return}const b=s.b,big=!['end','neptune','nebula'].includes(id)&&(b.my!==COMET.MY||b.mx!==COMET.MX),G=JRS.bg(id,t,i,r,big?[-b.mx,-b.my,s.w,s.h]:undefined);s.all((x,y)=>G.get(x,y)||'#05060f')}});
 // Draws a stage frame at u screen pixels per stage pixel, joining runs of one colour.
 // On a very wide canvas a scene (ext) runs on from its edge pixels.
 function blit(cx,buf,gx,gy,u,ext){
@@ -3124,6 +3156,251 @@ let E={line:'sun',f:0,heat:2,boost:0,marks:0,stars:0,near:0},tk=0;
 const looks=()=>{const o={};for(const c in COS){const it=COS[c][1].find(q=>q[0]===LOOK[c]);o[c]=it&&(it.length<3||UNL[c+':'+it[0]])?it:COS[c][1][0]}return o};
 // The name with the title Ember carries: 'Blaze the Unbroken', 'Blaze, Final Boss'
 const titled=(n,it=looks().title)=>it[0]==='none'?n:n+(/^(the|of) /.test(it[1])?' ':', ')+it[1];
+// ---------- Ember's world ----------
+// On phones the stage has no card: #ember fills the first screen, from behind the title to behind the cards, and #wshade darkens it under the lines you read.
+// Wide screens keep the card. n: the zoom you chose, in steps away from how close the form likes it (kept on this phone). live: the zoom while two fingers
+// are on it, in points of the screen for one pixel of Ember. p: how far the cards have slid away, 0 to 1. It follows from the zoom alone
+const BY4=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],WZK='ember.zoom.v1';
+const WLD={mq:matchMedia('(max-width:879px)'),top:0,sh:0,vh:0,vw:0,n:0,m:-9,live:0,p:0,zb:7,U:[],i0:0,cam:null,lay:null,lu:0};
+try{const n=+localStorage.getItem(WZK);if(n>=-1&&n<=4)WLD.n=Math.round(n)}catch(e){}
+const wldOn=()=>WLD.mq.matches,WSTEP=1.28,WR1=.7,WR2=.54,wldP=r=>{const k=Math.max(0,Math.min(1,(WR1-r)/(WR1-WR2)));return k*k*(3-2*k)};
+// sizes: how high the title is, how high the stage and the whole first screen are
+function wldFit(){
+  const on=wldOn(),R=document.documentElement,s=$('stage'),e=$('ember'),d=devicePixelRatio||1;if(!on){R.style.removeProperty('--hh');e.style.height='';$('wshade').width=1;WLD.top=0;return}
+  if(!s.getClientRects().length)return;
+  const hh=Math.round(document.querySelector('header').getBoundingClientRect().height+parseFloat(getComputedStyle(document.querySelector('main')).paddingTop));R.style.setProperty('--hh',hh+'px');
+  // the bars of a browser come and go while you scroll. The world keeps the size it has without them
+  if(WLD.vw!==innerWidth){WLD.vw=innerWidth;WLD.vh=0}WLD.vh=Math.max(WLD.vh,innerHeight);
+  const sh=s.clientHeight,wh=Math.max(WLD.vh,sh+230);WLD.top=Math.round(hh*d);WLD.sh=Math.round((sh-hh)*d);e.style.height=wh+'px';wldShade(sh-20,wh)}
+function wldShade(y,wh){
+  const c=$('wshade'),q=3.5,w=Math.ceil(innerWidth/q),h=Math.ceil((wh-y)/q);c.style.top=y+'px';c.style.height=wh-y+'px';if(c.width===w&&c.height===h)return;c.width=w;c.height=h;
+  const x=c.getContext('2d'),I=x.createImageData(w,h),D=new Uint32Array(I.data.buffer),A=[0,.32,.6,.82,.95];for(let Y=0;Y<h;Y++){const k=Math.min(.96,.04+Y*.05)*4,f=Math.floor(k),r=k-f;for(let X=0;X<w;X++){const a=A[Math.min(4,f+(r*16>BY4[(Y&3)<<2|X&3]?1:0))];D[Y*w+X]=(Math.round(a*255)<<24|0x0b0b0b)>>>0}}x.putImageData(I,0,0)}
+// ---- the camera
+const wldRnd=U=>U>=5*(devicePixelRatio||1)?Math.max(2,Math.round(U/2)*2):Math.max(1,Math.round(U));
+// how large a pixel of Ember can be, from far away to close up. u: as the form likes it
+function wldSteps(u,scene,W,f){
+  const d=devicePixelRatio||1,lo=scene?Math.max(2,Math.round(u*.5)):Math.max(1,Math.ceil(1.5*d)),hi=Math.max(u,Math.min(Math.round(13*d),Math.floor(W/(f<6?32:44)))),L=[u];
+  for(let v=u*WSTEP;;v*=WSTEP){const U=wldRnd(v);if(U>hi)break;if(U>L[L.length-1])L.push(U)}{const U=hi-(hi&1);if(U>=L[L.length-1]*1.12)L.push(U)}
+  let i=0;for(let v=u/WSTEP;;v/=WSTEP){const U=wldRnd(v);if(U<=lo)break;if(U<L[0]){L.unshift(U);i++}}if(lo<L[0]){L.unshift(lo);i++}return[L,i]}
+// where Ember's feet are and how large it is, for any zoom z
+const wldAt=z=>{const o=WLD.o,d=o.d,p=wldP(z/o.zb),U=z*d;let y=o.ay;const top=y-43*U,lim=WLD.top+4*d;if(top<lim)y=Math.min(y+lim-top,Math.max(y,WLD.top+WLD.sh-6*d));return{p,x:o.ax+(o.W/2+o.off*U-o.ax)*p,y:y+(.72*WLD.vh*d-y)*p}};
+// one step of the zoom, with as much around it as is seen until the next one begins
+function wldSpec(i){
+  const o=WLD.o,U=WLD.U[i],d=o.d,z=U/d,nx=(WLD.U[i+1]||U)/U,m=2.5*d,h=U/2>=m?U/2:U>=m?U:U*Math.ceil(m/U);let l=0,r=0,u=0,b=0;
+  for(let j=0;j<5;j++){const k=nx**(j/4),a=wldAt(z*k),q=h*k;l=Math.max(l,a.x/q);r=Math.max(r,(o.W-a.x)/q);u=Math.max(u,a.y/q);b=Math.max(b,(o.H-a.y)/q)}const a=wldAt(z);
+  return{i,U,h,s:h/U,l:Math.ceil(l)+1,r:Math.ceil(r)+1,u:Math.ceil(u)+1,d:Math.ceil(b)+1,see:Math.round(a.y/h),see0:Math.round(WLD.vh*d/h),mw:Math.round(o.W/h)}}
+// u, gx, gy: how the stage would be drawn without a zoom
+function wldCam(u,gx,gy,scene,f,guest){
+  const d=devicePixelRatio||1,W=$('ember').width,H=$('ember').height;WLD.o={d,W,H,zb:u/d,ax:gx+34*u,ay:gy+46*u,off:guest?-7:6};WLD.zb=u/d;[WLD.U,WLD.i0]=wldSteps(u,scene,W,f);return wldNow()}
+function wldNow(){
+  const L=WLD.U,o=WLD.o,N=L.length-1;let z=WLD.live;
+  if(!z){let i=Math.max(0,Math.min(N,WLD.i0+(WLD.m>-9?WLD.m:WLD.n)));if(WLD.m===-9)while(i<WLD.i0&&L[i]/L[WLD.i0]<WR1)i++;else while(i>0&&L[i]/L[WLD.i0]>WR2)i--;z=L[i]/o.d}
+  z=Math.max(L[0]/o.d,Math.min(L[N]/o.d,z));let i=N;while(i>0&&L[i]>z*o.d+.01)i--;const a=wldAt(z),k=z*o.d/L[i];if(a.p!==WLD.p)wldSlide(a.p);if(k<1.001){a.x=Math.round(a.x);a.y=Math.round(a.y)}
+  return WLD.cam={...wldSpec(i),k:k<1.001?1:k,x:a.x,y:a.y,z,p:a.p}}
+// ---- painting. A picture is made of layers, each a small canvas with one dot for every pixel, scaled up around Ember's feet: [canvas, x, y, size of a pixel]
+const wLay=()=>{const c=document.createElement('canvas');return{c,x:c.getContext('2d')}},WL1=wLay(),WCOL=new Map();
+const wRGB=c=>{let v=WCOL.get(c);if(v===undefined){if(c[0]==='#'){const h=c.length===4?c.replace(/[0-9a-f]/gi,x=>x+x):c;v=(255<<24|parseInt(h.slice(5,7),16)<<16|parseInt(h.slice(3,5),16)<<8|parseInt(h.slice(1,3),16))>>>0}else v=c==='shadow'?0x73000000:0;if(WCOL.size>20000)WCOL.clear();WCOL.set(c,v)}return v};
+const wLum=c=>{const v=wRGB(c);return((v&255)*.3+(v>>8&255)*.59+(v>>16&255)*.11)/255};
+function wldPut(L,b){const n=b.length,m=b[0].length,c=L.c;if(c.width!==m||c.height!==n){c.width=m;c.height=n;L.i=null}const I=L.i||(L.i=L.x.createImageData(m,n)),D=new Uint32Array(I.data.buffer);let i=0;for(const r of b)for(let X=0;X<m;X++){const k=r[X];D[i++]=k?wRGB(k):0}L.x.putImageData(I,0,0);return c}
+function wldShow(){const c=WLD.cam,v=VIEWS[0],x=v.cx;x.imageSmoothingEnabled=false;x.clearRect(0,0,v.cv.width,v.cv.height);if(WLD.bg){x.fillStyle=WLD.bg;x.fillRect(0,0,v.cv.width,v.cv.height)}
+  for(const [q,X,Y,s] of WLD.lay){const e=s*c.k;x.drawImage(q,c.x+X*e,c.y+Y*e,q.width*e,q.height*e)}v.u=c.U*c.k;v.gx=c.x-34*v.u;v.gy=c.y-46*v.u}
+// from far away Ember is drawn half as fine, so its pixels are as large as those of the land
+function wldMini(b){const n=b.length>>1,m=b[0].length>>1,o=[],q=[];for(let y=0;y<n;y++){const r=Array(m).fill(null),A=b[y*2],B=b[y*2+1];for(let x=0;x<m;x++){q.length=0;for(const c of [A[x*2],A[x*2+1],B[x*2],B[x*2+1]])if(c&&c!=='shadow')q.push(c);if(q.length<2)continue;let k=q[0],z=0;for(const c of q){let w=0;for(const a of q)if(a===c)w++;const l=wLum(c);w+=l<.12?.6:l*.5;if(w>z){z=w;k=c}}r[x]=k}o.push(r)}o.mx=b.mx/2;o.my=b.my/2;return o}
+function wldEmber(b,c){const far=c.U<2.5*(devicePixelRatio||1);if(far&&!b.f)b=wldMini(b);const q=wldPut(WL1,b),f=far?2:1;return[q,-(b.mx+34/f),-(b.my+46/f),c.U*f]}
+// the picture of the stage with room for everything the screen shows around it. The place that is worn paints it full
+function wldBuf(b,c){const s=c.s,l=Math.ceil(c.l*s)-34,r=Math.ceil(c.r*s)+35,t=Math.ceil(c.u*s)-46,d=Math.ceil(c.d*s)+47,m=b[0].length,o=[];for(let y=-t;y<d;y++){const R=Array(l+r).fill(null),q=b[y+b.my];if(q)for(let x=Math.max(-l,-b.mx);x<r&&x<m-b.mx;x++)R[x+l]=q[x+b.mx];o.push(R)}o.mx=l;o.my=t;return o}
+// a frame of a hit that fills the whole picture: its lines go on to the edges of the screen
+function wldRays(b,c){const f=c.U<2.5*(devicePixelRatio||1)?2:1;if(f>1)b=wldMini(b);const s=c.s/f,l=Math.ceil(c.l*s-34/f),r=Math.ceil(c.r*s+34/f)+1,t=Math.ceil(c.u*s-46/f),d=Math.ceil(c.d*s+46/f)+1,o=[],X0=-b.mx,X1=b[0].length-b.mx-1,Y0=-b.my,Y1=b.length-b.my-1,cx=33/f,cy=29/f;
+  for(let y=-t;y<d;y++){const R=Array(l+r).fill(null);for(let x=-l;x<r;x++){let X=x,Y=y;if(x<X0||x>X1||y<Y0||y>Y1){const dx=x-cx,dy=y-cy,k=Math.min(dx>0?(X1-cx)/dx:dx<0?(X0-cx)/dx:9,dy>0?(Y1-cy)/dy:dy<0?(Y0-cy)/dy:9)*.97;X=Math.round(cx+dx*k);Y=Math.round(cy+dy*k)}const k=(b[Y+b.my]||[])[X+b.mx];R[x+l]=k==='shadow'?null:k||null}o.push(R)}o.mx=l;o.my=t;o.f=f;return o}
+// everything is painted: the land or the place that is worn, and Ember on it. m: the land lies behind it
+function wldDraw(b,c,m,o,t){
+  WLD.bg=b.bg||null;
+  if(b.bg)WLD.lay=[wldEmber(wldRays(b,c),c)];
+  else if(m){for(const r of b)for(let x=0;x<r.length;x++)if(r[x]==='shadow')r[x]=null;const q=HOME.paint(o,t,o.r||0,c,HOME.more);WLD.lay=[[q.cv,q.x,q.y,q.s],wldEmber(b,c)]}
+  else WLD.lay=[wldEmber(b,c)];
+  WLD.lu=c.U;wldShow()}
+// one tick of the stage. Nothing is painted while the world has been scrolled away, and a picture that took long is followed by a short rest
+let wRest=0;function wldTick(){
+  const v=VIEWS[0],on=wldOn();if(on&&(scrollY>WLD.vh||wRest-->0)&&!v.an&&!TGA)return VIEWS.slice(1).forEach(paint);const t=performance.now();drawEmber();if(!on)return;
+  const ms=performance.now()-t;wRest=ms>42&&!WLD.live?Math.min(3,Math.floor(ms/42)):0;if(!WLD.live&&CURT==='today'&&!v.an&&!TGA&&ms<30)wldAhead(4)}
+// between two pictures: only the camera moved
+function wldMove(){if(!WLD.o||!WLD.lay)return;const c=wldNow();if(c.U!==WLD.lu)paint(VIEWS[0]);else wldShow()}
+// a piece of land that the next step of the zoom will need, a few milliseconds at a time
+function wldAhead(ms){if(!WLD.o||looks().bg[0]!=='none')return;const c=WLD.cam,L=WLD.U;for(const j of WLD.dir>0?[1,-1]:[-1,1]){const i=c.i+j;if(i<0||i>=L.length)continue;if(!HOME.ahead(wldSpec(i),ms))return}}
+// ---- the ridge: where Ember fell, and where it lives when no other place is worn. The sky goes by the clock of the phone, the moon is tonight's moon,
+// and Ember's own light shows the land: every evolution and every bit of heat reaches further. It is painted by rules, so it goes on as far as you zoom out.
+// Places are counted in pixels of Ember's stage: x 34, y 46 is where its feet are, and everything is painted around that point
+const HOME=(()=>{
+const sin=Math.sin,cos=Math.cos,PI=Math.PI,abs=Math.abs,fl=Math.floor,mn=Math.min,mxm=Math.max,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,hyp=(a,b)=>Math.sqrt(a*a+b*b),fr=v=>v-fl(v),h1=n=>fr(sin(n*12.9898)*43758.5453),h2=(x,y)=>fr(sin(x*127.1+y*311.7)*43758.5453),by=(x,y)=>(BY4[(y&3)<<2|x&3]+.5)/16;
+// noise out of a table, because a land seen from far away asks for a lot of it
+const NT=new Float32Array(65536);for(let i=0;i<65536;i++)NT[i]=h2(i&255,i>>8);
+const ns=(x,y)=>{const a=fl(x),b=fl(y),u=x-a,v=y-b,s=u*u*(3-2*u),t=v*v*(3-2*v),A=a&255,A1=a+1&255,B=(b&255)<<8,B1=(b+1&255)<<8,q=NT[B|A],r=NT[B|A1],p=NT[B1|A],w=NT[B1|A1];return q+(r-q)*s+(p-q)*t+(q-r-p+w)*s*t},fb=(x,y)=>ns(x,y)*.6+ns(x*2.1+7,y*2.1+3)*.28+ns(x*4.3+1,y*4.3+9)*.12,rg=(x,y)=>1-abs(2*fb(x,y)-1),hs=(x,y)=>NT[(Math.imul(x,40503)^Math.imul(y,30011)^Math.imul(x+y,977))>>>3&65535];
+// colours are one number each (blue, green, red), so mixing two makes no garbage
+const C=h=>parseInt(h.slice(4,6)+h.slice(2,4)+h.slice(0,2),16),mix=(a,b,t)=>{const k=t<=0?0:t>=1?256:t*256|0,j=256-k;return((a&0xff00ff)*j+(b&0xff00ff)*k>>>8&0xff00ff|(a&0xff00)*j+(b&0xff00)*k>>>8&0xff00)>>>0},OP=0xff000000,op=c=>(c|OP)>>>0;
+// sky (7, from the top to the horizon) · far mountains: shade, face, edge, snow · near mountains: shade, face, edge · woods from far to near (4) · mist · river, glint · ground, deep, edge, grass · stars, how strong Ember's light is against the sky
+const K={
+ night:'02030b 050819 0a0f2d 121746 20215f 3a2d76 634083|131a42 1d2c60 4c74ba c2e0ff|0c1232 14204c 3a5a9e|111c3e 0c1531 091025 070a18|363f80|2b4690 a9d0ff|0d0b17 08070f 24264a 2c2e56|1 1',
+ dawn:'0b1130 1a1c50 3a2f72 7a4583 c5627a f1936a ffd095|3a2f63 5a4478 c47f8c ffdcc0|2a2350 43335f 94607c|3a2e58 2a2348 1c1835 120f24|c98a92|d98a7c ffe0b0|1a1420 100c15 4a3550 6a4a50|.3 .75',
+ day:'0b2847 11406a 1a5c88 2a7d9e 4c9fae 85c4b8 c6e3c4|2f6079 417a8e 86b4b4 e8f6ee|234c62 336579 6fa3a6|2f6660 23524f 183f40 102c2f|a6d2c4|5fb4c0 e6fff0|22301f 162018 4b6a3c 66894a|0 .5',
+ dusk:'110a2c 2a144e 541d62 97305f d84f4b f98a3c ffc968|3c1e50 5a2a60 c0566a ffc09a|2a1542 401e50 86385c|3a1c44 281436 1a0d27 10081a|b8505c|e0704a ffd68a|1c0f19 11090f 4c2438 6c3038|.25 .85'};
+const PAL=Object.fromEntries(Object.entries(K).map(([k,s])=>{const g=s.split('|'),[a,b]=g.pop().split(' ').map(Number);return[k,{c:g.map(q=>q.split(' ').map(C)),s:a,l:b}]}));
+const HRS=[[0,'night'],[4.6,'night'],[6.3,'dawn'],[8.8,'day'],[15.8,'day'],[18,'dusk'],[20.2,'night'],[24.1,'night']];
+const pal=h=>{let i=0;while(i<HRS.length-2&&h>=HRS[i+1][0])i++;const [a,p]=HRS[i],[b,q]=HRS[i+1],t=cl((h-a)/(b-a)),A=PAL[p],B=PAL[q];return p===q?A:{c:A.c.map((g,x)=>g.map((c,y)=>mix(c,B.c[x][y],t))),s:A.s+(B.s-A.s)*t,l:A.l+(B.l-A.l)*t}};
+const TONE=Object.fromEntries(Object.entries({sun:'421a06 8a3c10 d8761e ffcb62',run:'402408 7e4c10 cc8a22 ffdc80',gym:'44120a 8a2a10 d8541c ffa050',swim:'08244a 11508a 2489cc 9adcff'}).map(([k,s])=>[k,s.split(' ').map(C)]));
+// ---- the shape of the land
+const CX=31,far=x=>abs(x-CX),m1=x=>27-15*rg(x*.031+2.62,1.3)**1.5-2.2*rg(x*.16,4)-cl((far(x)-34)/60)*13*rg(x*.021+.4,5.5),m2=x=>32.5-9*rg(x*.043+5.32,7.7)**1.6-1.6*rg(x*.2+3,2);
+const tree=(x,w,h,k)=>{const i=fl(x/w),j=NT[i*3+k*17&65535],c=(i+.5+(NT[i+k*515&65535]-.5)*.5)*w,z=h*(.45+j*.75);return mxm(0,z-abs(x-c)*z/(w*.62))};
+const f0=[x=>32.6+sin(x*.09+1)*1.1,x=>35.6+sin(x*.075+3.4)*1.5,x=>39+sin(x*.1+.6)*1.6,x=>42.6+sin(x*.085+2.2)*1.4],ft=[[1.1,1.1],[1.6,2],[2.4,3.4],[3.4,5]],fy=(j,x)=>f0[j](x)-tree(x+j*7.3,ft[j][0],ft[j][1],j);
+// the ridge: the hole in the middle, and far to the sides it breaks off
+const gr=x=>{const d=far(x);return 45.2+sin(x*.21)*.5+(ns(x*.9,2)-.5)*.7+(d<16?2:d<20?2-(d-16)*1.05:d<27?-2.2+(d-20)*.32:0)+(d>44?(d-44)**1.25*.34:0)};
+// in front of it: the foot of the cliff, two dark woods, and the lake
+const cb=x=>74+sin(x*.05+1)*3+(ns(x*.3,6)-.5)*4,wd=x=>78+sin(x*.043+4)*3-tree(x+3.1,5.2,8,7),wd2=x=>87+sin(x*.05)*2.4-tree(x,6.8,10,9),lk=x=>96+(ns(x*.09,12)-.5)*1.6;
+const rv=y=>[47.5+sin(y*.5+1.2)*(y-31)*.36,.35+(y-32.6)*.2];
+const ST=[[3.4,45.6,3.1,2.3],[7.2,46.6,1.8,1.3],[46.6,46.2,1.8,1.3],[-8,46,4.4,3],[73,46,5,3.6]];
+// the standing stone keeps count: a scratch for every week of the streak
+const MEN={x:51.4,y0:31,y1:46.5,w:2.7};
+const TREE=[[1.6,46.5,2.9,38,1.5],[2.9,38,1.4,31,1.1],[1.4,31,3.2,25.5,.7],[2.6,36,7.4,31.6,.8],[7.4,31.6,8.2,28.2,.55],[2.2,33.2,-2,29.4,.7],[6,32.8,9.6,32.6,.5]],seg=(x,y,a,b,c,d)=>{const X=c-a,Y=d-b,u=cl(((x-a)*X+(y-b)*Y)/(X*X+Y*Y));return hyp(x-a-X*u,y-b-Y*u)};
+// the watchtowers of the old line, the nearest first. Every evolution lights one more fire on them. where, which line of hills, how high
+const TW=[[47.4,1,6.2],[8.6,1,5.4],[67,1,6.4],[-19,1,6],[-46,0,6.4],[88,0,6.6],[-74,0,7],[112,0,7]];
+const tower=(x,y,b,h,e)=>{const w=h*.2,k=y-(b-h);if(k<0||y>b+1.5)return 0;const u=abs(x);if(k<h*.14)return u<w*1.45&&(fl((x+9)/mxm(e,.5))&1)?2:0;if(k<h*.3)return u<w*1.45?(k<h*.2?2:1):0;if(u>w)return 0;return u<e*.6&&(abs(k-h*.5)<h*.06||k>h*.82)?3:x>w*.35?2:1};
+// the great mountain far behind the others, and the gate: small and dark, on its top, like in the opening film
+const GT={x:75,b:28,h:62,w:66},GY=GT.b-GT.h,gm=x=>{const d=x-GT.x,a=abs(d)/GT.w;if(a>=1.25)return 99;if(abs(d)<10)return GY;const h=mxm(0,1-a)**1.62+.07*Math.exp(-(((d+GT.w*.36)/(GT.w*.1))**2))+.075*mxm(0,1-abs(d-GT.w*.37)/(GT.w*.13))+.05*mxm(0,1-abs(d-GT.w*.66)/(GT.w*.12)),n=(ns(x*.13,21)-.5)*9*cl(a*2.2)+(ns(x*.45,7)-.5)*3*cl(a*4),y=GT.b-GT.h*h*1.08+n+(a>1?(a-1)*40:0);return mxm(GY+cl((abs(d)-10)/3)*2.5,y-3)};
+// the rock: a height map lit from the moon's side, with a crest that parts the bright side from the dark one
+const rh=(x,y)=>rg(x*.034+y*.017+3,y*.021+x*.006+8)*1.5+(1-abs(2*ns(x*.09+y*.045,y*.05+2)-1))*.45,rock=(x,y,q)=>{const g=rh(x-1.5,y-1.05)-rh(x+.9,y+.75),k=y-GY,c=GT.x+1+sin(k*.13+.6)*3.2+k*.12+(ns(k*.3,5)-.5)*5;return cl(fl(1.75-g*5.6+cl((c-x)/2.2,-1,1)*.95-cl((c-x)/46)*1.1+(q-.5)*.8),0,3)};
+const gate=(x,y,e)=>{const d=x-GT.x,u=abs(d),k=GY-y+.6;if(k<0||k>19||u>13)return 0;if(u<3&&k<9.8-d*d*.4)return 3;if(u<4.9&&k<12.2-d*d*.2)return(fl(k/1.2)&1)||d>1.5?1:2;
+  // two pairs of claws, thick where they stand and bent towards the top
+  for(let j=0;j<2;j++){const a=j?8.4:6,w=j?2.8:2.1,h=j?18.8:13.4,b=j?2.7:1.5;if(k>=h)continue;const c=a+sin((k/h)**.85*PI*.93)*b,t=mxm(e*.5,w*.5*(1-(k/(h+1))**1.6)+.35);if(abs(u-c)<t)return d<0?(d+c<0?2:1):(d-c<-t*.35?2:1)}return u<10&&k<2.6?1:0};
+// two of the four have been standing here since the first day. Nothing shows them, only no star shines where they stand
+const BN=[[105,23,3.2,105,30,4],[95,33.5,4.4,115,33.5,4.4],[105,33,9.2,105,56,7],[94,33.5,4.2,88,48,3.2],[88,48,3.2,85,64,2],[116,33.5,4.2,122,48,3.2],[122,48,3.2,125,64,2],[103,56,6.4,101,76,4.6],[101,76,4.6,100,97,3],[107,56,6.4,109,76,4.6],[109,76,4.6,110,97,3]];
+const who=(x,y)=>{if(x>-116&&x<4&&y>-216&&y<27){const a=(x+56)/2.72+105,b=(y+86)/2.72+57;if(hyp((a-105)*1.05,(b-17.5)*.92)<6.8)return true;for(const [p,q,r,s,t,u] of BN){const X=s-p,Y=t-q,v=cl(((a-p)*X+(b-q)*Y)/(X*X+Y*Y));if(hyp(a-p-X*v,b-q-Y*v)<r+(u-r)*v)return true}return false}
+  if(x>70&&x<172&&y>-166&&y<-29){const v=abs(y+97)/67;return v<=1&&abs(x-120)/1.6<(4.5+27*v**1.35)*(v>.86?1-(v-.86)*2.2:1)}return false};
+// far away in the hills somebody has the light on
+const CAS=['....p....','.p..#..p.','.#.###.#.','.#######.','.#o#.#o#.','.###.###.','.###o###.'],CA=[63,31.5];
+// ---- one piece of land: what stands at every place, its colour without Ember, and how far it is from the light. It is painted in slices, so nothing has to wait for it.
+// U: how large one of Ember's pixels is on the screen, h: one pixel of the land, s: how many of Ember's it holds · l, r, u, d: how many of them lie to every side of the feet
+const LANDS=new Map();
+function* paintLand(o){
+  const {l,u,s,cols,rows,col,mat,dst,bare}=o,P=o.P,[sky,FM,NM,FO,[mist],[riv,gl],[gd,dp,ed,gs]]=P.c,S=P.s,W=[],e1=mxm(.6,s),hz=26,top=46-o.see*s,WHITE=C('ffffff');
+  for(let X=0;X<cols;X++){const x=(X-l)*s+34;W.push([m1(x),m2(x),fy(0,x),fy(1,x),fy(2,x),fy(3,x),gr(x),m1(x+1)-m1(x-1),m2(x+1)-m2(x-1),cb(x),wd(x),wd2(x),lk(x),gm(x),gm(x+1)>gm(x-1)?1:0])}
+  yield;
+  // soft fields of the sky, looked up every third pixel
+  const F=3,fw=fl(cols/F)+2,sf=new Float32Array(fw),sg=new Float32Array(fw),mw0=new Float32Array(fw),mw1=new Float32Array(fw);let A=sf,B=sg,M0=mw0,M1=mw1,fyr=-9;
+  const fill=(a,m,r)=>{const y=(r*F-u)*s+46;for(let i=0;i<fw;i++){const x=(i*F-l)*s+34;a[i]=fb(x*.05+3,y*.13);if(S>.25){const w1=(y+x*.5-20+sin(x*.13)*2)/8.5,w2=(y*.62+x*.8+92+sin(y*.04)*14)/26;m[i]=mxm(w1*w1<6?Math.exp(-w1*w1)*fb(x*.16,y*.16+5):0,y<-14&&w2*w2<6?Math.exp(-w2*w2)*fb(x*.06,y*.06+5)*1.1:0)}}};
+  for(let Y=0;Y<rows;Y++){const y=(Y-u)*s+46,Yb=Y-u,v0=cl((y-top)/(hz-top)),e0=v0**(1.15+cl((-top-20)/300)*1.1)*6.2;
+    if(y<hz+3){const r=fl(Y/F);if(r!==fyr){if(r===fyr+1){const a=A,m=M0;A=B;B=a;M0=M1;M1=m}else fill(A,M0,r);fill(B,M1,r+1);fyr=r}}const ft1=Y/F-fyr;
+    const near=y>22&&y<50;
+    for(let X=0;X<cols;X++){
+    const x=(X-l)*s+34,w=W[X],i=Y*cols+X,q=(BY4[(Yb&3)<<2|X-l&3]+.5)/16,L=hyp(x-33,(y-30)*1.2);let c=0,m=0,d=0,done=false;
+    if(near&&x>-14&&x<80){
+      const g=y<w[6]+1.4&&y>40&&ST.find(([a,b,p,r])=>((x-a)/p)**2+((y-b)/r)**2<1-(ns(x*1.3,y*1.3)-.5)*.35);
+      if(g){const [a,b,p,r]=g,U=(x-a)/p,v=(y-b)/r,f=-v*.8+(a<CX?U:-U)*.55+(q-.5)*.5;m=4;c=f>.55?ed:f>-.1?gd:dp;d=L-3-f*8;done=true}
+      else if(x>45&&x<58&&y>=MEN.y0&&y<w[6]+1&&abs(x-MEN.x-(y-MEN.y0)*.03)<MEN.w-(x>MEN.x?mxm(0,MEN.y0+3.4-y)*.5:mxm(0,MEN.y0+1.4-y)*1.1)+(y-MEN.y0)*.035-(ns(y*.8,x*.2)-.5)*.5){m=4;const U=(x-MEN.x)/MEN.w,k=y-MEN.y0,f=-U*.7+(q-.5)*.6+(ns(x*.9,y*.7)-.5)*.9;c=f>.42?ed:f>-.3?gd:dp;d=L-4-f*9;done=true;
+        // four strokes and one across
+        if(s<=.5){const xx=Math.round((x-MEN.x+2.2)*2),yy=Math.round((k-3.4)*2),r=fl(yy/5),a=yy-r*5,n=o.wk-r*5;if(yy>=0&&r<5&&a<4&&n>0&&xx>=0&&xx<8&&((xx&1)===0&&xx/2<mn(4,n)||n>4&&xx-1===a*2)){c=mix(ed,C('f4f0ff'),.8);d-=16}}}
+      else if(x<11&&x>-4&&y<48){let t=9;for(const [a,b,e,f,g] of TREE)t=mn(t,seg(x,y,a,b,e,f)-g*(1-.35*cl(((x-a)*(e-a)+(y-b)*(f-b))/((e-a)**2+(f-b)**2)))-(s>.6?s*.3:0));if(t<0){m=4;c=t<-.6?dp:x>1&&q>.5?ed:gd;d=L-3+(x<2?6:0);done=true}}}
+    if(done){}
+    else if(y>=w[12]){m=6;const v=(y-w[12])/60;c=mix(sky[cl(fl(5.6-v*7+(q-.5)*1.2+(ns(x*.05,y*.5)-.5)*2),0,6)],dp,.35+.3*q);if(y<w[12]+e1)c=mix(c,mist,.4);else if(ns(x*.12,y*1.4)>.7)c=mix(c,mist,.22);d=L+4}
+    else if(y>=w[11]){m=2;const e=y<w[11]+e1;c=e?mix(FO[2],mist,.12):mix(FO[3],dp,.5);d=L+8-(e?8:0)}
+    else if(y>=w[10]){m=2;const e=y<w[10]+e1;c=e?mix(FO[2],mist,.2):FO[3];d=L+6-(e?8:0)}
+    else if(y>=w[6]){m=3;const k=y-w[6],z=fb(x*.24,y*.42);if(k<14||y<54){c=k<e1?gs:k<1+e1?(q<.55?ed:gd):z>.6?mix(gd,ed,.35):z<.36?dp:gd;d=L+(k<e1?-6:k<1+e1?-3:0)+(z-.5)*14;if(k>2&&hs(X-l,Yb)>.991)c=mix(gd,ed,.8)}
+      else{const sl=ns(x*.55+3,k*.05);c=sl>.62?mix(gd,ed,.4):sl<.36?dp:gd;if(fr(k*.13+ns(x*.08,k*.1)*1.2)<.12)c=dp;d=L+4+(sl>.62?-6:2)+(z-.5)*10;if(y>w[9]&&q>.45)c=mix(c,FO[3],.6)}}
+    else if(y>=w[2]||y>42){m=2;let j=0;for(let a=3;a>0;a--)if(y>=w[2+a]){j=a;break}const nx=j<3?f0[j+1](x):mxm(w[6],46),k=(y-f0[j](x))/mxm(1,nx-f0[j](x)),e=y<w[2+j]+e1;c=FO[j];if(j<3&&k>.28+q*.7)c=mix(FO[j],mist,.34-.09*j);if(e)c=mix(c,mist,.16+.05*j);d=L+26-j*4-(e?10:0);
+      // to the sides of the ridge the woods go on down to the shore, row after row
+      if(j===3&&y>48){const a=fl((y-48)/7.4),z=53.4+a*7.4+sin(x*.05+a*2)*1.6-tree(x+a*11,4+a*.5,5.5,a+11);c=y>=z&&y<z+e1?mix(FO[2],mist,.28):y<z?mix(FO[3],mist,.1):mix(FO[3],FO[2],.35+(a&1)*.25);d=L+16}
+      if(y>33&&y<44&&x>38&&x<60){const [rx,rw]=rv(y);if(abs(x-rx)<mxm(rw,s*.6)){m=5;c=ns(x*.5,y*2.2)>.62?gl:riv;d=L+12}}}
+    else if(y>=w[1]){m=1;const k=y-w[1],f=w[8]*.9+(ns((x+k*.9)*.34,k*.16+3)-.5)*1.5+(q-.5)*.6;c=k<e1?NM[2]:f<-.1?NM[1]:NM[0];if(k>4)c=mix(c,mist,cl((k-4)/9)*.4*(q>.4?1:.4));d=L+30-(f<-.1?6:0)-(k<e1?5:0)}
+    else if(y>=w[0]){m=1;const k=y-w[0],f=w[7]*.8+(ns((x+k)*.3,k*.14)-.5)*1.5+(q-.5)*.6,sn=k<2.6+ns(x*.6,8)*3.4-(w[0]-13)*.3;c=sn?(f<.1?FM[3]:q>.6?FM[1]:FM[2]):k<e1?FM[2]:f<-.05?FM[1]:FM[0];if(k>5)c=mix(c,mist,cl((k-5)/10)*.45*(q>.4?1:.45));d=L+38-(f<-.05?6:0)-(k<e1?4:0)}
+    else{let g=0;if(y>=w[13])g=9;else if(y>GY-20&&x>GT.x-14&&x<GT.x+14)g=gate(x,y,s);
+      if(g){const hv=cl((GT.b-y)/GT.h);m=g===3?0:1;d=L+56;
+        if(g===3)c=mix(sky[0],0,.5);else if(g<3)c=g===2?mix(FM[1],FM[2],.62):mix(FM[0],FM[1],.95);
+        else{const k=y-w[13],z=rock(x,y,q),up=w[14];c=z===0?mix(FM[0],sky[0],.35):z===1?mix(FM[0],FM[1],.15):mix(FM[1],FM[2],z===2?.22:.68);if(k<e1)c=up?mix(FM[0],FM[1],.8):mix(FM[2],FM[3],.12);else if(k<e1*2.4&&!up&&q>.45&&hv>.2)c=mix(FM[1],FM[2],.85);
+          // the stairs, turn after turn
+          const t=(y-GY)/GT.h;if(s<=1&&t>.03&&t<.8&&(fl(y/s)&1)&&abs(x-GT.x+sin(t*21)*(2.5+t*17))<mxm(.45,s*.5))c=mix(FM[2],FM[3],.25);c=mix(c,sky[5],((1-hv)**1.7*.6+.03)*(q>.35?1:.6));if(z>1)d-=6}
+        if(g===3)bare[i]=op(c)}
+      else{const fx=X/F,a=fl(fx),t=fx-a,n=(A[a]+(A[a+1]-A[a])*t)*(1-ft1)+(B[a]+(B[a+1]-B[a])*t)*ft1;c=sky[cl(fl(e0+(q-.5)*1.05+(n-.5)*1.5),0,6)];d=L+46;
+        // light behind the gate
+        const gx=x-GT.x,gy=(y-GY+5)*1.15,ga=gx*gx+gy*gy;if(ga<900){const r=Math.sqrt(ga);if(q<(1-r/30)*.85)c=r<14?mix(c,FM[1],.62):mix(c,mix(FM[0],FM[1],.5),.5)}
+        bare[i]=op(c);
+        if(S>.25){const mw=(M0[a]+(M0[a+1]-M0[a])*t)*(1-ft1)+(M1[a]+(M1[a+1]-M1[a])*t)*ft1,z=hs(X-l,Yb),lim=1-(mw>.3?.027:.007)*S,milk=mw>.4+q*.3,star=z>lim&&y<24;if(milk||star){if(who(x,y)){}else{if(milk)c=mix(c,C('7a74d6'),.34*S);if(star)c=z>1-.0016*S?WHITE:z>1-.006*S?C('aab8f8'):C('606cb8')}}}
+        else if(S<.05){const hi=y<-16,k=hi?fb(x*.021+9,y*.062+4):fb(x*.05+9,y*.17+2)-cl((y-4)/40)*.05,lv=hi?.63+cl((-y-60)/500)*.06:.6;if(k>lv+(q-.5)*.05)c=mix(c,C('eefcf0'),k>lv+.08?.6:.34)}}}
+    col[i]=op(c);mat[i]=m;dst[i]=d}
+    if((Y&7)===7)yield}
+  // the towers stand on their own lines of hills
+  for(const [tx,k,z] of TW){const b=(k?m2:m1)(tx)+1.2,g=k?NM:FM,x0=fl((tx-2.6-34)/s)+l,x1=Math.ceil((tx+2.6-34)/s)+l,y0=fl((b-z-46)/s)+u,y1=Math.ceil((b+1.6-46)/s)+u;for(let Y=mxm(0,y0);Y<=y1&&Y<rows;Y++)for(let X=mxm(0,x0);X<=x1&&X<cols;X++){const x=(X-l)*s+34,y=(Y-u)*s+46,i=Y*cols+X;if(mat[i]>2||mat[i]===2&&y>=W[X][2]+2)continue;const t=tower(x-tx,y,b,z,mxm(s,.5));if(t){col[i]=op(t===3?dp:t===2?mix(g[2],WHITE,.06):mix(g[0],dp,.35));mat[i]=1;dst[i]=hyp(x-33,(y-30)*1.2)+(k?24:32)-(t===2?5:0)}}}
+  // tonight's moon. It keeps its place in the picture, near or far
+  if(S>.05){const ph=o.ph,fa=s>.6,my=fa?top+o.see0*s*.2:mxm(-6,top+11.8),R=fa?mn(mxm(6,s*7.5),o.see0*s*.09):4.5,a=ph*2*PI;let mx=fa?(o.mw*.7-l)*s+34:34.6;while(mx>(o.mw*.2-l)*s+34&&(gm(mx+R)<my+R+2||gm(mx)<my+R+2))mx-=1;const ca=cos(a),X0=fl((mx-R*2.7-34)/s)+l,X1=Math.ceil((mx+R*2.7-34)/s)+l,Y0=fl((my-R*2.7-46)/s)+u,Y1=Math.ceil((my+R*2.7-46)/s)+u;
+    for(let Y=mxm(0,Y0);Y<=Y1&&Y<rows;Y++)for(let X=mxm(0,X0);X<=X1&&X<cols;X++){const x=(X-l)*s+34-mx,y=(Y-u)*s+46-my,r=hyp(x,y),i=Y*cols+X;if(r>R*2.7||mat[i])continue;const q=by(X-l,Y-u);if(r<=R){const e=Math.sqrt(R*R-mn(R*R,y*y))*ca,lit=ph<.5?x>e:x<-e,cr=[[-.4,-.28,.28],[.3,.27,.34],[.38,-.48,.17],[-.24,.55,.2]].some(([p,t,z])=>hyp(x/R-p,y/R-t)<z);col[i]=op(lit?(cr?C('e2dece'):r>R-.9&&q<.5?C('dedeec'):C('fcf9e6')):mix(sky[2],C('606cb8'),.3))}else{const g=(1-(r-R)/(R*1.7))*(1-abs(ph-.5)*1.1);if(q<g*.7)col[i]=op(mix(col[i]&0xffffff,C('a9b6f4'),.2))}}}
+  o.done=true}
+const landKey=c=>[c.U,c.h,c.l,c.r,c.u,c.d,c.see,HOME.time()[0],HOME.wk].join();
+function landFor(c){const key=landKey(c);let o=LANDS.get(key);if(!o){const [b,,P,ph]=HOME.time(),cols=c.l+c.r+1,rows=c.u+c.d+1,n=cols*rows;o={key,U:c.U,h:c.h,s:c.s,l:c.l,r:c.r,u:c.u,d:c.d,see:c.see,see0:c.see0,mw:c.mw,cols,rows,P,ph,wk:HOME.wk,col:new Uint32Array(n),mat:new Uint8Array(n),dst:new Float32Array(n),bare:new Uint32Array(n),lit:new Map(),done:false};o.g=paintLand(o);LANDS.set(key,o);
+    // the last ones used stay, and none from another time of day
+    for(const [k,q] of LANDS)if(q!==o&&q.P!==P&&k!==key)LANDS.delete(k);while(LANDS.size>9)LANDS.delete(LANDS.keys().next().value)}else{LANDS.delete(key);LANDS.set(key,o)}return o}
+// how far the light reaches: by form, by heat, and more when something hits
+const power=(f,heat,r)=>(10+mn(f,9)*3.6)*[.5,.78,1,1.2][heat]*(1+r*.8);
+function lit(o,pw,T,S){const {cols,rows,col,mat,dst,l,u,s}=o,n=cols*rows,out=new Uint32Array(n),W1=[.42,.6,.96,.96,.85],TW4=[.6,.6,.62,.72];for(let i=0,Y=0;Y<rows;Y++)for(let X=0;X<cols;X++,i++){const m=mat[i],d=dst[i],c0=col[i];let c=c0;
+    if(!m){const g=1-(d-46)/(7+pw*.5);if(g>.2){const q=(BY4[(Y-u&3)<<2|X-l&3]+.5)/16;if(g*1.25+(q-.5)*.8>.5)c=mix(c0&0xffffff,T[g>.66?1:0],(g>.66?.5:.4)*S)|OP}}
+    else if(m===6){const x=abs((X-l)*s+2),y=(Y-u)*s+46,w=2+(y-92)*.16+ns(y*.7,3)*7;if(x<w){const q=(BY4[(Y-u&3)<<2|X-l&3]+.5)/16;if(q<(1-x/w)*1.1*cl(pw/36)&&fr(y*.37)<.62)c=mix(c0&0xffffff,T[x<w*.35?3:2],.7*S)|OP}}
+    else{const v0=(1-d/(pw*1.7+5))*S*2.4;if(v0>-.15){const v=v0+((BY4[(Y-u&3)<<2|X-l&3]+.5)/16-.5)*.7;if(v>.2){const k=v<.66?0:v<1.25?1:v<1.9?2:3;c=mix(c0&0xffffff,T[k],TW4[k]*W1[m-1])|OP}}}
+    out[i]=c}return out}
+let TM=null;
+const PX=document.createElement('canvas'),PC=PX.getContext('2d');let IMG=null,D=null;
+return{gr,CX,TW,GT,at:null,wk:0,pair:false,power,ns,fb,h1,mix,C,op,by,LANDS,lands:0,
+ // the clock: a new sky every twenty minutes
+ time(){const now=HOME.at||new Date(),b=Math.floor((now.getHours()+now.getMinutes()/60)*3),k=now.getDate()*100+b;if(!TM||TM[0]!==k)TM=[k,b,pal((b+.5)/3),fr((now-Date.UTC(2000,0,6,18,14))/864e5/29.530588853)];return TM},
+ // paints ahead: a few milliseconds of a piece of land that will be needed soon. true: it is ready
+ ahead(c,ms){const o=landFor(c);if(o.done)return true;const t=performance.now();while(!o.g.next().done)if(performance.now()-t>ms)return false;return true},
+ // the picture of the land with everything that moves on it, on a small canvas. c: the camera (see wldCam), r: how hard something just hit
+ paint(o,t,r,c,more){
+  const L=landFor(c);if(!L.done){while(!L.g.next().done);HOME.lands++}const {cols,rows,l,u,s,mat,P}=L,line=TONE[o.line]?o.line:'sun',T=TONE[line],pw=HOME.pw||power(o.f,o.heat,r),step=Math.round((pw+(r>.02?0:[0,.6,-.4,.3,.9,-.6,0,.4][(t>>2)&7]))*1.25),key=step+line;
+  let q=L.lit.get(key);if(!q){if(L.lit.size>8)L.lit.delete(L.lit.keys().next().value);q=lit(L,step/1.25,T,P.l);L.lit.set(key,q)}
+  if(PX.width!==cols||PX.height!==rows||!IMG){PX.width=cols;PX.height=rows;IMG=PC.createImageData(cols,rows);D=new Uint32Array(IMG.data.buffer)}
+  D.set(q);const set=(x,y,k,m)=>{const X=Math.round((x-34)/s)+l,Y=Math.round((y-46)/s)+u;if(X<0||Y<0||X>=cols||Y>=rows)return;const i=Y*cols+X;if(m!==undefined&&mat[i]!==m)return;D[i]=k},U=T.map(op),WH=op(C('ffffff')),st1=op(C('7f8ce0')),x0=(0-l)*s+34,x1=(cols-l)*s+34,y0=(0-u)*s+46;
+  // grass on the edge, bent by the hit
+  if(s<=1)for(let X=0;X<cols;X++){const x=(X-l)*s+34,z=h1((X-l)*3+7),d=abs(x-CX);if(z<.5||d<20.5||d>46||abs(x-MEN.x)<3)continue;const n=1+fl((z-.5)*9),y=gr(x),g=sin(t*.09+x*.35)*.5+(x-CX)/mxm(6,d)*r*2.4,Y=Math.round((y-46)/s)+u,k=Y>=0&&Y<rows?q[Y*cols+X]:0;if(k)for(let j=1;j<=n;j++)set(x+g*j*.22,y-j*.5,j===n&&P.l>.6&&d<20+o.f*2.4?U[1]:k)}
+  // the river and the lake move, stars twinkle, one falls now and then
+  for(let i=0;i<26;i++){const y=34+fr(h1(i)+t*.004)*9,[a,w]=rv(y);if((t+i*5)%19<9)set(a+(h1(i+50)-.5)*w*1.7,y,op(P.c[5][1]),5)}
+  if((rows-u)*s+46>100){const k=op(mix(P.c[5][0],P.c[4][0],.5));for(let i=0;i<40;i++){const y=97+h1(i+3)*70,x=x0+h1(i+200)*(x1-x0);if((t+i*7)%37<11)for(let j=0;j<2+i%4;j++)set(x+j*s,y,k,6)}
+    // two threads that nobody has explained yet
+    if(P.s>.6&&s>=1)for(const [x,k,a] of [[-41,'7af0ff',0],[107,'ff8ae0',170]]){const n=(t+a)%340;if(n<22)for(let j=0;j<4;j++)set(x+sin(n*.3+j)*2,150-n*2.2+j*s,op(C(k)),6)}}
+  if(P.s>.2)for(let i=0;i<(s>.6?34:14);i++){const x=x0+h1(i+70)*(x1-x0),y=y0+2+h1(i+90)*(26-y0),n=(t+i*17)%70;if(n<10&&!who(x,y)){set(x,y,WH,0);if(n>2&&n<7){set(x+s,y,st1,0);set(x-s,y,st1,0);set(x,y+s,st1,0);set(x,y-s,st1,0)}}}
+  if(P.s>.6){const n=t%410;if(n<15){const k=s*2,x=x1-(4+n*3.4)*k,y=y0+(7+n*1.6)*k+h1(fl(t/410))*8;for(let j=0;j<22;j++)set(x+j*.9*k,y-j*.42*k,op(C(j<2?'ffffff':j<8?'beccff':'5b67b0')),0)}}
+  if(more)more({D,cols,rows,vis:c.see,ox:-l+34/s,oy:-u+46/s,sp:s,set,mat,bare:L.bare,t,P,T,U,x0,x1,L:q});
+  // the fires on the towers
+  const nf=HOME.fires!==undefined?HOME.fires:mn(8,mxm(0,o.f-1)),e2=mxm(s,.5),FU=['ffcf5a','ff8a2b','e0481c','fff2c0'].map(h=>op(C(h))),HOT=C('ff7828'),halo=(cx,cy,R,ky,k,a,b)=>{const X0=Math.round((cx-34)/s)+l,Y0=Math.round((cy-46)/s)+u;for(let y=-R;y<=R;y++)for(let x=-R;x<=R;x++){const d=hyp(x,y*ky),X=X0+x,Y=Y0+y;if(d>R||X<0||Y<0||X>=cols||Y>=rows||by(X-l,Y-u)>(1-d/R)*a)continue;const i=Y*cols+X;D[i]=op(mix(D[i]&0xffffff,k,b))}};
+  for(let a=0;a<nf;a++){const [tx,m,z]=TW[a],b=(m?m2:m1)(tx)+1.2-z,k=[0,1,.4,1.3,.7,.2][(t+a*3)%6];halo(tx,b,6,1,HOT,.62,.34);for(let y=0;y<4;y++)for(let x=-1;x<=1;x++)if(abs(x)<2-y*.5-(x<0?k*.4:0)+(y===3?k-.6:0))set(tx+x*e2,b-y*e2,y===0?FU[3]:y<2?FU[0]:y<3?FU[1]:FU[2])}
+  if(HOME.pair){const [cx,cy]=CA,B=op(C('4a387a')),E=op(C('ffd6ec')),R=op(C('ff78b2')),X0=Math.round((cx-34)/s)+l-4,Y0=Math.round((cy-46)/s)+u-7;halo(cx,cy-3*s,10,1.2,C('ff6eb4'),.55,.36);for(let y=0;y<7;y++)for(let x=0;x<9;x++){const k=CAS[y][x],X=X0+x,Y=Y0+y;if(k==='.'||X<0||Y<0||X>=cols||Y>=rows)continue;D[Y*cols+X]=k==='#'?B:k==='o'?E:t%14<7?R:E}}
+  // coals in the hole, and sparks that rise
+  for(let i=0;i<26;i++){const x=CX-16+h1(i+40)*32,y=gr(x)+.8+h1(i+60)*2.6,n=.5+.5*sin(t*.11+i*1.9);if(!o.heat&&i%4)continue;const k=n>.66?U[3]:n>.3?U[2]:U[1];set(x,y,k);if(s<.7)set(x+.5,y,k)}
+  if(o.heat)for(let i=0;i<4+o.heat*4;i++){const n=fr(t*.010*(1+h1(i)*.6)+h1(i+9)),x=CX-15+h1(i+20)*30+sin(n*9+i)*2.4,y=46-n*40;if(n<.92)set(x,y,n<.4?U[3]:n<.7?U[2]:U[1])}
+  PC.putImageData(IMG,0,0);return{cv:PX,x:-l,y:-u,s:c.h}}
+}})();
+// ---- places seen from further away: stars or clouds above them, and a ground that gets darker towards you. Rooms have a ceiling in the dark
+const WROOM='podium gymroom pool train family throne library dayoff forge dungeon clock arcade hoard cave'.split(' '),WTIN=new Map();
+// a tint: the same few colours are mixed with the same dark over and over, so every tint keeps its own table
+const wTint=(k,t)=>{let f=WTIN.get(k+t);if(!f){const m=new Map();f=c=>{let v=m.get(c);if(!v){if(m.size>3000)m.clear();v=mixc(c.length===4?c.replace(/[0-9a-f]/gi,x=>x+x):c,k,t);m.set(c,v)}return v};WTIN.set(k+t,f)}return f},wMix=(c,k,t)=>wTint(k,t)(c);
+// A few places are painted for the small stage and can't be more. What lies at their edges grows on, out of clouds or rock, until it is dark.
+// Where every dot comes from is worked out once for a size
+let WEX=null;
+function wldGrow(b,id){
+  const n=b.length,m=b[0].length,E0=b.my-8,E1=b.my+63,key=[id,n,m,b.mx,b.my].join(),H=HOME;if(E0<1&&E1>n-2)return;
+  if(!WEX||WEX.key!==key){const L=[];for(let Y=0;Y<n;Y++){if(Y>=E0&&Y<=E1)continue;const up=Y<E0,d=up?E0-Y:Y-E1,R=new Int32Array(m),K=new Uint8Array(m);for(let X=0;X<m;X++){const x=X-b.mx,y=Y-b.my,q=(BY4[(Y&3)<<2|X&3]+.5)/16,a=H.fb(x*.045+3,y*.06+9),c=H.fb(x*.05+31,y*.05+5),w=Math.min(1,d/10),sy=Math.floor(Math.abs(c-.5)*2*(up?13:9)*w),sx=Math.max(0,Math.min(m-1,X+Math.round((a-.5)*34*w)));R[X]=((up?E0+sy:E1-sy)<<12)|sx;const k=Math.max(0,Math.min(1,(d-(up?16:6))/(up?78:58)))*4;K[X]=Math.min(4,Math.floor(k)+(k%1>q?1:0))}L.push([Y,up,R,K])}WEX={key,L}}
+  // an edge that is dark sky from side to side stays a sky, and gets its stars below
+  const dark=Y=>{const q={};let a='',z=0;for(const c of b[Y]){const v=q[c]=(q[c]||0)+1;if(v>z){z=v;a=c}}return a&&a[0]==='#'&&z>m*.62&&wLum(a)<.09?a:null},d0=dark(Math.max(0,E0+1)),d1=dark(Math.min(n-1,E1-1)),f=[0,.24,.48,.74,.93].map(t=>wTint('#07060f',t));
+  for(const [Y,up,R,K] of WEX.L){const o=b[Y],flat=up?d0:d1;for(let X=0;X<m;X++){if(flat){o[X]=flat;continue}const v=R[X],c=b[v>>12][v&4095]||'#07060f',k=K[X];o[X]=k?f[k](c==='shadow'?'#07060f':c):c}}
+  // stars where it got dark
+  const T=E0;if(T>12)for(let i=0;i<Math.round(T*m/110);i++){const X=Math.floor(H.h1(i*3+5)*m),Y=Math.floor(H.h1(i*7+2)*(T-6)),c=b[Y][X];if(c&&wLum(c)<.09)b[Y][X]=i%5?'#5a5f86':'#dfe4ff'}}
+function wldSkies(b,id,t){
+  if(id==='bridge'||id==='jend'||id==='jneptune'||id==='jnebula'){wldGrow(b,id);return}
+  const n=b.length,m=b[0].length,H=HOME,top=b.my-9;
+  const G=[0,.2,.38,.54,.68].map(t=>wTint('#000000',t));for(let Y=b.my+68;Y<n;Y++){const R=b[Y],k=Math.min(.62,(Y-b.my-68)*.011)*4,f=Math.floor(k),r=(k-f)*16;for(let X=0;X<m;X++){const s=f+(r>BY4[(Y&3)<<2|X&3]?1:0);if(s&&R[X]&&R[X]!=='shadow')R[X]=G[s](R[X])}}
+  if(top<4||id==='console')return;
+  if(WROOM.includes(id)){const C=[0,.26,.5,.72,.9].map(t=>wTint('#050507',t));for(let Y=0;Y<top;Y++){const R=b[Y],k=Math.min(.86,(top-Y)*.016)*4,f=Math.floor(k),r=(k-f)*16;for(let X=0;X<m;X++){const s=f+(r>BY4[(Y&3)<<2|X&3]?1:0);if(s&&R[X])R[X]=C[s](R[X])}}return}
+  // the water goes up to where the light comes in
+  if(id==='reef'){for(let Y=0;Y<top;Y++){const R=b[Y],y=Y-b.my,u=(top-Y)/Math.max(40,top),k=Math.min(3,Math.max(0,Math.floor(u*4.2+((BY4[(Y&3)<<2|(Y*7&3)]+.5)/16-.5)*.2)));for(let X=0;X<m;X++){const x=X-b.mx,q=(BY4[(Y&3)<<2|X&3]+.5)/16,v=u*3.4+(q-.5)*.9+(H.fb(x*.05+t*.01,y*.03)-.5)*1.3,i=Math.max(0,Math.min(3,Math.floor(v))),ray=((x+y*.55+t*.12)%46+46)%46<5+u*7&&q<.5;R[X]=ray?['#3fa9d2','#5cc2e2','#8adcf0','#c4f3fa'][i]:['#2f97c8','#46aed6','#68c8e6','#9ae4f4'][i]}}for(let i=0;i<9;i++){const X=Math.floor(H.h1(i+4)*m+Math.sin(t*.1+i)*2),Y=top-1-Math.floor((H.h1(i+20)+t*.004*(1+H.h1(i)))%1*top);if(b[Y]&&X>0&&X<m-1){b[Y][X]='#d8f8ff';b[Y][X+1]='#d8f8ff'}}return}
+  // only a plain sky gets something: one colour from side to side
+  const A=b[Math.max(0,top-6)],k=A[0];if(!k||k[0]!=='#')return;for(const c of A)if(c!==k)return;const l=wLum(k);
+  if(l<.3){for(let i=0;i<Math.round(top*m/95);i++){const X=Math.floor(H.h1(i*3+5)*m),y=Math.floor(H.h1(i*7+2)*(top-1))-top,Y=y+top,w=(t+i*17)%80;if(b[Y][X]!==k)continue;b[Y][X]=wMix(k,'#ffffff',i%5?.34:.8);if(w<8&&i%3===0)for(const [a,c] of [[1,0],[-1,0],[0,1],[0,-1]])if(b[Y+c]&&b[Y+c][X+a]===k)b[Y+c][X+a]=wMix(k,'#ffffff',.3)}}
+  else{const a=wMix(k,'#ffffff',.34),c=wMix(k,'#ffffff',.62),q=Math.floor(t/22);for(let Y=0;Y<top-3;Y++)for(let X=0;X<m;X++){if(b[Y][X]!==k)continue;const y=Y-b.my,x=X-b.mx+q,v=H.fb(x*.026+9,y*.085+4)+((BY4[(Y&3)<<2|X&3]+.5)/16-.5)*.05;if(v>.6)b[Y][X]=v>.68?c:a}}}
 // Starts one of the animations in a view. o can carry from and to ([line, form]) for an evolution. Only the app's own views make sound, not the share card.
 function play(v,id,o){if(v===VIEWS[0]&&id!=='stir'){WOKE=Date.now();if(ZZ)zzTick()}
   const f=o&&o.to?o.to[1]:E.f;
@@ -3136,7 +3413,7 @@ const secondLine=line=>{const u=(MX||mix()).use,q=SPORTS.map(x=>x[0]).filter(id=
 const NEARBY=[37,41,45,47,50,53];
 function camera(v,line,f,L,an){
   const big=f>9&&COMET.SP[f].cam||ST;if(v.item||v.plain||v.still||(v!==VIEWS[0]&&!v.preview&&!v.vault))return big;
-  let n=NEARBY[f]||big;if(v===VIEWS[0]&&tgGuest())n=Math.max(n,72,88*v.cv.height/Math.max(1,v.cv.width));
+  let n=NEARBY[f]||big;if(v===VIEWS[0]&&tgGuest())n=Math.max(n,72,88*(wldOn()?WLD.sh:v.cv.height)/Math.max(1,v.cv.width));
   if(an&&an.to)n=Math.max(n,NEARBY[an.to[1]]||big);
   if(L.wear[0]!=='none')n=Math.max(n,(ART.LX['wear:'+L.wear[0]]||{}).crest?ST:50);
   if(L.pet[0]!=='none')n=Math.max(n,64);
@@ -3144,11 +3421,11 @@ function camera(v,line,f,L,an){
   for(const c in L){const k=c+':'+L[c][0];if((ART.LX[k]||{}).sd==='relic'&&(RS[k]||4)>3)n=Math.max(n,60)}
   if(v.arr&&v.arr.big)n=Math.max(n,ST);
   // it moves instead of jumping, except when the stage first shows
-  v.near=!v.near||reduce?n:Math.abs(n-v.near)<1.5?n:v.near+(n-v.near)*.3;return v.near;
+  v.near=!v.near||reduce||v===VIEWS[0]&&wldOn()?n:Math.abs(n-v.near)<1.5?n:v.near+(n-v.near)*.3;return v.near;
 }
 function paint(v){
-  const cv=v.cv,cx=v.cx,W=cv.width,H=cv.height;if(W<8)return;
-  cx.clearRect(0,0,W,H);if(v===VIEWS[0]&&TGA&&tgOK&&!reduce){tgFrame(v);return}
+  const cv=v.cv,cx=v.cx,WD=v===VIEWS[0]&&wldOn()&&WLD.sh>8,W=cv.width,WT=WD?WLD.top:0,H=WD?WLD.sh:cv.height;if(W<8)return;
+  if(!WD)cx.clearRect(0,0,W,H);if(v===VIEWS[0]&&TGA&&tgOK&&!reduce){tgFrame(v);return}
   const still=reduce||v.still;let hs=E.boost>Date.now()?3:E.heat,line=E.line,f=E.f,L=looks();const gu=v===VIEWS[0]&&!(v.an&&v.an.id==='evolve')?tgGuest():null;if(gu&&L.pet[0]!=='none'){L=Object.assign({},L);L.pet=COS.pet[1][0]}const FC=v.face;if(FC){hs=3;if(FC.black){L=Object.assign({},L);L.bg=COS.bg[1][0]}else if(L.bg[0]==='none'){L=Object.assign({},L);L.bg=COS.bg[1].find(q=>q[0]==='night')}}
   // Trying on: shown blazing so spark colours show. Shop thumbnails (v.item) show one look on its own, without motion. The level-up picture (v.plain) wears nothing.
   const X=v.item||(v.preview&&TRY?{c:TRY.c,it:tryItem()}:null);
@@ -3162,7 +3439,7 @@ function paint(v){
   // what each look adds, with the stage of the relics; a relic you don't have yet is tried on fully grown
   const wst=c=>RS[c+':'+L[c][0]]||4,LS=[];for(const c in L)if(ART.LX[c+':'+L[c][0]])LS.push([c+':'+L[c][0],wst(c)]);
   const aside=LS.reduce((a,[k])=>a+(ART.LX[k].x||0),0)-(gu?15:0),scene=L.bg[0]!=='none';
-  const o={line,f,heat:hs,t:FC?FC.t:still?4:zz?tk*.3:!VQ?tk:VQ.s==='stone'?12:VQ.s==='far'?tk*.5:tk,zz,wear:{wear:L.wear[0]==='none'?'':ART.wear(L.wear[0],wst('wear')),face:L.face[0],back:L.back[0],tint:rain?RB:sk?[].concat(sk):null},hit:ART.HITS[L.hit[0]],spark:rain?RB:sk?[].concat(sk):null,scene,dx:aside,last:f>9?f:0};
+  const o={line,f,heat:hs,t:FC?FC.t:still?4:zz?tk*.3:!VQ?tk:VQ.s==='stone'?12:VQ.s==='far'?tk*.5:tk,zz,wear:{wear:L.wear[0]==='none'?'':ART.wear(L.wear[0],wst('wear')),face:L.face[0],back:L.back[0],tint:rain?RB:sk?[].concat(sk):null},hit:ART.HITS[L.hit[0]],spark:rain?RB:sk?[].concat(sk):null,scene:scene||WD,dx:aside,last:f>9?f:0};
   if(v.item&&X.c==='hit'&&!o.last){const n=(o.hit||{}).th||13;o.p=COMET.ANIM.strike[n];o.k='strike';o.n=n} // a strike effect is shown at its best frame
   if(FC){if(FC.pose&&!o.last)o.p={y:27,...FC.pose};else if(o.last&&FC.an>=0){o.an='strike';o.i=FC.an}}
   if(!v.item){o.second=f>6?secondLine(line):'';o.marks=E.marks;o.stars=v===VIEWS[0]||v.preview?0:E.stars;o.near=E.near;if(VQ){o.marks=o.stars=o.near=0;o.bare=true;if(VQ.s==='far')o.ek=VEYE}} // on the app's stages the name label shows the stars
@@ -3178,26 +3455,27 @@ function paint(v){
   // Close by, the picture ends just under the ground instead of at the foot of the stage. It never shows more than the stage is wide,
   // and it moves aside for what stands on the right: a buddy, or the ring of a relic that is fully grown.
   let n=camera(v,line,f,L,an),u=Math.max(1,Math.floor(Math.min(H/n,W/((COMET.SP[o.last]||{}).wide||Math.min(ST,n*1.1)))));
-  const wide=ST+2*COMET.MX;if(u*wide<W&&H*wide/W>=47)u=Math.ceil(W/wide);n=Math.min(n,H/u);
-  const right=LS.reduce((a,[k,g])=>Math.max(a,ART.LX[k].r||(ART.LX[k].sd==='relic'&&g>3?66:0)),L.aura[0]==='none'?0:61),gx=VQ?Math.round(W*.67-(o.last?41:35)*u)+(v.slide?[1,14,5,-2,1,-1,1][v.slide<0?7+v.slide:5-v.slide]*u:0):gu?Math.round(W/2-(o.last?47:41)*u):Math.round((W-ST*u)/2-Math.min(Math.max(0,(right-28)*u-W/2),Math.max(0,(W-ST*u)/2+13*u))),dp=devicePixelRatio||1,gy0=Math.round(H/2-(ST-(ST-n)*.45-n/2)*u),lab=v===VIEWS[0]&&f<5?H-Math.round(35*dp)-50*u:1e9,gy=gy0>lab&&L.wear[0]==='none'&&H>300*dp?lab:gy0;/* lab: as low as the ground may be to stay above the name label */
-  const buf=COMET.stage(o);if(VQ&&!buf.bg)vSkin(buf,VGL>1&&VGL<4&&!reduce?'flash':VQ.s,vCol(VQ),wk);if(VQ&&v.slide)v.slide-=Math.sign(v.slide);if(wk>=0&&++VWK.n>15){const w=VWK;VWK=null;setTimeout(w.fn)}if(gy>lab&&!scene)for(const r of buf)for(let x=0;x<r.length;x++)if(r[x]==='shadow')r[x]=null;
+  const wide=ST+2*COMET.MX;if(u*wide<W&&H*wide/W>=47)u=Math.ceil(W/wide);if(WD&&u>3)u-=u&1;n=Math.min(n,H/u);
+  let right=LS.reduce((a,[k,g])=>Math.max(a,ART.LX[k].r||(ART.LX[k].sd==='relic'&&g>3?66:0)),L.aura[0]==='none'?0:61),gx=VQ?Math.round(W*.67-(o.last?41:35)*u)+(v.slide?[1,14,5,-2,1,-1,1][v.slide<0?7+v.slide:5-v.slide]*u:0):gu?Math.round(W/2-(o.last?47:41)*u):Math.round((W-ST*u)/2-Math.min(Math.max(0,(right-28)*u-W/2),Math.max(0,(W-ST*u)/2+13*u))),dp=devicePixelRatio||1,gy0=Math.round(H/2-(ST-(ST-n)*.45-n/2)*u),lab=v===VIEWS[0]&&f<5?H-Math.round(35*dp)-50*u:1e9,gy=gy0>lab&&L.wear[0]==='none'&&H>300*dp?lab:gy0;/* lab: as low as the ground may be to stay above the name label */
+  const Z=WD?wldCam(u,gx,gy+WT,scene,f,!!gu):null;let buf=COMET.stage(o);const land=WD&&!scene&&!buf.bg;if(WD&&scene&&!buf.bg)buf=wldBuf(buf,Z);if(VQ&&!buf.bg)vSkin(buf,VGL>1&&VGL<4&&!reduce?'flash':VQ.s,vCol(VQ),wk);if(VQ&&v.slide)v.slide-=Math.sign(v.slide);if(wk>=0&&++VWK.n>15){const w=VWK;VWK=null;setTimeout(w.fn)}if(gy>lab&&!scene)for(const r of buf)for(let x=0;x<r.length;x++)if(r[x]==='shadow')r[x]=null;
   const own=zz?buf.map(r=>r.map(k=>k&&k!=='shadow'?1:0)):null;
   if(!buf.bg&&!(o.last&&o.an)){
     const ev=o.k==='evolve',use=ev?LS.filter(x=>x[0].startsWith('bg')):LS,ar=!still&&!ev&&v.arr||null;
     ART.dress(buf,use,o,t,o.k==='strike'?o.n:-1,ev?0:o.r||0,ar);
     if(ar&&++ar.i>=(ar.big?34:16))v.arr=null;
-  }
+  }else if(WD&&scene&&!buf.bg)ART.dress(buf,LS.filter(x=>x[0].startsWith('bg')),o,t,-1,0,null);
   if(gu)TGS.guest(buf,gu,t,{x:o.last?70:60,zz,hop:an&&an.id==='strike'&&o.n>8&&o.n<17?(o.n-8)/9:an&&an.id==='feed'&&o.n>5&&o.n<14?(o.n-5)/9:tgHop>0?1-tgHop--/9:0});
-  if(zz)ART.night(buf,own,o,t,scene);
+  if(zz)ART.night(buf,own,o,t,scene||WD);
   if(FC){FC.post(buf,o);const [a,b,c]=FC.at(buf);blit(cx,buf,a,b,c,scene&&!FC.black);return}
+  if(WD){if(scene&&!buf.bg)wldSkies(buf,L.bg[0],t);wldDraw(buf,Z,land,zz?{...o,heat:0}:o,t);return}
   if(gu)TGS.tall(buf,H/u);v.gx=gx;v.gy=gy;v.u=u;blit(cx,buf,gx,gy,u,scene||zz);
 }
 // Light that leaves the stage and crosses the whole screen. Only the forms in COMET.SP use it.
 let skyR=0;
 function skyStart(cv,f){
   const c=$('sky'),q=cv.getBoundingClientRect(),d=cv.closest('dialog'),z=3;(d||document.body).appendChild(c);
-  c.width=Math.ceil(innerWidth/z);c.height=Math.ceil(innerHeight/z);c.hidden=false;const x=c.getContext('2d'),id=++skyR,t0=performance.now(),ms=d?4200:2800;
-  const step=t=>{if(id!==skyR)return;const k=Math.max(0,(t-t0)/ms);if(k>=1||document.hidden){c.hidden=true;return}COMET.SP[f].sky(x,c.width,c.height,(q.left+q.width/2)/z,(q.top+q.height/2)/z,k);requestAnimationFrame(step)};requestAnimationFrame(step);
+  c.width=Math.ceil(innerWidth/z);c.height=Math.ceil(innerHeight/z);c.hidden=false;const V=VIEWS[0],W=cv===V.cv&&wldOn()&&V.u,ed=devicePixelRatio||1,sx=W?q.left+(V.gx+28*V.u)/ed:q.left+q.width/2,sy=W?q.top+(V.gy+28*V.u)/ed:q.top+q.height/2;const x=c.getContext('2d'),id=++skyR,t0=performance.now(),ms=d?4200:2800;
+  const step=t=>{if(id!==skyR)return;const k=Math.max(0,(t-t0)/ms);if(k>=1||document.hidden){c.hidden=true;return}COMET.SP[f].sky(x,c.width,c.height,sx/z,sy/z,k);requestAnimationFrame(step)};requestAnimationFrame(step);
 }
 // A look arrives on the stage: epic ones land in a ring of light, legendary ones and relics take over for three seconds.
 function arrive(c,it,vs){
@@ -3225,7 +3503,7 @@ VIEWS.forEach(v=>{v.cx=v.cv.getContext('2d');v.ro=new ResizeObserver(()=>{const 
 const boxNow=()=>TRY&&TRY.c==='box'?TRY.id:looks().box[0];
 function boxDraw(){const b=$('lookbox');if(!b.hidden&&b.offsetWidth)drawFrame($('lookf'),b,{line:formAt(E.f).line,f:E.f,t:reduce?0:tk,skin:boxNow(),tag:Math.round($('lookn').offsetWidth/FU)})}
 let lastT=0;
-function loop(t){if(!reduce&&!document.hidden&&t-lastT>85){lastT=t;tk++;if(!jrFull)drawEmber();if(TGX)tgMix();jrLoop();boxDraw();if(CURT==='ember')$('pks').classList.toggle('busy',!!(VIEWS[1].an||VIEWS[1].arr))}requestAnimationFrame(loop)}
+function loop(t){if(!reduce&&!document.hidden&&t-lastT>85){lastT=t;tk++;if(!jrFull)wldTick();if(TGX)tgMix();jrLoop();boxDraw();if(CURT==='ember')$('pks').classList.toggle('busy',!!(VIEWS[1].an||VIEWS[1].arr))}requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
 function calmSet(){reduce=!!UI.calm;document.documentElement.classList.toggle('calm',reduce);VIEWS.forEach(v=>{v.an=null;v.arr=null;v.near=0});drawEmber()}
 // Tap Ember and it flares back.
@@ -4252,7 +4530,7 @@ function render(){
   renderXP(GM);const form=EGG.on?formOf(levelOf(fed).L):formOn()?E.hold??formOf(levelOf(shown??fed).L):E.f,hcls=E.heat<2?' dim':E.heat>2?' hot':'';drawEmber();
   lookCheck();
   $('stage').className='stage'+hcls+(ZZ?' zz':'');$('lookstage').className='stage look'+hcls;{const q=looks(),ti=tryItem();let b='';for(const c in q){const n=rar(ti&&TRY.c===c?ti:q[c]);if(n==='legendary'||(n==='relic'&&b!=='legendary')||(n==='epic'&&!b))b=n}if(b)$('lookstage').classList.add('r-'+b)}
-  tgRender(st);jrRender();
+  HOME.wk=Math.min(25,st.s);HOME.pair=TG.n>0;tgRender(st);jrRender();
   sprite($('logo'),E.line,E.f,null,true,24);
   $('heatlb').textContent='Heat '+heat+' · '+HEAT[E.heat];$('heatbar').style.width=heat+'%';
   $('heathint').textContent=active(days[tkey])?'Stoked today':heat?'Cools 12 a day':'Work out to light it';
@@ -4693,6 +4971,7 @@ const WIDE=matchMedia('(min-width:880px)');
 let BODYV='weight';
 function bodyTabs(){const on=NATIVE||hasSleep()||hasRest();if(!on&&(VIEW.stats==='sleep'||VIEW.stats==='heart')){VIEW.stats='weight';$('wsec').hidden=CURT!=='stats'}if('weight sleep heart'.split(' ').includes(VIEW.stats))BODYV=VIEW.stats;$('bodyb').textContent=on?'Body':'Weight';if(!on)['bodyseg','slsec','rhsec'].forEach(id=>{$(id).hidden=true})}
 function showTab(t,v,quiet){
+  if(WLD.p>0){WAN++;WLD.live=0;WLD.m=-9;wldSlide(0)}
   if(t==='records')t='awards';
   if(t==='weight'){t='stats';v='weight'}
   if(!TABS.includes(t))t='today';
@@ -5801,7 +6080,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)sayHide();e
 // ---- on the stage
 function tgFrame(v){
   const a=TGA,me=tgMe(),A=ME==='E'?[me,a.w]:[a.w,me],id=a.k==='arrive'?ME==='E'?'float':'fall':a.k,t=a.t;
-  const g=id==='float'?TGS.float(A[0],A[1],t):id==='fall'?TGS.fall(A[1],A[0],t):TGS.M[id](A[0],A[1],t),cv=v.cv;g.paint(cv,Math.max(1,Math.floor(cv.width/92),Math.ceil(cv.height/g.h)));if(a.hold)return;
+  const g=id==='float'?TGS.float(A[0],A[1],t):id==='fall'?TGS.fall(A[1],A[0],t):TGS.M[id](A[0],A[1],t),cv=v.cv,H=wldOn()?WLD.top+WLD.sh:cv.height,u=Math.max(1,Math.floor(cv.width/92),Math.ceil(H/g.h));WLD.lay=null;g.paint(cv,u,undefined,Math.round((H-g.h*u)/2));if(a.hold)return;
   const c=(TGS.CUE[id]||{})[t];if(c){SFX.play(c);if(c==='tg_crash'||c==='tg_bump'||c==='tg_float')SFX.music.duck(c==='tg_float'?3:1.6);if(c==='tg_crash'){buzz([90,40,60,30,40]);tgShake()}else if(c==='tg_bump')buzz([40,30,70])}
   if(++a.t>=TGS.LEN[id])tgEnd()}
 // One picture falls apart into blocks and the next one comes through: at the start and at the end of a scene
@@ -5976,10 +6255,39 @@ function jrGreet(){
   return say(jrHere(id)+'|Come and look.',[['Show me',()=>jrOpen()],RE.log],16000)}
 addEventListener('storage',e=>{if(e.key===JRK){JRN=jrJoin(JRN,jrRead());render()}});
 
+// ---------- two fingers on Ember's world ----------
+// Out: the cards slide away and only the world is left. In: they come back, and closer still if you like. How far they have slid follows from the zoom
+let WPN=null,WAN=0;
+const wldFull=()=>WLD.p>=1;
+function wldSlide(p){const R=document.documentElement,was=WLD.p;WLD.p=p;R.style.setProperty('--wp',p.toFixed(3));R.classList.toggle('wmove',p>0);R.classList.toggle('wfull',p>=1);if(p>0&&WPN&&WPN.s)scrollTo(0,WPN.s*(1-p));else if(p>=1&&scrollY)scrollTo(0,0);
+  if(p>=1!==was>=1){if(p>=1)sayHide();SFX.play(p>=1?'more':'less',{i:3})}}
+// to a zoom, in about a third of a second. The end is always a whole step, so every pixel is square again
+function wldTo(i,ms=360){
+  const L=WLD.U,o=WLD.o;if(!o)return;const n=++WAN,z0=WLD.cam.z,z1=L[i]/o.d,t0=performance.now(),r=L[i]/L[WLD.i0],done=()=>{WLD.live=0;if(r<=WR2)WLD.m=i-WLD.i0;else{WLD.m=-9;WLD.n=i-WLD.i0;try{localStorage.setItem(WZK,WLD.n)}catch(e){}}paint(VIEWS[0])};
+  WLD.dir=z1>z0?1:-1;if(reduce||ms<20){done();return}const step=t=>{if(n!==WAN)return;const k=Math.min(1,(t-t0)/ms),e=1-(1-k)**3;if(k>=1){done();return}WLD.live=z0*(z1/z0)**e;wldMove();requestAnimationFrame(step)};WLD.live=z0;requestAnimationFrame(step)}
+// where a zoom that was let go comes to rest: with the cards or without them, never halfway
+function wldRest(){const L=WLD.U,z=WLD.cam.z*WLD.o.d,b=L[WLD.i0],full=z/b<.62;let i=0,m=9e9;L.forEach((U,j)=>{if(full?U/b>WR2:U/b<WR1)return;const e=Math.abs(Math.log(U/z));if(e<m){m=e;i=j}});return i}
+const wldFar=()=>{if(WLD.o&&!TGA)wldTo(0,900)},wldNear=(now)=>{if(!WLD.o)return;let i=Math.max(0,Math.min(WLD.U.length-1,WLD.i0+WLD.n));while(i<WLD.i0&&WLD.U[i]/WLD.U[WLD.i0]<WR1)i++;wldTo(i,now?0:700)};
+const wGap=t=>Math.max(24,Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY));
+let wRaf=0;const wldGo=z=>{const L=WLD.U,d=WLD.o.d,a=L[0]/d,b=L[L.length-1]/d;WLD.dir=z>WLD.live?1:-1;WLD.live=Math.max(a,Math.min(b,z));if(!wRaf)wRaf=requestAnimationFrame(()=>{wRaf=0;if(!WLD.live)return;wldMove();wldAhead(5)})};
+addEventListener('touchstart',e=>{
+  if(e.touches.length!==2||!wldOn()||CURT!=='today'||!WLD.o||TGA||document.querySelector('dialog[open]'))return;if(!wldFull()&&![...e.touches].every(t=>t.target.closest&&t.target.closest('.stage')))return;
+  if(e.cancelable)e.preventDefault();WAN++;holdEnd();SWP=null;rub=null;WLD.live=WLD.cam.z;WPN={d:wGap(e.touches),z:WLD.cam.z,s:scrollY}},{passive:false});
+addEventListener('touchmove',e=>{if(!WPN)return;if(e.cancelable)e.preventDefault();if(e.touches.length>1)wldGo(WPN.z*wGap(e.touches)/WPN.d)},{passive:false});
+for(const n of ['touchend','touchcancel'])addEventListener(n,e=>{if(!WPN||e.touches.length>1)return;WPN=null;swT=Date.now();wldTo(wldRest(),200)});
+// a trackpad pinches with the wheel
+let wWh=0;$('stage').addEventListener('wheel',e=>{if(!e.ctrlKey||!wldOn()||!WLD.o||TGA)return;e.preventDefault();WAN++;if(!WLD.live)WLD.live=WLD.cam.z;wldGo(WLD.live*Math.exp(-e.deltaY*.01));clearTimeout(wWh);wWh=setTimeout(()=>wldTo(wldRest(),200),180)},{passive:false});
+$('zmchip').addEventListener('click',e=>{e.stopPropagation();wldFar()});$('wback').addEventListener('click',e=>{e.stopPropagation();wldNear()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&wldFull()&&!document.querySelector('dialog[open]')){e.preventDefault();wldNear()}});
+// the world goes on behind the cards, but a tap between two cards isn't meant for Ember
+for(const n of ['click','pointerdown'])$('stage').addEventListener(n,e=>{if(wldOn()&&!wldFull()&&e.target===$('ember')&&e.clientY>$('stage').getBoundingClientRect().bottom)e.stopPropagation()},true);
+WLD.mq.addEventListener('change',()=>{WLD.live=0;WLD.m=-9;WLD.lay=null;wldSlide(0);$('ember').style.height='';wldFit();drawEmber()});
+{const o=new ResizeObserver(wldFit);o.observe(document.querySelector('header'));o.observe($('stage'));addEventListener('resize',wldFit);wldFit()}
+
 // ---------- tutorials ----------
 // The first time a tab opens, Ember walks through it: [what to light up, what it says]. Kept on this phone, and can be started again from Help.
 const TUTK='ember.tut.v1',TUT={
- today:[['#stage','I’m Ember. Your workouts keep me burning. Tap me any time and I’ll answer.'],['#logbtn','It starts here. Add what you did, then tap Save. Nothing counts before that.'],['#feed','Workouts turn into XP. Feed it to me and I level up. At some levels I become something else.'],['#weeksec','Four active days between Monday and Sunday make a week. Weeks in a row are your streak.'],['#jrsec','I fell from somewhere up there. Every kilometre you move takes me further out. Tap this when you want to set off.'],['#questsec','Three quests every Monday, sized to how you train. They pay cinders and XP.'],['#sndbtn','My sounds and my music. Every path has its own song. Turn them up or off here.']],
+ today:[['#stage',()=>'I’m Ember. Your workouts keep me burning. Tap me any time and I’ll answer.'+(wldOn()?' Two fingers zoom my world in and out.':'')],['#logbtn','It starts here. Add what you did, then tap Save. Nothing counts before that.'],['#feed','Workouts turn into XP. Feed it to me and I level up. At some levels I become something else.'],['#weeksec','Four active days between Monday and Sunday make a week. Weeks in a row are your streak.'],['#jrsec','I fell from somewhere up there. Every kilometre you move takes me further out. Tap this when you want to set off.'],['#questsec','Three quests every Monday, sized to how you train. They pay cinders and XP.'],['#sndbtn','My sounds and my music. Every path has its own song. Turn them up or off here.']],
  workout:[['#lvsport','Want me to time it? Pick a workout here. Run and Gym stay, the third one is yours to change.'],['#lvgo','Start and stop here. When you stop, the minutes go into your log.'],['#hrbtn','Got a heart rate strap, or a watch that broadcasts it? Connect it and I’ll show your zones.'],['#bysp','Everything you’ve done, workout by workout: this week, last week and your best.'],['#hc',()=>NATIVE?'Connect your watch through Health Connect here. Its workouts log themselves.':'Steps and watch workouts show up here in the Android app.']],
  stats:[['[data-seg=stats]','Your numbers, four ways: months, the whole year, your body, and the days you train most.'],['#bodyb',()=>NATIVE||hasSleep()?'Your weight, and with a watch your nights and your resting heart rate. Good nights pay extra.':'Your weight over time is in here.'],['#mchart','Each bar is a month. The colours are the paths your minutes went to.'],['#mfig','Time, calories, sessions and days for the month you picked.']],
  ember:[['[data-seg=ember]','This one’s about me. Looks you earned, a shop for cinders, and what I turn into.'],['#lookstage','Try anything on, even if it’s locked. Then poke me, or let me strike, and see what it does.'],['#looks','You can’t buy these. Achievements unlock them, and relics grow with a whole branch. Mix picks a random outfit.'],['[data-seg=ember] [data-v=vault]','The vault. Every form I grew through stands in here. Pick one and I’ll come down in it.'],['[data-seg=ember] [data-v=evo]','Evolution shows my four paths. What you train most decides which one I take.']],
@@ -6114,6 +6422,8 @@ const PATH=[[30,C0(30)+1,48,4],[102,C1(102)+3,30,3],[63,C2(63)+3,19,2],[97,C3(97
 const gateS=(g,x,y,u,k,C=FAR)=>{const h=u*2.3,j0=u*1.1,wi=j=>u*.62*(1-cl((j-j0)/(h-j0))**1.7)**.8,th=u*.34,DK=hx('050914');
  for(const s of[-1,1])for(let j=0;j<u*3.1;j++){const v=j/(u*3.1),c=x+s*(u*1.12+sin(v*2.6)*u*.34-v*v*u*.42),w=u*.3*(1-v**1.4)+.35;for(let i=-w;i<=w;i++)g.set(c+i,y-j,rp(C,.42-i/w*.26-(s>0?.1:0)+(k&&i*s<0?.35:0)-(j%mxx(2,fl(u*.4))===0?.1:0),fl(c+i),fl(y-j),.4))}
  for(let j=0;j<h+th;j++){const a=j<h?wi(j):0,b=(j<h?wi(j):u*.1*(1-(j-h)/th))+th*(j>j0?1-.35*cl((j-j0)/(h-j0)):1);for(let i=-b;i<=b;i++)g.set(x+i,y-j,abs(i)<=a&&j<h?k||DK:rp(C,(i<0?.62:.34)+(k&&abs(i)<a+1.2?.5:0)-(fl(j)%mxx(2,fl(u*.35))===0?.14:0),fl(x+i),fl(y-j),.4))}};
+// somebody is standing up there. He was there already
+const hourS=(g,x,y,h)=>{for(let j=0;j<h;j++){const v=abs(j-(h-1)/2)/((h-1)/2),w=.4+v**1.5*h*.3;for(let i=-w;i<=w;i++)g.set(x+i,y-j,rp(MID,i>w-1?.62:j===h-1?.45:.12,fl(x+i),fl(y-j),.2))}};
 const skyP=(g,C,top,bot,{stars=90,w=g.w,sd=41}={})=>{g.all((x,y)=>rp(C,(y-top)/(bot-top),x,y,1));const Q=rng(sd),[s1,s2,s3]=pal('ffffff a9c4ea 4d6796');for(let i=0;i<stars;i++){const x=Q()*w,y=Q()*(bot-14),b=Q();g.set(x,y,b>.86?s1:b>.55?s2:s3);if(b>.94)for(const[a,c]of[[-1,0],[1,0],[0,-1],[0,1]])g.mix(x+a,y+c,s1,.4)}};
 const moon=(g,mx_,my,r)=>{const[a,b,c]=pal('8fb4de b9d2ee e4f1ff');g.glow(mx_,my,r*3.7,hx('6f9bd0'),.35);g.disc(mx_,my,r,(x,y,d)=>d>.9?a:fbm(x*.22,y*.22,63,3)>.55?b:c);g.disc(mx_-3,my-2,r*.24,b);g.disc(mx_+3,my+3,r*.18,b)};
 // Painted once, in layers from far to near, each with room below for the camera to look up.
@@ -6122,7 +6432,7 @@ function*bakeRidge(){const W=126,H=252,L=RG.L;
  let g=new P(W,H+20);skyP(g,NIGHT,0,150,{stars:110});moon(g,97,36,9);L.push(g);yield;
  g=new P(W,H);mount(g,6,102,90,72,180,FAR,31,{snow:.4,top:2});yield;mount(g,122,94,70,60,180,FAR,37,{snow:.4,top:2});yield;mount(g,75,62,72,70,196,FAR,14,{top:9,snow:.85});gateS(g,75,63,8.5,0);for(const i of[6,5])tower(g,...PATH[i]);L.push(g);yield;
  // crests that climb left and right
- const crest=(f,C,sd,T)=>{const g=new P(W,H+100);for(const i of T)tower(g,...PATH[i]);for(let x=0;x<W;x++){const y0=f(x)+(vn(x*.18,sd,2)-.5)*5+(vn(x*.6,sd,3)-.5)*2.4;for(let y=fl(y0);y<g.h;y++){const v=y-y0,s=vn(x*.12-y*.16,y*.07,sd),n=vn(x*.45,y*.4,sd+5);let k=v<1.4?.98:v<4?.82-v*.03:.62-mn(v,40)*.012+(s-.5)*.5+(n-.5)*.14;if(s>.66)k-=.24;g.set(x,y,rp(C,k,x,y,.6))}}return g};
+ const crest=(f,C,sd,T)=>{const g=new P(W,H+100);for(const i of T)tower(g,...PATH[i]);if(f===C3)hourS(g,112,C3(112)+1,15);for(let x=0;x<W;x++){const y0=f(x)+(vn(x*.18,sd,2)-.5)*5+(vn(x*.6,sd,3)-.5)*2.4;for(let y=fl(y0);y<g.h;y++){const v=y-y0,s=vn(x*.12-y*.16,y*.07,sd),n=vn(x*.45,y*.4,sd+5);let k=v<1.4?.98:v<4?.82-v*.03:.62-mn(v,40)*.012+(s-.5)*.5+(n-.5)*.14;if(s>.66)k-=.24;g.set(x,y,rp(C,k,x,y,.6))}}return g};
  L.push(crest(C3,MID,41,[4,3]));yield;L.push(crest(C2,MID,43,[2]));yield;L.push(crest(C1,NEAR,47,[1]));yield;g=crest(C0,NEAR,53,[]);tower(g,...PATH[0]);L.push(g);yield;
  // clouds and the mist between the crests, as amounts
  const A=new Float32Array(W*2*60);for(let y=0;y<60;y++)for(let x=0;x<W*2;x++){const a=fbm(x*.035,(y+20)*.11,60),b=fbm((x-W*2)*.035,(y+20)*.11,60);A[y*W*2+x]=lerp(a,b,sm(W*1.3,W*2,x))}RG.cl=A;yield;
@@ -6587,6 +6897,7 @@ const topDlg=()=>{const L=[...document.querySelectorAll('dialog[open]')];if(L.le
 function goBack(){
   if(lnOn.length){lookBye();return true}
   const d=topDlg();if(d){if(d.dispatchEvent(new Event('cancel',{cancelable:true})))d.close();return true} // some windows answer Back themselves: the log asks about unsaved minutes
+  if(CURT==='today'&&WLD.p>0){wldNear();return true}
   if(CURT!=='today'){SFX.play('tab');showTab('today');return true}
   if(!UI.ask)return false;exitAsk();return true;
 }
@@ -6715,7 +7026,7 @@ let CDN=0,HLD=null,rub=null;const CODE='UUDDLRLR',codeIn=d=>{CDN=d===CODE[CDN]?C
 addEventListener('keydown',e=>{const d={ArrowUp:'U',ArrowDown:'D',ArrowLeft:'L',ArrowRight:'R'}[e.key];if(d&&CURT==='today'&&!document.querySelector('dialog[open]')&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'')&&codeIn(d))e.preventDefault()});
 $('stage').addEventListener('click',e=>{
   if(e.target!==$('ember'))return;if(HLD==='done'){HLD=null;e.stopPropagation();return}if(!e.detail)return;
-  const q=$('ember').getBoundingClientRect(),x=(e.clientX-q.left)/q.width*2-1,y=(e.clientY-q.top)/q.height*2-1,a=Math.abs(x),b=Math.abs(y);if(Math.max(a,b)<.3){CDN=0;return}if(codeIn(a>b?x<0?'L':'R':y<0?'U':'D'))e.stopPropagation()},true);
+  const q=$('stage').getBoundingClientRect(),hh=wldOn()?WLD.top/(devicePixelRatio||1):0,x=(e.clientX-q.left)/q.width*2-1,y=(e.clientY-q.top-hh)/(q.height-hh)*2-1,a=Math.abs(x),b=Math.abs(y);if(Math.max(a,b)<.3){CDN=0;return}if(codeIn(a>b?x<0?'L':'R':y<0?'U':'D'))e.stopPropagation()},true);
 // holding: it charges for three seconds, then lets go of everything at once
 const CHG={ms:3200,draw(x,w,h,k,n,c){const R=46*(1-k)+6;for(let i=0;i<30;i++){const u=1-((n*.035+i*.037+r1(i))%1),a=r1(i+30)*6.283+n*.03,d=10+u*R*1.5;p2(x,['#ffd23f','#ff7a2b','#fff6d8','#4cb0ff'][i%4],c.x+Math.cos(a)*d,c.y+Math.sin(a)*d,k>.5?2:1,k>.5?2:1)}for(let a=0;a<6.283;a+=.05)if((a*9+n*.8|0)%3)p2(x,k>.75?'#fff6d8':k>.4?'#ffd23f':'#ff7a2b',c.x+Math.cos(a)*R,c.y+Math.sin(a)*R);if(k>.6&&n%3===0)for(let i=0;i<8;i++){const a=r1(i+n)*6.283;for(let d=12;d<30;d+=2)p2(x,'#ffd873',c.x+Math.cos(a+Math.sin(d+n)*.08)*d,c.y+Math.sin(a+Math.sin(d+n)*.08)*d)}}};
 const holdEnd=()=>{if(!HLD||HLD==='done')return;clearTimeout(HLD.w);clearInterval(HLD.iv);if(HLD.on)fxStop();$('ember').style.transform='';HLD=null};
@@ -6775,6 +7086,7 @@ if(WGP&&WGP.addListener)try{WGP.addListener('go',e=>wdgGo(e&&e.to))}catch(e){}
 // ---------- update log ----------
 // Newest first. NEWS[0].v must be the number in sw.js. Each update adds one entry; it opens once by itself on phones that had an older version.
 const NEWSK='ember.news.v1',NEWS=[
+  {v:28,d:'27 Dec 2026',l:[['New','Ember’s world','Ember has left the card. The whole screen is its world now, from behind the title to behind your cards: the ridge where it fell, the valley, the lake, and far away the gate.'],['New','Zoom with two fingers','Come closer, or go so far out that the cards slide away and only the land is left. Zoom in or press Back and they return. The app remembers how close you like it.'],['New','A sky that follows your clock','Dawn, day, dusk and night, and always the real moon of that night.'],['New','Ember lights the land','Every evolution reaches further and puts the fire back on one more tower. The stone next to Ember gets a scratch for every week of your streak.'],['New','Every place fills the screen','The scenes from the shop, the awards and the space journey go from edge to edge, and you can zoom in and out of them too.'],['New','Look closely','Once Berry is connected, somebody has a light on in the hills. And in two places of the night sky there are no stars at all.']]},
   {v:27,d:'26 Dec 2026',l:[['New','The space journey','Ember wants to know where it fell from. Every kilometre you move takes it further out: steps, workouts and weeks on goal. Tap the new row on Today to set off.'],['New','Twelve places','From the Moon to the edge of the map. Each one is a scene that answers what Ember says. Look closely. Somebody may have been there before you.'],['New','Postcards','Every stop gives you a stamped card you can send, 100 to 1,000 cinders, and the place as a scene to wear.'],['New','The flight and the map','See how near the next stop is, what today added, and the whole way. The last stop stays a secret.'],['New','A song for the way','The journey has music of its own. After the lift-off it is in the list of songs as well.']]},
   {v:26,d:'25 Dec 2026',l:[['New','Every form, cooler','All 32 forms are drawn anew in the same style: bigger fire, real horns, wings, waves and planets. When Ember blazes, a second fire burns behind it.'],['New','The vault: choose your fighter','Tap a form to see it large, with its own words. One more tap and Ember wears it. Statues crack open when you wake them.'],['New','Ember and Berry together','Send Ember over to Berry in a chat message. It lands on her meadow in the outfit it wears that day, says your words and stays. Berry visits you the same way. Tap Together on Today.'],['New','What they do together','Tap the guest: a greeting, marshmallows, a flower crown and a night light. Every visit brings another one.'],['New','The bridge','Every week you both reach your goal adds one of twelve parts and pays 100 cinders. A missed week takes nothing away.'],['New','Three gifts','Berry’s bow, Little Berry as a buddy, and the bridge as a scene. Only the two of you can earn them.']]},
   {v:25,d:'24 Dec 2026',l:[['New','A report for every watch workout','Your heart rate as a wall of fire, your highest beat, your time in five zones, and how it compares with the last ones. It opens by itself when a workout comes in. The awards for heart rate count them too.'],['New','Sleep','Ember sleeps when you do. Stats, Body shows your nights with all their stages, and a good night makes your next workout worth 10 XP and 10 cinders more. A short one costs nothing.'],['New','Resting heart rate','A line over the months. It usually falls slowly as you get fitter.'],['New','Ember as a watch face','Your Ember in the exact size of your watch, in four styles. On the Ember tab: Wear this Ember on your watch.'],['New','A branch for rest','Seven achievements, a relic that wakes up, and looks that only good sleepers get.'],['Better','The widget sleeps when you do','Once Ember knows your nights, it no longer goes by fixed hours.']]},

@@ -240,9 +240,10 @@ const BG={
  suns(g,t,s,r){still('w'+WID,g,g=>{dusk(g,['#12061c','#260c2c','#4a1a34']);stars(g,0,70,41);ball(g,-12,6,5,(a,b)=>fb(a*2+9,b*3+9)>.5?'#7a4a6a':'#5a3458',{L:[.8,.3,.4]})});const pu=.5+.5*sin(t*.16),b=.45+r*.55;glow(g,56,8,46+pu*4,'#ff9a3b',.5);glow(g,78,33,26,'#ff5a3a',.45);sunRays(g,56,8,17,20,0,t,b*.7,pu*.6);sunRays(g,78,33,8,14,1,t,b*.7,pu*.6);for(let i=0;i<60;i++){const v=fr(hx(i)+t*.012),e=(hx(i+5)-.5)*(7-v*4),x=lerp(73,66,v)+e*.6,y=lerp(27,19,v)-e;g.set(x,y,v<.3?'#ff8a5a':v<.7?'#ffb46a':'#ffe9b0')}sun(g,56,8,17,0,t,b,pu);sun(g,78,33,8,1,t,b,pu);arc(g,56,8,17,2.6,5+pu*5+r*8)},
  hole(g,t,s,r){still('w'+WID,g,g=>bent(g,54,9,.6));blackHole(g,54,9,13,t,s>8?r:0);if(s>9&&s<26){ring(g,54,9,14+(s-9)*5,'#fffbe4',1,(s-9)/17);ring(g,54,9,11+(s-9)*5,'#ffb03b',1,(s-9)/15)}}
 };
-const wearGrid=()=>new G(-44,-12,144,82);
+// box: [x, y, w, h], when the phone shows more of a place than the small stage did (version 28)
+const wearGrid=B=>B?new G(...B):new G(-44,-12,144,82);
 let WID='';
-function bg(id,t,s,r){WID=id;const g=wearGrid();if(BG[id])BG[id](g,t,s,r||0);else sky(g,0);return g}
+function bg(id,t,s,r,box){WID=id+(box?box.join():'');const g=wearGrid(box);if(BG[id])BG[id](g,t,s,r||0);else sky(g,0);return g}
 // ---------- on the way ----------
 const ID=['moon','mars','belt','jupiter','saturn','uranus','neptune','wreck','nebula','suns','hole','end'];
 // a stop from far away, r cells across. Planets keep their picture for half a second
