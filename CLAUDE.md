@@ -61,6 +61,9 @@ A separate strawberry-themed app for iPhone, served at /ember-streak/berry/. Sin
 - The five tab icons are meant to stay simple 8×8 one-colour icons. The owner asked for that. Faces shouldn't look evil.
 - App icons, splash screens and the widget and notification icons come from the same drawing: `node scripts/icons/dump.js`, then `python3 scripts/icons/make.py` (needs Pillow). They are native resources, so they only change with a new APK.
 
+- **Second moves:** `tapId(view)` plays `mv_sun`, `mv_run`, `mv_gym` or `mv_swim` on every second tap from form 2 on. A pose in `ANIM` can name an effect from `MV` (`mv`, with `u` from 0 to 1), leave the picture (`gone`), go under the ground (`dv`) or keep its impact frame for higher forms (`hi`). `n` (1 to 4) is the strength and grows with the form. Sounds: `mv_*`, played by `CUES`.
+- **Words:** `TKF` holds six lines of every form's own (hi, tap, save, hit, feed, rest, at most 70 letters); `sayOf(line, form, key)` falls back to `TKV`, which two neighbouring forms share.
+- The owner was shown a new evolution with new bodies (beasts, armoured fighters, forces of the sky) in December 2026 and chose to keep the original comet. Don't suggest replacing it.
 - **Vault** (`#vaultsec`, `renderVault`): `LOOK.form` holds the form Ember wears: `none` is the newest one, else `g0`, `g1`, `sun4`, `run4` … `formOn()` checks that it is really yours, and `formAt`, `E.f` and `E.line` follow it on every stage, in the widget and on the share card. Use `topF()` when you need the form of Ember's level. A woken form is `OWN['form:run4']`, prices are in `VPRICE` (never raise one). Growing sets it back to `none`. `bay()` draws an alcove in Ember's own pixels: `on` burning, `own`, `stone` or `far` (chains). The last form is only a gate with "???" until level 70.
 
 ## Achievements, relics and the shop (Ember)

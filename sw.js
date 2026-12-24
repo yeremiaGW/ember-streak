@@ -4,6 +4,8 @@ const VERSION = 'ember-v24';
 const NOTES = [
   'Backups by themselves: in Downloads and, if you like, in Google Drive (with the newest app file)',
   'The vault: wear every form Ember grew through again, and wake the others',
+  'Tap Ember twice: every path has a second move now',
+  'All 32 forms speak in their own words',
   'The banner for new looks no longer gets pushed away after an update'
 ];
 const FILES = [
