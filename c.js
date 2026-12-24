@@ -1,10 +1,11 @@
 'use strict';
 // ---------- version C: night phonk. A cowbell that plays the tunes, long distorted bass, hard drums, tape ----------
 const M=require('./ins.js'),X=require('./mixdown.js'),{I,Desk,SR,TAU,PI,sin,cos,exp,abs,mn,mx,cl,lerp,midi,rng,buf,noise,brown,sine,saws,fm,modal,lp,hp,bp,each,ad,asr,rise,gain,sat,crush,plus,rev,norm,two,at}=M,T=require('./times.json');
-// node c.js: the film as in the preview, with the tap at 46 s. node c.js app: the same up to the wait, then a wait that loops (48 to 56 s) and the tap on its own (from 58 s)
-M.seed(9917);const APP=process.argv.includes('app'),LIT=APP?58:46,BED=46,LEN=LIT+4.5,D=new Desk(LEN),on=k=>(t,x,o)=>D.add(t,x,{on:k,...o}),fx=on('fx'),dr=on('drm'),ba=on('bas'),be=on('bed'),dry=on('dry');
+// node c.js: the film as in the preview, with the tap at 64 s. node c.js app: the same up to the wait, then a wait that loops (66 to 74 s) and the tap on its own (from 76 s)
+// Z: how the times below are written. '': the film of version 21, before the new parts came in. 'new': the forms, the land and the way back, at 30 to 40. 'pro': the beginning, as it is
+let Z='';M.seed(9917);const APP=process.argv.includes('app'),LIT=APP?58:46,BED=46,INS=30,PRO=8,ADD=18,S=t=>Z==='pro'?t:Z==='new'?t+PRO:t>=INS-1e-9?t+ADD:t+PRO,LEN=LIT+4.5+ADD,D=new Desk(LEN),on=k=>(t,x,o)=>D.add(S(t),x,{on:k,...o}),fx=on('fx'),dr=on('drm'),ba=on('bas'),be=on('bed'),dry=on('dry');
 const R=rng(5),A=(a,b)=>a+(b-a)*R(),rr={},kit={},once=(k,n,f)=>{const i=rr[k]=((rr[k]|0)+1)%n,q=k+i;return kit[q]||(kit[q]=f(i))},KT=[];
-const K=(t,v=1)=>{KT.push([t,v]);dr(t,once('k',2,()=>I.kick(1)),{v:v*.86})},C=(t,v=1,o={})=>dr(t,once('c',3,()=>I.clap(1)),{v:v*.62,room:.3,hall:.12,...o}),SN=(t,v=1,p=0)=>dr(t,once('s',3,()=>I.snare(1)),{v:v*.6,pan:p,room:.25}),
+const K=(t,v=1)=>{KT.push([S(t),v]);dr(t,once('k',2,()=>I.kick(1)),{v:v*.86})},C=(t,v=1,o={})=>dr(t,once('c',3,()=>I.clap(1)),{v:v*.62,room:.3,hall:.12,...o}),SN=(t,v=1,p=0)=>dr(t,once('s',3,()=>I.snare(1)),{v:v*.6,pan:p,room:.25}),
  HH=(t,v=1,p=.22)=>dr(t,once('h',4,i=>I.hat(.032+.006*i)),{v:v*.52,pan:p,room:.08}),OH=(t,v=1)=>dr(t,once('o',3,()=>I.hat(.17)),{v:v*.4,pan:-.18,room:.12});
 const hats=(t,beats,v=1,{open=1,roll=[]}={})=>{for(let i=0;i<beats*4;i++){const q=t+i*.125;if(roll.includes(i))for(let j=0;j<3;j++)HH(q+j/24,v*(.5+j*.2),.3-j*.1);else HH(q,v*[.8,.36,.62,.42][i%4]*A(.9,1.08))}if(open)for(let b=0;b<beats;b++)OH(t+b*.5+.25,v*open)};
 const four=(t,beats,v=1,{clap=1}={})=>{for(let b=0;b<beats;b++){K(t+b*.5,v);if(clap&&b%2)C(t+b*.5,v*clap)}};
@@ -70,10 +71,16 @@ dry(34,I.ice(1.1,1),{v:.5,hall:.6});dry(34,I.boom(.45,{d:.7,air:.3}),{v:.5});dry
 fx(37.5,I.anvil(760,{d:1.5}),{v:.62,hall:.2,room:.2,echo:.24});fx(37.5,I.boom(.55,{d:1}),{v:.7});K(37.5,1.15);C(37.5,1.1);b8(37.5,[[0,38],[.1,26]],.46,1.15,{gl:.1,drive:4});spit(37.51,.4,24,.55,{lo:3200,hi:9000,p:1.8});
 fx(37.96,I.shing(1.5,1),{v:.6,hall:.25,echo:.2});K(38.1,1.15);C(38.1,.9,{hall:.4});b8(38.1,[[0,26],[.35,22]],.9,1.1,{gl:.4,drive:4});cow(38.1,[[81,.375],[77,.4]],.6,{ec:.6,hl:.5});
 // ---- 39: the gate. The tape runs slow
-be(38.6,I.vinyl(BED-38.6,1).map(x=>APP?asr(x,.001,1.2):x),{v:.9});fx(38.8,I.wind(5.4,{v:1,f:260,whistle:.35,s:5}),{v:.34,hall:.15});pad(38.9,[38,45,50],2.05,1.1,{a:.7,r:.08,f:480,wow:26});fx(39.34,I.doors(1.28,1),{v:1.35,hall:.3,room:.2});ba(39.35,asr(sat(lp(saws(1.25,t=>36.7+3*t,{n:3,det:30}),t=>120+160*t,1.2),2),.2,.1),{v:.3});fx(40.6,lp(I.kick(1,{d:.6}),900,.7),{v:.7,hall:.5});cow(39.5,[[74,.75],[77,.6]],.3,{oct:0,gh:0,ec:.5,hl:.7,wow:30,f:1500});
+be(38.6,I.vinyl(BED-38.6,1).map(x=>APP?asr(x,.001,1.2):x),{v:.9});fx(38.8,I.wind(5.4,{v:1,f:260,whistle:.35,s:5}),{v:.34,hall:.15});pad(38.9,[38,45,50],2.05,1.1,{a:.7,r:.08,f:480,wow:26});
+// four signs light up on it, each with its own sound: a star, an eye, a string, a clock
+[[.12,74,-.35],[.37,77,.35],[.62,81,-.35],[.87,86,.35]].forEach(([q,n,p],i)=>{const t=39+q;ba(t,lp(I.kick(1,{d:.4}),420,.7),{v:.62+i*.06,hall:.3});fx(t,I.boom(.4,{d:.7,air:.4}),{v:.4+i*.05});fx(t,crush(I.bell(midi(n),{d:1.5}),15000,6),{v:.24,echo:.3,hall:.4,pan:p});be(t,I.cow(n,{d:.24,wow:16}),{v:.4,echo:.35,hall:.45,pan:p*.6});
+ if(i===0)fx(t,I.ice(.4,.7),{v:.3,hall:.5,pan:p});else if(i===1){fx(t,I.tick(4200),{v:.3,pan:p});fx(t+.03,I.tick(5600),{v:.24,pan:p});fx(t,I.shing(.6,.5),{v:.16,hall:.3,pan:p})}else if(i===2)fx(t,I.harp(n-12,{t60:1.4}),{v:.5,hall:.4,pan:p});else{fx(t,I.anvil(640,{d:.8}),{v:.4,room:.25,pan:p});fx(t+.125,I.tick(1500),{v:.3,pan:p})}});
+fx(40.13,I.doors(.82,1),{v:1.45,hall:.3,room:.2});ba(40.14,asr(sat(lp(saws(.8,t=>36.7+7*t,{n:3,det:30}),t=>130+420*t,1.2),2),.1,.03),{v:.36});
 fx(40.55,I.suck(.42,{f0:300,f1:4200,k:3.4}),{v:.5});be(40.3,two(c=>rev(I.pad([50,57,62,69],.67,{a:.01,r:.5,f:2600})[c])),{v:.26});
 {const t=41;fx(t,I.boom(1.1,{d:3,f:120,to:27}),{v:.95,hall:.3});K(t,1.2);b8(t,[[0,38],[.16,26],[1.5,26],[1.9,24]],2.9,1.15,{dec:2.2,gl:.4,drive:4});fx(t,I.sweep(1,{d:.85}),{v:.78,hall:.2});fx(t+.02,I.gust(1.1,{f0:320,f1:2600,f2:520,a:.12}),{v:.55,hall:.15});crash(t,.55);C(t,1,{hall:.6});be(t,I.choir([38,50,57,62,69],2.8,{a:.03,r:1.8,vow:'ah',vib:22}),{v:.62,hall:.6});pad(t,[50,57,62,64],2.9,1.5,{a:.01,r:1.6,f:1500,wow:24})}
-for(const[t,v]of[[41.5,.7],[43,1]]){fx(t-.36,I.sweep(1,{d:.95}),{v:.8*v,hall:.2});ba(t,lp(I.kick(1,{d:.55}),1400,.7),{v:.6*v,hall:.3});KT.push([t,.9*v])}for(const t of[42.25,43.72])fx(t-.3,I.sweep(1,{d:.7,low:.5}),{v:.3,hall:.2});
+for(const[t,v]of[[41.5,.7],[43,1]]){fx(t-.36,I.sweep(1,{d:.95}),{v:.8*v,hall:.2});ba(t,lp(I.kick(1,{d:.55}),1400,.7),{v:.6*v,hall:.3});KT.push([S(t),.9*v])}for(const t of[42.25,43.72])fx(t-.3,I.sweep(1,{d:.7,low:.5}),{v:.3,hall:.2});
+// the light shows who has been standing there: an eye, somebody, an hourglass, hands. One on every half beat
+[[.25,89,0],[.5,86,-.5],[.75,81,.5],[1,93,0]].forEach(([q,n,p],i)=>{const t=41+q;KT.push([S(t),.7]);dr(t,once('k',2,()=>I.kick(1)),{v:.6});fx(t,crush(I.bell(midi(n),{d:1.2}),15000,6),{v:.2,echo:.3,hall:.35,pan:p});be(t,I.cow(n-12,{d:.24,drive:3}),{v:.5,echo:.2,pan:p*.7});if(i===0){fx(t,I.shing(.9,.8),{v:.3,hall:.3});fx(t+.02,I.tick(5200),{v:.24})}else if(i===1)fx(t,I.ice(.5,.9),{v:.44,hall:.5,pan:p});else if(i===2){fx(t,I.anvil(620,{d:.9}),{v:.44,room:.25,pan:p});fx(t+.12,I.tick(1500),{v:.26,pan:p})}else{C(t,.9,{hall:.4});fx(t-.02,I.brand(1500,1),{v:.4,pan:-.4});fx(t+.02,I.brand(1300,1),{v:.4,pan:.4})}});fx(43.55,I.tick(4600),{v:.2});fx(43.6,I.tick(5400),{v:.16});
 cow(42.25,[[74,.375],[81,.375],[77,.375],[76,.6]],.42,{oct:.6,gh:0,ec:.6,hl:.7,wow:28,f:2000});for(let i=0;i<8;i++)if(i!==5)fx(41.6+(i+1)/16,I.tick(1900+i*60),{v:.14,pan:(i/7-.5)*.8});
 // ---- 44: your turn
 fx(43.7,I.wind((APP?BED:LIT+1.2)-43.7,{v:1,s:4,f:380,whistle:.6}),{v:.46,hall:.1});pad(43.7,[38,45],BED-43.5,.8,{a:.5,r:.2,f:420,wow:24});fx(44.2,I.fire(BED-44,{cr:9}),{v:.22});for(const t of[44.5,45.25])ba(t,lp(I.kick(1,{d:.5}),260,.7),{v:t===44.5?.5:.34});
@@ -82,8 +89,48 @@ fx(43.7,I.wind((APP?BED:LIT+1.2)-43.7,{v:1,s:4,f:380,whistle:.6}),{v:.46,hall:.1
  fx(t+.28,I.fwoosh(1.2,{d:1.7,low:1.2}),{v:.75,hall:.16});fx(t+.28,I.boom(.85,{d:1.8,f:130,to:30}),{v:.8,hall:.18});K(t+.28,1.1);b8(t+.28,[[0,26]],.2,1.1);[[.5,26],[.75,33],[1,38]].forEach(([d,n],i)=>{K(t+d,1.1);C(t+d,.7+.15*i);b8(t+d,[[0,n]],i<2?.23:1.2,1.1,{dec:1.4});cow(t+d,[[n+36,.25]],1,{gh:0})});crash(t+1,.62);pad(t+1,[50,57,62,69],1.5,1.7,{a:.005,r:.9,f:4200});[62,69,74,77,81,86].forEach((n,i)=>be(t+1.03+i*.0625,I.cow(n,{d:.26}),{v:.26,echo:.4,pan:-.4+i*.16}));fx(t+1.1,I.gust(1,{f0:400,f1:5600,f2:1000,a:.5}),{v:.6,hall:.1});OH(t+1.25,.8);HH(t+1.125,.7);HH(t+1.375,.7)}
 // Ember talks low, through an old radio
 {const V=['ah','oh','ah','oo','oh'],P=[0,-2,3,0,5,-3,2];for(const[t,a,b,ln]of T.say)for(let k=a,i=0;k<b;k+=3,i++)fx(t+(k-a)/T.cps,crush(I.mum((ln==='start'&&t<1?38:43)+P[i%7]*.8,V[i%5],1,.07),9000,6),{v:.2,room:.1,echo:.06})}
+// ---- 30 to 40, ten seconds that came in with version 29: the forms, the land, the way back
+{Z='new';
+// the forms: a hit for each, the way a fighting game does it, and every path has its own metal
+crash(30,.52);four(30,4,1.1);hats(30,4,1.1,{roll:[3,7,11,13,15]});pad(30,[50,57,62,65],2,1.15,{a:.01,r:.05,f:2100});
+const KIND=['run','gym','swim','sun','run','gym','swim','sun'];[62,65,69,72,74,77,81,86].forEach((n,k)=>{const t=30+k*.25,p=k%2?.34:-.34,q=KIND[k];b8(t,[[0,[26,26,29,29,31,31,33,36][k]]],.22,1.05);be(t,I.cow(n,{d:.22,drive:3}),{v:.72,echo:.16,pan:p*.5});be(t+.125,I.cow(n-12,{d:.14,drive:3}),{v:.3,pan:-p});fx(t,I.boom(.34,{d:.5,air:.5}),{v:.46});fx(t,crush(I.bell(midi(n+12),{d:.5}),14000,6),{v:.13,pan:p,echo:.2});
+ if(q==='gym')fx(t,I.anvil(980+k*40,{d:.6}),{v:.36,room:.25,pan:p});else if(q==='swim')fx(t,I.splash(.7),{v:.34,pan:p});else if(q==='run')fx(t-.06,I.gust(.36,{f0:500,f1:5200,f2:1400,a:.3}),{v:.4,pan:p});else fx(t,I.fwoosh(1,{d:.5,f:2300}),{v:.34,pan:p});fx(t,I.tick(2300),{v:.22})});sroll(31.5,.46,.18,.7);swell(31.98,.8,.42);
+// the land: half as fast and four times as wide. The camera drops back on every second
+[[32,26,[50,57,62,65],900],[33,22,[46,53,58,62],1400],[34,24,[48,55,60,64],2200],[35,21,[45,52,57,61],3300]].forEach(([t,n,N,f],k)=>{K(t,1.12);if(k)K(t+.25,.55);C(t+.5,1,{hall:.4});b8(t,[[0,n+12],[.09,n]],.92,1.15,{gl:.1,drive:3.8,dec:1.4});fx(t,I.boom(.6,{d:1.2,air:.4}),{v:.6,hall:.16});pad(t,N,1.02,1.45,{a:.03,r:.12,f});crash(t,k?.3:.46);
+ if(k){fx(t-.02,I.zap(1900-k*200,170,.34,{c:.5}),{v:.2,hall:.25,echo:.2});fx(t,I.sweep(1,{d:.6}),{v:.55,hall:.2});swell(t-.02,.5,.3)}[0,7,12,16].forEach((a,i)=>fx(t+.12+i*.1,crush(I.bell(midi(N[0]+24+a),{d:1}),15000,6),{v:.11,echo:.35,hall:.35,pan:-.5+i*.32}));for(let i=0;i<4;i++)HH(t+i*.25,.5*[.9,.35,.7,.45][i])});
+cow(32,[[74,.75],[77,.25],[77,.5],[74,.5],[79,.75],[76,.25],[76,.5],[73,.5]],.95,{gh:.5,ec:.45,hl:.5,wow:12});be(34,I.choir([48,55,60,64],1.02,{a:.12,r:.1,vow:'ah'}),{v:.3,hall:.5});be(35,I.choir([45,52,57,61],1.02,{a:.03,r:.12,vow:'ah'}),{v:.4,hall:.5});fx(32,I.wind(4.1,{v:1,s:5,f:420,whistle:.5}),{v:.3,hall:.15});sroll(35.5,.46,.16,.85);riser(35.1,.86,.6,{n0:57,up:12});
+// the way out: full speed, and something large goes by on every beat
+crash(36,.6);four(36,8,1.06);hats(36,8,1.08,{roll:[7,14,15,23,27,30,31]});[[0,26,.36],[.375,26,.34],[.75,29,.23],[1,26,.34],[1.375,31,.34],[1.75,33,.23],[2,29,.36],[2.375,29,.34],[2.75,31,.23],[3,33,.34],[3.375,33,.3],[3.75,36,.23]].forEach(([q,n,d])=>b8(36+q,[[0,n]],d,1.08));cow(36,[[86,.375],[81,.125],[82,.25],[84,.25],[86,.5],[89,.25],[88,.25],[84,.375],[86,.125],[88,.25],[89,.25],[91,.25],[93,.25],[94,.5]],.92,{oct:.9,gh:.6,ec:.3});pad(36,[50,57,62],2,1.05,{a:.01,r:.05,f:1900});pad(38,[53,60,65],1,1.1,{a:.02,r:.05,f:2400});pad(39,[57,64,69],1,1.15,{a:.02,r:.05,f:2900});
+for(let i=0;i<6;i++){const t=36+i*.5,s=i%2?1:-1;fx(t-.2,two(c=>{const d=.9,x=plus(bp(noise(d),q=>1250*2**(-1.2*cl((q-.3)/.25)),.8),lp(saws(d,q=>(72+i*5)*2**(-.6*cl((q-.28)/.24)),{n:3,det:22}),900,1).map(v=>v*.8));return each(x,(v,q)=>v*exp(-(((q-.32)/.17)**2))*lerp(c===(s>0?1:0)?.25:1,c===(s>0?1:0)?1:.25,cl((q-.16)/.32))*1.6)}),{v:.44,hall:.16});fx(t,crush(I.bell(midi([74,77,81,84,86,89][i]),{d:1.1}),15000,6),{v:.15,echo:.35,hall:.3,pan:-s*.35});fx(t,ad(sat(sine(.4,q=>(58+i*4)*(1+1.8*exp(-q/.03))),2),.001,.32),{v:.3})}
+fx(36,I.wind(4,{v:1,s:8,f:900,whistle:.2}),{v:.26});riser(38.3,1.66,.95,{n0:50,up:19});sroll(39,.96,.18,.95);swell(39.98,1.5,.42);
+for(const[t,b,ln]of[[30.12,27,'sun'],[32.25,49,'sun'],[36.2,50,'run']])for(let k=0,i=0;k<b;k+=3,i++)fx(t+k/T.cps,crush(I.mum((ln==='run'?45:43)+[0,-2,3,0,5,-3,2][i%7]*.8,['ah','oh','ah','oo','oh'][i%5],1,.07),9000,6),{v:.2,room:.1,echo:.06});Z=''}
+// ---- before everything, eight seconds: one light, an eye, a thread that breaks
+{Z='pro';const low=(t,v,d=.5)=>ba(t,lp(I.kick(1,{d}),260,.7),{v}),star=(t,n,v,p,d=1.6)=>fx(t,crush(I.bell(midi(n),{d,soft:1}),15000,6),{v,echo:.35,hall:.6,pan:p});
+be(0,I.vinyl(8.3,1),{v:.6});pad(0,[26,38,45],4,.95,{a:1.1,r:.12,f:330,wow:24});fx(0,I.wind(4.2,{v:1,s:3,f:240,whistle:.12}),{v:.26,hall:.3});
+// somebody lights it. A heart that is very slow
+fx(.12,I.fwoosh(.7,{d:.9,f:1200,low:.6}),{v:.26,hall:.3});star(.15,86,.2,0,3);star(.19,93,.09,.2,3);for(const[t,v]of[[.15,.62],[1.55,.58],[2.95,.66]]){low(t,v,.6);low(t+.26,v*.55,.5)}
+cow(.8,[[81,.75],[77,.75],[74,1.4]],.3,{oct:0,gh:0,ec:.55,hl:.8,wow:30,f:1350});
+// the sky comes out from behind it: every galaxy is a bell, every thread a string
+be(1.45,I.choir([50,57,62],2.54,{a:1.5,r:.1,vow:'oo',vib:24}),{v:.34,hall:.7});fx(1.5,I.gust(2.4,{f0:200,f1:1500,f2:2600,a:.8}),{v:.2,hall:.4});[86,81,89,93,84,91,98,96,101,105].forEach((n,i)=>{const t=1.6+i*.2+(i%3)*.03;star(t,n,.075+i*.007,[-.5,.55,-.2,.35,-.65,.6,0,-.4,.45,-.1][i],1.3);if(i%2)fx(t+.05,I.harp(n-12,{t60:1.1}),{v:.13,hall:.5,pan:[.4,-.5,.2,-.3,.6][i>>1]})});swell(3.98,1.7,.5);be(3.2,I.suck(.78,{f0:200,f1:5200,k:3}),{v:.24});
+// 4: an eye, much too close. It goes back until it fits, like a lens that finds its distance
+{const t=4;fx(t,I.boom(.95,{d:2,f:112,to:26}),{v:.8,hall:.3});K(t,1.15);b8(t,[[0,38],[.14,26]],1.5,1.05,{dec:1.3,gl:.35,drive:4});crash(t,.4);be(t,I.choir([38,50,57,65],1.62,{a:.02,r:.1,vow:'ah',vib:20}),{v:.5,hall:.5});pad(t,[50,57,65],1.6,1.1,{a:.01,r:.05,f:1300,wow:22});fx(t,I.gust(1.25,{f0:4200,f1:900,f2:240,a:.5}),{v:.46,hall:.2});
+ let q=0,k=0;while(q<1.12){fx(t+.08+q,I.tick(3300-k*70),{v:.2,pan:k%2?.16:-.16,room:.2});q+=.045+.075*(q/1.12);k++}fx(t+1.2,I.tick(5200),{v:.24,echo:.3});fx(t+1.2,two(c=>asr(fm(.42,midi(98+c*.06),2.01,.5),.03,.1)),{v:.07,hall:.4});for(let i=0;i<5;i++)fx(t+1.24+i*.07,crush(I.zap(1500+i%2*900,1100+i%3*700,.03,{c:1}),9000,5),{v:.1,pan:i%2?.3:-.3});K(t+1,.55);
+ // and it shuts
+ fx(5.6,I.gust(.4,{f0:3400,f1:900,f2:160,a:.4}),{v:.6});fx(5.95,I.boom(1,{d:1.6,f:84,to:25,air:.2}),{v:1,hall:.5});dr(5.95,lp(I.kick(1,{d:.6}),900,.7),{v:.9,hall:.4});fx(5.95,lp(I.anvil(210,{d:.8}),1300,.7),{v:.4,hall:.4})}
+// 6: nothing. Only the thread, and it can't hold any longer
+dry(6.03,two(c=>asr(fm(.46,t=>midi(86+c*.07)*2**(t*.42),3.01,t=>.3+2.4*t),.08,.004)),{v:.07,hall:.4});for(const[t,v]of[[6.12,.1],[6.24,.13],[6.32,.15],[6.38,.18],[6.42,.2],[6.455,.24],[6.48,.28]])dry(t,plus(I.tick(2700+t*200),ad(bp(noise(.03),3600,2),.0004,.012)),{v,pan:sin(t*40)*.3,room:.2});
+{const t=6.5;C(t,1.15,{hall:.5});K(t,1.15);fx(t,I.boom(.8,{d:1.7,f:140,to:28}),{v:.75,hall:.25});fx(t,I.anvil(1640,{d:.8}),{v:.34,room:.2});b8(t,[[0,38],[.1,24]],1.1,1.05,{dec:1,gl:.3,drive:4});crash(t,.4);spit(t,.35,26,.5,{lo:2600,hi:9000,p:1.7});
+ // both ends of it, left and right
+ for(const[s,n]of[[-.6,50],[.6,57]])fx(t+.004,sat(ad(lp(saws(1,q=>midi(n)*(1+1.6*exp(-q/.05)+.03*sin(TAU*23*q)*exp(-q/.3)),{n:3,det:14}),q=>700+5200*exp(-q/.09),2),.0008,.5),2.2),{v:.24,pan:s,echo:.2,hall:.25});
+ // hands
+ fx(6.66,I.sweep(1,{d:.34}),{v:.5});[[6.8,-.5],[6.88,.5]].forEach(([q,p])=>{fx(q,lp(I.brand(1500,1),2600,.7),{v:.42,pan:p,room:.3});dr(q,once('h',4,i=>I.hat(.032+.006*i)),{v:.4,pan:p});low(q,.45,.3)});
+ // the light falls, and you hear it for a long time
+ fx(6.62,two(c=>{const d=1.3,x=plus(sine(d,q=>2100*2**(-3.3*(q/d)**.9)+16*sin(TAU*7*q)),bp(noise(d),q=>2300*2**(-3*(q/d)**.9),6).map(v=>v*1.1));return each(asr(x,.12,.7),(v,q)=>v*(1-.6*q/d)*lerp(c?.8:1,1,q))}),{v:.17,hall:.6,echo:.2});be(6.56,I.choir([50,53,57],1.35,{a:.08,r:1,vow:'oh',vib:26}),{v:.3,hall:.6});pad(6.6,[38,45],1.45,.9,{a:.1,r:.5,f:520,wow:26});fx(7.25,I.gust(1.2,{f0:240,f1:760,f2:360}),{v:.3,hall:.15})}
+// whoever tells it, from far down
+{const V=['oh','oo','ah','oo'],P=[0,-2,1,-3,0,3,-1];for(const[t,b]of[[.55,49],[4.2,25],[6.52,25]])for(let k=0,i=0;k<b;k+=3.4,i++)fx(t+k/T.cps,crush(I.mum(33+P[i%7]*.7,V[i%4],1,.1),8000,6),{v:.22,hall:.45,room:.1})}
+Z=''}
 // the wait in the app: the same night, eight seconds long, without an end. Each bed is one clip laid over its own tail
-if(APP){const P=8,x=1.2,m=x*SR|0,tile=(c,k,o)=>{for(const q of c)for(let i=0,n=q.length;i<m;i++){const g=sin(i/m*PI/2);q[i]*=g;q[n-1-i]*=g}for(const j of[0,1])D.add(BED-x+j*P,c,{on:k,...o})};
+if(APP){const P=8,x=1.2,m=x*SR|0,tile=(c,k,o)=>{for(const q of c)for(let i=0,n=q.length;i<m;i++){const g=sin(i/m*PI/2);q[i]*=g;q[n-1-i]*=g}for(const j of[0,1])D.add(S(BED-x+j*P),c,{on:k,...o})};
  tile(I.wind(P+x,{v:1,s:11,f:380,whistle:.6}),'fx',{v:.46,hall:.1});tile(I.fire(P+x,{cr:9}),'fx',{v:.22});tile(I.vinyl(P+x,1),'bed',{v:.9});tile(I.pad([38,45],P+x,{a:.01,r:.01,f:420,wow:24}),'bed',{v:.8*.17,hall:.35});
  const th=lp(I.kick(1,{d:.5}),260,.7);for(let t=46.5;t<56.6;t+=2){ba(t,th,{v:.5});ba(t+.75,th,{v:.34})}cow(50,[[74,.75],[77,.75],[76,1.2]],.2,{oct:0,gh:0,ec:.5,hl:.75,wow:28,f:1500})}
 require('fs').writeFileSync(__dirname+'/c_kicks.json',JSON.stringify(KT));X.save(D,__dirname+'/c_desk');

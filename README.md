@@ -16,12 +16,14 @@ Music and effects are separate files, because the app has a volume for each. `ma
 
 | Seconds in the file | What it is |
 |---|---|
-| 0 to 48 | the film; from 44 it waits for the tap on Light it |
-| 48 to 56 | the wait, a loop without a seam |
-| 58 to 60.6 | the answer to the tap |
+| 0 to 66 | the film; from 62 it waits for the tap on Light it |
+| 66 to 74 | the wait, a loop without a seam |
+| 76 to 78.6 | the answer to the tap |
+
+Since version 29 of the app the film is 64 seconds long. The score still uses the times of the first film (46 seconds), and `S` in `c.js` moves them: `Z='pro'` marks the new beginning (0 to 8), `Z='new'` the shots of the forms, the land and the way back (written as 30 to 40, heard at 38 to 48).
 
 ## The whole film as one file
-Plain Node, no packages. The tap comes at 46 s:
+Plain Node, no packages. The tap comes at 46 s in B, which knows only the first film, and at 64 s in C:
 
     node b.js && node b_mix.js b.wav
     node c.js && node c_mix.js c.wav
