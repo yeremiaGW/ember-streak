@@ -112,9 +112,14 @@
     <uses-permission android:name="android.permission.health.READ_EXERCISE" />
     <uses-permission android:name="android.permission.health.READ_HEART_RATE" />
     <uses-permission android:name="android.permission.health.READ_WEIGHT" />
+    <uses-permission android:name="android.permission.health.READ_SLEEP" />
+    <uses-permission android:name="android.permission.health.READ_RESTING_HEART_RATE" />
 
     <!-- Lets the app check whether Health Connect is installed. -->
     <queries>
         <package android:name="com.google.android.apps.healthdata" />
+        <!-- Mi Fitness, to open it from the watch face window and after a workout. -->
+        <package android:name="com.xiaomi.wearable" />
+        <package android:name="com.mi.health" />
     </queries>
 </manifest>

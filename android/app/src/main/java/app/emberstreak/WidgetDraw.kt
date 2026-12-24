@@ -26,7 +26,7 @@ class WidgetDraw(private val context: Context, private val st: WidgetState, priv
     /** [taps] are in pixels of [bitmap]: "log", "live" and "0" to "6" for the days that can be opened. */
     class Result(val bitmap: Bitmap, val taps: Map<String, Rect>, val kind: Kind, val says: String)
 
-    private val mood = st.mood(now.hour)
+    private val mood = st.mood(now.hour * 60 + now.minute)
     private val lines = look?.lines(mood, now.toLocalDate()) ?: listOf("Open the app to wake me.")
     private var says = ""
     private val ink = 0xFFF2F2EF.toInt()

@@ -1,12 +1,12 @@
 // Ember Streak offline cache. Bump VERSION whenever any file below changes.
-const VERSION = 'ember-v24';
+const VERSION = 'ember-v25';
 // What the update pop-up and the Android notification say about this version: up to five short lines.
 const NOTES = [
-  'Backups by themselves: in Downloads and, if you like, in Google Drive (with the newest app file)',
-  'The vault: wear every form Ember grew through again, and wake the others',
-  'Tap Ember twice: every path has a second move now',
-  'All 32 forms speak in their own words',
-  'The banner for new looks no longer gets pushed away after an update'
+  'Sleep: Ember sleeps when you do, and a good night makes the next workout worth more',
+  'A heart rate report for every workout from your watch, and your resting heart rate over the months',
+  'Ember as a watch face, in the exact size of your watch',
+  'Backups by themselves, and the vault with every form Ember ever had',
+  'A second move when you tap Ember twice, and own words for every form'
 ];
 const FILES = [
   './', './index.html', './manifest.webmanifest',

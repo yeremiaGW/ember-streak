@@ -2,6 +2,7 @@ package app.emberstreak
 
 import android.content.ClipData
 import android.content.Intent
+import android.os.Build
 import android.util.Base64
 import androidx.core.content.FileProvider
 import com.getcapacitor.Plugin
@@ -10,7 +11,7 @@ import com.getcapacitor.PluginMethod
 import com.getcapacitor.annotation.CapacitorPlugin
 import java.io.File
 
-/** Sends a file the web page made (a share card picture or video, or a backup) to Android's share sheet. */
+/** Sends a file the web page made (a share card picture or video, or a backup) to Android's share sheet, or a picture to the gallery. */
 @CapacitorPlugin(name = "ShareCard")
 class ShareCardPlugin : Plugin() {
     /** Takes {data: a PNG as base64, name: a file name, text: an optional message} and opens the share sheet. */
@@ -28,6 +29,31 @@ class ShareCardPlugin : Plugin() {
     /** A backup: {data: the JSON text as base64, name}. The share sheet offers Drive, Files and other places to keep it. */
     @PluginMethod
     fun file(call: PluginCall) = send(call, "application/json", "json", "ember-streak-backup.json") { isJson(it) }
+
+    /** Puts a picture into the gallery: {data: a PNG as base64, name}. Before Android 10 that needs a permission, so the page uses the share sheet there. */
+    @PluginMethod
+    fun gallery(call: PluginCall) {
+        val data = call.getString("data")
+        if (Build.VERSION.SDK_INT < 29) {
+            call.reject("Saving to the gallery needs Android 10", "OLD_ANDROID")
+            return
+        }
+        if (data == null || data.length > MAX_BASE64) {
+            call.reject("data must be a file as base64, at most about 6 MB")
+            return
+        }
+        try {
+            val png = Base64.decode(data, Base64.DEFAULT)
+            if (!isPng(png)) {
+                call.reject("data is not a png file")
+                return
+            }
+            Gallery.save(context, safeName(call.getString("name")), png)
+            call.resolve()
+        } catch (e: Exception) {
+            call.reject("Could not save the picture", e)
+        }
+    }
 
     private fun send(call: PluginCall, mime: String, ext: String, fallback: String, valid: (ByteArray) -> Boolean) {
         val data = call.getString("data")

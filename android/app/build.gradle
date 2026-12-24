@@ -67,6 +67,8 @@ dependencies {
     implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2"
     testImplementation "junit:junit:$junitVersion"
     testImplementation "org.robolectric:robolectric:4.18.1"
+    // A stand-in for Health Connect. On its own, so it can't change the version the app itself uses.
+    testImplementation("androidx.health.connect:connect-testing:1.0.0-alpha03") { transitive = false }
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
 }

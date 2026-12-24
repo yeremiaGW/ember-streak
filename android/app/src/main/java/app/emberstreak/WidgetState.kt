@@ -31,6 +31,9 @@ data class WidgetState(
     val questsOf: Int = 0,
     /** The streak survives this week even if the goal is missed (a streak freeze). */
     val safe: Boolean = false,
+    /** When Ember falls asleep and wakes up, in minutes after midnight. The app sends the owner's own times once it knows them. */
+    val bed: Int = BED,
+    val wake: Int = WAKE,
 ) {
     val done: Int get() = days.count { it }
     val left: Int get() = maxOf(0, goal - done)
@@ -39,8 +42,11 @@ data class WidgetState(
     /** Days left in the week, today included. */
     val daysLeft: Int get() = 7 - today
 
-    fun mood(hour: Int): Mood = when {
-        hour >= 23 || hour < 5 -> Mood.SLEEP
+    fun asleep(minute: Int): Boolean = if (bed > wake) minute >= bed || minute < wake else minute in bed until wake
+
+    /** The mood at a time of the day, in minutes after midnight. */
+    fun mood(minute: Int): Mood = when {
+        asleep(minute) -> Mood.SLEEP
         trained -> Mood.BLAZE
         left == 0 -> Mood.HIT
         left == daysLeft -> Mood.RISK
@@ -59,6 +65,9 @@ data class WidgetState(
         }
 
     companion object {
+        const val BED = 23 * 60
+        const val WAKE = 5 * 60
+
         fun from(json: String?, date: LocalDate): WidgetState {
             val monday = date.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
             var st = WidgetState(0, List(7) { false }, date.dayOfWeek.value - 1, 4)
@@ -71,6 +80,9 @@ data class WidgetState(
                         xp = o.optInt("xp", 0).coerceIn(0, 100),
                         questsOf = o.optInt("qn", 0).coerceIn(0, 9),
                     )
+                    val bed = o.optInt("bed", BED)
+                    val wake = o.optInt("wake", WAKE)
+                    if (bed in 0..1439 && wake in 0..1439 && bed != wake) st = st.copy(bed = bed, wake = wake)
                     val week = LocalDate.parse(o.optString("wk"))
                     val next = maxOf(0, o.optInt("next", 0))
                     if (week == monday) {
@@ -95,9 +107,9 @@ data class WidgetState(
         private fun seven(a: JSONArray?) = List(7) { i -> a?.optInt(i, 0) ?: 0 }
 
         /** The next moment the widget changes by itself: Ember falls asleep, a new day starts, or it wakes up. */
-        fun nextChange(now: LocalDateTime): LocalDateTime {
+        fun nextChange(now: LocalDateTime, bed: Int = BED, wake: Int = WAKE): LocalDateTime {
             val day = now.toLocalDate()
-            return listOf(day.atTime(5, 0), day.atTime(23, 0), day.plusDays(1).atStartOfDay()).first { it.isAfter(now) }
+            return listOf(day.atTime(wake / 60, wake % 60), day.atTime(bed / 60, bed % 60), day.plusDays(1).atStartOfDay()).filter { it.isAfter(now) }.min()
         }
     }
 }

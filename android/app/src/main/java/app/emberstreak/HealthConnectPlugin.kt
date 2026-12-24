@@ -9,6 +9,8 @@ import androidx.health.connect.client.PermissionController
 import androidx.health.connect.client.permission.HealthPermission
 import androidx.health.connect.client.records.ExerciseSessionRecord
 import androidx.health.connect.client.records.HeartRateRecord
+import androidx.health.connect.client.records.RestingHeartRateRecord
+import androidx.health.connect.client.records.SleepSessionRecord
 import androidx.health.connect.client.records.StepsRecord
 import androidx.health.connect.client.records.WeightRecord
 import androidx.health.connect.client.request.AggregateGroupByPeriodRequest
@@ -26,12 +28,13 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.time.LocalDate
 import java.time.Period
 import java.time.ZoneId
 
 /**
- * Reads steps, workouts, heart rate and weight from Android Health Connect for the web app.
+ * Reads steps, workouts, heart rate, weight, sleep and resting heart rate from Android Health Connect for the web app.
  * Apps such as Mi Fitness write the watch's data into Health Connect; this plugin only reads.
  */
 @CapacitorPlugin(name = "HealthConnect")
@@ -43,6 +46,8 @@ class HealthConnectPlugin : Plugin() {
         "exercise" to HealthPermission.getReadPermission(ExerciseSessionRecord::class),
         "heartRate" to HealthPermission.getReadPermission(HeartRateRecord::class),
         "weight" to HealthPermission.getReadPermission(WeightRecord::class),
+        "sleep" to HealthPermission.getReadPermission(SleepSessionRecord::class),
+        "restingHeartRate" to HealthPermission.getReadPermission(RestingHeartRateRecord::class),
     )
 
     private fun sdk(): Int = HealthConnectClient.getSdkStatus(context, PROVIDER)
@@ -86,6 +91,7 @@ class HealthConnectPlugin : Plugin() {
         val s = sdk()
         val r = JSObject()
         r.put("android", Build.VERSION.SDK_INT)
+        r.put("watchApp", watchApp() != null)
         r.put(
             "status",
             when (s) {
@@ -166,6 +172,25 @@ class HealthConnectPlugin : Plugin() {
             } else {
                 activity.startActivity(settings)
             }
+            call.resolve()
+        } catch (e: Exception) {
+            fail(call, e)
+        }
+    }
+
+    /** The app that brings the watch's data to this phone. Only Mi Fitness is looked for (see the queries in the manifest). */
+    private fun watchApp(): Intent? = WATCH_APPS.firstNotNullOfOrNull { context.packageManager.getLaunchIntentForPackage(it) }
+
+    /** Opens Mi Fitness, so the watch can hand over its newest data or get a new watch face. */
+    @PluginMethod
+    fun openWatchApp(call: PluginCall) {
+        val app = watchApp()
+        if (app == null) {
+            call.reject("Mi Fitness isn't on this phone", "MISSING")
+            return
+        }
+        try {
+            activity.startActivity(app)
             call.resolve()
         } catch (e: Exception) {
             fail(call, e)
@@ -322,6 +347,48 @@ class HealthConnectPlugin : Plugin() {
         }
     }
 
+    /** Heart rate readings between {from, to} in milliseconds, at most a day apart. See [HealthReader.heart]. */
+    @PluginMethod
+    fun readHeart(call: PluginCall) {
+        if (!ready(call)) return
+        val from = call.data.optLong("from")
+        val to = call.data.optLong("to")
+        if (from <= 0 || to <= from || to - from > 24 * 3600_000L) {
+            call.reject("from and to must be times in milliseconds, at most a day apart", "BAD_RANGE")
+            return
+        }
+        answer(call) { HealthReader(client()).heart(from, to) }
+    }
+
+    /** Sleep that ended on the days {from, to}. See [HealthReader.sleep]. */
+    @PluginMethod
+    fun readSleep(call: PluginCall) {
+        if (!ready(call)) return
+        val (from, to) = range(call) ?: return
+        answer(call) { HealthReader(client()).sleep(from, to, ZoneId.systemDefault()) }
+    }
+
+    /** Resting heart rate for the days {from, to}, from whatever was allowed. See [HealthReader.rest]. */
+    @PluginMethod
+    fun readRest(call: PluginCall) {
+        if (!ready(call)) return
+        val (from, to) = range(call) ?: return
+        answer(call) {
+            val g = granted()
+            HealthReader(client()).rest(from, to, ZoneId.systemDefault(), perms.getValue("restingHeartRate") in g, perms.getValue("heartRate") in g)
+        }
+    }
+
+    private fun answer(call: PluginCall, work: suspend () -> JSObject) {
+        scope.launch {
+            try {
+                call.resolve(withContext(Dispatchers.Default) { work() })
+            } catch (e: Exception) {
+                fail(call, e)
+            }
+        }
+    }
+
     private fun sportOf(t: Int): String = when (t) {
         ExerciseSessionRecord.EXERCISE_TYPE_RUNNING,
         ExerciseSessionRecord.EXERCISE_TYPE_RUNNING_TREADMILL -> "run"
@@ -344,5 +411,8 @@ class HealthConnectPlugin : Plugin() {
 
     companion object {
         const val PROVIDER = "com.google.android.apps.healthdata"
+
+        /** Mi Fitness, worldwide and Chinese edition. */
+        val WATCH_APPS = listOf("com.xiaomi.wearable", "com.mi.health")
     }
 }

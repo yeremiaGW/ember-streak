@@ -5,20 +5,22 @@ A weekly sport streak tracker with a pixel-art ember mascot. It installs on your
 - Log workouts in 15-minute taps. Set each one as light, moderate or hard.
 - A week counts when it has 4 active days. Your streak is the run of weeks that hit that goal.
 - Workouts earn XP. Tap **Feed Ember** to give it to your ember, which levels up and evolves. How you train decides which of four paths it takes.
-- 65 achievements on 11 branches track your bests and pay cinders and XP.
+- 72 achievements on 12 branches track your bests and pay cinders and XP.
 - See estimated calories, monthly totals and your weight history.
+- **Sleep and heart (Android app with a watch):** your nights with their stages, your resting heart rate over the months, and a heart rate report for every workout your watch records.
 - **More than 140 workouts:** Run and Gym always have a row in the log. The third row is yours: tap **Change** and search. Each workout has its own calorie estimate and feeds one of Ember's evolution paths.
-- **Live session:** times a workout and reads live heart rate over Bluetooth from a watch, chest strap or armband. Each session is saved with a summary: calories, XP, a heart rate graph and time in five heart rate zones.
+- **Live session:** times a workout and reads live heart rate over Bluetooth from a watch, chest strap or armband. Each session is saved with a report: calories, XP, a heart rate graph, time in five heart rate zones and how it compares with the last ones of its kind. Workouts from your watch get the same report.
 - **Insights:** a 12-month activity map, your most active weekday, average days a week and top sport.
 - **Guide:** tap **How Ember Streak works** on the Today tab for a walkthrough of every feature. When you stop, the minutes go to today, with an intensity worked out from your heart rate.
 
-The app has five tabs: **Today** (streak, week, day editor), **Workout** (live session, steps), **Stats** (monthly totals, weight, last 16 weeks), **Ember** (looks, evolution paths) and **Awards** (achievements).
+The app has five tabs: **Today** (streak, week, day editor), **Workout** (live session, steps), **Stats** (monthly totals, weight, sleep, resting heart rate, last 16 weeks), **Ember** (looks, evolution paths) and **Awards** (achievements).
 
 It's plain HTML, CSS and JavaScript, with no build step.
 
 ## XP, levels and achievements
 
 - **Earning XP:** every 15 minutes of a sport gives 10 XP (light), 15 (moderate) or 20 (hard). A ticked day with no minutes gives 10. Each week that hits the goal adds 50.
+- **Rested bonus:** after a night that reaches your sleep goal (7 hours, you can change it), the workout of that day pays 10 XP and 10 cinders more. A short night costs nothing.
 - **Feeding:** earned XP waits until you tap **Feed Ember** on the Today tab. Fed XP is never lost, even if a streak breaks.
 - **Levels:** level 2 needs 60 XP. Each level after that needs 5 more than the one before, up to 190. Four half-hour workouts a week reach level 70 in about ten months.
 - **Forms:** Spark (level 1) and Flicker (2), then Ember evolves along one of four paths:
@@ -41,15 +43,17 @@ It's plain HTML, CSS and JavaScript, with no build step.
 - **Ember talks:** a text box says hello, tells you what the week still needs, reacts to workouts and suggests what to do. Every stage has its own voice.
 - **Opening film:** the first time the app opens, Ember tells its story in 45 seconds, with its own soundtrack. **Skip** is on screen all the time, and **Help** and **Settings** play it again. With animations off it is 16 still pictures.
 - **Tutorials:** Ember shows you around the first time you open each tab. **Help** starts them again.
-- **Looks:** 375 of them in 11 kinds, on the Ember tab: headwear, faces, back items, spark colours, trails, strike effects, auras, scenes, buddies, text boxes and titles. **Mix** puts on a random outfit and **Undo** takes it back. Some unlock with one achievement tier, for example the Crown with Streak keeper II, and can't be bought. **Relics** belong to a whole branch of achievements: a relic appears when you have a quarter of the branch's medals and grows at half, three quarters and all of them. When an achievement unlocks a look, a banner shows it on Ember with a button to wear it at once, and it stays marked **New** until you've seen it. On the preview you can poke Ember or press **Strike** and **Feed** to see how a look moves before you get it.
+- **Looks:** 382 of them in 11 kinds, on the Ember tab: headwear, faces, back items, spark colours, trails, strike effects, auras, scenes, buddies, text boxes and titles. **Mix** puts on a random outfit and **Undo** takes it back. Some unlock with one achievement tier, for example the Crown with Streak keeper II, and can't be bought. **Relics** belong to a whole branch of achievements: a relic appears when you have a quarter of the branch's medals and grows at half, three quarters and all of them. When an achievement unlocks a look, a banner shows it on Ember with a button to wear it at once, and it stays marked **New** until you've seen it. On the preview you can poke Ember or press **Strike** and **Feed** to see how a look moves before you get it.
 - **Weekly quests:** three quests every Monday, sized to your last four weeks (for example "Run on 2 days" or "Log 2 h 30 min in total"). Each pays cinders and XP when you finish it, with a bonus for all three.
 - **Streak freeze:** bought in the shop for 400 cinders (hold up to two). If a week ends below the goal, a freeze is used by itself and the streak carries on. Log the missing days later and the freeze comes back.
-- **Cinders and shop:** workouts also earn cinders, Ember's shop currency: 20 for every 15 minutes (or a ticked day), 200 for a week on goal, 50 for each level and 20 to 250 for each medal. Every week in a row adds 20 to the goal, up to 200 more, and the first time you do a workout pays 50. **What pays** in the shop lists it all and shows what this week has brought so far. Spend them in the shop on the Ember tab, which has 219 looks and filters for kind and rarity. The price sets the rarity. Common looks stand still, rare ones (400 and up) move, epic ones (1,200 and up) change Ember's strike and have their own sound, and legendary ones (3,500 and up) take over the stage. Cinders are separate from XP, and bought looks are kept in backups.
+- **Cinders and shop:** workouts also earn cinders, Ember's shop currency: 20 for every 15 minutes (or a ticked day), 200 for a week on goal, 50 for each level, 10 for a workout after a good night and 20 to 250 for each medal. Every week in a row adds 20 to the goal, up to 200 more, and the first time you do a workout pays 50. **What pays** in the shop lists it all and shows what this week has brought so far. Spend them in the shop on the Ember tab, which has 219 looks and filters for kind and rarity. The price sets the rarity. Common looks stand still, rare ones (400 and up) move, epic ones (1,200 and up) change Ember's strike and have their own sound, and legendary ones (3,500 and up) take over the stage. Cinders are separate from XP, and bought looks are kept in backups.
 - **Share card:** tap **Share** on the Today tab (or in Monthly totals on the Stats tab) for a picture of this week, last week, this month or last month: your streak, time, active days, calories and Ember in its current look. **Share** opens your phone's share sheet, so you can send it on WhatsApp; **Save picture** downloads it. Choose **Video** instead of **Picture** for a 7-second clip of the same card: Ember strikes, the streak number lands and the figures count up. The app records it while the preview plays, then the Share button unlocks. In the first week of a month the link reads “November recap” (or whichever month just ended) until you open it.
-- **Achievements:** 65 achievements with 206 medals on 11 branches: Streak, Road, Iron, Deep, Time, Heart, Calendar, Mix, Body, Ember and Hidden. The first 54 medals pay 25 to 1,500 XP and 20 cinders each. The others pay cinders: 20 for bronze, 40 silver, 80 gold, 150 ember and 250 star. Everything you logged before counts. The six hidden ones show up once you find them.
+- **Achievements:** 72 achievements with 232 medals on 12 branches: Streak, Road, Iron, Deep, Time, Heart, Calendar, Mix, Body, Ember, Rest and Hidden. Rest needs a watch and the Android app. The first 54 medals pay 25 to 1,500 XP and 20 cinders each. The others pay cinders: 20 for bronze, 40 silver, 80 gold, 150 ember and 250 star. Everything you logged before counts. The six hidden ones show up once you find them.
 - **Secrets:** twelve are hidden in the app. Each pays 150 cinders and unlocks a look, and six of them wake something old. **Settings → Secrets** has a riddle for each.
 - **Tapping Ember:** it answers in the words of its form (every one of the 32 forms has lines of its own). From level 5 on, every second tap shows a second move: a wheel of fire on the Sun path, a dash through the picture on Wildfire, rocks that rise and fall on Forge, a dive into the floor on Tide. They get stronger with every form.
 - **Vault:** on the Ember tab, every form Ember grew through burns in its own alcove and can be worn again. The forms of the other three paths stand there as stone; cinders wake them for good (300 to 4,000 each), once Ember has reached their level. When Ember grows, it puts on the new form by itself.
+- **Sleeping:** once the app knows your nights, Ember sleeps when you usually do, in the app and in the widget. A tap makes it stir, a workout wakes it up, and in the morning it says how you slept.
+- **Watch face:** on the Ember tab, **Wear this Ember on your watch** makes a picture of your Ember in the exact size of the watch (Redmi Watch 6 Active, 5, 5 Active, 5 Lite, or round), in four styles with room for the time. Save it, then add it in Mi Fitness under Device, Manage watch faces, All, Custom.
 - **Settings:** the gear at the top opens sounds, music, movement, tap effects, vibration, the question before exiting, what Ember says, reminders, your details, backup, help and the update log.
 
 ## Install it on your phone
@@ -92,26 +96,30 @@ Intensity comes from your average heart rate as a share of your max: under 64 % 
 
 ## Android app (Health Connect)
 
-The Android app is the same app, plus steps and watch workouts from **Health Connect**. Mi Fitness (and many other fitness apps) write your watch's data there, and Ember Streak reads it. It never writes anything back.
+The Android app is the same app, plus steps, workouts, sleep and heart rate from your watch through **Health Connect**. Mi Fitness (and many other fitness apps) write your watch's data there, and Ember Streak reads it. It never writes anything back.
 
 **Install**
 1. On your phone, open the [latest release](https://github.com/yeremiaGW/ember-streak/releases/latest) and download `ember-streak.apk`.
 2. Open it and allow installing from your browser when Android asks.
 
 **Connect your watch's data**
-1. In **Mi Fitness**, turn on sharing with **Health Connect**: look for Health Connect or third-party data in its settings, and allow steps, exercise, heart rate and weight.
+1. In **Mi Fitness**, turn on sharing with **Health Connect**: look for Health Connect or third-party data in its settings, and allow steps, exercise, heart rate, sleep and weight.
 2. In Ember Streak, open the **Workout** tab, tap **Connect** in the Steps panel and allow everything on Health Connect's screen.
    - No Connect button? You're in the web app. Install the APK above.
-   - No permission screen? Tap **Open permissions**, choose Ember Streak, and turn on Steps, Exercise, Heart rate and Weight. You can also get there from your phone's Settings: search for Health Connect, then App permissions.
+   - No permission screen? Tap **Open permissions**, choose Ember Streak, and turn on Steps, Exercise, Heart rate, Resting heart rate, Sleep and Weight. You can also get there from your phone's Settings: search for Health Connect, then App permissions.
 3. The app syncs when you open it (at most every 10 minutes) and when you tap **Sync now**.
 
 **What it reads**
 - **Steps:** daily totals for the last 14 days, with a 7-day average, this month's total and your best day.
 - **Workouts:** the types your watch records, such as runs, strength, swims, rides, walks, badminton, football or yoga, are added to their day once, rounded to 15 minutes. Walks count from 10 minutes. The first sync looks back 30 days, later syncs 14 days. Rides, walks and other new types from before version 21 are not added afterwards.
-- **Heart rate:** the average during each workout sets its intensity, once your age is entered in the Live session panel.
+- **Heart rate:** the readings during each workout set its intensity and make its report, with the zones once your age is entered in the Live session panel. If they arrive later than the workout, the report is filled in with a later sync. The first time, up to a month of workouts gets a report.
+- **Sleep:** your nights with their stages, if your watch shares them. Pieces less than two hours apart count as one night, naps are added. When two apps write the same night, the one that saw the most sleep counts. The first sync looks back 30 days.
+- **Resting heart rate:** the watch's own value if it shares one, otherwise the calmest half hour of each night.
 - **Weight:** added to your weight history on days that have no entry yet.
 
 **Good to know**
+- Which of these work depends on what your watch's app shares. In Health Connect, open App permissions and choose Mi Fitness to see it. Anything that isn't shared simply stays empty.
+- Everything stays on your phone, in the app and in its backups. A backup only leaves the phone if you choose a place such as Google Drive for it.
 - Don't log a watch workout by hand as well, or it counts twice. The day editor shows how much of a day came from the watch.
 - **Undo** reverses a sync, and those workouts are not imported again.
 - The Android app keeps its own data, separate from the web app. Use **Backup** to move data between them.
@@ -120,7 +128,7 @@ The Android app is the same app, plus steps and watch workouts from **Health Con
 
 Updates are drafted first. Changes go to the `draft` branch, where GitHub builds the APK as a **draft release** that only you can see. Nothing goes live until you approve: publish the draft release on GitHub (Releases → the draft → **Publish release**) for Android, and the website updates when `draft` is merged into `main`.
 
-The Android app also has **reminders** (a notification on days when the week is at risk; turn them on and pick the time on the Today tab) and a **home screen widget** (Today → Add widget, or long-press the home screen and choose Widgets). The widget shows your Ember in its current form, outfit and scene, and changes with the day: blazing after a workout, dim when the week is at risk, asleep at night. Resize it for three layouts, from just Ember and the streak to the week's minutes, XP, **Log workout** and **Go live**. Its buttons only open the right place in the app; nothing is logged until you save.
+The Android app also has **reminders** (a notification on days when the week is at risk; turn them on and pick the time on the Today tab) and a **home screen widget** (Today → Add widget, or long-press the home screen and choose Widgets). The widget shows your Ember in its current form, outfit and scene, and changes with the day: blazing after a workout, dim when the week is at risk, asleep when you usually sleep (from 23:00 to 5:00 until it knows your nights). Resize it for three layouts, from just Ember and the streak to the week's minutes, XP, **Log workout** and **Go live**. Its buttons only open the right place in the app; nothing is logged until you save.
 
 The Android app also updates itself. It checks the published website when it opens, and about every six hours while it's closed. A newer version is downloaded, and a pop-up (or a notification, if you allow them under Reminders) offers it: **Update now** shows it in place of the copy inside the APK, and your data stays put. So publishing the website is enough for most updates. A new APK is only needed when the native parts change (Health Connect, Bluetooth heart rate, or the updater itself). When you publish one as a release, the app offers that too: it downloads the file and Android asks you to confirm. The first time, Android also asks you to allow Ember Streak as a source.
 

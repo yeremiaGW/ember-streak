@@ -108,7 +108,9 @@ class StreakWidget : AppWidgetProvider() {
         )
 
         private fun plan(context: Context) {
-            val at = WidgetState.nextChange(LocalDateTime.now()).plusSeconds(5).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
+            val now = LocalDateTime.now()
+            val st = WidgetState.from(context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, null), now.toLocalDate())
+            val at = WidgetState.nextChange(now, st.bed, st.wake).plusSeconds(5).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
             context.getSystemService(AlarmManager::class.java)?.set(AlarmManager.RTC, at, tick(context))
         }
 

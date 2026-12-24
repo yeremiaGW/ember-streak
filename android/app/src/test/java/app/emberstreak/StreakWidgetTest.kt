@@ -46,7 +46,7 @@ class StreakWidgetTest {
         assertEquals(2, s.today)
         assertEquals(120, s.minutes[2])
         assertEquals("2 of 4 · 2 more by Sunday", s.note)
-        assertEquals(Mood.BLAZE, s.mood(18))
+        assertEquals(Mood.BLAZE, s.mood(18 * 60))
         assertEquals("2 more days by Sunday", WidgetState.from(snap, LocalDate.of(2026, 12, 24)).note)
     }
 
@@ -55,11 +55,11 @@ class StreakWidgetTest {
         val three = """{"wk":"2026-12-21","week":[1,1,1,0,0,0,0],"goal":4,"streak":5,"next":0}"""
         val sunday = WidgetState.from(three, LocalDate.of(2026, 12, 27))
         assertEquals("Train today, save streak 5", sunday.note)
-        assertEquals(Mood.RISK, sunday.mood(12))
+        assertEquals(Mood.RISK, sunday.mood(12 * 60))
         assertEquals("Train today to make it", WidgetState.from(three.replace("\"next\":0", "\"next\":5"), LocalDate.of(2026, 12, 27)).note)
         assertEquals("2 days needed, 2 left", WidgetState.from(snap, LocalDate.of(2026, 12, 26)).note)
         assertEquals("2 of 4 days this week", WidgetState.from(snap, LocalDate.of(2026, 12, 27)).note)
-        assertEquals(Mood.CALM, WidgetState.from(snap, LocalDate.of(2026, 12, 27)).mood(12))
+        assertEquals(Mood.CALM, WidgetState.from(snap, LocalDate.of(2026, 12, 27)).mood(12 * 60))
     }
 
     @Test
@@ -67,16 +67,33 @@ class StreakWidgetTest {
         val s = WidgetState.from("""{"wk":"2026-12-21","week":[1,1,1,1,0,0,0],"goal":4,"streak":6,"next":6}""", LocalDate.of(2026, 12, 27))
         assertEquals(6, s.streak)
         assertEquals("Week done: 4 days", s.note)
-        assertEquals(Mood.HIT, s.mood(12))
+        assertEquals(Mood.HIT, s.mood(12 * 60))
     }
 
     @Test
     fun itSleepsAtNight() {
         val s = WidgetState.from(snap, LocalDate.of(2026, 12, 23))
-        assertEquals(listOf(Mood.SLEEP, Mood.SLEEP, Mood.BLAZE, Mood.BLAZE, Mood.SLEEP), listOf(0, 4, 5, 22, 23).map { s.mood(it) })
+        assertEquals(listOf(Mood.SLEEP, Mood.SLEEP, Mood.BLAZE, Mood.BLAZE, Mood.SLEEP), listOf(0, 4, 5, 22, 23).map { s.mood(it * 60) })
         assertEquals(at(3, 0).withHour(5).withMinute(0), WidgetState.nextChange(at(3, 0)))
         assertEquals(at(3, 23).withMinute(0), WidgetState.nextChange(at(3, 18)))
         assertEquals(at(4, 0).withMinute(0), WidgetState.nextChange(at(3, 23)))
+    }
+
+    @Test
+    fun itSleepsWhenItsOwnerDoes() {
+        // To bed at 23:40, up at 6:50.
+        val s = WidgetState.from(snap.dropLast(1) + ",\"bed\":1420,\"wake\":410}", LocalDate.of(2026, 12, 23))
+        assertEquals(listOf(true, true, false, false, true), listOf(0, 409, 410, 1419, 1420).map { s.mood(it) == Mood.SLEEP })
+        assertEquals(at(3, 6).withMinute(50), WidgetState.nextChange(at(3, 2), s.bed, s.wake))
+        assertEquals(at(3, 23).withMinute(40), WidgetState.nextChange(at(3, 6).withMinute(50), s.bed, s.wake))
+        assertEquals(at(4, 0).withMinute(0), WidgetState.nextChange(at(3, 23).withMinute(40), s.bed, s.wake))
+        // Someone who works at night sleeps from 1:10 to 8:30, or by day.
+        val late = WidgetState.from(snap.dropLast(1) + ",\"bed\":70,\"wake\":510}", LocalDate.of(2026, 12, 23))
+        assertEquals(listOf(false, true, true, false, false), listOf(0, 70, 509, 510, 1430).map { late.mood(it) == Mood.SLEEP })
+        assertEquals(at(3, 1).withMinute(10), WidgetState.nextChange(at(3, 0), late.bed, late.wake))
+        // Nonsense keeps the usual hours.
+        val odd = WidgetState.from(snap.dropLast(1) + ",\"bed\":4000,\"wake\":-3}", LocalDate.of(2026, 12, 23))
+        assertEquals(WidgetState.BED to WidgetState.WAKE, odd.bed to odd.wake)
     }
 
     @Test

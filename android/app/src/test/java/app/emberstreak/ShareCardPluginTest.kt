@@ -7,6 +7,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
@@ -62,5 +63,17 @@ class ShareCardPluginTest {
         val uri = FileProvider.getUriForFile(ctx, ctx.packageName + ".fileprovider", file)
         assertEquals("content", uri.scheme)
         assertEquals(ctx.packageName + ".fileprovider", uri.authority)
+    }
+
+    @Test
+    fun aWatchFaceLandsInTheGallery() {
+        val media = Robolectric.buildContentProvider(AutoBackupTest.FakeDownloads::class.java).create("media").get()
+        val png = byteArrayOf(0x89.toByte(), 'P'.code.toByte(), 'N'.code.toByte(), 'G'.code.toByte(), 13, 10, 26, 10, 0)
+        Gallery.save(ctx, "ember-watch-face.png", png)
+        val row = media.rows.values.single()
+        assertEquals("ember-watch-face.png", row.name)
+        assertEquals("Pictures/Ember Streak/", row.folder)
+        assertTrue("the picture is whole", row.file.readBytes().contentEquals(png))
+        assertFalse("and everyone may see it", row.pending)
     }
 }
