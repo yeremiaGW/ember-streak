@@ -48,35 +48,15 @@ const shock=(g,c,R,k,w=1)=>{const a0=c.wind+PI;for(let a=-w;a<=w;a+=.045)g.set(c
 const burst=(g,x,y,n,l1,l2,w,k1,k2,rot)=>{for(let i=0;i<n;i++){const a=rot+i/n*tau,l=i%2?l2:l1,m=g.poly(g.mask(),[[x+cos(a-w)*6,y+sin(a-w)*6],[x+cos(a)*l,y+sin(a)*l],[x+cos(a+w)*6,y+sin(a+w)*6]]);g.lay(m,k1,k2)}};
 const chunk=(g,x,y,r,T)=>g.lay(g.disc(g.mask(),x,y,r,r*.9),T[0],T[2]);
 const GLASS=['#5a48a0','#2a2046','#3d2f66','#a795e6'];
-// under: behind the flames · mid: over the flames, behind the head · head: over the head, behind the face · over: in front of everything
-const EXT={
- sun6:{under(g,c){rays(g,c,20,2.4,5,9,c.P.l,c.P.w,.7);shell(g,c.x,c.y,c.r+5.6,c.P.o,c.ph,4)}},
- sun7:{under(g,c){const u=1+.07*sin(c.ph);burst(g,c.x+.5,c.y,12,(c.r+14)*u,(c.r+7)/u,.62,c.P.l,W,.26)}},
- sun8:{dark:'#1f0f1c',eye:'#fff0c0',nocrown:1,under(g,c){shell(g,c.x,c.y,c.r+4.6,c.P.l,c.ph,5);rays(g,c,16,2.6,4.4,7,c.P.o,c.P.p,.8,.05)},head(g,c){g.fill(g.disc(g.mask(),c.x,c.y,c.r+1.4),'#fff4dc');g.fill(g.disc(g.mask(),c.x-.9,c.y+.5,c.r-.1),'#1f0f1c');const a=c.wind+PI*.86;g.fill(g.disc(g.mask(),c.x+cos(a)*c.r,c.y+sin(a)*c.r,2.3),W)}},
- sun9:{pal:{r:'#ff5a96',o:'#ff9a5a',l:'#ffe39a',p:'#ffffff',w:'#ffffff'},under(g,c){const R=rng(9);for(let i=0;i<26;i++){const a=i/26*tau+R()*.2+c.ph*.03,d=c.r+6+R()*7,s=1.3+R()*2.2;g.lay(g.disc(g.mask(),c.x+cos(a)*d,c.y+sin(a)*d*.92,s,s*.85),i%3?'#5b2a9c':'#8a2f86',i%3?'#8d4be0':'#ff5a96')}for(let i=0;i<14;i++){const a=R()*tau+c.ph*.05,d=c.r+5+R()*11;g.set(c.x+cos(a)*d,c.y+sin(a)*d,i%2?W:'#ffd0ea')}burst(g,c.x,c.y,8,c.r+10,c.r+5,.4,'#ff9a5a',W,.35)}},
- run6:{over(g,c){shock(g,c,2.8,W,1.15);shock(g,c,4.8,c.P.l,.95);shock(g,c,6.8,c.P.o,.7)}},
- run7:{mid(g,c){const m=g.mask(),q=c.q.t[0];tongue(g,m,c.x,c.y,c.wind,q[1]*c.len*.86,q[2]*.62,c.wv,c.ph,0);g.lay(m,'#2f8df0','#8fdcff');for(const t of [.42,.6,.76]){const X=c.x+c.wd*q[1]*c.len*t,Y=c.y+c.wy*q[1]*c.len*t,s=2.6*(1-t)+1;g.fill(g.poly(g.mask(),[[X-s,Y],[X,Y-s],[X+s,Y],[X,Y+s]]),W)}g.lay(g.disc(g.mask(),c.x,c.y,c.r+.4),c.P.o,c.P.l)},over(g,c){shock(g,c,3,'#8fdcff',1.1);shock(g,c,5,'#2f8df0',.8)}},
- run8:{crest:1,mid(g,c){const fl=1+.16*sin(c.ph*1.1),w=(pts,sx,sy,k)=>{const M=(a)=>a.map(([X,Y])=>[c.x+sx+X*k,c.y+sy+Y*k*fl]);g.lay(g.poly(g.mask(),M(pts)),'#8f1f1a','#f0451e');const cx=pts.reduce((a,p)=>a+p[0],0)/pts.length*.7,cy=pts.reduce((a,p)=>a+p[1],0)/pts.length*.7;g.fill(g.poly(g.mask(),M(pts.map(([X,Y])=>[cx+(X-cx)*.55,cy+(Y-cy)*.62]))),'#ffd23f')};
-  w([[4,0],[9,-9],[9,-21],[5,-14],[2,-21],[0,-12],[-5,-18],[-4,-9],[-10,-12],[-6,-1]],0,-5,1);w([[3,0],[1,7],[-5,15],[-6,9],[-12,13],[-10,6],[-16,7],[-8,-1]],-2,5,.95)},over(g,c){const b=c.y-c.r*.86;for(const [o,h] of [[-3,4],[0,6.5],[3,4.4]]){const m=g.mask();tongue(g,m,c.x+o,b,-1.75+o*.08,h,1.2,.4,c.ph+o,0);g.fill(m,o?'#ff6a2b':W)}}},
- run9:{pal:{r:'#ffab2e',o:'#ffdf78',l:'#fff4c8',p:'#ffffff',w:'#ffffff'},under(g,c){[[-11,40,'#7fe3ff'],[-8,34,W],[8,36,'#ff8ac0'],[11,42,'#ffdf78'],[-14,30,'#ffdf78'],[14,28,W]].forEach(([s,l,k],i)=>{const o=((c.ph*3+i*7)%9);for(let d=o;d<l*c.len;d++){const X=c.x-c.wy*s+c.wd*d,Y=c.y+c.wd*s+c.wy*d;g.set(X,Y,k);if(d<l*.4)g.set(X,Y+1,k)}})},over(g,c){shock(g,c,3,W,1.3);shock(g,c,4,W,1);shock(g,c,6.4,'#7fe3ff',.9);shock(g,c,8.4,'#ff8ac0',.55)}},
- gym6:{horns:1,over(g,c){[[-9.5,0],[8.5,2]].forEach(([o,p])=>{const X=c.x+o,Y=c.y+c.r+1+sin(c.ph+p)*1.2;chunk(g,X,Y,4.6,c.T);g.rect(X-2,Y-3,3,1,c.T[3]);for(let i=0;i<3;i++)g.set(X-2+i*2,Y+1,c.P.l)})}},
- gym7:{cone:1,head(g,c){const b=c.y-c.r*.55;let m=g.poly(g.mask(),[[c.x-c.r*.95,b+3],[c.x-3.6,b-8],[c.x+4.6,b-8],[c.x+c.r*.95,b+3]]);g.lay(m,c.T[0],c.T[2]);g.rect(c.x-3,b-8,7,2,c.P.w);g.rect(c.x-4,b-6,1,4,c.P.l);g.rect(c.x+1,b-6,2,6,c.P.l);g.rect(c.x+1,b-6,1,4,c.P.w);g.rect(c.x+4,b-5,1,3,c.P.o);const R=rng(5);m=g.mask();tongue(g,m,c.x+.5,b-8,-1.7,9*Math.min(1.2,c.len),2.8,1,c.ph,0);g.lay(m,c.P.o,c.P.w);for(let i=0;i<8;i++){const u=(c.ph*.14+R())%1,s=(R()-.5)*22;g.rect(c.x+s*u,b-9-sin(u*PI)*8+u*7,u<.5?2:1,u<.5?2:1,i%2?c.P.l:c.P.o)}}},
- gym8:{horns:1,T:GLASS,pal:{r:'#7a1a4a',o:'#d6336c',l:'#ff7a5c',p:'#ffcf9a',w:'#ffe9a8'},head(g,c){const L=(a,b,d,e,k)=>{for(let t=0;t<=1;t+=.08)g.set(c.x+lerp(a,d,t)*c.r,c.y+lerp(b,e,t)*c.r,k)};L(-.2,-.95,.35,-.62,'#cfc2ff');L(.35,-.62,.85,-.5,'#cfc2ff');L(-.75,.55,-.3,.92,'#a795e6');L(.2,.78,.7,.62,'#a795e6')}},
- gym9:{horns:1,gold:1,under(g,c){belt(g,c,false)},over(g,c){belt(g,c,true)}},
- swim6:{ring:1,under(g,c){},over(g,c){const m=g.mask(),R=c.r+3.4;for(let t=0;t<=1;t+=.012){const a=lerp(-3.5,-.42,t),d=R+1.5+sin(t*PI)*2.6;g.disc(m,c.x+cos(a)*d,c.y+sin(a)*d,lerp(3.6,1.1,t**1.6))}const fx=c.x+cos(-.42)*R,fy=c.y+sin(-.42)*R;g.disc(m,fx-.8,fy+1.6,1.5);g.lay(m,c.P.r,c.P.o);for(let t=.08;t<=1;t+=.02){const a=lerp(-3.5,-.42,t),d=R+3.6+sin(t*PI)*2.6-t*1.4;g.set(c.x+cos(a)*d,c.y+sin(a)*d,W);if(Math.floor(t*26+c.ph)%3===0)g.set(c.x+cos(a)*(d+1.4),c.y+sin(a)*(d+1.4),W)}g.rect(fx-1,fy+2,2,2,W)}},
- swim7:{mid(g,c){const q=c.q.t[0];for(let i=0;i<4;i++){const t=.2+i*.19,X=c.x+c.wd*q[1]*c.len*t,Y=c.y+c.wy*q[1]*c.len*t-2,h=11-i*1.8;const m=g.poly(g.mask(),[[X-3.4,Y+1],[X-1.5-i*.8,Y-h],[X+3.2,Y-1]]);g.lay(m,c.P.r,W)}},under(g,c){for(const [a,l] of [[.95,1.1],[2.25,1.15]]){const fl=sin(c.ph)*.18,m=g.poly(g.mask(),[[c.x+cos(a-.5)*c.r*.8,c.y+sin(a-.5)*c.r*.8],[c.x+cos(a+fl)*(c.r+10*l),c.y+sin(a+fl)*(c.r+7*l)],[c.x+cos(a+.6)*c.r*.8,c.y+sin(a+.6)*c.r*.8]]);g.lay(m,c.P.r,c.P.l)}},over(g,c){for(const s of [0,1])for(let i=0;i<10;i++)g.rect(c.x+c.r*.8+i,c.y+c.r*.25+(s?1:-1)*(1+i*.45)+sin(i*.7+c.ph)*1.1,1,i<4?2:1,i>6?W:c.P.o)}},
- swim8:{dark:'#0f1c3f',eye:'#8ffcff',pal:{r:'#3f93f5',o:'#143272',l:'#1d4da0',p:'#0f1c3f',w:'#8ffcff'},mid(g,c){const q=c.q.t[0];for(let i=0;i<7;i++){const t=.34+i*.09,s=(i%2?1:-1)*(3.4-i*.35),X=c.x+c.wd*q[1]*c.len*t-c.wy*s,Y=c.y+c.wy*q[1]*c.len*t+c.wd*s;g.rect(X,Y,i<3?2:1,i<3?2:1,Math.floor(c.ph*.7+i)%4?'#8ffcff':'#3f93f5')}},over(g,c){const w=sin(c.ph*.8)*1.2;for(let t=0;t<=1;t+=.05)g.set(c.x+1+t*(c.r+3),c.y-c.r-sin(t*PI*.75)*7+w*t,'#3f93f5');const X=c.x+c.r+4,Y=c.y-c.r-4.4+w;g.fill(g.disc(g.mask(),X,Y,3.4),'#1f6f9a');g.fill(g.disc(g.mask(),X,Y,2.2),'#8ffcff');g.rect(X-1,Y-1,2,2,W)}},
- swim9:{ring:1,pal:{r:'#3a49c8',o:'#4f7df5',l:'#9fd4ff',p:'#eef9ff',w:'#ffffff'},under(g,c){for(const [o,h,k] of [[-7,-9,3.6],[-1,-11.5,4.6],[6,-10,3.8],[11,-8,2.6]])g.lay(g.disc(g.mask(),c.x+o,c.y+h-1+sin(c.ph*.6+o)*.6,k*1.15,k*.8),'#3a49c8','#6f7fd8');bolts(g,c)}}
-};
-const belt=(g,c,front)=>{for(let i=0;i<10;i++){const a=i/10*tau+c.ph*.12;if((sin(a)>0)!==front)continue;const X=c.x+cos(a)*(c.r+7.6),Y=c.y+(front?c.r*.55+sin(a)*5.4:1+sin(a)*3)-cos(a)*2;chunk(g,X,Y,1.7+(i*7%3)*.6,c.T);if(i%3===0)g.set(X,Y,c.P.w)}};
-const bolts=(g,c)=>{for(const [n,o,h] of [[0,13,-6],[1,-12,-3]]){if(Math.floor(c.ph*1.3+n*1.5)%4===3)continue;let X=c.x+o,Y=c.y+h;for(let i=0;i<4;i++)for(let t=0;t<4;t++){g.rect(X,Y,2,1,'#ffe14d');if(t<2)g.set(X,Y,W);X+=(i%2?1.1:-1.1);Y+=1.1}}};
+// under: behind the flames · mid: over the flames, behind the head · head: over the head, behind the face · crown and over: in front of everything
+const EXT={};
 // one spark circles Ember for every level since its last form
 const orbit=(g,x,y,r,n,t,P,front,stars=0)=>{for(let i=0;i<n;i++){const a=i/n*tau+t*.11;if((sin(a)>0)!==front)continue;const X=x+cos(a)*(r+11),Y=y+1+sin(a)*(r*.55+1);if(front){g.rect(X-1,Y,3,1,P.w);g.rect(X,Y-1,1,3,P.w);g.set(X,Y,W)}else g.rect(X,Y,2,1,P.o)}for(let i=0;i<stars;i++){const X=Math.round(28+(i-(stars-1)/2)*8),Y=51;g.rect(X-2,Y,5,1,'#f2c94c');g.rect(X,Y-2,1,5,'#f2c94c');g.rect(X-1,Y-1,3,3,'#f2c94c');g.set(X,Y,'#fff3c8')}};
-// from the third new form, the ground reacts to Ember
-const GROUND={sun(g,x,t,P){const u=sin(t*.25)*.8;for(const [w,h,k] of [[20+u,3.6,'#46210f'],[14+u,2.7,'#7a3714'],[8+u,1.7,'#c9702a']])for(let y=-4;y<=4;y++)for(let i=-22;i<=22;i++)if((i/w)**2+(y/h)**2<=1)g.set(x+i,GR+3+y,k)},
- run(g,x,t,P){for(let i=0;i<5;i++){const o=(t*5+i*13)%52;for(let d=0;d<11;d++)g.set(x+24-o+d,GR+1+i,d<3?P.w:d<7?P.o:P.r)}},
- gym(g,x,t,P){for(const s of [-1,1])for(let i=0;i<20;i++){const y=GR+3+Math.round(sin(i*1.1+s)*1.5);g.rect(x+s*(3+i),y-1,1,3,'#6b1f10');g.set(x+s*(3+i),y,(i+t)%5?P.l:P.w)}},
- swim(g,x,t,P){for(let k=0;k<3;k++){const R=((t*.6+k*7)%21)+3;for(let a=0;a<tau;a+=.05)g.set(x+cos(a)*R,GR+3+sin(a)*R*.2,R>16?P.r:P.o)}}};
+// from the seventh form on, the ground answers
+const GROUND={sun(g,x,t,P){const u=sin(t*.25)*.8;for(const [w,h,k] of [[23+u,4,'#3a1a0c'],[17+u,3.1,'#7a3714'],[11+u,2.2,'#d8702a'],[5+u,1.2,'#ffd08a']])for(let y=-4;y<=4;y++)for(let i=-24;i<=24;i++)if((i/w)**2+(y/h)**2<=1)g.set(x+i,GR+3+y,k)},
+ run(g,x,t,P){for(let i=0;i<6;i++){const o=(t*5+i*13)%64,y=GR+1+i*.8;for(let d=0;d<15;d++)g.rect(x+30-o+d,y,1,i%3===0?2:1,d<4?P.w:d<9?P.o:P.r)}},
+ gym(g,x,t,P){for(let i=-19;i<=19;i++){const w=1-Math.abs(i)/20,y=GR+3+Math.round(sin(i*.9)*1.4);if(w<=0)continue;g.rect(x+i,y-1,1,w>.5?4:3,'#4a140c')}for(let i=-19;i<=19;i++){const y=GR+3+Math.round(sin(i*.9)*1.4);g.rect(x+i,y,1,Math.abs(i)<9?2:1,(i+t*1|0)%7===0?P.w:Math.abs(i)<10?P.l:P.o);if(i%6===0)for(let d=1;d<4;d++)g.set(x+i+d*(i<0?-1:1),y+(i%12?-1:1)*d*.7,d<3?P.o:'#6b1f10')}},
+ swim(g,x,t,P){for(let k=0;k<3;k++){const R=((t*.5+k*8)%24)+3,w=R<14?1:0;for(let a=0;a<tau;a+=.04){const X=x+cos(a)*R,Y=GR+3+sin(a)*R*.2;g.set(X,Y,R>18?P.r:P.o);if(w&&sin(a)>0)g.set(X,Y+1,P.r);if(w&&Math.floor(a*6+t*.3)%5===0)g.set(X,Y,W)}}}};
 // each path ends its strike in its own way from level 30
 const FIN={
  sun(g,x,k,P){const w=11*(1-k);for(let y=0;y<GR+3;y++)for(let i=-w;i<=w;i++){const d=Math.abs(i)/Math.max(1,w);if(d>.72&&(y+Math.round(k*20))%4===0)continue;g.set(x+i,y,d<.35?W:d<.7?P.w:P.l)}for(let i=0;i<10;i++){const a=-PI*(i+.5)/10,b=8+k*16;for(let d=b;d<b+9*(1-k)+2;d++)g.set(x+cos(a)*d*1.2,GR-2+sin(a)*d,P.l)}},
@@ -85,44 +65,217 @@ const FIN={
  swim(g,x,k,P){for(const s of [-1,1]){const X=x+s*(8+k*17),h=17*sin(PI*cl(k*.8+.2)),m=g.mask();for(let t=0;t<=1;t+=.02){const a=lerp(0,2.5,t);g.disc(m,X+s*(sin(a)*5-3),GR+2-h*sin(a*.62),lerp(4.6,1.1,t))}g.lay(m,P.r,P.o);for(let t=.45;t<=1;t+=.03){const a=lerp(0,2.5,t);g.rect(X+s*(sin(a)*5-2),GR+1-h*sin(a*.62)-lerp(3,1,t),2,1,W)}for(let i=0;i<5;i++)g.rect(X-s*i*2,GR+1-h*.3-((i*5+k*20)%9),1,1,P.w)}}};
 const BIG=1.2;for(const k in F){F[k].r*=BIG;F[k].t.forEach(t=>{t[0]*=BIG;t[1]*=1.14;t[2]*=BIG})} // sizes above are for a small stage
 const spec=(line,f)=>F[f<2?f:line+f];
+// ---- how a form is painted: shared tools ----
+const nz=n=>{const v=sin(n*12.9898)*43758.5453;return v-Math.floor(v)},nz2=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),u=x-i,v=y-j,a=u*u*(3-2*u),b=v*v*(3-2*v),h=(p,q)=>nz(p*7.13+q*157.31+3);return lerp(lerp(h(i,j),h(i+1,j),a),lerp(h(i,j+1),h(i+1,j+1),a),b)};
+// Flames stay inside the picture: the closer a tip would come to the top or the left end of the stage, the shorter it stays.
+// c.up is where the head stands (0: it is in the middle of a move, then flames may leave the picture). l: length towards a, o: how far above the head it starts
+const VTOP=[10.5,8.3,6.1,5,3.3,1.7];
+const room=(c,a,l,o=0)=>{if(!c.up)return l;const dy=-sin(a),dx=-cos(a),R=Math.min(dy>.08?Math.max(4,(c.up-o-(VTOP[c.f]||0)-1)/dy):99,dx>.08?(34+c.f*.9)/dx:99),k=R*.78;return l<k?l:k+(R-k)*(1-Math.exp((k-l)/(R-k)))};
+// a point on the main flame: t along it, s to the side
+const onTail=(c,t,s=0)=>{const L=c.L,o=sin(c.ph-t*3.4)*c.wv*t*t*3+s;return[c.x+c.wd*L*t-c.wy*o,c.y+c.wy*L*t+c.wd*o]};
+// where a tongue runs, and how wide it is there
+const tpt=(x,y,a,len,w,wave,ph,side,t)=>{const dx=cos(a),dy=sin(a),o=sin(ph-t*3.4)*wave*t*t*3;return[x-dy*side+dx*len*t-dy*o,y+dx*side+dy*len*t+dx*o,Math.max(.55,w*Math.pow(1-t,.75))]};
+// a solid ray with a light and a dark half. k: edge, light side, dark side. b: where it starts
+const spike=(g,x,y,a,w,b,e,k)=>{const ca=cos(a),sa=sin(a),P=(d,s)=>[x+ca*d-sa*s,y+sa*d+ca*s];g.lay(g.poly(g.mask(),[P(b,-w),P(e,0),P(b,w)]),k[0],k[1],1.05);if(w>1.5)g.fill(g.poly(g.mask(),[P(b+.9,.1),P(e-2.2,.1),P(b+.9,w-1.1)]),k[2])};
+// everything around the head, worked out pixel by pixel: F(angle, distance from the head's edge, x, y) gives a colour or nothing
+const polar=(g,c,R,F)=>{for(let j=Math.floor(-R);j<=R;j++)for(let i=Math.floor(-R);i<=R;i++){const d=Math.hypot(i+.5,j+.5);if(d>R)continue;const k=F(Math.atan2(j+.5,i+.5),d-c.r,i,j);if(k)g.set(c.x+i,c.y+j,k)}};
+const adiff=(a,b)=>Math.abs(Math.atan2(sin(a-b),cos(a-b)));
+// a crescent in front of the head: thick in the middle, thin at its ends
+const bow=(g,c,d,th,w,k1,k2)=>{const a0=c.wind+PI;polar(g,c,c.r+d+th+1,(a,q)=>{const v=adiff(a,a0)/w;if(v>1)return null;const t=th*(1-v*v),e=d-v*v*1.4;return q>=e&&q<=e+t?(q>e+t-1.05&&k2?k2:k1):null})};
+// a flame that bends on its way: it starts towards a and turns by q until its tip. k: 1 all the way, 3 only at the end, like a curl
+const lick=(g,m,x,y,a,l,w,q,pw=.8,k=1)=>{const n=Math.ceil(l*1.5)+2;for(let i=0;i<=n;i++){const t=i/n,b=a+q*Math.pow(t,k);g.disc(m,x,y,Math.max(.55,w*Math.pow(1-t,pw)));x+=cos(b)*l/n;y+=sin(b)*l/n}return[x,y]};
+// flames that grow around the head and stream back with the flight. L: [where on the head, length, width, curl at the tip]
+const sweep=(g,m,c,L,kl=1,kw=1)=>L.forEach(([d,l,w,u],i)=>{const a=c.wind+d,z=Math.min(1.15,.42+c.len*.58)*(1+.07*sin(c.ph*1.3+i*1.9)),R=c.r*.52,X=c.x+cos(a)*R,Y=c.y+sin(a)*R;lick(g,m,X,Y,c.wind+d*.36+.05*sin(c.ph*1.1+i*1.3),room(c,c.wind+d*.36+((u||0)-d*.3)*.5,l*z*kl,c.y-Y),kw<.4?.8:w*c.r/8.4*kw,(u||0)-d*.3,.72,u?2.6:1)});
+// Fire in layers. All tongues become one shape, coloured from the outside in: rim, body, inner fire, hot heart. Towards the tips it cools down.
+function fire(g,c,T,P,o={}){
+ const {x,y,r,wind,wd,wy,wv,len,ph,f}=c,m=g.mask(),L0=Math.max(4,c.L);
+ T.forEach(([s,l,w,p],i)=>{const a=wind+s*.035,L=room(c,a,Math.max(r*.6,l*len*(1+.07*sin(ph*1.3+p*2))),-cos(a)*s);tongue(g,m,x,y,a,L,w,wv,ph+p,s);
+  if(i||f<3||o.licks===0)return;for(const [t,z,k] of f>4?[[.2,-1,1],[.3,1,.92],[.5,-1,.62]]:[[.24,-1,.9],[.38,1,.72]]){const [X,Y,W0]=tpt(x,y,a,L,w,wv,ph+p,s,t);tongue(g,m,X-sin(a)*z*W0*.45,Y+cos(a)*z*W0*.45,a+z*(.24+.05*sin(ph+t*9)),L*.46*k*(1+.12*sin(ph*1.5+t*11)),W0*.56,wv*.8,ph+p-t*3,0)}});
+ // bits of flame that have come loose at the end of the tail
+ if(!o.still)for(let i=0;i<(f>5?3:f>2?2:1);i++){const u=((ph*.055+i*.37)%1+1)%1,t=.86+u*.5,w=(1-u)*(1.3+r*.16);if(u>.86||len<.6)continue;const [X,Y]=onTail(c,t,(i-1)*2.4*(1+u));tongue(g,m,X,Y,wind+sin(ph+i)*.2,w*2.6,w,.4,ph+i,0)}
+ if(!o.nohead)g.disc(m,x,y,r+.4);if(c.ext.sw)sweep(g,m,c,c.ext.sw);
+ // close the small holes between the flames
+ {const w=g.w,b=m.b,A=[];for(let j=b[1]+2;j<b[3]-1;j++)for(let i=b[0]+2;i<b[2]-1;i++){const n=j*w+i;if(!m[n]&&(m[n-1]||m[n-2]||m[n-3])&&(m[n+1]||m[n+2]||m[n+3])&&(m[n-w]||m[n-2*w]||m[n-3*w])&&(m[n+w]||m[n+2*w]||m[n+3*w]))A.push(n)}for(const n of A)m[n]=1}
+ // the red fire of the Forge glows brighter while it is small
+ const d=g.dist(m),b=m.b,Q=mix(P.o,P.l,.5),hv=c.line==='gym'&&f>1&&f<7?[1.7,1.5,1.2,.9,.5][f-2]:0;
+ for(let j=b[1];j<=b[3];j++)for(let i=b[0];i<=b[2];i++){const n=j*g.w+i;if(!m[n])continue;const X=i+.5-x,Y=j+.5-y,u=(X*wd+Y*wy)/L0,e=d[n]-Math.max(0,u)*1.7+hv;g.c[n]=d[n]<=1.1?P.r:e<=2.3?P.o:e<=3.2?Q:e<=5.8?P.l:P.p}
+ return m}
+// a small picture made of letters, for shapes that must be exact
+const glyph=(g,x,y,rows,pal)=>rows.forEach((r,j)=>{for(let i=0;i<r.length;i++){const k=pal[r[i]];if(k)g.set(x+i,y+j,k)}});
+// a little planet: lit from the upper left. T: 0 to 3
+const globe=(g,X,Y,z,i,P)=>{const C=[['#1d5fb8','#3a9af0','#6fd06a','#d8f1ff'],['#2a1218','#7a2a1c','#ff7a2b','#ffd873'],['#3f7f9a','#8fdcf0','#ffffff','#ffffff'],['#8a5a14','#e0a53a','#ffe27a','#fff4c8']][i%4];if(i%4===3)for(let a=0;a<PI;a+=.12)g.set(X+cos(a+PI)*(z+2.6),Y-sin(a)*1.1-.3,'#a8762a');g.lay(g.disc(g.mask(),X,Y,z+.5),C[0],C[1],.95);for(let j=-z;j<=z;j++)for(let k=-z;k<=z;k++)if(k*k+j*j<z*z*.8&&nz2(k*.62+i*9,j*.62+4)>.56)g.set(X+k,Y+j,C[2]);g.rect(X-z*.55,Y-z*.6,1,1,C[3]);g.set(X-z*.55+1,Y-z*.6,C[3]);if(i%4===3)for(let a=0;a<PI;a+=.1)g.set(X+cos(a)*(z+2.8),Y+sin(a)*1.4+.3,'#ffe9a8')};
+// ---- Sun: from a flame to an exploding star ----
+const MANE5=[[1.5,20,3.3],[1,24,3.6],[-1,22,3.5],[-1.55,17,3]];
+const CROWN=[['.......o.......','.......W.......','..o...oWo...o..','..W...WWW...W..','o.Wo..WWW..oW.o','W.WWooWWWooWW.W','WWWWWWWWWWWWWWW','yyyryyyyyyyryyy'],['...............','.......o.......','......oWo......','..o...WWW...o..','o.W...WWW...W.o','WoWWo.WWW.oWWoW','WWWWWWWWWWWWWWW','yyyryyyyyyyryyy']];
+const SUNC=(g,c)=>{const {x,y,r,P,ph}=c;glyph(g,Math.round(x-7),Math.round(y-r*.58-8),CROWN[Math.floor(ph*.55)&1],{W,o:P.o,y:'#ffd23f',r:P.r})};
+const DISC=(g,c,n,b,e1,e2,w1,w2,cone,k1,k2,sp=.1)=>{for(let i=0;i<n;i++){const a=i/n*tau+c.ph*sp;if(adiff(a,c.wind)<cone)continue;spike(g,c.x,c.y,a,i%2?w2:w1,c.r+b,c.r+(i%2?e2:e1),i%2?k2:k1)}};
+Object.assign(EXT,{
+ sun2:{sw:[[1.25,17,3.2]]},
+ sun3:{sw:MANE5},
+ sun4:{sw:MANE5,crown(g,c){SUNC(g,c)}},
+ sun5:{sw:MANE5,under(g,c){{for(let i=0;i<8;i++){const a=(i+.5)/8*tau;if(adiff(a,c.wind)>.55){const X=c.x+cos(a)*(c.r+4.2),Y=c.y+sin(a)*(c.r+4.2);g.lay(g.disc(g.mask(),X,Y,1.7),c.P.o,c.P.l,.6)}}for(let i=0;i<8;i++){const a=i/8*tau;if(adiff(a,c.wind)>.62)spike(g,c.x,c.y,a,3.3,c.r+2,c.r+9.6+1.5*sin(c.ph*.8+i*PI),[c.P.o,W,c.P.w])}}},crown(g,c){SUNC(g,c)}},
+ // a ring of fire with loops that rise from it
+ sun6:{sw:MANE5,under(g,c){const {P,ph,r,x,y}=c,R=6.6;for(let i=0;i<6;i++){const a=i/6*tau+ph*.045+.4;if(adiff(a,c.wind)<.6)continue;const X=x+cos(a)*(r+R+1.4),Y=y+sin(a)*(r+R+1.4),z=3.7+.7*sin(ph*.7+i*2);for(let q=0;q<tau;q+=.12){const px=X+cos(q)*z,py=Y+sin(q)*z;if(Math.hypot(px-x,py-y)>r+R){g.rect(px-.5,py-.5,2,2,P.o)}}for(let q=0;q<tau;q+=.12){const px=X+cos(q)*(z-.2),py=Y+sin(q)*(z-.2);if(Math.hypot(px-x,py-y)>r+R)g.set(px,py,P.w)}}
+   polar(g,c,r+R+4,(a,d)=>{const w=R+sin(a*9+ph*.6)*.3,e=Math.abs(d-w);return e<.75?W:e<1.5?P.p:e<2.1?P.l:e<2.7?P.o:null});DISC(g,c,16,1.4,4.4,3.4,1.5,1.2,.55,[P.l,W,W],[P.o,P.l,P.l],-.07)},crown(g,c){SUNC(g,c)}},
+ // eight blades of light
+ sun7:{sw:MANE5,under(g,c){const {P,ph,x,y,r}=c,u=1+.06*sin(ph*1.2),S=[P.o,W,P.p],D=[P.r,P.l,P.o];for(let i=0;i<16;i++)if(i%2)spike(g,x,y,i/16*tau,2.5,r,r+6.6/u,D);for(let i=0;i<8;i++)spike(g,x,y,i/8*tau,i%2?3.4:4.2,r-1,r+(i%2?10:15)*(i%2?1/u:u),S);polar(g,c,r+4,(a,d)=>d>.6&&d<1.9?W:d>=1.9&&d<2.9?P.l:null);for(let i=0;i<9;i++){const a=i*2.4+ph*.03,d=r+9+((ph*.9+i*3.7)%11);g.rect(x+cos(a)*d,y+sin(a)*d,i%3?1:2,i%3?1:2,i%2?W:P.l)}},crown(g,c){SUNC(g,c)}},
+ // the moon stands in front of it. Its own fire turns black, only the rims burn
+ sun8:{fopt:{still:1},aura:'#c9501a',dark:'#1a0c1a',eye:'#fff6d0',eyeglow:'#7a3a1e',fire:{r:'#ff9a3b',o:'#6a1626',l:'#33101f',p:'#1a0c1a',w:'#ffd9a0'},pal:{r:'#c9283a',o:'#ff5f22',l:'#ffa35c',p:'#ffd9b3',w:'#fff4dc'},
+  head(g,c){const {ph,r,x,y,wind}=c;polar(g,c,r+15,(a,d)=>{const v=nz2(cos(a)*2.6+9,sin(a)*2.6+ph*.09)*.62+nz2(cos(a)*6+3,sin(a)*6-ph*.13)*.38,L=2.6+v*v*13+(adiff(a,wind)<.7?1.5:0),t=d/L;if(d<-1)return null;return t<.3?'#ffffff':t<.52?'#fff0c0':t<.74?'#ffc25a':t<.92?'#ff8a2b':t<1.04?'#c9283a':null});g.fill(g.disc(g.mask(),x,y,r-.2),'#1a0c1a');for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){const d=Math.hypot(i,j)/r,s=(i*c.wd+j*c.wy)/r;if(d<.93&&d>.74&&s>.35)g.set(x+i,y+j,'#4a1a2c');else if(d<.88&&nz2(i*.32+5,j*.32+8)>.68)g.set(x+i,y+j,'#2a1428')}
+   const a=wind+PI*.8,X=x+cos(a)*(r+.4),Y=y+sin(a)*(r+.4),u=1+.14*sin(ph*1.3);for(const [w,l,k] of [[1.7,9.5*u,'#ffc25a'],[1.05,8.4*u,'#ffffff']])for(let i=0;i<4;i++){const q=i*PI/2+.1,m=g.mask();for(let t=0;t<=1;t+=.05)g.disc(m,X+cos(q)*l*t*(i%2?.72:1),Y+sin(q)*l*t*(i%2?.72:1),Math.max(.5,w*(1-t)*1.5));g.fill(m,k)}g.fill(g.disc(g.mask(),X,Y,2.6),W)}},
+ // it blows itself apart, and enjoys it
+ sun9:{sw:MANE5,pal:{r:'#ff5a96',o:'#ff9a5a',l:'#ffe39a',p:'#ffffff',w:'#ffffff'},under(g,c){const {ph,x,y,r}=c;if(!c.flat)polar(g,c,r+17.5,(a,d)=>{if(d<3)return null;const b=1-Math.abs(d-10)/8;if(b<=0)return null;const v=nz2(a*2.3+20,d*.2-ph*.035)*.6+nz2(a*5+4,d*.36+ph*.03)*.4+b*.5;return v>1.06?'#ffd0ea':v>.94?'#ff5a96':v>.82?'#b03fc0':v>.7?'#6a2fb0':v>.6?'#3a1c72':null});
+   const S=['#ff9a5a',W,'#ffe9b0'];for(let i=0;i<8;i++)spike(g,x,y,i/8*tau,i%2?4:3.1,r-1,r+(i%2?16.5:12)*(1+.06*sin(ph*1.1+i*PI)),S);polar(g,c,r+4,(a,d)=>d>.6&&d<2?W:d>=2&&d<3?'#ffe39a':null);for(let i=0;i<14;i++){const a=i*2.4+ph*.04,d=r+6+((ph*.8+i*2.9)%15);g.rect(x+cos(a)*d,y+sin(a)*d,i%4?1:2,i%4?1:2,i%3?W:'#ffd0ea')}},crown(g,c){SUNC(g,c)}}
+});
+// ---- Wildfire: everything about it is speed ----
+const feather=(g,x,y,a,l,w,k)=>{const ca=cos(a),sa=sin(a),P=(d,s)=>[x+ca*d-sa*s,y+sa*d+ca*s];g.lay(g.poly(g.mask(),[P(0,-w*.4),P(l*.4,-w),P(l*.82,-w*.8),P(l,0),P(l*.82,w*.8),P(l*.4,w),P(0,w*.4)]),k[0],k[1],1.05);g.fill(g.poly(g.mask(),[P(0,-.6),P(l*.58,-.6),P(l*.72,0),P(l*.58,.6),P(0,.6)]),k[2])};
+const streak=(g,c,s,a,b,k1,k2,w=1)=>{const L=c.L;for(let d=a*L;d<b*L;d+=.8){const u=(d/L-a)/(b-a),X=c.x+c.wd*d-c.wy*s,Y=c.y+c.wy*d+c.wd*s;g.rect(X,Y,1,w,u<.55?k1:k2)}};
+// a ring of air around the tail, seen from the side
+const vapor=(g,c,t,A,B,front,k1,k2,w=1.1)=>{const [X,Y]=onTail(c,t),m=g.mask();for(let i=0;i<=60;i++){const a=(front?0:PI)+i/60*PI,p=cos(a)*A,q=-sin(a)*B;g.disc(m,X-c.wy*p+c.wd*q,Y+c.wd*p+c.wy*q,w)}g.lay(m,k1,k2,.9)};
+Object.assign(EXT,{
+ run2:{under(g,c){const o=(c.ph*.16)%.3;streak(g,c,c.r+1.6,.3+o,.86+o,c.P.p,c.P.o);streak(g,c,-c.r-1.6,.45-o*.5,1.02-o*.5,c.P.p,c.P.o);streak(g,c,-c.r-4,.8-o,1.1-o,c.P.l,c.P.r)}},
+ // whips of fire that curl at the end
+ run3:{solo:1,sw:[[.98,30,3.3,.55],[-.98,28,3.2,-.55]],over(g,c){for(let i=0;i<4;i++){const u=((c.ph*.05+i*.27)%1+1)%1,[X,Y]=onTail(c,.3+u*.9,(i%2?1:-1)*(7+u*4));if(u<.85){g.rect(X-1,Y-1,u<.5?3:2,u<.5?3:2,c.P.o);g.rect(X-(u<.5?0:1),Y-(u<.5?0:1),1,1,W)}}}},
+ // a storm of fire winds itself around the tail
+ run4:{solo:1,sw:[[1.25,29,3.3,.6],[.58,35,3.2,.3],[-.58,33,3.2,-.3],[-1.25,27,3.2,-.6]],over(g,c){slashes(g,c,3,5.4,3.1,.72)}},
+ // a real comet has two tails, and one of them is blue
+ run5:{under(g,c){const a=c.wind-.44,L=room(c,a,44*c.len),m=g.mask(),n=g.mask();for(let d=0;d<L;d+=.6)g.disc(m,c.x+cos(a)*d,c.y+sin(a)*d,Math.max(.6,c.r*.56*(1-d/L)));g.lay(m,'#3f7fe0','#8fdcff',1);for(let d=0;d<L*.68;d+=.6)g.disc(n,c.x+cos(a)*d,c.y+sin(a)*d,Math.max(.5,c.r*.26*(1-d/L/.68)));g.fill(n,'#e8fbff')},over(g,c){bow(g,c,2.2,2.9,1.22,W,c.P.l);bow(g,c,6.6,1.1,.72,c.P.p)}},
+ // it enters an atmosphere: glowing air in front, stones that break off behind
+ run6:{under(g,c){const {ph,P}=c;for(const [s,a,b] of [[c.r+4,.05,.95],[-c.r-4,.05,.9],[c.r+6.4,.2,.7],[-c.r-6.4,.15,.62]])streak(g,c,s,a,b,P.l,P.r,Math.abs(s)>c.r+5?1:2)},
+  mid(g,c){for(let i=0;i<7;i++){const u=((c.ph*.04+i*.143)%1+1)%1,s=(i%2?1:-1)*(c.r*.7+3+u*7+i%3),[X,Y]=onTail(c,.12+u*.95,s),z=2.7*(1-u*.6);if(u>.9)continue;g.lay(g.disc(g.mask(),X,Y,z,z*.9),c.P.o,'#5a2a1c',.9);g.set(X-1,Y-1,c.P.w)}},
+  over(g,c){const {P,ph}=c,a0=c.wind+PI;polar(g,c,c.r+9,(a,d)=>{const v=adiff(a,a0)/1.42;if(v>1||d<1.6)return null;const t=(d-1.6)/((6.4+sin(a*9+ph)*.5)*(1-v*v*.75));return t<.24?W:t<.42?P.p:t<.64?P.l:t<.86?P.o:t<1?P.r:null})}},
+ // three jets with shock diamonds, and the bang of the sound barrier
+ run7:{mid(g,c){const q=c.q.t[0],L=c.L,jet=(s,l,w)=>{const m=g.mask(),n=g.mask();tongue(g,m,c.x,c.y,c.wind+s*.036,l,w,c.wv*.6,c.ph,s);g.lay(m,'#1f5fe0','#5fc4ff',1.05);tongue(g,n,c.x,c.y,c.wind+s*.036,l*.72,w*.5,c.wv*.6,c.ph,s);g.fill(n,'#dff6ff')};jet(8.6,L*.66,2.9);jet(-8.6,L*.62,2.8);jet(0,L*.98,q[2]*.66);for(const t of [.34,.5,.64,.76,.86]){const [X,Y]=onTail(c,t),s=(3.9*(1-t)+1.1)*(1+.12*sin(c.ph*2+t*9)),D=(d,z)=>[X+c.wd*d-c.wy*z,Y+c.wy*d+c.wd*z];g.lay(g.poly(g.mask(),[D(-s*1.2,0),D(0,-s),D(s*1.2,0),D(0,s)]),'#8fdcff',W,.7)}},
+  over(g,c){bow(g,c,2,2.6,1.15,W,'#5fc4ff');bow(g,c,6.2,1.1,.7,'#5fc4ff')}},
+ // wings, and three tail feathers with eyes
+ run8:{crest:1,under(g,c){const {x,y,r}=c;for(const [s,l,p] of [[-5.5,1.12,0],[5.5,1.06,1.7],[0,1.34,3.1]]){const m=g.mask(),L=room(c,c.wind+s*.035,c.q.t[0][1]*c.len*l,-c.wd*s)/l;tongue(g,m,x,y,c.wind+s*.035,L*l,1.9,c.wv*1.2,c.ph+p,s*.4);g.lay(m,'#7a1420','#ff8a1e',.8);const [X,Y]=tpt(x,y,c.wind+s*.035,L*l,1.9,c.wv*1.2,c.ph+p,s*.4,1);g.lay(g.disc(g.mask(),X,Y,3),'#7a1420','#ffb02e',.95);g.rect(X-1,Y-1,2,2,'#fff7d0')}wing(g,c,1)},mid(g,c){wing(g,c,-1)},
+  over(g,c){const {x,y,r,ph}=c;for(const [o,a,l,w,k] of [[-.62,-2.3,9,2.2,.5],[.56,-1.22,9,2.2,-.45],[-.02,-1.76,13.5,2.7,.2]]){const q=a+sin(ph*.9+l+o)*.06,m=g.mask(),h=g.mask(),X=x+o*r,Y=y-r*(1-Math.abs(o)*.34)+1.5;lick(g,m,X,Y,q,l,w,k,.75);g.lay(m,'#b8331a','#ffd23f',.9);lick(g,h,X,Y,q,l*.62,w*.42,k*.6,.75);g.fill(h,'#fffbe6')}}},
+ // faster than its own picture
+ run9:{pal:{r:'#ffab2e',o:'#ffdf78',l:'#fff4c8',p:'#ffffff',w:'#ffffff'},under(g,c){const o=(c.ph*.13)%.22;for(const [s,a,b,k,q,w] of [[-12.5,-.1,.95,'#5ce1ff','#2f7fd0',2],[12.5,-.05,1,'#ff7ad1','#a03aa8',2],[-16,.1,.75,W,'#8fb8ff',1],[16,.15,.8,W,'#ffb0e0',1],[-9.4,.4,1.2,'#ffe27a','#ffab2e',1],[9.4,.45,1.25,'#ffe27a','#ffab2e',1]])streak(g,c,s,a+o,b+o,k,q,w);
+},
+  mid(g,c){const a0=c.wind+PI;[[.8,'#a03aa8','#ff7ad1'],[.52,'#2f7fd0','#5ce1ff'],[.26,'#e0861e','#fff4c8']].forEach(([t,k,q])=>{const [X,Y]=onTail(c,t),R=c.r*(1.16-t*.5),m=g.mask();for(let a=-1.35;a<=1.35;a+=.05)g.disc(m,X+cos(a0+a)*R,Y+sin(a0+a)*R,1.75*(1-(a/1.6)**2));g.lay(m,k,q,.75)})},
+  over(g,c){bow(g,c,1.8,3.2,1.35,W,'#ffe27a');bow(g,c,6.4,1.5,1.02,'#5ce1ff');bow(g,c,9.4,1.4,.7,'#ff7ad1')}}
+});
+// blades of fire that turn around the head: thick in the middle, sharp at both ends
+function slashes(g,c,n,d0,th,w){const {P,ph}=c;for(let i=0;i<n;i++){const a0=ph*.34+i/n*tau;polar(g,c,c.r+d0+th+3,(a,d)=>{if(adiff(a,c.wind)<1.05)return null;const e=Math.atan2(sin(a-a0),cos(a-a0))/w;if(Math.abs(e)>1)return null;const t=th*(1-e*e),q=d-(d0+e*1.5);return q<0||q>t?null:q>t-.95?P.o:q<1?W:P.p})}}
+// A wing: long feathers that fan out from the shoulder. k: 1 to the right, -1 to the left. It beats slowly
+function wing(g,c,k){const fl=sin(c.ph*.7),z=Math.min(1.04,.5+c.len*.5),X=c.x+k*c.r*.62,Y=c.y-c.r*.3,rot=-fl*.1,M=([a,b],q=1)=>{const u=a*z*q,v=b*z*q;return[X+k*(u*cos(rot)-v*sin(rot)),Y+u*sin(rot)+v*cos(rot)]};
+ const O=[[-3,1],[2,-7],[7,-14],[13,-20],[19.5,-23.5],[17,-16.5],[22.5,-16],[17.6,-10.8],[22.6,-8.4],[16.6,-5.2],[20,-1.4],[13.6,-1],[15,3.6],[8,2.2],[3,4]];
+ g.lay(g.poly(g.mask(),O.map(u=>M(u))),'#6a1220','#e8391c',1.1);g.fill(g.poly(g.mask(),O.map(u=>M(u,.76))),'#ff8a1e');g.fill(g.poly(g.mask(),O.map(u=>M(u,.52))),'#ffd23f');
+ for(const i of [4,6,8,10,12])for(let t=.4;t<=.93;t+=.035){const [a,b]=M(O[i],t);g.set(a,b,t<.55?'#fff4c0':t<.77?'#ffe27a':'#ff8a1e')}for(const i of [5,7,9,11])for(let t=.62;t<=1;t+=.04){const [a,b]=M(O[i],t);g.set(a,b,t<.78?'#e8391c':'#6a1220')}}
+// ---- Forge: stone, steel and what burns inside ----
+const COALT=['#43343f','#5d4b57','#7d6874','#a8929d'],STEEL=['#343c52','#566179','#8390a8','#d6dfec'],BASALT=['#40242c','#5a343d','#7b4a50','#ad7672'];
+// The rock around the head is made of plates. What burns inside shines through the joints.
+function stone(g,c,ext){
+ const {x,y,r,P,T,wd,wy,f,ph,hide}=c,hd=g.disc(g.mask(),x,y,r+.4),cut=[0,0,.16,.02,-.62,-2][Math.min(5,f)],d=g.dist(hd),S=[];for(let i=0;i<9;i++){const a=i/9*tau+.35,q=i%2?.98:.6;S.push([cos(a)*q,sin(a)*q])}
+ for(let j=Math.floor(y-r-1);j<=y+r+1;j++)for(let i=Math.floor(x-r-1);i<=x+r+1;i++){const n=j*BW+i;if(!hd[n])continue;const u=(i+.5-x)/r,v=(j+.5-y)/r,back=u*wd+v*wy;const zig=f===2?.34*Math.abs((((u*1.9+9.3)%1)+1)%1-.5)*2-.62+(u+1)*.32:0;if(!((v>cut+zig||(f>2&&back<-.62)||(f>3&&v<-.72))&&back<(f>3?.6:.78)))continue;
+  if(f<4&&v<cut+zig+1.5/r){g.c[n]=(i+Math.floor(ph*1.4))%6<2?P.w:P.l;continue}
+  let a=9,b=9,k=0;if(f>2)S.forEach(([p,q],m)=>{const e=Math.hypot(u-p,v-q);if(e<a){b=a;a=e;k=m}else if(e<b)b=e});const s=u*.42-v*.72+(ext.cold||f<3?.12:(nz(k+3)-.5)*.5),jt=!ext.cold&&f>2&&b-a<.1+(f>3?.03:0);
+  g.c[n]=d[n]<=1.1?T[0]:jt?(nz(k*3+Math.floor(ph*.5))>.3?P.l:P.w):s>.42?T[3]:s>-.05?T[2]:T[1]}
+ if(ext.horns&&!(hide&4))ext.horns(g,c)}
+// A horn: out to the side, then up. k: -1 towards the tail, 1 to the front
+const horn=(g,x,y,k,s,K)=>{const m=g.mask(),h=g.mask(),pt=t=>[x+k*s*.98*sin(t*PI*.64),y-s*1.28*(1-cos(t*PI*.56))];for(let t=0;t<=1.001;t+=.03){const [X,Y]=pt(t);g.disc(m,X,Y,lerp(s*.42,.75,Math.pow(t,1.05)))}g.lay(m,K[0],K[1],1.05);for(let t=.06;t<=.86;t+=.03){const [X,Y]=pt(t),w=lerp(s*.42,.75,t);g.disc(h,X-k*w*.05-(k>0?.9:-.1)*.4,Y-w*.3,Math.max(.5,w*.34))}g.fill(h,K[2]);for(const t of [.3,.48]){const [X,Y]=pt(t),w=lerp(s*.42,.75,t)-1.4;for(let q=-w;q<=w;q+=.6)g.set(X+q*.35*k,Y+q,mix(K[1],K[0],.5))}};
+const HORNS=(K,s)=>(g,c)=>{horn(g,c.x-c.r*.5,c.y-c.r*.58,-1,s,K);horn(g,c.x+c.r*.52,c.y-c.r*.62,1,s,K)};
+const fist=(g,X,Y,T,P,ph)=>{X=Math.round(X);Y=Math.round(Y);g.lay(g.poly(g.mask(),[[X-6,Y-3],[X-4,Y-5],[X+4,Y-5],[X+6,Y-3],[X+6,Y+3],[X+4,Y+5.6],[X-4,Y+5.6],[X-6,Y+3]]),T[0],T[2],1.05);g.rect(X-4,Y-4,8,1,T[3]);g.rect(X-5,Y-3,2,1,T[3]);g.rect(X-5,Y+1,10,1,T[1]);for(const o of [-3,0,3])g.rect(X+o-.5,Y+1,1,4,T[0]);for(const o of [-5,-2,1,4])g.rect(X+o,Y+1,1,1,T[3]);const k=Math.floor(ph*.6)%4?P.l:P.w;g.rect(X-2,Y-2,4,1,k);g.rect(X-1,Y-3,1,3,k);g.rect(X+1,Y-2,1,2,k)};
+const cone=(g,X,Y,w,h,T,P,ph,q)=>{g.lay(g.poly(g.mask(),[[X-w,Y+1],[X-w*.34,Y-h],[X+w*.36,Y-h],[X+w,Y+1]]),T[0],T[2],1.05);g.fill(g.poly(g.mask(),[[X-w+1.4,Y],[X-w*.34+.6,Y-h+1],[X-.6,Y-h+1],[X-w*.2,Y]]),T[3]);g.rect(X-w*.34,Y-h-1,w*.72,2,P.w);for(const [o,l] of w>6?[[-.16,.55],[.2,.86]]:[[.05,.7]])for(let d=0;d<h*l;d++)g.rect(X+w*o+sin(d*.9+q)*.7+o*d*.5,Y-h+1+d,d<h*l*.6?2:1,1,d<2?P.w:d<h*l*.55?P.l:P.o)};
+const shard=(g,x,y,a,w,l,K)=>{const ca=cos(a),sa=sin(a),P=(d,s)=>[x+ca*d-sa*s,y+sa*d+ca*s];g.lay(g.poly(g.mask(),[P(-1,-w*.8),P(l*.46,-w),P(l,-w*.1),P(l*.38,w),P(-1,w*.8)]),K[0],K[1],1.05);g.fill(g.poly(g.mask(),[P(0,-w*.55),P(l*.46,-w*.72),P(l*.86,-w*.08),P(l*.2,.1)]),K[3]);if(K===GLASS){const [X,Y]=P(l*.45,-w*.5);g.rect(X,Y,1,2,W)}};
+const debris=(g,c,n,R,front,K)=>{for(let i=0;i<n;i++){const a=i/n*tau+c.ph*.09;if((sin(a)>0)!==front)continue;const X=c.x+cos(a)*(c.r+R),Y=c.y+1+sin(a)*(front?6.4:4)+(front?c.r*.42:0)-cos(a)*2.4,z=1.5+(i*7%3)*.75;K(X,Y,z,i)}};
+const CHIP=[['.dhh.','dhmmd','dmggd','.dmd.'],['.hh.','dmmd','dgmd','.dd.'],['.h.','dgd','.d.']];
+Object.assign(EXT,{
+ // a lump of coal that glows from the inside, and chips that break off and float
+ gym2:{T:COALT,sw:[[1.18,17.5,3.8],[-1.02,16,3.5]],over(g,c){const {x,y,r,P,ph}=c,n=Math.floor(ph*.5);for(const [a,w,i] of [[2.86,.1,0],[2.3,-.16,1],[1.72,.14,2],[1.08,-.12,3]])for(let d=r*.76;d<r+.2;d+=.5){const q=a+w*(d/r-.76)*4;g.set(x+cos(q)*d,y+sin(q)*d,(n+i)%4===0||d<r*.88?P.w:P.l)}
+   for(const [a,b,k,p] of [[-1.42,.8,0,0],[1.42,.34,1,2.5],[-.5,1.62,2,4.4]]){const G=CHIP[k];glyph(g,Math.round(x+a*r-G[0].length/2),Math.round(y+b*r+sin(ph*.6+p)*1.2-G.length/2),G,{d:COALT[0],m:COALT[2],h:COALT[3],g:(n+k)%4?P.l:P.w})}}},
+ // steel with rivets and a glowing seam
+ gym3:{T:STEEL,cold:1,sw:[[1.15,20,4],[-1,18,3.6]],head(g,c){const {x,y,r}=c;for(const [a,b] of [[-.68,.4],[-.24,.8],[.36,.78]]){g.rect(x+a*r-.5,y+b*r-.5,2,2,STEEL[3]);g.set(x+a*r+.5,y+b*r+.5,STEEL[0])}},over(g,c){for(let i=0;i<5;i++){const u=((c.ph*.11+i*.2)%1+1)%1,a=-.9+i*.42;if(u<.75)g.rect(c.x+c.r*.8+cos(a)*u*13,c.y+c.r*.2+sin(a)*u*11+u*u*9,u<.4?2:1,1,u<.35?W:u<.6?c.P.w:c.P.l)}}},
+ gym4:{T:BASALT,sw:[[1.12,22,4],[-1,19.5,3.6]],over(g,c){const {x,y,r,P,ph}=c;for(const [o,p] of [[-.5,0],[.05,.4],[.55,.72]]){const u=((ph*.05+p)%1+1)%1,X=x+o*r,Y=y+Math.sqrt(1-o*o)*r;if(u<.4)g.rect(X-1,Y-1,2,1+u*5,P.l);else{const v=(u-.4)/.6;g.rect(X-1,Y+1+v*v*13,2,2,v<.7?P.l:P.o);g.set(X-1,Y+1+v*v*13,P.w)}}}},
+ gym5:{sw:[[1.05,20,3.2],[-1,18,3.1]],horns:HORNS(['#3f2f38','#a08c90','#efe2da'],10.4),over(g,c){if(c.hide&4)return;const {x,y,r}=c,b=y-r*.7;g.lay(g.poly(g.mask(),[[x-r*.62,b+2.4],[x-r*.4,b-1.4],[x,b-4.6],[x+r*.44,b-1.4],[x+r*.7,b+2],[x+.6,b+4.4]]),'#3f2f38','#93808a',1.05);g.fill(g.poly(g.mask(),[[x-r*.36,b-.2],[x,b-3],[x,b+2.6]]),'#d8c8c6');g.rect(x-.5,b-.6,2,2,Math.floor(c.ph*.6)%4?c.P.l:W)}},
+ gym6:{sw:[[1.05,21,3.3],[-1,18,3.1]],horns:HORNS(['#3f2f38','#93808a','#c9b8bb'],7.4),under(g,c){debris(g,c,9,9,false,(X,Y,z)=>chunk(g,X,Y,z,c.T))},over(g,c){const u=sin(c.ph*.7)*1.3;fist(g,c.x-c.r-5,c.y+c.r*.62+u,c.T,c.P,c.ph);fist(g,c.x+c.r+4.6,c.y+c.r*.5-u,c.T,c.P,c.ph+2);debris(g,c,9,9,true,(X,Y,z)=>{if(z>2.4)return;chunk(g,X,Y,z*.8,c.T)})}},
+ // three craters along its back
+ gym7:{cone:1,T:BASALT,sw:[[-1,18,3.1]],mid(g,c){for(const [t,w,l] of [[.82,2.2,6.5],[.6,2.9,9],[.36,3.7,11.5]]){const [X,Y]=onTail(c,t,-c.q.t[0][2]*(1-t)*.35);shard(g,X,Y,c.wind+.95,w,l,[BASALT[0],BASALT[1],BASALT[2],BASALT[3]]);const [p,q]=onTail(c,t,0);g.rect(p-1,q-1,3,2,(Math.floor(c.ph*.6+t*9))%4?c.P.l:c.P.w)}},
+  head(g,c){const {x,y,r,P,ph}=c,b=y-r*.5,R=rng(5);for(let i=0;i<4;i++){const u=((ph*.035+i*.25)%1+1)%1,z=1.8+u*2.4;if(u<.86)g.lay(g.disc(g.mask(),x-2-u*17+sin(u*6+i)*1.5,b-11-u*7,z,z*.8),'#2a1a22',u<.4?'#5a3a40':'#443038',.9)}
+   {const m=g.mask(),n=g.mask(),z=Math.min(1.05,.5+c.len*.5);tongue(g,m,x,b-7,-1.62+sin(ph)*.05,11*z,3.9,1.1,ph,0);tongue(g,m,x-1,b-7,-2.1,8.5*z,2.3,.7,ph+1,0);tongue(g,m,x+1,b-7,-1.1,8.5*z,2.3,.7,ph+2,0);g.lay(m,P.o,P.l,1.05);tongue(g,n,x,b-7,-1.62+sin(ph)*.05,7.5*z,1.9,1.1,ph,0);g.fill(n,W)}cone(g,x,b+2.4,r*1.06,9.6,BASALT,P,ph,1);for(let i=0;i<7;i++){const u=(ph*.09+R())%1,s=(R()-.5)*32;g.rect(x+s*u,b-9-sin(u*PI)*8+u*9,u<.55?2:1,u<.55?2:1,i%3?P.l:P.w)}}},
+ gym8:{T:GLASS,sw:[[-1,20,3.1]],pal:{r:'#7a1a4a',o:'#d6336c',l:'#ff7a5c',p:'#ffcf9a',w:'#ffe9a8'},mid(g,c){const K=GLASS;for(const [t,s,a,w,l] of [[.72,.5,-.62,1.9,8],[.52,.4,-.72,2.4,11],[.3,.3,-.85,2.9,14],[.44,-.5,.8,2,8]]){const [X,Y]=onTail(c,t,s*c.q.t[0][2]*(1-t));shard(g,X,Y,c.wind-a*(s>0?-1:1)*(s>0?1:1),w,l,K)}},horns(g,c){const {x,y,r}=c,K=GLASS;shard(g,x-r*.62,y-r*.5,-2.42,2.7,13,K);shard(g,x+r*.62,y-r*.6,-.92,2.7,13.5,K);shard(g,x-r*.26,y-r*.82,-1.95,2.4,14.5,K);shard(g,x+r*.24,y-r*.84,-1.34,2.5,16,K)},
+  over(g,c){const n=Math.floor(c.ph*.7)%9;for(const [i,X,Y] of [[0,-.7,-1.5],[3,.5,-1.9],[6,.95,.2]])if(n===i||n===i+1){const x=c.x+X*c.r,y=c.y+Y*c.r;g.rect(x-2,y,5,1,W);g.rect(x,y-2,1,5,W)}}},
+ // it forges worlds, and they circle it
+ gym9:{sw:[[1.05,22,3.3],[-1,20,3.1]],horns:HORNS(['#8a5a14','#f2b53a','#fff0b0'],11),under(g,c){worlds(g,c,false)},over(g,c){worlds(g,c,true)}}
+});
+function worlds(g,c,front){if(c.flat)return;const {x,y,r,ph}=c,A=r+11.8,E=a=>[x+cos(a)*A,y+2+sin(a)*A*.36-cos(a)*4];for(let i=0;i<150;i++){const a=(front?0:PI)+i/150*PI,[X,Y]=E(a);if(Math.floor(i*.35+ph*.6)%6===0)continue;g.rect(X,Y,1,front?2:1,front?'#ffd873':'#a8762a')}for(let i=0;i<5;i++){const a=i/5*tau+ph*.07;if((sin(a)>0)!==front)continue;const [X,Y]=E(a);globe(g,X,Y,(front?3.4:2.5)+(i%3)*.45,i,c.P)}}
+// ---- Tide: water that moves like fire ----
+// A fin: a curved blade with a light edge
+const blade=(g,x,y,a,l,w,cv,k)=>{const m=g.mask(),h=g.mask();for(let i=0;i<=24;i++){const t=i/24,q=a+cv*t*t,X=x+cos(q)*l*t,Y=y+sin(q)*l*t;g.disc(m,X,Y,Math.max(.6,w*(1-t)**.8));if(t>.12)g.disc(h,X-sin(q)*w*.3*(1-t)*Math.sign(cv||1),Y+cos(q)*w*.3*(1-t)*Math.sign(cv||1),Math.max(.45,w*.28*(1-t)))}g.lay(m,k[0],k[1],1.05);g.fill(h,k[2])};
+const drops=(g,c,n,R)=>{for(let i=0;i<n;i++){const a=i*2.4+c.ph*.05,d=c.r+R+((c.ph*.5+i*3.3)%8),X=c.x+cos(a)*d,Y=c.y+sin(a)*d;g.rect(X,Y,i%3?1:2,i%3?1:2,i%2?W:c.P.l)}};
+// foam: bright, broken, always moving
+const foam=(g,c,F,n,k=W)=>{for(let i=0;i<=n;i++){const [X,Y]=F(i/n);if(Math.floor(i*.7+c.ph*1.2)%5===0)continue;g.rect(X-.5,Y-.5,2,i%3?1:2,k)}};
+const curl=(g,c,R,th,front)=>{const m=g.mask(),{x,y,P,ph}=c,E=a=>[x+cos(a)*R,y+3+sin(a)*R*.36-cos(a)*3];for(let i=0;i<=70;i++){const a=(front?0:PI)+i/70*PI,[X,Y]=E(a);g.disc(m,X,Y,th*(front?1:.72)*(.8+.35*sin(a*2+ph*.5)))}g.lay(m,P.r,front?P.o:mix(P.o,P.r,.45),1);for(let i=0;i<=80;i++){const a=(front?0:PI)+i/80*PI,[X,Y]=E(a);if(Math.floor(i*.5-ph*1.4+300)%7<4)g.rect(X,Y-th*.45,1,1,front?W:P.l)}};
+const bez=(A,B,C,D,t)=>{const u=1-t,k=i=>u*u*u*A[i]+3*u*u*t*B[i]+3*u*t*t*C[i]+t*t*t*D[i];return[k(0),k(1)]};
+// lightning, pixel by pixel, in two shapes that take turns
+const BOLT=[['....dyyd..','...dyWyd..','...yWyd...','..dyWyd...','..yWWyyyd.','.dyWWWWyd.','.yyyyWWy..','...dyWyd..','...yWyd...','..dyWyyd..','..yWWWWyd.','..dyyWWy..','....yWyd..','...dyWd...','...yWy....','..dyWd....','..yWy.....','..dWd.....','..yy......','..W.......'],['..dyyd....','..dyWyd...','...dyWyd..','...dyWyd..','.dyyyWWyd.','.dyWWWWy..','..yWWyyd..','..dyWyd...','...yWyd...','...dyWyd..','..dyyWWyd.','..yWWWWy..','..dyWWyd..','...yWyd...','...dyWd...','....yWyd..','....dyWd..','.....yWy..','.....dyd..','......W...']];
+const bolt=(g,X,Y,n,fl)=>{const R=BOLT[n&1];glyph(g,Math.round(X)-5,Math.round(Y),fl?R.map(r=>[...r].reverse().join('')):R,{W,y:'#ffe14d',d:'#c98a1a'})};
+Object.assign(EXT,{
+ swim2:{sw:[[1.35,14,2.8,-.5]],over(g,c){for(let i=0;i<3;i++){const u=((c.ph*.05+i*.34)%1+1)%1,[X,Y]=onTail(c,.45+u*.8,(i-1)*6.4),z=2.4*(1-u*.55);if(u<.85){g.lay(g.disc(g.mask(),X,Y,z),c.P.r,c.P.l,.7);g.set(X-.5,Y-.8,W)}}}},
+ // a wave breaks on its head
+ swim3:{crown(g,c){crestW(g,c,1)}},
+ swim4:{sw:[[-.9,20,2.9]],under(g,c){const {x,y,r,P,ph}=c,f=sin(ph)*.12;{const w=c.wind;blade(g,x+cos(w-1.35)*r*.7,y+sin(w-1.35)*r*.7,w-.62+f,r+13,3.7,.42,[P.r,P.o,P.p]);blade(g,x+cos(w+1.35)*r*.7,y+sin(w+1.35)*r*.7,w+.62-f,r+13,3.7,-.42,[P.r,P.o,P.p])}},crown(g,c){crestW(g,c,1.12)}},
+ // it carries its whirlpool with it
+ swim5:{sw:[[-.9,21,2.9]],under(g,c){curl(g,c,c.r+9.5,2.7,false)},crown(g,c){crestW(g,c,1.15)},over(g,c){curl(g,c,c.r+9.5,2.7,true);drops(g,c,6,9)}},
+ // the wave behind it is higher than Ember itself
+ swim6:{under(g,c){const {x,y,r,P,ph}=c,z=Math.min(1.05,.5+c.len*.5),w=sin(ph*.6)*1.2,A=[x-r-8,y+r+7],B=[x-r-21*z,y-r-9*z],C=[x-r*.4,y-r-21*z+w],D=[x+r+9*z,y-r*.8-2+w],m=g.mask(),F=t=>bez(A,B,C,D,t),N=t=>{const [a,b]=F(Math.max(0,t-.02)),[p,q]=F(Math.min(1,t+.02)),l=Math.hypot(p-a,q-b)||1;return[(p-a)/l,(q-b)/l]},TH=t=>lerp(6.4,1.5,t**1.1)+sin(t*PI)*1.6;
+   for(let i=0;i<=90;i++){const t=i/90,[X,Y]=F(t);g.disc(m,X,Y,TH(t))}g.lay(m,P.r,P.o,1.1);for(const [o,k] of [[-.62,P.l],[-.3,P.p],[.12,mix(P.o,P.r,.55)],[.5,mix(P.o,P.r,.3)]])for(let i=6;i<=84;i++){const t=i/90,[X,Y]=F(t),[p,q]=N(t);if(Math.floor(i*.32+o*7-ph*.7+200)%6===0)continue;g.set(X+q*TH(t)*o,Y-p*TH(t)*o,k)}
+   // claws of foam
+   for(let i=0;i<13;i++){const t=.34+i*.054,[X,Y]=F(t),[p,q]=N(t),s=TH(t),l=4.6+2.4*sin(i*1.9+ph*.8)+(i>8?1.5:0),h=g.mask();tongue(g,h,X+q*s*.72,Y-p*s*.72,Math.atan2(q,p)-.35+(i%2)*.5,l,1.9,.5,ph+i,0);g.lay(h,P.l,W,.6)}for(let i=-9;i<=9;i++){const Y=y+r+9+sin(i*1.1+ph)*.8;g.rect(x-r-8+i,Y,2,2,i%3?W:P.l)}foam(g,c,t=>{const u=.12+t*.84,[X,Y]=F(u),[p,q]=N(u);return[X+q*TH(u)*.9,Y-p*TH(u)*.9]},40)},crown(g,c){crestW(g,c,1)},over(g,c){drops(g,c,8,7);const {x,y,r,P}=c;for(let i=-9;i<=9;i++)g.rect(x+i*1.5,y+r+1.5+sin(i*.8+c.ph)*.9,2,i%3?1:2,i%2?W:P.l)}},
+ // a sea dragon: sail, fins and a fluke at the end of the tail
+ swim7:{under(g,c){const {x,y,r,P,ph}=c,f=sin(ph*.8)*.14,K=[P.r,P.o,P.p];web(g,x-r*.2,y+r*.4,[3.05+f,2.62+f,2.2+f],[r+13,r+11,r+5],K);web(g,x+r*.3,y+r*.5,[2.1-f,1.62-f,1.15-f],[r+4,r+7,r+4],K);const [X,Y]=onTail(c,.93);web(g,X,Y,[c.wind-.95,c.wind-.5,c.wind-.12],[11,12.5,6],K);web(g,X,Y,[c.wind+.95,c.wind+.5,c.wind+.12],[10,11.5,6],K)},
+  mid(g,c){const {P,ph}=c,nx=-c.wy,ny=c.wd,S=[[.06,13],[.24,15.5],[.42,13.5],[.6,10],[.77,6.5]].map(([t,h],i)=>{const w=c.q.t[0][2]*Math.pow(1-t,.75)*.6,[X,Y]=onTail(c,t,w*Math.sign(-1)*-1),q=h*Math.min(1.1,.5+c.len*.5)*(1+.05*sin(ph+i));return[X,Y,X+nx*q+c.wd*q*.42,Y+ny*q+c.wy*q*.42]});for(let i=0;i<4;i++){const [a,b,p,q]=S[i],[d,e,s,t]=S[i+1],mx=(p+s)/2-nx*2.6,my=(q+t)/2-ny*2.6;g.lay(g.poly(g.mask(),[[a,b],[p,q],[mx,my],[s,t],[d,e]]),P.r,i%2?P.o:mix(P.o,P.l,.5),1)}for(const [a,b,p,q] of S)for(let t=0;t<=1;t+=.05)g.set(lerp(a,p,t),lerp(b,q,t),t>.78?W:P.l);},
+  over(g,c){if(c.hide&4)return;const {x,y,r,P,ph}=c;for(const [X,Y,a,l,k] of [[-.55,-.62,-2.6,13,.5],[-.1,-.86,-2.15,11.5,.45],[.42,-.82,-1.7,9,.4]])blade(g,x+X*r,y+Y*r,a+sin(ph*.7+l)*.05,l,2.3,k,[P.r,W,P.l]);for(const s of [0,1]){const m=g.mask();for(let i=0;i<=16;i++){const t=i/16;g.disc(m,x+r*.72+t*11,y+r*.42+(s?1:-1)*(1.4+t*3.4)+sin(t*5+ph)*1.5,Math.max(.55,1.3*(1-t)))}g.lay(m,P.r,P.p,.5)}}},
+ // the deep: almost no light, except its own
+ swim8:{fopt:{still:1},aura:'#1d5fb8',dark:'#0b1534',eye:'#bffcff',eyeglow:'#1f7fa8',pal:{r:'#3f93f5',o:'#143272',l:'#1d4da0',p:'#0f1c3f',w:'#8ffcff'},fire:{r:'#2f86ea',o:'#0f2558',l:'#0b1a42',p:'#081230',w:'#0b1534'},
+  under(g,c){for(const [s,l,p] of [[9,31,0],[-9.5,29,2],[5,36,3.6]]){const m=g.mask(),L=room(c,c.wind+s*.045,l*c.len,-c.wd*s*.8);tongue(g,m,c.x,c.y,c.wind+s*.045,L,2.5,3*Math.sign(s),c.ph*.8+p,s*.8);g.lay(m,'#2f86ea','#143272',.9);for(let i=1;i<6;i++){const [X,Y]=tpt(c.x,c.y,c.wind+s*.045,L,2.5,3*Math.sign(s),c.ph*.8+p,s*.8,i*.17+.1);g.rect(X,Y,i%2?2:1,1,(Math.floor(c.ph*.6)+i)%5?'#5ce9ff':W)}}},
+  mid(g,c){for(let i=0;i<9;i++){const t=.2+i*.085,s=(i%2?1:-1)*(4.2-i*.36),[X,Y]=onTail(c,t,s),on=(Math.floor(c.ph*.7)+i)%5;g.rect(X-.5,Y-.5,i<5?2:1,i<5?2:1,on?'#5ce9ff':W)}},
+  head(g,c){const {x,y,r,ph}=c;g.lay(g.disc(g.mask(),x,y,r+.4),'#2f86ea','#0b1534',1.1);polar(g,c,r-.8,(a,d)=>{const s=-(cos(a)*c.wd+sin(a)*c.wy);return d>-2.4&&s>.45?'#1d4da0':d>-3.2&&s>.8?'#16387c':null});for(const [a,b] of [[-.62,.42],[-.4,.68],[-.1,.8],[.24,.76],[-.74,.08]])g.rect(x+a*r,y+b*r,1,1,(Math.floor(ph*.5)+a*9|0)%4?'#3fb8e0':W)},
+  over(g,c){const {x,y,r,ph}=c,w=sin(ph*.8)*1.4,X=x+r+6,Y=y-r-5.4+w;for(let q=0;q<2;q++)for(let j=-13;j<=13;j++)for(let i=-13;i<=13;i++){const d=Math.hypot(i,j);if(d>3.6&&d<(q?7:10)+sin(ph)*.6&&((i+j)&1)===0&&(q||(i&1)===0)){const px=X+i,py=Y+j,k=g.get(px,py);if(!k)g.set(px,py,q?'#1f7fa8':'#143a5e')}}
+   const m=g.mask();for(let t=0;t<=1;t+=.04)g.disc(m,x+1+t*(r+4.6),y-r+1-sin(t*PI*.78)*9+w*t,1.15);g.lay(m,'#2f86ea','#143272',.6);g.lay(g.disc(g.mask(),X,Y,4.4),'#1f7fa8','#5ce9ff',1.2);g.fill(g.disc(g.mask(),X-.3,Y-.3,2.4),W)}},
+ // the storm itself
+ swim9:{sw:[[1,22,3],[-.95,20,2.9]],pal:{r:'#3a49c8',o:'#4f7df5',l:'#9fd4ff',p:'#eef9ff',w:'#ffffff'},under(g,c){if(c.flat)return;const {x,y,r,ph}=c,B=[[-15,-6,6.5],[-9,-11,7.5],[0,-13.6,8.5],[9,-11.6,7.6],[16,-6.6,6]];for(const [k1,k2,o,s] of [['#1c2050','#2f3680',0,1],['#2f3680','#4a55b8',2.2,.78],['#4a55b8','#7f8ee8',4.2,.5]]){const m=g.mask();B.forEach(([a,b,z],i)=>g.disc(m,x+a+sin(ph*.35+i)*.8,y+b-r*.42+o*.6-1,z*s*1.12,z*s*.78));g.lay(m,k1,k2,1)}},
+  over(g,c){if(c.flat)return;const {x,y,r,ph}=c,n=Math.floor(ph*.55);for(const [i,X,Y] of [[0,-14,-4],[1,16,-5]]){if((n+i*2)%6===5)continue;bolt(g,x+X,y+Y-r*.3,(n>>1)+i,i);const p=x+X+(i?3:-3)*(((n>>1)+i)&1?-1:1),q=y+Y-r*.3+20;g.rect(p-3,q,6,1,'#ffe14d');g.rect(p-1,q-1,2,1,W)}for(let i=0;i<9;i++){const u=((ph*.16+i*.11)%1+1)%1;const X=x-20+i*5-u*4,Y=y-r*.2+u*24;for(let d=0;d<3;d++)g.set(X-d*.4,Y+d,d?'#6f9fff':'#c9e4ff')}}}
+});
+// a wave that breaks on top of the head: it grows out of the back, runs over the top and curls down in front
+function crestW(g,c,z){const {x,y,r,P,ph}=c,m=g.mask(),u=sin(ph*.8)*.05,A0=-2.75,A1=-.92,F=t=>{const a=lerp(A0,A1,t)+u,d=r+lerp(-.6,.5,t)+sin(t*PI)*1.9*z;return[x+cos(a)*d,y+sin(a)*d,a]},TH=t=>lerp(3.1,1.9,t)*z;for(let i=0;i<=44;i++){const t=i/44,[X,Y]=F(t);g.disc(m,X,Y,TH(t))}const [X1,Y1,a1]=F(1),e=lick(g,m,X1,Y1,a1+PI/2-.62,6.4*z,2*z,1.9+u*3,.6);
+ const d=g.dist(m),b=m.b;for(let j=b[1];j<=b[3];j++)for(let i=b[0];i<=b[2];i++){const n=j*g.w+i;if(!m[n])continue;const q=Math.hypot(i+.5-x,j+.5-y);g.c[n]=q<r-1?P.l:d[n]<=1.05&&q>r+.4?P.r:q<r+.9?mix(P.o,P.l,.5):P.o}
+ for(let i=2;i<=40;i++){const t=i/44,[X,Y]=F(t);if((i+Math.floor(ph))%9>1)g.set(X,Y+.3,P.l)}
+ // foam on its back and at the tip
+ for(let i=0;i<=46;i++){const t=.06+i/46*.94,[X,Y,a]=F(t),q=TH(t)*.86;g.rect(X+cos(a)*q-.5,Y+sin(a)*q-.5,2,i%3?1:2,W)}for(let i=0;i<3;i++){const t=.36+i*.24,[X,Y,a]=F(t),h=g.mask();lick(g,h,X+cos(a)*TH(t)*.7,Y+sin(a)*TH(t)*.7,a+.35,3.6*z,1.3*z,1.2);g.fill(h,W)}g.rect(e[0]-1,e[1]-1,2,2,W)}
+// a fin with a skin between its spines
+function web(g,x,y,A,L,k){const P=A.map((a,i)=>[x+cos(a)*L[i],y+sin(a)*L[i]]),pts=[[x,y]];P.forEach((p,i)=>{pts.push(p);if(P[i+1]){const q=P[i+1],a=(A[i]+A[i+1])/2,l=(L[i]+L[i+1])/2*.74;pts.push([x+cos(a)*l,y+sin(a)*l])}});g.lay(g.poly(g.mask(),pts),k[0],k[1],1.05);for(const [p,q] of P)for(let t=.1;t<=1;t+=.05)g.set(lerp(x,p,t),lerp(y,q,t),k[2])}
 // The comet itself. wind is where the flames point, len how long they are, wave how much they whip.
-function body(line,f,{wind=-2.6,len=1,wave=1,ph=0,expr='open',mouth='',wear:kit='',hot=0,second=''}={}){const ext=EXT[line+f]||{},{wear='',face='',back='',tint=null}=kit||{};
- const g=new G(BW),q=spec(line,f),P=ext.pal||(f<2?PAL.sun:PAL[line]),T=ext.T||ROCK,r=q.r,x=BC,y=BC,wd=cos(wind),wy=sin(wind),wv=wave*(line==='swim'&&f>1?1.9:line==='gym'&&f>1?.8:1.1),L=f>1?line:'';
- const tail=(k,kw,dl=0)=>{const m=g.mask();q.t.forEach(([s,l,w,p],i)=>tongue(g,m,x-wd*dl,y-wy*dl,wind+s*.035,Math.max(r*.6,l*len*k*(1+.07*sin(ph*1.3+p*2))),w*kw,wv,ph+p,s));return m};
- if(hot){const m=g.mask();q.t.forEach(([s,l,w,p])=>tongue(g,m,x,y,wind+s*.05,l*len*1.18,w*1.35,wv*1.2,ph*1.4+p+1,s*1.35));g.disc(m,x,y,r+1.6);g.fill(m,mix(P.r,BG,.45))}
- const c={x,y,r,wind,ph,P,T,wd,wy,wv,len,q},hide=HIDE[wear]||0;if(BACK[back]&&!STRAP[back])BACK[back](g,{x,y,r,wind,ph});if(ext.under)ext.under(g,c);if(L==='swim'&&(f===5||ext.ring))ring3(g,x,y,r,ph,P,false);
- if(L==='sun'&&f===5)for(let i=0;i<12;i++){const a=i/12*tau+ph*.12,d=Math.abs(Math.atan2(sin(a-wind),cos(a-wind)));if(d<.85)continue;const m=g.mask(),b=r+2.6,e=r+(i%2?4:6.6);for(let d=b;d<=e;d+=.4)g.disc(m,x+cos(a)*d,y+sin(a)*d,lerp(1.25,.6,(d-b)/(e-b)));g.fill(m,i%2?P.l:P.w)}
- let m=tail(1,1);g.disc(m,x,y,r+.4);g.lay(m,P.r,P.o);if(tint)for(let n=0;n<g.c.length;n++)if(g.c[n]===P.r){const u=Math.floor(Math.hypot(n%BW-x,(n/BW|0)-y)/4-ph*.5),k=tint.length;g.c[n]=mix(P.r,tint[(u%k+k)%k],.74)}
- m=tail(.72,.62,-1);g.disc(m,x+wd*-.8,y-wy*.4,r-1.2);g.fill(m,P.l);
- if((f>3||hot)&&!ext.dark){m=g.mask();const t=q.t[0];tongue(g,m,x,y,wind,t[1]*len*.46,t[2]*.36,wv,ph,0);g.fill(m,L==='gym'?P.w:L==='sun'?P.p:P.w)}
- if(L==='run'&&f>3){m=g.mask();q.t.slice(1).forEach(([s,l,w,p])=>tongue(g,m,x+wd*r*.4,y+wy*r*.4,wind+s*.035,l*len*.8,.8,wv,ph+p,s));g.fill(m,P.w)}
- if(second){const Q=second===line?{r:P.o,l:W}:PAL[second];m=g.mask();q.t.slice(1).forEach(([s,l,w,p])=>tongue(g,m,x,y,wind+s*.035,Math.max(r*.6,l*len*(1+.07*sin(ph*1.3+p*2))),w,wv,ph+p,s));for(let n=0;n<m.length;n++)if(m[n]&&Math.hypot(n%BW+.5-x,(n/BW|0)+.5-y)<r*1.12)m[n]=0;g.lay(m,Q.r,Q.l)}
+function body(line,f,{wind=-2.6,len=1,wave=1,ph=0,expr='open',mouth='',wear:kit='',hot=0,second='',up=0,flat=0,ek=''}={}){const ext=EXT[line+f]||{},{wear='',face='',back='',tint=null}=kit||{};
+ const g=new G(BW),q=spec(line,f),P=ext.pal||(f<2?PAL.sun:PAL[line]),T=ext.T||ROCK,r=q.r,x=BC,y=BC,wd=cos(wind),wy=sin(wind),wv=wave*(line==='swim'&&f>1?1.9:line==='gym'&&f>1?.8:1.1),L=f>1?line:'',hide=HIDE[wear]||0,FP=ext.fire||P;
+ const c={x,y,r,wind,ph,P,T,wd,wy,wv,len,q,f,hide,line,ext,up,flat};c.L=room(c,wind,q.t[0][1]*len);
+ // blazing: a second, wider fire stands behind the first, dark at its rim and glowing towards the middle
+ if(hot){const m=g.mask(),h={...c,ph:ph*1.35+1};q.t.forEach(([s,l,w,p])=>tongue(g,m,x,y,wind+s*.05,room(c,wind+s*.05,l*len*1.2,-wd*s),w*1.42,wv*1.2,ph*1.4+p+1,s*1.35));if(ext.sw)sweep(g,m,h,ext.sw,1.16,1.5);g.disc(m,x,y,r+2.4);const d=g.dist(m),R=ext.aura||FP.r,K=[mix(R,BG,.72),mix(R,BG,.46),mix(R,BG,.18),mix(R,P.o,.22)];for(let n=0;n<m.length;n++)if(m[n])g.c[n]=d[n]<=1.1?K[0]:d[n]<=2.6?K[1]:d[n]<=4.6?K[2]:K[3]}
+ if(BACK[back]&&!STRAP[back])BACK[back](g,{x,y,r,wind,ph});if(ext.under)ext.under(g,c);
+ // the second flame, in the colours of the sport you do most after this one, comes out from behind
+ if(second){const Q=second===line?{r:FP.o,o:FP.l,l:FP.p,p:W,w:W}:PAL[second],m=g.mask();for(const [s,l,w,p] of q.t.slice(1,3))tongue(g,m,x,y,wind+s*.052,room(c,wind+s*.052,Math.max(r*.6,l*len*(1.28+.07*sin(ph*1.3+p*2))),-wd*s),w*1.12,wv,ph+p,s);const d=g.dist(m);for(let n=0;n<m.length;n++)if(m[n])g.c[n]=d[n]<=1.1?Q.r:d[n]<=2?Q.o:Q.l}
+ fire(g,c,second||ext.solo?[q.t[0]]:q.t,FP,ext.fopt);if(tint)for(let n=0;n<g.c.length;n++)if(g.c[n]===FP.r){const u=Math.floor(Math.hypot(n%BW-x,(n/BW|0)-y)/4-ph*.5),k=tint.length;g.c[n]=mix(FP.r,tint[(u%k+k)%k],.74)}
+ let m;if((f>1||hot)&&!ext.dark&&!ext.nocore){const t=q.t[0];m=g.mask();tongue(g,m,x,y,wind,c.L*(f>3?.62:.66),t[2]*(f>3?.4:.42),wv,ph,0);g.fill(m,FP.p);if(f>3||hot||L==='gym'){m=g.mask();tongue(g,m,x,y,wind,c.L*(f>3?.42:.48),t[2]*(f>3?.2:.24),wv,ph,0);g.fill(m,FP.w)}}
+ if(L==='run'&&f>3&&ext.sw&&ext.solo){m=g.mask();sweep(g,m,c,ext.sw,.82,.1);g.fill(m,FP.w)}else if(L==='run'&&f>3&&!second){m=g.mask();q.t.slice(1).forEach(([s,l,w,p])=>tongue(g,m,x+wd*r*.4,y+wy*r*.4,wind+s*.035,room(c,wind+s*.035,l*len,-wd*s)*.8,.8,wv,ph+p,s));g.fill(m,FP.w)}
  if(ext.mid)ext.mid(g,c);
  if(tint&&f>5){const E=[],k=tint.length;for(let n=BW;n<g.c.length-BW;n++)if(g.c[n]&&g.c[n]!==W&&(!g.c[n-1]||!g.c[n+1]||!g.c[n-BW]||!g.c[n+BW])){const a=n%BW-x,b=(n/BW|0)-y;if(a*wd+b*wy>r*.5)E.push([n,Math.floor(Math.hypot(a,b)/4-ph*.5)])}for(const [n,u] of E)g.c[n]=mix(g.c[n],tint[(u%k+k)%k],.74)}
  if(STRAP[back]){const keep=g.c.slice(),hd=g.disc(g.mask(),x,y,r+.9);BACK[back](g,{x,y,r,wind,ph});for(let n=0;n<keep.length;n++)if(hd[n])g.c[n]=keep[n]}
+ // the head: a ball with light from the front and a warm shade towards the tail
+ if(!ext.dark&&!ext.nohead){const hd=g.disc(g.mask(),x,y,r-.7);for(let j=Math.floor(y-r);j<=y+r;j++)for(let i=Math.floor(x-r);i<=x+r;i++){const n=j*BW+i;if(!hd[n])continue;const u=(i+.5-x)/r,v=(j+.5-y)/r,s=-(u*wd+v*wy)*.55-v*.6;g.c[n]=s>.66?P.p:s>-.42?P.l:mix(P.l,P.o,.6)}}
  const fx=x-wd*r*.22,fy=y-wy*r*.24+(f>1?.5:0);
- if(L==='gym'){ // cooled rock closes around the head, form by form
-  const hd=g.disc(g.mask(),x,y,r+.4),rk=g.mask(),cut=[0,0,.42,.12,-.6,-2][Math.min(5,f)],d=g.dist(hd);for(let j=0;j<BW;j++)for(let i=0;i<BW;i++){const n=j*BW+i;if(!hd[n])continue;const u=(i+.5-x)/r,v=(j+.5-y)/r,back=u*wd+v*wy;if((v>cut||(f>2&&back<-.62)||(f>3&&v<-.72))&&back<(f>3?.55:.75))rk[n]=1}
-  for(let n=0;n<rk.length;n++)if(rk[n]){const u=(n%BW+.5-x)/r,v=((n/BW|0)+.5-y)/r,s=u*.45-v*.75;g.c[n]=d[n]<=1.1?T[0]:s>.35?T[3]:s>-.1?T[2]:T[1]}
-  if(f>2)[[.1,.62,.5,.9],[-.55,.35,-.3,.75],[.72,.1,.5,.5]].slice(0,f-1).forEach(([a,b,c,e],i)=>{for(let t=0;t<=1;t+=.12){const X=x+lerp(a,c,t)*r+(t>.4&&t<.7?1:0),Y=y+lerp(b,e,t)*r;if(rk[Math.floor(Y)*BW+Math.floor(X)])g.set(X,Y,t<.5?P.w:P.l)}});
- }
- if(L==='gym'&&(f===5||ext.horns)&&!(hide&4))for(const [a,k] of [[-2.0,-1],[-.95,1]]){const m=g.mask();for(let t=0;t<=1;t+=.06){const d=r-1+t*9,q=a+k*t*t*.38-(k>0?t*t*.75:0);g.disc(m,x+cos(q)*d,y+sin(q)*d,lerp(3.1,.8,t))}g.lay(m,ext.gold?'#b8862a':T[0],ext.gold?'#ffd873':T[3])}
+ if(L==='gym')stone(g,c,ext);
  if(ext.head&&!(ext.cone&&hide&2))ext.head(g,c);
- m=g.disc(g.mask(),fx,fy,r*.7,r*.6);if(!ext.dark)g.fill(m,P.p);
- if(L==='gym'&&f>3){const e=g.disc(g.mask(),fx,fy,r*.7+1,r*.6+1);for(let n=0;n<e.length;n++)if(e[n]&&!m[n]&&T.includes(g.c[n]))g.c[n]=P.o}
- if(L==='sun'&&f>3&&!ext.nocrown&&!(hide&1)){const b=y-r*.78;[[-3.4,3.6],[.6,6],[4.4,4]].forEach(([o,h])=>{const t=g.mask();g.poly(t,[[x+o-1.9,b+Math.abs(o)*.22],[x+o+.3,b-h+Math.abs(o)*.1],[x+o+2,b+Math.abs(o)*.22]]);g.fill(t,W)});g.rect(x-4,b+.4,9,1,P.w)}
- if(L==='swim'&&f>2){m=g.poly(g.mask(),[[x-1,y-r*.8],[x-5-wave*sin(ph)*.6,y-r-4.6-(f>3?1.4:0)],[x+4,y-r*.7]]);g.lay(m,P.r,P.l)}
- if(L==='swim'&&f>3&&f!==8)for(let i=0;i<7;i++){const a=-2.5+i*.3;g.rect(x+cos(a)*(r+.2),y+sin(a)*(r+.2),i%2?1:2,1,W)}
+ m=g.disc(g.mask(),fx,fy,r*.7,r*.6);if(!ext.dark)for(let j=Math.floor(fy-r);j<=fy+r;j++)for(let i=Math.floor(fx-r);i<=fx+r;i++){const n=j*BW+i;if(!m[n])continue;const u=(i+.5-fx)/(r*.7),v=(j+.5-fy)/(r*.6),s=(u*wd+v*wy)*-.5-v*.6;g.c[n]=f>1&&s<-.52?mix(P.p,P.l,.55):f>1&&s>.6?mix(P.p,W,.75):P.p}
+ if(L==='gym'&&f>3){const e=g.disc(g.mask(),fx,fy,r*.7+1,r*.6+1);for(let n=0;n<e.length;n++)if(e[n]&&!m[n]&&T.includes(g.c[n]))g.c[n]=(n+Math.floor(ph))%5?P.o:P.w}
  // face
  const big=f>1,gap=f===0?2:f===1?2:r>8?3:r>6.6?2.6:2,ex=Math.round(fx+.4-gap)-(f===0?0:0),ey=Math.round(fy-(big?1.4:1)),X2=Math.round(fx+.4+gap),h=f===0?1:r>7.6?3:2,wE=r>9.5?2:1;
- const EY=ext.eye||K,dot=(a,b,w,e,k)=>g.rect(a,b,w,e,k);
- [ex,X2].forEach((e,i)=>{const o=i?1:-1;if(expr==='zz')dot(e-1,ey+1,2+wE,1,EY);else if(expr==='closed')dot(e-(i?0:1),ey+1,2+(wE-1),1,EY);else if(expr==='glare'||expr==='burn'){dot(e,ey+1,wE,Math.max(1,h-1),EY);if(f>0){dot(e-(i?0:wE===2?0:1),ey,wE+1,1,EY);if(big)g.set(i?e+wE:e-1,ey-1,EY)}}else dot(e,ey,wE,h,EY);if(wE===2&&expr==='open')g.set(e+1,ey,W)});
+ const EY=ek||ext.eye||K,dot=(a,b,w,e,k)=>g.rect(a,b,w,e,k);if(ext.eyeglow&&expr!=='closed'&&expr!=='zz')for(const e of [ex,X2])g.rect(e-1,ey,wE+2,h,ext.eyeglow);
+ [ex,X2].forEach((e,i)=>{const o=i?1:-1;if(expr==='zz')dot(e-1,ey+1,2+wE,1,EY);else if(expr==='closed')dot(e-(i?0:1),ey+1,2+(wE-1),1,EY);else if(expr==='glare'||expr==='burn'){dot(e,ey+1,wE,Math.max(1,h-1),EY);if(f>0){dot(e-(i?0:wE===2?0:1),ey,wE+1,1,EY);if(big)g.set(i?e+wE:e-1,ey-1,EY)}}else dot(e,ey,wE,h,EY);if(wE===2&&expr==='open'&&!ek)g.set(e+1,ey,W)});
  const mx=Math.round(fx+.4),my=ey+h+1;if(big){if(mouth==='roar'){dot(mx-1,my,3,2,EY);dot(mx-1,my,3,1,W);dot(mx-1,my+1,3,1,EY)}if(mouth==='smirk'){dot(mx-1,my,3,1,ext.dark?EY:P.r);g.set(mx+2,my-1,ext.dark?EY:P.r)}if(mouth==='grit')dot(mx-1,my,3,1,EY)}
- if(ext.over&&!(ext.crest&&hide&2))ext.over(g,c);if(L==='swim'&&(f===5||ext.ring))ring3(g,x,y,r,ph,P,true);
- if(L==='run'&&f===5){const a0=wind+PI;for(let a=-1;a<=1;a+=.05){const R=r+3.2-Math.abs(a)*.6;g.set(x+cos(a0+a)*R,y+sin(a0+a)*R,Math.abs(a)>.72?P.l:P.w)}}
+ if(ext.crown&&!(hide&1))ext.crown(g,c);if(ext.over&&!(ext.crest&&hide&2))ext.over(g,c);
  const hd={x,y,r,ex,X2,ey,h,fx,fy,wind,ph,wE,dark:!!ext.dark};if(FACE[face])FACE[face](g,hd);if(WEAR[wear])WEAR[wear](g,hd);
  return g}
-function ring3(g,x,y,r,ph,P,front){for(let i=0;i<90;i++){const a=i/90*tau;if((sin(a)>0)!==front)continue;if(Math.floor((a+ph*.35)/tau*14)%4===3)continue;const X=x+cos(a)*(r+6),Y=y+2.5+sin(a)*4.6-cos(a)*2;g.set(X,Y,front?W:P.o);if(front)g.set(X,Y+1,P.l)}}
 // Outfits sit on the head, so the flames always stream out behind them.
 // HIDE: what a form has on its own head that makes room. 1 the white flames of the Sun path, 2 the Volcano's cone and the Phoenix's crest, 4 horns.
 const HIDE={cap:7,phones:1,wizard:7,party:7,cat:7,horns:7,santa:7,tophat:7,beanie:7,viking:7,samurai:7,forge:7,crown:1,frost:1,coral:1,weeks:0,bandana:7,bucket:7,pirate:7,ninja:7,astro:7,flower:0};
@@ -284,12 +437,12 @@ return{name:'Empyrean',fig,AN,idle,near,sky,tint(c){mc=c||null},skyAt:{strike:18
 // draws one moment. o: line, f, to (next form), heat, wear, t (clock), p (a pose from ANIM)
 function draw(o){const g=wide(),line=o.p&&o.p.ev&&o.toLine||o.line||'sun',{f=3,heat=2,wear='',t=0}=o,p=o.p,H=HEAT[p?2:heat],ff=p&&p.ev?(o.to??Math.min(9,f+1)):f,P=(EXT[line+ff]||{}).pal||(ff<2?PAL.sun:PAL[line]),sec=ff>6?o.second||'':'',nk=p&&p.ev?0:o.marks||0;
  const bob=p?0:sin(t*.42*(heat===3?1.6:1))*(heat===0?o.zz?1.2:.4:1.4),q={x:33,y:H.y+bob*(o.zz?.5:1),s:o.zz?[1-bob*.022,1+bob*.03]:[1-bob*.012,1+bob*.012],w:UP+(p?0:sin(t*.3)*.08),l:H.l,e:o.zz?'zz':H.e||(!p&&t%26>23?'closed':'open'),m:H.m||'',hot:H.hot,...(p||{})};if(q.x===undefined)q.x=33;q.x+=1+(o.dx||0);if(o.near)SP[10].near(g,o.near,t);const r=spec(line,ff).r;if(!q.dv&&q.y+r*q.s[1]>GR+1)q.y=GR+1-r*q.s[1];
- if(q.im&&ff>=(q.hi||0)){const C=o.hit&&o.hit.im,[a,b]=C?q.im===1?[C[0],C[1]]:[C[2],C[3]]:q.im===1?[W,K]:[K,W];g.c.fill(a);g.bg=a;if(o.hit&&o.hit.pat)o.hit.pat(g,b,q,q.im);else FX.lines(g,b,q.im===1?26:20,q.im*7+3,q.x,q.y-2,17);place(g,body(line,ff,{wind:q.w,len:q.l,ph:t*.8,expr:'burn',wear}),q.x+(q.sh||0),q.y,q.s[0],q.s[1],()=>b);const z=Math.max(1,Math.round(r*.3)),fx=q.x+r*.25*q.s[0],k=a;for(const s of [-1,1]){const X=Math.round(fx+s*r*.42*q.s[0]);g.rect(X-1,q.y-1,z+1,z,k);g.set(s<0?X-1:X+z-1,q.y-1,b)}return g}
+ if(q.im&&ff>=(q.hi||0)){const C=o.hit&&o.hit.im,[a,b]=C?q.im===1?[C[0],C[1]]:[C[2],C[3]]:q.im===1?[W,K]:[K,W];g.c.fill(a);g.bg=a;if(o.hit&&o.hit.pat)o.hit.pat(g,b,q,q.im);else FX.lines(g,b,q.im===1?26:20,q.im*7+3,q.x,q.y-2,17);place(g,body(line,ff,{wind:q.w,len:q.l,ph:t*.8,expr:'burn',wear,flat:1}),q.x+(q.sh||0),q.y,q.s[0],q.s[1],()=>b);const z=Math.max(1,Math.round(r*.3)),fx=q.x+r*.25*q.s[0],k=a;for(const s of [-1,1]){const X=Math.round(fx+s*r*.42*q.s[0]);g.rect(X-1,q.y-1,z+1,z,k);g.set(s<0?X-1:X+z-1,q.y-1,b)}return g}
  if(!o.bare&&!q.dv&&!q.gone)shadow(g,q.x-1,Math.round((r+2)*(1-cl((GR-r-q.y)/46)*.75)));if(ff>7&&!o.bare&&heat)GROUND[line](g,q.x-1,t,P);
  if(q.ball){const m=g.disc(g.mask(),33+(o.dx||0),27,q.ball);g.lay(m,P.p,W,1.6);if(q.ball>8)FX.star(g,33+(o.dx||0),27,20,P);return g}
  if(q.sp)FX.speed(g,mix(P.l,BG,.35),9,Math.round(q.y)+3,q.sp);if(q.st)FX.star(g,q.x,q.y+(q.ev||q.y<30?0:3),q.st,P);if(q.r)FX.ring(g,q.x-1,q.r,P);if(q.k){if(p&&!p.ev&&ff>5)FIN[line](g,q.x,q.k,P);FX.shards(g,q.x,q.k,P)}
  if(!q.gone&&(!p||q.l>.9))crumbs(g,line,ff,q.x,q.y,q.w,q.l,t,heat===0&&!p?0:o.spark?16:q.hot?12:7,o.spark);
- const tint=H.dim&&!p&&!o.zz?c=>mix(c,'#2c211e',H.dim):q.fl?c=>mix(c,W,q.fl):null;const M=q.mv&&{P,r,ff,n:Math.max(1,ff>>1),body:()=>body(line,ff,{second:sec,wind:q.w,len:q.l,ph:t*H.v,expr:q.e,wear})};if(M)MV[q.mv](g,q,M,0);if(!q.gone){orbit(g,q.x,q.y,r,nk,t,P,false,o.stars||0);const keep=q.dv&&g.c.slice();place(g,body(line,ff,{second:sec,wind:q.w,len:q.l,wave:H.wv,ph:t*H.v,expr:q.e,mouth:q.m,wear,hot:q.hot}),q.x+(q.sh||0),q.y,q.s[0],q.s[1],tint);if(keep)for(let n=(GR+2+g.my)*g.w;n<keep.length;n++)g.c[n]=keep[n];orbit(g,q.x,q.y,r,nk,t,P,true)}if(M)MV[q.mv](g,q,M,1);if(o.spark&&(heat||p)&&!q.gone)glints(g,q.x,q.y,r,q.w,spec(line,ff).t[0][1]*q.l,t,o.spark);
+ const tint=H.dim&&!p&&!o.zz?c=>mix(c,'#2c211e',H.dim):q.fl?c=>mix(c,W,q.fl):null;const M=q.mv&&{P,r,ff,n:Math.max(1,ff>>1),body:()=>body(line,ff,{second:sec,wind:q.w,len:q.l,ph:t*H.v,expr:q.e,wear})};if(M)MV[q.mv](g,q,M,0);if(!q.gone){orbit(g,q.x,q.y,r,nk,t,P,false,o.stars||0);const keep=q.dv&&g.c.slice();place(g,body(line,ff,{second:sec,wind:q.w,len:q.l,wave:H.wv,ph:t*H.v,expr:q.e,mouth:q.m,wear,hot:q.hot,up:p?0:q.y,ek:o.ek}),q.x+(q.sh||0),q.y,q.s[0],q.s[1],tint);if(keep)for(let n=(GR+2+g.my)*g.w;n<keep.length;n++)g.c[n]=keep[n];orbit(g,q.x,q.y,r,nk,t,P,true)}if(M)MV[q.mv](g,q,M,1);if(o.spark&&(heat||p)&&!q.gone)glints(g,q.x,q.y,r,q.w,spec(line,ff).t[0][1]*q.l,t,o.spark);
  if(q.pu!==undefined)FX.pull(g,q.x,q.y,q.pu,P);return g}
 // ---- the second move: every second tap, each path does what it does best. A pose names an effect (mv) and how far it is (u). n is its strength, 1 to 4, and grows with the form.
 // k is 0 behind Ember and 1 in front. gone: Ember is out of the picture. dv: whatever is below the ground is under water. hi: forms below this one skip the impact frame.
@@ -455,7 +608,10 @@ function sky(cx,w,h,ox,oy,k){cx.clearRect(0,0,w,h);const R=rng(7),far=Math.hypot
   for(let i=0;i<70;i++){const x=R()*w,y=h*(1.1-((k*(.5+R())+R())%1)*1.2),p=(sin(k*30*(.5+R())+i)+1)/2;cx.globalAlpha=cl((1-k)*2.4)*p;px(x,y,i%5?1:2,PX[i%7])}cx.globalAlpha=1}
 return{name:r13('Fnatenry'),fig,AN:{strike,feed,evolve,tap,tap2,tap3,spin,greet},idle,near,sky,tint(c){mc=c||null},skyAt:{strike:13,evolve:93,greet:14},snd:{strike:'y_break',feed:'y_open',evolve:'y_theme',tap:'y_tap',tap2:'y_bow',tap3:'y_chime',spin:'y_spin',greet:'y_greet',xp:'y_xp',level:'y_level'},face:[16,13],land:1.72,wait:2700,edge:Q4,cam:66,wide:71,sm:{z:.7,len:.9,crown:.9},zy:28.5}})();
 const SP={10:TOPF,11:LAST};
-function still(line,f,ink,full){const Q=full&&f>9&&SP[f].cam,g=Q?new G(S+22,S+22,11,10):new G(S);if(Q)place(g,SP[f].fig({beat:.8}),28,30);else if(f>9)place(g,SP[f].fig({beat:.8,...SP[f].sm}),28,SP[f].zy||30);else{const q=spec(line,f),b=body(line,f,{ph:2}),k=f<2?1.5:1.08;place(g,b,28+q.t[0][1]*.32*k,28+q.t[0][1]*.2*k,k,k)}
+// a path form in the middle of a square that is big enough for all of it
+function portrait(line,f,ink,full){const b=body(line,f,{ph:2,flat:ink||!full?1:0}).c;let x0=BW,x1=0,y0=BW,y1=0;b.forEach((k,i)=>{if(k){const x=i%BW,y=i/BW|0;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}});
+  const n=Math.max(S,x1-x0+3,y1-y0+3),ox=Math.round((x0+x1+1-n)/2),oy=Math.round((y0+y1+1-n)/2),o=[];for(let y=0;y<n;y++){const r=[];for(let x=0;x<n;x++){const X=x+ox,Y=y+oy,k=X>=0&&Y>=0&&X<BW&&Y<BW?b[Y*BW+X]:null;r.push(k&&ink?ink:k)}o.push(r)}return o}
+function still(line,f,ink,full){const Q=full&&f>9&&SP[f].cam,g=Q?new G(S+22,S+22,11,10):new G(S);if(Q)place(g,SP[f].fig({beat:.8}),28,30);else if(f>9)place(g,SP[f].fig({beat:.8,...SP[f].sm}),28,SP[f].zy||30);else if(f>1)return portrait(line,f,ink,full);else{const q=spec(line,f);place(g,body(line,f,{ph:2}),28+q.t[0][1]*.48,28+q.t[0][1]*.3,1.5,1.5)}
   const o=[];for(let y=0;y<g.h;y++)o.push(g.c.slice(y*g.w,y*g.w+g.w).map(c=>c&&ink?ink:c));return o}
 return{stage,still,ANIM,SP,NAMES,PAL,WEAR,G,mix,GR,F,HEAT,BW,MX,HIDE,FACE,BACK,STRAP}})();
 // Looks that do more than sit on Ember: outfits that move, buddies, auras, scenes, relics that grow in four stages, and what each adds to a strike.

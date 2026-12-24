@@ -2,9 +2,10 @@
 const VERSION = 'ember-v26';
 // What the update pop-up and the Android notification say about this version: up to five short lines.
 const NOTES = [
+  'All 32 forms drawn anew: bigger fire, real horns, wings, waves and planets',
+  'The vault is a fighter select now: tap a form, see it large, wear it',
   'Ember and Berry visit each other: send Ember over in a chat message',
-  'Tap the guest for a greeting, marshmallows, a flower crown and a night light',
-  'A bridge between their worlds: one part for every week you both reach your goal',
+  'Greetings, marshmallows and a bridge you build together, week by week',
   'Three gifts only the two of you can earn'
 ];
 const FILES = [
