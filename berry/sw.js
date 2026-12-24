@@ -2,7 +2,7 @@
 const VERSION = 'berry-v8';
 // What the update pop-up says about this version: up to five short lines.
 const NOTES = [
-  'A brand-new Berry who grows up like in a fairy tale, from seed to queen',
+  'A brand-new Berry who grows up like in a fairy tale, with a little storybook film',
   'A closet for her gowns and 375 looks: bows, tiaras, wings, scenes and little friends',
   'Soft music and sounds for every flavour',
   'Pick your own three workouts from 143',
