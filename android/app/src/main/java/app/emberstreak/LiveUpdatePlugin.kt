@@ -1,6 +1,8 @@
 package app.emberstreak
 
 import android.content.Intent
+import android.os.Handler
+import android.os.Looper
 import android.os.SystemClock
 import com.getcapacitor.JSArray
 import com.getcapacitor.JSObject
@@ -15,6 +17,7 @@ import java.util.concurrent.Executors
  * Keeps the app up to date, for the page's update pop-up.
  *
  * Screens: WebFiles downloads new website files, and reload() shows them without installing anything.
+ * A look that failed is tried again soon while the app is open, and as soon as it is opened again.
  * App file: AppFile finds a newer APK on GitHub and hands it to Android, for changes to this Kotlin code.
  * UpdateJob looks for both while the app is closed and posts a notification.
  */
@@ -26,6 +29,8 @@ class LiveUpdatePlugin : Plugin() {
     @Volatile private var lastError: String? = null
     @Volatile private var installAfterResume = false
     @Volatile private var installing = false
+    private val main = Handler(Looper.getMainLooper())
+    @Volatile private var failed = 0
     private val web by lazy { WebFiles(context) { servedDir() } }
     private val app by lazy { AppFile(context) }
 
@@ -57,11 +62,12 @@ class LiveUpdatePlugin : Plugin() {
             installAfterResume = false
             if (app.allowed()) startInstall()
         }
-        if (SystemClock.elapsedRealtime() - lastCheck > RECHECK_MS) checkAsync(null)
+        if (lastCheck == 0L || SystemClock.elapsedRealtime() - lastCheck > RECHECK_MS) checkAsync(null)
     }
 
     override fun handleOnDestroy() {
         visible = false
+        main.removeCallbacksAndMessages(null)
         AppFile.listener = null
         super.handleOnDestroy()
     }
@@ -109,8 +115,10 @@ class LiveUpdatePlugin : Plugin() {
                 }
                 checkedAt = System.currentTimeMillis()
                 lastError = null
+                failed = 0
             } catch (e: Exception) {
                 lastError = e.message ?: e.javaClass.simpleName
+                retry()
             }
             try {
                 call?.resolve(state())
@@ -118,6 +126,14 @@ class LiveUpdatePlugin : Plugin() {
                 call?.reject(e.message ?: "Update check failed")
             }
         }
+    }
+
+    /** No connection, or it broke off. What has arrived is kept, so every try gets further. */
+    private fun retry() {
+        lastCheck = 0L
+        val wait = RETRY_MS[minOf(failed++, RETRY_MS.size - 1)]
+        main.removeCallbacksAndMessages(null)
+        main.postDelayed({ if (visible) checkAsync(null) }, wait)
     }
 
     /** Tells the page which version it shows and whether a newer one is waiting. */
@@ -234,6 +250,7 @@ class LiveUpdatePlugin : Plugin() {
 
     companion object {
         private const val RECHECK_MS = 30 * 60 * 1000L
+        private val RETRY_MS = longArrayOf(15_000L, 45_000L, 120_000L, 300_000L)
 
         /** True while the app is on screen: the page tells about updates itself then. */
         @Volatile

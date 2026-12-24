@@ -719,6 +719,22 @@ header{position:relative;z-index:3}header .ghost{background:rgba(11,11,11,.86)}h
 .wfull #wback{display:flex;white-space:nowrap;align-items:center;gap:9px;position:fixed;left:50%;translate:-50% 0;bottom:max(26px,calc(env(safe-area-inset-bottom,0px) + 14px),calc(var(--safe-area-inset-bottom,0px) + 14px));height:46px;padding:0 18px 0 15px;border:0;border-radius:23px;background:rgba(11,11,11,.66);color:var(--ink);font:800 15px/1 Archivo,sans-serif;z-index:5}#wback svg{width:14px;height:14px}
 }
 @media(max-width:879px) and (prefers-reduced-motion:no-preference){.wfull #wback{animation:wbk .4s .5s both}@keyframes wbk{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}}
+#fosec{padding:10px 14px}#fobtn{display:grid;grid-template-columns:118px minmax(0,1fr) auto;gap:13px;align-items:center;width:100%;padding:0;border:0;background:none;color:var(--ink);text-align:left}#focv0{width:118px;height:56px;border-radius:9px;image-rendering:pixelated;display:block;background:#05060f}
+#fobtn b{display:block;font:800 18px/1.12 Archivo,sans-serif}#fobtn small{display:block;margin-top:3px;font:500 12.5px/1.25 'JetBrains Mono',monospace;color:var(--dim)}#fobtn em{font:800 20px/1 Archivo,sans-serif;font-style:normal;color:var(--dim)}#fost0{display:block;width:180px;max-width:100%;height:auto;aspect-ratio:9;image-rendering:pixelated;margin-top:6px}
+#fobtn.due #focv0{box-shadow:0 0 0 2px var(--fc,#c8ccff);animation:fodue 1.2s steps(2) infinite}@keyframes fodue{50%{box-shadow:0 0 0 2px #fff}}.calm #fobtn.due #focv0{animation:none}#fosec[data-w=n]{--fc:#c8ccff}#fosec[data-w=a]{--fc:#ffdf8a}#fosec[data-w=b]{--fc:#ff9ae0}#fosec[data-w=r]{--fc:#ff7a5a}#fobtn.due small{color:var(--fc)}
+.fon{grid-column:1/-1;display:flex;align-items:center;gap:7px;margin:7px 0 0;font:600 14px/1.25 Archivo,sans-serif;color:#c8ccff}.fon svg{width:16px;height:16px;flex:none}#fopk{position:fixed;right:10px;bottom:calc(59px + max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px)));width:120px;height:78px;image-rendering:pixelated;pointer-events:none;z-index:4}@media(min-width:880px){#fopk{bottom:0}}
+#fosaw{padding:0;overflow:hidden;background:#061a22;border-color:#8a6a2a}#fosawb{display:block;width:100%;padding:0 14px 13px;border:0;background:none;color:#f4fffb;text-align:center}#fosawc{display:block;width:calc(100% + 28px);margin:0 -14px 8px;aspect-ratio:1/.56;image-rendering:pixelated}#fosawb .lb{color:#ffdf8a}#fosawb b{display:block;font:900 23px/1.12 Archivo,sans-serif;margin:3px 0 2px}#fosawb small{display:block;font:600 15px/1.35 Archivo,sans-serif;color:#a8d8d8}#fosawn{display:flex;justify-content:center;gap:6px;margin-top:9px}#fosawn u{width:6px;height:6px;background:#2a4a52}#fosawn u.on{background:#ffdf8a}
+#fotags span{position:fixed;left:0;top:0;z-index:41;font:800 13px/1 Archivo,sans-serif;color:#0b0b0b;background:#ffe27a;padding:7px 9px;opacity:0;pointer-events:none;white-space:nowrap}#fotags span.on{opacity:1}
+#folet{padding:0;background:#fffdf4;border-color:#1a1620;box-shadow:0 0 0 3px #1a1620;border-radius:4px}#foletb{display:grid;grid-template-columns:118px minmax(0,1fr);gap:14px;align-items:center;width:100%;padding:12px 14px;border:0;background:none;color:#1a1620;text-align:left}#foletb canvas{width:118px;height:78px;image-rendering:pixelated}#foletb b{display:block;font:900 19px/1.12 Archivo,sans-serif}#foletb small{display:block;margin-top:4px;font:600 15px/1.35 Archivo,sans-serif;color:#5a5446}#folet.open #foletb{display:block}#folet.open .lb{color:#c01812}#folet.open b{font-size:22px;margin-top:4px}#folet.due{box-shadow:0 0 0 3px #d81f18}#folet.no{animation:folno .4s steps(6)}@keyframes folno{0%,100%{transform:none}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}#folet.pop{animation:folpop .5s steps(8)}@keyframes folpop{0%{transform:scaleY(.2)}60%{transform:scaleY(1.06)}100%{transform:none}}
+#foeyes{position:absolute;left:0;top:0;z-index:3;pointer-events:none}#foeyes i{position:absolute;box-sizing:border-box;border-radius:50%;background:#f4fffb;border:2px solid;display:grid;place-items:center;overflow:hidden;animation:foblk 9s steps(1) infinite;animation-delay:var(--d)}#foeyes b{width:44%;height:44%;border-radius:50%;background:#0a2a32;box-shadow:0 0 0 1px #4fe0e8}@keyframes foblk{0%,95%,100%{transform:none}96%{transform:scaleY(.15)}}.calm #foeyes i{animation:none}
+#focru{position:fixed;left:0;top:0;z-index:4;pointer-events:none;image-rendering:pixelated;display:none}
+.fo-b6 main>section:not(.hero){position:relative}.fo-b6 main>section:not(.hero)::before{content:'';position:absolute;left:0;right:0;top:-13px;height:16px;background:var(--foth) 0 0/100% 100% no-repeat;image-rendering:pixelated;pointer-events:none}
+#fos{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;border-radius:0;padding:0;background:#020206;overflow:hidden;color:#f2f2ef;cursor:pointer}#fos::backdrop{background:#020206}#foscv{position:absolute;left:0;top:0;image-rendering:pixelated;display:block}#foscf{position:absolute;image-rendering:pixelated;transform-origin:0 0}#foscf[hidden],.sayb .nt[hidden]{display:none}#fosw{outline:0}#fosw{position:absolute;left:24px;right:24px;bottom:max(34px,calc(env(safe-area-inset-bottom,0px) + 22px),calc(var(--safe-area-inset-bottom,0px) + 22px));display:grid;justify-items:center}#fosbx{position:relative;width:100%;max-width:470px;min-height:84px;box-sizing:border-box}#fosbx .tx{font-size:16.5px;line-height:1.42;white-space:normal}#fosbx.on .jn{visibility:visible;animation:jrn .8s steps(2) infinite}.calm #fosbx.on .jn{animation:none}#fosx{position:absolute;right:14px;top:max(14px,env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px));background:rgba(3,4,9,.7);z-index:2}#fosdt{position:absolute;left:0;top:0;height:3px;background:#f2f2ef;opacity:.5;width:0}#fos.out{animation:foout .42s steps(6) forwards}@keyframes foout{to{opacity:0}}
+#fob{position:fixed;left:32px;right:32px;z-index:62;margin:0}@media(min-width:880px){#fob{left:50%;right:auto;width:440px;margin-left:-220px}}#fob[hidden]{display:none}
+#fod{max-width:430px}#fod>canvas{width:100%;aspect-ratio:118/56;image-rendering:pixelated;display:block;border-radius:8px;margin-bottom:12px}#fod h2{font:900 27px/1.05 Archivo,sans-serif;margin:2px 0 4px}#fod .note{margin:0 0 10px;font-size:15px}#fod ol{list-style:none;margin:0;padding:0;display:grid;gap:1px}#fod li{display:grid;grid-template-columns:39px minmax(0,1fr);gap:9px;align-items:center;min-height:38px;font:700 15px/1.22 Archivo,sans-serif;color:var(--dim);border-top:1px solid #2E2E2A}#fod li.on{color:var(--ink)}#fod li canvas{width:39px;height:33px;image-rendering:pixelated}.fochs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.fochs button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;color:var(--ink)}.fochs svg{width:18px;height:18px}
+#foseam{display:block;width:100%;height:27px;margin:9px 0 -4px;image-rendering:pixelated;touch-action:pan-y;cursor:pointer}#foseam[hidden]{display:none}
+.vgr.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.vgr.five .vt u{font-size:10.4px;letter-spacing:-.025em}.vgr.five .vt u.sm{font-size:9.8px;letter-spacing:-.045em}
 </style>
 <script id="pre">try{if(localStorage.getItem('ember.intro.v1')!=='1'&&!localStorage.getItem('ember.live.v1')&&!location.hash)document.documentElement.classList.add('pre')}catch(e){}</script>
 </head>
@@ -789,6 +805,7 @@ header{position:relative;z-index:3}header .ghost{background:rgba(11,11,11,.86)}h
     </div>
   </section>
 
+  <section class="slim" id="fosec" aria-label="Who is with you" data-tab="today" hidden><button type="button" id="fobtn"><canvas id="focv0" width="118" height="56" aria-hidden="true"></canvas><span><b id="foh0"></b><small id="fos0"></small><canvas id="fost0" width="90" height="10" aria-hidden="true"></canvas></span><em aria-hidden="true">›</em></button></section>
   <section class="slim" id="jrsec" aria-label="Space journey" data-tab="today"><button type="button" id="jrbtn"><canvas id="jrcv0" width="118" height="56" aria-hidden="true"></canvas><span><b id="jrh0">Space journey</b><small id="jrs0"></small></span><em aria-hidden="true">›</em></button></section>
 
   <section class="fd slim" id="questsec" aria-label="Quests" data-tab="today">
@@ -963,7 +980,7 @@ header{position:relative;z-index:3}header .ghost{background:rgba(11,11,11,.86)}h
     <p class="lb" id="evmix"></p>
     <div id="tree"></div>
     <button type="button" class="ghost" id="evgo">Open the vault</button>
-    <p class="note">Ember evolves at levels 5, 10, 18, 25, 31, 37, 43 and 50. Each time, your last 8 weeks decide the form: if half or more of your minutes feed one path, Ember takes it. Running, walking and cycling feed Wildfire, strength and combat feed Forge, water sports feed Tide. Ball games, racket sports, yoga, dance or a mix follow the Sun path. All paths meet in one last evolution at level 70.</p>
+    <p class="note">Ember evolves at levels 5, 10, 18, 25, 31, 37, 43 and 50. Each time, your last 8 weeks decide the form: if half or more of your minutes feed one path, Ember takes it. Running, walking and cycling feed Wildfire, strength and combat feed Forge, water sports feed Tide. Ball games, racket sports, yoga, dance or a mix follow the Sun path. All paths meet in one form at level 70. That isn’t the end.</p>
   </section>
 </main>
 <dialog id="log" class="plate" aria-labelledby="dayname">
@@ -1032,6 +1049,7 @@ header{position:relative;z-index:3}header .ghost{background:rgba(11,11,11,.86)}h
     <h3>Ember</h3>
     <div class="sdr"><span>Ember talks</span><div class="seg2" id="sttalk" role="group" aria-label="Ember talks"></div></div>
     <div class="sdr"><span>Animations<small>Calm: all still</small></span><div class="seg2" id="stmove" role="group" aria-label="Animations"></div></div>
+    <div class="sdr" id="stfourr" hidden><span id="stfourn">Visitors</span><div class="seg2" id="stfour" role="group" aria-label="What your visitors may change"></div></div>
     <div class="sdr"><span>Tap sparks</span><div class="seg2" id="sttap" role="group" aria-label="Tap sparks"></div></div>
     <div class="sdr" id="stvibr"><span>Vibration</span><div class="seg2" id="stvib" role="group" aria-label="Vibration"></div></div>
     <div class="sdr" id="staskr"><span>Exit with Back</span><div class="seg2" id="stask" role="group" aria-label="Exit with Back"></div></div>
@@ -1044,6 +1062,7 @@ header{position:relative;z-index:3}header .ghost{background:rgba(11,11,11,.86)}h
     <button type="button" class="str" id="bkopen"><span>Backup and restore<small>Everything is saved on this phone only</small></span><em></em><i aria-hidden="true">›</i></button>
     <h3>Help</h3>
     <div id="sthelp"></div>
+    <button type="button" class="str" id="updck"><span>Check for updates<small id="updcks" role="status"></small></span><em></em><i aria-hidden="true">›</i></button>
     <button type="button" class="setver" id="setver">Ember Streak</button>
   </div>
 </dialog>
@@ -1142,7 +1161,7 @@ header{position:relative;z-index:3}header .ghost{background:rgba(11,11,11,.86)}h
     <li>Tap Ember, and tap it again: from level 5 on, every second tap shows the move of its path. It gets stronger with every form.</li>
     <li>From level 31 Ember’s strike ends in its own way, from 37 it carries a second flame for your other sport, and from 43 the ground reacts to it.</li>
     <li>From level 26, each level between forms adds a spark that circles Ember. After level 50, every third level turns them into a gold star.</li>
-    <li>At level 70 every path ends in the same last evolution. You only see its outline until you get there. Four half-hour workouts a week take you there in under a year.</li></ul></details>
+    <li>At level 70 every path leads to the same form. You only see its outline until you get there. Four half-hour workouts a week take you there in about ten months, and somebody is waiting behind it.</li></ul></details>
   <details><summary>Settings</summary>
     <ul><li>The gear at the top opens everything you can switch: sounds, music, Ember’s talking, animations, tap sparks, vibration, your third workout, age, reminders and the backup.</li>
     <li>Set <b>Animations</b> to <b>Calm</b> if you want everything to stand still. It also saves battery.</li></ul></details>
@@ -1166,13 +1185,14 @@ header{position:relative;z-index:3}header .ghost{background:rgba(11,11,11,.86)}h
     <li>New medals pay cinders: 20 for bronze, 40 silver, 80 gold, 150 ember, 250 star. The older ones pay XP and 20 cinders.</li>
     <li>Everything you logged before counts. Six achievements are secret until you find them.</li></ul></details>
   <details><summary>Ember’s world</summary>
-    <ul><li>On a phone Ember lives on the whole screen. <b>Two fingers</b> zoom in and out. The small frame at the edge of the picture takes you all the way out with one tap.</li>
+    <ul><li>On a phone Ember lives on the whole screen. <b>Two fingers</b> zoom in and out. The small frame at the edge of the picture takes you all the way out with one tap. When you come closer, only Ember grows. The land behind it keeps its size.</li>
     <li>Far out, the cards slide away. Tap Ember there and it answers in a bubble, and you can log a workout from it. Zoom in, press Back or tap <b>Back to your day</b>, and the cards return. Your zoom is remembered.</li>
     <li>You see the ridge where Ember fell when it wears no other place. Its sky goes by the clock of your phone, and the moon is tonight’s.</li>
     <li>Ember’s light reaches further with every evolution, and further still when it’s hot. Each evolution lights the fire on one more tower. The stone counts the weeks of your streak.</li>
     <li>A place from the shop, an award or the space journey fills the screen as well. Choose it in <b>Ember</b>, under <b>Looks</b>.</li></ul>
   </details>
-  <details><summary>The space journey</summary>
+  <details><summary>After level 70</summary><ul><li>Four visitors stand in the dark around Ember, long before you get there. Zoom out until the cards are gone, and look for what’s missing.</li><li>Once Ember has reached level 70, they come to the ridge, one after another. Each stays for eight days with a workout and changes a little more of the app on every one of them.</li><li>When one leaves you get its form, its song and a part of the story, and something of it stays for good. The next one comes the day after.</li><li>Nothing gets lost while they are here: no streak, no cinders, no level. Take as long as you like.</li><li>Settings, <b>Visitors</b>: let them change everything, only Ember’s world, or nothing. Your days count all the same.</li></ul></details>
+<details><summary>The space journey</summary>
     <ul><li>Tap the row under the week on <b>Today</b>. <b>Flight</b> shows how near the next stop is and what today added, <b>Map</b> the whole way, <b>Postcards</b> what you have so far.</li>
     <li>1,400 steps are 1 km. Every 15 minutes of anything that makes no steps, like gym, water or bike, add 1 km. A week on goal adds 5 km.</li>
     <li>No watch, or it stayed at home? Then your workout stands in for the steps: 15 minutes are 4 km, 30 minutes are 8, and every 15 after that 1 more.</li>
@@ -1225,7 +1245,7 @@ header{position:relative;z-index:3}header .ghost{background:rgba(11,11,11,.86)}h
     <li>The website can’t save files by itself: use <b>Download backup</b> there now and then.</li></ul></details>
   <details><summary>Updates</summary>
     <ul><li>When a new version is there, a pop-up says so. Tap <b>Update now</b> and you’re on it a second later. Your data stays on the phone.</li>
-    <li><b>Later</b> hides the pop-up until the next day. The bar at the top stays, so you can update whenever you like. It never interrupts a workout.</li>
+    <li><b>Later</b> hides the pop-up until the next day. The bar at the top stays, so you can update whenever you like. It never interrupts a workout. <b>Check for updates</b> in Settings looks right away.</li>
     <li>The Android app also looks for updates while it is closed and can send a notification. Turn that on under <b>Reminders</b> on Today.</li>
     <li>When the app file itself has a new version, the same pop-up downloads it and Android asks you to confirm.</li>
     <li>After an update, <b>What’s new</b> opens once. You can open it again from <b>Today</b>.</li>
@@ -1441,8 +1461,8 @@ const BODY='#EB5A1E',HI='#F2F2EF',DIM='#A2481B';
 const LVL=['Light','Moderate','Hard'];
 const LS='ember.days.v1',LSW='ember.profile.v1';
 // Animations: calm follows the phone's own setting until it is chosen here. tap: sparks under the finger. vib: short buzzes. ask: Back asks before it leaves. pk: Ember was poked on the preview.
-const UIK='ember.ui.v1',UI={calm:null,tap:1,vib:1,ask:1,pk:0};
-try{const r=JSON.parse(localStorage.getItem(UIK)||'{}')||{};for(const k in UI)if(r[k]===0||r[k]===1)UI[k]=r[k]}catch(e){}
+const UIK='ember.ui.v1',UI={four:2,calm:null,tap:1,vib:1,ask:1,pk:0};
+try{const r=JSON.parse(localStorage.getItem(UIK)||'{}')||{};for(const k in UI)if(r[k]===0||r[k]===1||k==='four'&&r[k]===2)UI[k]=r[k]}catch(e){}
 let reduce=UI.calm===null?matchMedia('(prefers-reduced-motion: reduce)').matches:!!UI.calm;
 document.documentElement.classList.toggle('calm',reduce);
 const buzz=p=>{if(UI.vib)try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
@@ -1566,12 +1586,44 @@ function pull(){
   if(rawState()===SEEN)return false;
   loadState();undoStack=[];loadSessions();return true;
 }
+// ---------- the four: where their story stands ----------
+// After level 70 four visitors come one after the other: n Nobody, a Always, b Between, r Already. Each stays for eight days with a workout and then goes.
+// FO. up: the day level 70 was first seen, in: the day each was let in (lt: that day already had its workout, so counting starts after it), met: the day its last scene was watched,
+// five, end: the same for the two scenes after them, told: steps that were announced, adv: what Already paid ahead, lo: the day whose letter was opened last. How many steps there are is counted from the log every time and never stored.
+// It is in backups and in Undo. foJoin only ever adds, so a restore or a second tab can't lose anything.
+const FOK='ember.four.v1',FOI=['n','a','b','r'],FON={n:'Nobody',a:'Always',b:'Between',r:'Already'},FO8=8,fo0=()=>({up:'',in:{},lt:{},met:{},five:'',end:'',told:{},adv:0,lo:''});let FO=fo0();
+function foClean(o){const q=fo0();if(!o||typeof o!=='object')return q;for(const k of ['up','five','end','lo'])if(isKey(o[k]))q[k]=o[k];for(const i of FOI){if(o.in&&isKey(o.in[i]))q.in[i]=o.in[i];if(o.met&&isKey(o.met[i])&&q.in[i])q.met[i]=o.met[i]}for(const i of [...FOI,'e'])if(o.lt&&o.lt[i])q.lt[i]=1;if(o.told&&typeof o.told==='object')for(const k in o.told)if(/^[nabr][1-8]$/.test(k))q.told[k]=1;q.adv=Math.min(400,posInt(o.adv));return q}
+const foRead=()=>{try{return foClean(JSON.parse(localStorage.getItem(FOK)||'null'))}catch(e){return fo0()}},foSave=()=>{try{localStorage.setItem(FOK,JSON.stringify(FO))}catch(e){}};
+function foJoin(a,b){const q=fo0(),first=(x,y)=>[x,y].filter(Boolean).sort()[0]||'';for(const k of ['up','five','end'])q[k]=first(a[k],b[k]);
+  for(const i of FOI){const d=first(a.in[i],b.in[i]),m=first(a.met[i],b.met[i]);if(d){q.in[i]=d;if([a,b].some(x=>x.in[i]===d&&x.lt[i]))q.lt[i]=1}if(m)q.met[i]=m}if(a.lt.e||b.lt.e)q.lt.e=1;q.told={...a.told,...b.told};q.adv=Math.max(a.adv,b.adv);q.lo=a.lo>b.lo?a.lo:b.lo;return q}
+function foMerge(o){const q=foClean(o);if(q.up){FO=foJoin(FO,q);foSave()}}
+FO=foRead();
+// the days of a stay. One day with a workout is one step, however much you did
+const foEnd=i=>FO.met[i]||key(today()),foIn=(i,k)=>!!FO.in[i]&&(k>FO.in[i]||k===FO.in[i]&&!FO.lt[i])&&k<=foEnd(i),foSteps=i=>{let n=0;if(FO.in[i])for(const k in days)if(foIn(i,k)&&active(days[k]))n++;return Math.min(FO8,n)};
+// id: who it is, n: steps, here: it was let in. due: 'come' at the door, 'meet' the eighth day is done, 'five' and 'end' the scenes after the four. rest: it left today
+function foNow(){
+  if(!FO.up)return null;const t=key(today()),id=FOI.find(i=>!FO.met[i]);
+  if(!id){if(!FO.five)return{id:'',n:0,here:false,due:t>FO.met.r?'five':'',rest:t<=FO.met.r?'r':''};if(!FO.end){const w=Object.keys(days).some(k=>active(days[k])&&k<=t&&(k>FO.five||k===FO.five&&!FO.lt.e));return{id:'',n:0,here:false,due:w?'end':'',last:!w}}return{id:'',n:0,here:false,due:'',all:true}}
+  const p=FOI[FOI.indexOf(id)-1],d=p?FO.met[p]:FO.up;if(!FO.in[id])return{id,n:0,here:false,due:t>d?'come':'',rest:p&&t<=d?p:''};
+  const n=foSteps(id);return{id,n,here:true,due:n>=FO8?'meet':''}}
+// ---- their rules, worked out from the log. They hold from the first day of a stay; each of them tells about it on the seventh
+// Nobody can break a streak: a missed week it was there for is held, like with a freeze, and no freeze is spent
+const foSafe=w=>!!FO.in.n&&key(add(parse(w),6))>=FO.in.n&&w<=foEnd('n');
+// Between ties days beyond the goal to the week after. C: days per week, the answer: days that were tied over
+function foTies(C){const T={};if(FO.in.b)for(const w in C){const x=C[w]-GOAL;if(x>0&&key(add(parse(w),6))>=FO.in.b&&w<=foEnd('b'))T[key(add(parse(w),7))]=x}return T}
+function foTied(){const C={};if(FO.in.b)for(const k in days)if(active(days[k])){const w=key(monday(parse(k)));C[w]=(C[w]||0)+1}return foTies(C)}
+// Always sees every workout twice: its minutes and a week made in that time pay again. [day, cinders]
+function foTwice(){const L=[],W={};if(FO.in.a)for(const k of Object.keys(days).filter(k=>active(days[k])).sort()){const w=key(monday(parse(k)));W[w]=(W[w]||0)+1;if(foIn('a',k)){const m=mins(days[k]);L.push([k,(m?Math.floor(m/STEP):1)*COIN.blk+(W[w]===GOAL?COIN.week:0)])}}return L}
+const foPay=()=>(FO.in.r?FO.adv:0)+(FO.met.a||foSteps('a')>=7?foTwice().reduce((a,x)=>a+x[1],0):0);
+// ---- foMode: 2 all of it, 1 only in Ember's world, 0 off (settings). FN: where the story stood at the last render. foOn(who, step): is that change of theirs on right now
+let FN=null,foT=0;const foMode=()=>FO.up?UI.four:0,foOn=(id,k)=>!!FN&&FN.here&&FN.id===id&&FN.n>=k&&foOK&&foMode()>=(k<2?1:2),foPast=id=>!!FO.met[id]&&foOK&&foMode()>0;
+const foOwn=f=>f>11&&f<16?!!FO.met[FOI[f-12]]:f===16&&!!FO.end;
 // Everything a restore can change, so Undo can bring all of it back.
-const snapAll=()=>JSON.stringify({JRN,egg:EGG,days,wlog,weight,age,third:THIRD,fed,paths,look:LOOK,own:OWN,QST,FZ,sessions,H,LIFE});
+const snapAll=()=>JSON.stringify({JRN,FO,egg:EGG,days,wlog,weight,age,third:THIRD,fed,paths,look:LOOK,own:OWN,QST,FZ,sessions,H,LIFE});
 function putAll(x){
   days=x.days;wlog=x.wlog;weight=x.weight;WL=null;
   if(!x.QST)return;
-  age=x.age;THIRD=x.third||'swim';fed=x.fed;shown=null;paths=x.paths;LOOK=x.look;OWN=x.own;QST=x.QST;FZ=x.FZ;if(x.egg)EGG={got:{...x.egg.got,...EGG.got},on:x.egg.on};sessions=x.sessions;saveSessions();H={sl:{},rh:{},...x.H};USU.at=0;SLV++;saveH();if(x.JRN){JRN=x.JRN;jrSave()}if(x.LIFE)LIFE=x.LIFE;$('age').value=age??'';
+  age=x.age;THIRD=x.third||'swim';fed=x.fed;shown=null;paths=x.paths;LOOK=x.look;OWN=x.own;QST=x.QST;FZ=x.FZ;if(x.egg)EGG={got:{...x.egg.got,...EGG.got},on:x.egg.on};sessions=x.sessions;saveSessions();H={sl:{},rh:{},...x.H};USU.at=0;SLV++;saveH();if(x.JRN){JRN=x.JRN;jrSave()}if(x.FO){FO=x.FO;foSave()}if(x.LIFE)LIFE=x.LIFE;$('age').value=age??'';
 }
 
 // ---------- stats ----------
@@ -1579,13 +1631,13 @@ function stats(){
   const t=today(),cw=key(monday(t)),counts={};
   for(const k in days)if(active(days[k])){const w=key(monday(parse(k)));counts[w]=(counts[w]||0)+1}
   // A week covered by a streak freeze doesn't break the streak and doesn't add to it.
-  const hit=w=>(counts[w]||0)>=GOAL,frz=w=>!!FZ.used[w]&&!hit(w);
+  const T=foTies(counts),hit=w=>!!counts[w]&&counts[w]+(T[w]||0)>=GOAL,frz=w=>(!!FZ.used[w]||foSafe(w))&&!hit(w);
   let s=0,w=monday(t);
   if(!hit(key(w)))w=add(w,-7);
   for(;;){const k=key(w);if(hit(k))s++;else if(!frz(k))break;w=add(w,-7)}
   let best=0,run=0,prev=null;const seq=[];
   for(const k of Object.keys(counts).filter(hit).sort()){let p=prev?key(add(parse(prev),7)):'';while(p&&p<k&&frz(p))p=key(add(parse(p),7));run=p===k?run+1:1;seq.push(run);best=Math.max(best,run);prev=k}
-  return{s,best,seq,counts,cw,week:counts[cw]||0,hitNow:hit(cw),lit:active(days[key(t)]),hit,frz};
+  return{s,best,seq,counts,cw,tie:T[cw]||0,week:(counts[cw]||0)+(T[cw]||0),hitNow:hit(cw),lit:active(days[key(t)]),hit,frz};
 }
 
 // ---------- pixel drawing ----------
@@ -2203,7 +2255,7 @@ function portrait(line,f,ink,full){const b=body(line,f,{ph:2,flat:ink||!full?1:0
   const n=Math.max(S,x1-x0+3,y1-y0+3),ox=Math.round((x0+x1+1-n)/2),oy=Math.round((y0+y1+1-n)/2),o=[];for(let y=0;y<n;y++){const r=[];for(let x=0;x<n;x++){const X=x+ox,Y=y+oy,k=X>=0&&Y>=0&&X<BW&&Y<BW?b[Y*BW+X]:null;r.push(k&&ink?ink:k)}o.push(r)}return o}
 function still(line,f,ink,full){const Q=full&&f>9&&SP[f].cam,g=Q?new G(S+22,S+22,11,10):new G(S);if(Q)place(g,SP[f].fig({beat:.8}),28,30);else if(f>9)place(g,SP[f].fig({beat:.8,...SP[f].sm}),28,SP[f].zy||30);else if(f>1)return portrait(line,f,ink,full);else{const q=spec(line,f);place(g,body(line,f,{ph:2}),28+q.t[0][1]*.48,28+q.t[0][1]*.3,1.5,1.5)}
   const o=[];for(let y=0;y<g.h;y++)o.push(g.c.slice(y*g.w,y*g.w+g.w).map(c=>c&&ink?ink:c));return o}
-return{stage,still,ANIM,SP,NAMES,PAL,WEAR,G,mix,GR,F,HEAT,BW,MX,HIDE,FACE,BACK,STRAP}})();
+return{stage,still,ANIM,SP,NAMES,PAL,WEAR,G,mix,GR,F,HEAT,BW,MX,HIDE,FACE,BACK,STRAP,KIT:{tongue,rays,flare,shell,shock,burst,chunk,GLASS,EXT,orbit,GROUND,FIN,spec,nz,nz2,room,onTail,tpt,spike,polar,adiff,bow,lick,sweep,fire,glyph,globe,feather,streak,vapor,slashes,wing,COALT,STEEL,BASALT,stone,horn,HORNS,fist,cone,shard,debris,CHIP,worlds,blade,drops,foam,curl,bez,BOLT,bolt,web,body,place,shadow,crumbs,FX,UP,MV,cl,lerp,hex,rng,wide,BC,MY,PAL,ROCK}}})();
 // Looks that do more than sit on Ember: outfits that move, buddies, auras, scenes, relics that grow in four stages, and what each adds to a strike.
 // LX lists them. An effect gets the stage s, Ember's head q (x, y, r), the clock t, the strike frame i (-1 when none), the relic stage g and how far any animation has swung (r, 0 to 1).
 // s.back draws behind what is there already, s.set in front of it.
@@ -3031,8 +3083,8 @@ const tgMe=()=>{const L=looks(),l={};for(const c of TCAT)l[c]=[L[c][0],RS[c+':'+
 // the code of a visit: version and app, who, which one, the day, the form, level, sparks and days this week, streak, the first week, the last 16 weeks on goal, seven looks, their stages, spark colours, the words, a checksum
 function tgCode(w){
   const me=tgMe(),st=stats(),cw=tgWi(st.cw),LK=Object.keys(LINES),b=[],u8=(...x)=>x.forEach(v=>b.push(v&255)),u16=v=>u8(v>>8,v);
-  if(!TG.id)TG.id=1+Math.floor(Math.random()*16777214);if(!TG.w0)TG.w0=st.cw;TG.s=TG.s%65535+1;let m=0;for(let i=0;i<16;i++)if((st.counts[tgWk(cw-i)]||0)>=GOAL)m|=1<<i;
-  u8(16|(ME==='B'?1:0),TG.id>>16,TG.id>>8,TG.id);u16(TG.s);u16(Math.max(0,tgDn(today())));u8(Math.max(0,LK.indexOf(me.line))|Math.max(0,LK.indexOf(me.second))<<2|me.f<<4,Math.min(255,levelOf(fed).L),Math.min(15,me.marks)|Math.min(7,st.week)<<4);u16(Math.min(65535,st.s));u16(Math.max(0,tgWi(TG.w0)));u16(m);
+  if(!TG.id)TG.id=1+Math.floor(Math.random()*16777214);if(!TG.w0)TG.w0=st.cw;TG.s=TG.s%65535+1;let m=0;for(let i=0;i<16;i++)if(st.hit(tgWk(cw-i)))m|=1<<i;
+  u8(16|(ME==='B'?1:0),TG.id>>16,TG.id>>8,TG.id);u16(TG.s);u16(Math.max(0,tgDn(today())));u8(Math.max(0,LK.indexOf(me.line))|Math.max(0,LK.indexOf(me.second))<<2|(me.f>11?LASTF:me.f)<<4,Math.min(255,levelOf(fed).L),Math.min(15,me.marks)|Math.min(7,st.week)<<4);u16(Math.min(65535,st.s));u16(Math.max(0,tgWi(TG.w0)));u16(m);
   let g=0;TCAT.forEach((c,i)=>{const [id,q]=me.L[c];u16(id==='none'?0:h16(id)||1);g|=(Math.max(1,Math.min(4,q))-1)<<i*2});u16(g);const sk=me.L.spark[2];if(sk===RB)u8(128);else{const C=(sk||[]).slice(0,7);u8(C.length);C.forEach(k=>{const h=parseInt(k.slice(1),16);u8(h>>16,h>>8,h)})}
   const i=TGW[ME].indexOf(w);if(i>=0)u8(i);else{u8(255);for(const x of new TextEncoder().encode(w))u8(x)}u16(h16(String.fromCharCode(...b)));return to62(b)}
 function tgDec(s){
@@ -3050,12 +3102,12 @@ const tgScript=src=>new Promise((ok,no)=>{const s=document.createElement('script
 const tgLoad=()=>tgP||(tgP=(async()=>{const D=window.DUO=window.DUO||{};D[ME]={COMET,ART};if(!D[YOU])await tgScript('duo/'+(YOU==='B'?'berry':'ember')+'.js');if(!window.TGS)await tgScript('duo/scene.js');Object.assign(SFX.S,TGS.snd);Object.assign(SFX.LEVEL,TGS.LV);tgOK=true})().catch(e=>{tgP=null;throw e}));
 // Weeks both reached their goal become parts of the bridge. The first week counts from the first visit on.
 function tgSync(st){
-  if(!TG.w0||!TG.n)return;const L=Object.keys(TG.pw).filter(w=>w>=TG.w0&&(st.counts[w]||0)>=GOAL&&!TG.br.includes(w));if(!L.length)return;
+  if(!TG.w0||!TG.n)return;const L=Object.keys(TG.pw).filter(w=>w>=TG.w0&&st.hit(w)&&!TG.br.includes(w));if(!L.length)return;
   TG.br=[...TG.br,...L].sort();tgSave();tgNew+=L.length;clearTimeout(tgSync.t);tgSync.t=setTimeout(function f(){if(!tgNew)return;if(TGA||S||feeding||SAY||document.hidden||VIEWS[0].an||document.querySelector('dialog[open]')){tgSync.t=setTimeout(f,900);return}
     const n=tgNew,p=Math.min(TPARTS,TG.br.length);tgNew=0;toast((n>1?'You both made '+n+' weeks':'You both made the week')+' · '+(TG.br.length>TPARTS?'':'the bridge has '+p+' of '+TPARTS+' parts · ')+'+'+n*TGIFT+' cinders');SFX.play('goal')},3200)}
 const tgWon=n=>TG.n>0&&TG.br.length>=n,tgHid=it=>it[2]==='&'&&ME==='B'&&!TG.n,tgNeed=it=>it[3]?'Together · '+it[3]+' bridge parts':'Together · the first visit',tgPay=()=>TG.br.length*TGIFT;
 // own weeks on goal the other one hasn't heard of yet
-const tgOwe=st=>TG.w0&&TG.n?Object.keys(st.counts).filter(w=>w>=TG.w0&&st.counts[w]>=GOAL&&!TG.told.includes(w)):[];
+const tgOwe=st=>TG.w0&&TG.n?Object.keys(st.counts).filter(w=>w>=TG.w0&&st.hit(w)&&!TG.told.includes(w)):[];
 function tgRender(st){
   const on=ME==='E'||TG.n>0,h=tgHere();$('tglink').hidden=!on;$('tglink').classList.toggle('nw',on&&(TG.bn<Math.min(TPARTS,TG.br.length)||tgOwe(st).length>0));$('tgchip').hidden=!h||!!TGA;$('tgchip').textContent=TNM[YOU]+' is here';$('stage').classList.toggle('tgh',h&&!TGA);$('stage').classList.toggle('tgp',!!TGA);document.querySelectorAll('[data-tg]').forEach(x=>{x.hidden=!on});
   if(h&&!tgOK)tgLoad().then(()=>drawEmber(),()=>{})}
@@ -3081,9 +3133,9 @@ function jrDay(k){
   const a=r.s+r.x,b=Math.min(2,r.b)*4+Math.max(0,r.b-2);r.alone=b>a;r.km=Math.max(a,b);return r}
 // The whole way. A week on goal swings Ember around a star on the day it is made. at: the day each stop was reached
 function jrWay(){
-  const t=key(today()),cw=key(monday(today())),f=JRN.from||t,w0=key(monday(parse(f))),W={},at={};let km=0,wk=0,two=0,sl=false,n=0;const t14=key(add(today(),-13));
+  const TD=foTied(),t=key(today()),cw=key(monday(today())),f=JRN.from||t,w0=key(monday(parse(f))),W={},at={};let km=0,wk=0,two=0,sl=false,n=0;const t14=key(add(today(),-13));
   for(const k in days)if(k>=w0&&k<f&&active(days[k]))W[w0]=(W[w0]||0)+1;
-  for(const k of Object.keys({...H.steps,...days}).filter(k=>k>=f&&k<=t).sort()){let d=jrDay(k).km;const w=key(monday(parse(k)));if(active(days[k])&&(W[w]=(W[w]||0)+1)===GOAL){d+=JRW;if(w===cw)sl=true}km+=d;if(w===cw)wk+=d;if(k>=t14)two+=d;while(n<JRL.length&&km>=JRL[n][2]-1e-9)at[JRL[n++][0]]=k}
+  for(const k of Object.keys({...H.steps,...days}).filter(k=>k>=f&&k<=t).sort()){let d=jrDay(k).km;const w=key(monday(parse(k)));if(active(days[k])&&(W[w]=(W[w]||0)+1)===GOAL-(TD[w]||0)){d+=JRW;if(w===cw)sl=true}km+=d;if(w===cw)wk+=d;if(k>=t14)two+=d;while(n<JRL.length&&km>=JRL[n][2]-1e-9)at[JRL[n++][0]]=k}
   return{km,at,wk,sl,rate:two/Math.max(1,Math.min(14,Math.round((today()-parse(f))/864e5)+1))}}
 // Works out JRD. got: the day of every stop reached, the ones you have been to included
 function jrCalc(){
@@ -3098,6 +3150,17 @@ const jrPay=()=>{const G=jrCalc().got;return JRL.reduce((a,x)=>a+(G[x[0]]?x[3]:0
 // what is still to be watched: the lift-off first, then every stop in order
 const jrDue=()=>[...(JRN.up?[]:['launch']),...JRL.filter(x=>JRD&&JRD.got[x[0]]&&!JRN.seen[x[0]]).map(x=>x[0])];
 JRN=jrRead();
+// ---------- after level 70: the four ----------
+// Their pictures, sounds and scenes are in four/scene.js (FOS), the forms Ember takes on after them in four/forms.js (FOF). Nobody needs either file before level 70
+function foF(f){return f>11&&window.FOF&&FOF.F[f]||null}
+let foOK=false,foP=null,foBad=false;
+const foLoad=now=>{if(foP&&!(now&&foBad))return foP;foBad=false;return foP=(async()=>{await jrLoad(now);if(!window.FOS)await tgScript('four/scene.js');if(!window.FOF)await tgScript('four/forms.js');
+  Object.assign(SFX.S,FOS.snd,FOF.snd);Object.assign(SFX.LEVEL,FOS.LV,FOF.LV);
+  for(const f in FOF.F){const Q=FOF.F[f],k='k'+f;COMET.SP[f]=Q.sp;if(Q.song)SFX.SONG[k]=Q.song;SKIN[k]=Q.box;EMB[k]=Q.em;FPAL[k]=Q.box.p}
+  FOS.init(foBridge);foOK=true})().catch(e=>{foBad=true;setTimeout(()=>{if(foBad){foP=null;foBad=false}},5000);throw e})};
+// which of them are yours: the engine below decides
+function foHas(f){return f===10?topF()>9:!!COMET.SP[f]&&(window.foAll||foOwn(f))}
+ART.LX['bg:fo4']={fx:['fo4']};ART.FXS.fo4=(s,q,t)=>{if(foOK)FOS.inPlace(s.b,t)};
 // Its scenes to wear are painted by journey/scene.js. Until that file is here they are plain sky
 // jrLoad(true) asks again at once; otherwise a failed attempt rests for five seconds, as the stage asks with every picture
 let jrOK=false,jrP=null,jrBad=false;
@@ -3189,7 +3252,7 @@ const wldAt=z=>{const o=WLD.o,d=o.d,p=wldP(z/o.zb),U=z*d;let y=o.ay;const top=y-
 function wldSpec(i){
   const o=WLD.o,U=WLD.U[i],d=o.d,z=U/d,nx=(WLD.U[i+1]||U)/U,m=2.5*d,h=U/2>=m?U/2:U>=m?U:U*Math.ceil(m/U);let l=0,r=0,u=0,b=0;
   for(let j=0;j<5;j++){const k=nx**(j/4),a=wldAt(z*k),q=h*k;l=Math.max(l,a.x/q);r=Math.max(r,(o.W-a.x)/q);u=Math.max(u,a.y/q);b=Math.max(b,(o.H-a.y)/q)}const a=wldAt(z);
-  return{i,U,h,s:h/U,l:Math.ceil(l)+1,r:Math.ceil(r)+1,u:Math.ceil(u)+1,d:Math.ceil(b)+1,see:Math.round(a.y/h),see0:Math.round(WLD.vh*d/h),mw:Math.round(o.W/h)}}
+  return{i,U,h,q:WLD.U[0]/U,hc:h/d,fx:Math.round(a.x/d),fy:Math.round(a.y/d),mx:Math.round(o.W/d*.615),my:Math.round(WLD.top/d+20),s:h/U,l:Math.ceil(l)+1,r:Math.ceil(r)+1,u:Math.ceil(u)+1,d:Math.ceil(b)+1,see:Math.round(a.y/h),see0:Math.round(WLD.vh*d/h),mw:Math.round(o.W/h)}}
 // u, gx, gy: how the stage would be drawn without a zoom
 function wldCam(u,gx,gy,scene,f,guest){
   const d=devicePixelRatio||1,W=$('ember').width,H=$('ember').height;WLD.o={d,W,H,zb:u/d,ax:gx+34*u,ay:gy+46*u,off:guest?-7:6};WLD.zb=u/d;[WLD.U,WLD.i0]=wldSteps(u,scene,W,f);return wldNow()}
@@ -3205,22 +3268,31 @@ const wLay=()=>{const c=document.createElement('canvas');return{c,x:c.getContext
 const wRGB=c=>{let v=WCOL.get(c);if(v===undefined){if(c[0]==='#'){const h=c.length===4?c.replace(/[0-9a-f]/gi,x=>x+x):c;v=(255<<24|parseInt(h.slice(5,7),16)<<16|parseInt(h.slice(3,5),16)<<8|parseInt(h.slice(1,3),16))>>>0}else v=c==='shadow'?0x73000000:0;if(WCOL.size>20000)WCOL.clear();WCOL.set(c,v)}return v};
 const wLum=c=>{const v=wRGB(c);return((v&255)*.3+(v>>8&255)*.59+(v>>16&255)*.11)/255};
 function wldPut(L,b){const n=b.length,m=b[0].length,c=L.c;if(c.width!==m||c.height!==n){c.width=m;c.height=n;L.i=null}const I=L.i||(L.i=L.x.createImageData(m,n)),D=new Uint32Array(I.data.buffer);let i=0;for(const r of b)for(let X=0;X<m;X++){const k=r[X];D[i++]=k?wRGB(k):0}L.x.putImageData(I,0,0);return c}
+// Between two steps of the zoom only the camera moves. The picture of the land is taken apart: the sky stays where it is, mountains and woods grow a little, the ridge as much as Ember
+const WSPL=[wLay(),wLay(),wLay()],WSPD=[[.13,.36,30],[.48,.6,38],[1,1,46]];
+function wldFlat(x,c,N){
+  if(!WLD.sp){WLD.sp=1;const {D,mat,cols,rows,u,s}=N,I=WSPL.map(L=>{if(L.c.width!==cols||L.c.height!==rows||!L.i){L.c.width=cols;L.c.height=rows;L.i=L.x.createImageData(cols,rows);L.u=new Uint32Array(L.i.data.buffer)}else L.u.fill(0);return L.u}),yr=Math.floor((45.4-46)/s)+u;
+    for(let Y=0,i=0;Y<rows;Y++)for(let X=0;X<cols;X++,i++){const m=mat[i];if(m)I[m===1?0:(m===2||m===5)&&Y<yr?1:2][i]=D[i]}WSPL.forEach(L=>L.x.putImageData(L.i,0,0))}
+  const h=N.h,q=N.Z.sky.r,a=wldAt(N.U/WLD.o.d);x.drawImage(WLD.lay[0][0],a.x-N.l*h,a.y-N.u*h,N.cols*h,N.rows*h);
+  WSPL.forEach((L,j)=>{const [ds,dp,y]=WSPD[j],A=(y-46)*q**(1-dp)*N.U,k=c.k**ds;x.drawImage(L.c,c.x-N.l*h*k,c.y+A*c.k**dp-(N.u*h+A)*k,N.cols*h*k,N.rows*h*k)})}
 function wldShow(){const c=WLD.cam,v=VIEWS[0],x=v.cx;x.imageSmoothingEnabled=false;x.clearRect(0,0,v.cv.width,v.cv.height);if(WLD.bg){x.fillStyle=WLD.bg;x.fillRect(0,0,v.cv.width,v.cv.height)}
-  for(const [q,X,Y,s] of WLD.lay){const e=s*c.k;x.drawImage(q,c.x+X*e,c.y+Y*e,q.width*e,q.height*e)}v.u=c.U*c.k;v.gx=c.x-34*v.u;v.gy=c.y-46*v.u}
+  const N=c.k>1.001&&WLD.now;if(N)wldFlat(x,c,N);for(const [q,X,Y,s,fix] of N?WLD.lay.slice(1):WLD.lay){const e=fix?s:s*c.k;x.drawImage(q,c.x+X*e,c.y+Y*e,q.width*e,q.height*e)}v.u=c.U*c.k;v.gx=c.x-34*v.u;v.gy=c.y-46*v.u}
 // from far away Ember is drawn half as fine, so its pixels are as large as those of the land
 function wldMini(b){const n=b.length>>1,m=b[0].length>>1,o=[],q=[];for(let y=0;y<n;y++){const r=Array(m).fill(null),A=b[y*2],B=b[y*2+1];for(let x=0;x<m;x++){q.length=0;for(const c of [A[x*2],A[x*2+1],B[x*2],B[x*2+1]])if(c&&c!=='shadow')q.push(c);if(q.length<2)continue;let k=q[0],z=0;for(const c of q){let w=0;for(const a of q)if(a===c)w++;const l=wLum(c);w+=l<.12?.6:l*.5;if(w>z){z=w;k=c}}r[x]=k}o.push(r)}o.mx=b.mx/2;o.my=b.my/2;return o}
 function wldEmber(b,c){const far=c.U<2.5*(devicePixelRatio||1);if(far&&!b.f)b=wldMini(b);const q=wldPut(WL1,b),f=far?2:1;return[q,-(b.mx+34/f),-(b.my+46/f),c.U*f]}
 // the picture of the stage with room for everything the screen shows around it. The place that is worn paints it full
 function wldBuf(b,c){const s=c.s,l=Math.ceil(c.l*s)-34,r=Math.ceil(c.r*s)+35,t=Math.ceil(c.u*s)-46,d=Math.ceil(c.d*s)+47,m=b[0].length,o=[];for(let y=-t;y<d;y++){const R=Array(l+r).fill(null),q=b[y+b.my];if(q)for(let x=Math.max(-l,-b.mx);x<r&&x<m-b.mx;x++)R[x+l]=q[x+b.mx];o.push(R)}o.mx=l;o.my=t;return o}
+// the place on its own, as large as it is without a zoom, for when Ember has come closer
+const WPL=wLay();function wldPlace(L,o,t,id,c){const U=WLD.U[WLD.i0],k=WLD.o,m=n=>Math.ceil(n/U)+3,b=[[null]];b.mx=b.my=0;const B=wldBuf(b,{s:1,l:m(c.x),r:m(k.W-c.x),u:m(c.y),d:m(k.H-c.y)});ART.dress(B,L,o,t,-1,o.r||0,null);wldSkies(B,id,t);for(const r of B)for(let x=0;x<r.length;x++)if(r[x]==='shadow')r[x]=null;WLD.pl=[wldPut(WPL,B),-(B.mx+34),-(B.my+46),U,1]}
 // a frame of a hit that fills the whole picture: its lines go on to the edges of the screen
 function wldRays(b,c){const f=c.U<2.5*(devicePixelRatio||1)?2:1;if(f>1)b=wldMini(b);const s=c.s/f,l=Math.ceil(c.l*s-34/f),r=Math.ceil(c.r*s+34/f)+1,t=Math.ceil(c.u*s-46/f),d=Math.ceil(c.d*s+46/f)+1,o=[],X0=-b.mx,X1=b[0].length-b.mx-1,Y0=-b.my,Y1=b.length-b.my-1,cx=33/f,cy=29/f;
   for(let y=-t;y<d;y++){const R=Array(l+r).fill(null);for(let x=-l;x<r;x++){let X=x,Y=y;if(x<X0||x>X1||y<Y0||y>Y1){const dx=x-cx,dy=y-cy,k=Math.min(dx>0?(X1-cx)/dx:dx<0?(X0-cx)/dx:9,dy>0?(Y1-cy)/dy:dy<0?(Y0-cy)/dy:9)*.97;X=Math.round(cx+dx*k);Y=Math.round(cy+dy*k)}const k=(b[Y+b.my]||[])[X+b.mx];R[x+l]=k==='shadow'?null:k||null}o.push(R)}o.mx=l;o.my=t;o.f=f;return o}
 // everything is painted: the land or the place that is worn, and Ember on it. m: the land lies behind it
 function wldDraw(b,c,m,o,t){
   WLD.bg=b.bg||null;
-  if(b.bg)WLD.lay=[wldEmber(wldRays(b,c),c)];
-  else if(m){for(const r of b)for(let x=0;x<r.length;x++)if(r[x]==='shadow')r[x]=null;const q=HOME.paint(o,t,o.r||0,c,HOME.more);WLD.lay=[[q.cv,q.x,q.y,q.s],wldEmber(b,c)]}
-  else WLD.lay=[wldEmber(b,c)];
+  if(b.bg){WLD.lay=[wldEmber(wldRays(b,c),c)];WLD.now=null}
+  else if(m){for(const r of b)for(let x=0;x<r.length;x++)if(r[x]==='shadow')r[x]=null;const q=HOME.paint(o,t,o.r||0,c,HOME.more);WLD.lay=[[q.cv,q.x,q.y,q.s],wldEmber(b,c)];WLD.sp=null;WLD.now=q.now}
+  else{WLD.lay=WLD.pl?[WLD.pl,wldEmber(b,c)]:[wldEmber(b,c)];WLD.now=null}
   WLD.lu=c.U;wldShow()}
 // one tick of the stage. Nothing is painted while the world has been scrolled away, and a picture that took long is followed by a short rest
 let wRest=0;function wldTick(){
@@ -3282,14 +3354,21 @@ const CAS=['....p....','.p..#..p.','.#.###.#.','.#######.','.#o#.#o#.','.###.###
 // ---- one piece of land: what stands at every place, its colour without Ember, and how far it is from the light. It is painted in slices, so nothing has to wait for it.
 // U: how large one of Ember's pixels is on the screen, h: one pixel of the land, s: how many of Ember's it holds · l, r, u, d: how many of them lie to every side of the feet
 const LANDS=new Map();
+// How near things are. Ember, its ridge and what lies in front of it grow with the zoom. The sky doesn't, and the hills and mountains in between hardly do: come closer and only Ember comes
+// closer, the land behind it keeps the size and the place it has from far away. From as far as the zoom goes (q 1) nothing differs from a plain picture.
+// [how much of the zoom it takes part in with its size, and with its place, the row it stands on]
+const DEP={sky:[0,.34,26],gt:[.06,.34,28],m1:[.12,.34,27],m2:[.2,.42,32],w0:[.34,.48,34],w1:[.42,.54,36],w2:[.52,.62,39],w3:[.66,.74,42.6]},
+ depth=q=>{const D={};for(const k in DEP){const [a,b,y]=DEP[k],r=q**(1-a);D[k]={r,y,A:46+(y-46)*q**(1-b),c:34,C:34}}D.gt.c=GT.x;D.gt.C=34+(GT.x-34)*q**.5;return D},
+ // from the picture into a layer, and back
+ dIn=(d,x,y)=>[d.c+(x-d.C)/d.r,d.y+(y-d.A)/d.r],dOut=(d,x,y)=>[d.C+(x-d.c)*d.r,d.A+(y-d.y)*d.r];
 function* paintLand(o){
-  const {l,u,s,cols,rows,col,mat,dst,bare}=o,P=o.P,[sky,FM,NM,FO,[mist],[riv,gl],[gd,dp,ed,gs]]=P.c,S=P.s,W=[],e1=mxm(.6,s),hz=26,top=46-o.see*s,WHITE=C('ffffff');
-  for(let X=0;X<cols;X++){const x=(X-l)*s+34;W.push([m1(x),m2(x),fy(0,x),fy(1,x),fy(2,x),fy(3,x),gr(x),m1(x+1)-m1(x-1),m2(x+1)-m2(x-1),cb(x),wd(x),wd2(x),lk(x),gm(x),gm(x+1)>gm(x-1)?1:0])}
+  const {l,u,s,cols,rows,col,mat,dst,bare}=o,P=o.P,[sky,FM,NM,FO,[mist],[riv,gl],[gd,dp,ed,gs]]=P.c,S=P.s,W=[],e1=mxm(.6,s),top=46-o.see*s,WHITE=C('ffffff'),Z=o.Z,{sky:Zs,gt:Zg,m1:Z1,m2:Z2}=Z,ZW=[Z.w0,Z.w1,Z.w2,Z.w3],hz=Zs.A,tops=dIn(Zs,0,top)[1],sG=s/Zg.r,lay=(d,f,x)=>d.A+(f(d.c+(x-d.C)/d.r)-d.y)*d.r,far0=(d,x,y)=>hyp(x-33,(y-30)*1.2);
+  for(let X=0;X<cols;X++){const x=(X-l)*s+34;const a=34+(x-34)/Z1.r,b=34+(x-34)/Z2.r,g=Zg.c+(x-Zg.C)/Zg.r;W.push([lay(Z1,m1,x),lay(Z2,m2,x),lay(ZW[0],v=>fy(0,v),x),lay(ZW[1],v=>fy(1,v),x),lay(ZW[2],v=>fy(2,v),x),lay(ZW[3],v=>fy(3,v),x),gr(x),m1(a+1)-m1(a-1),m2(b+1)-m2(b-1),cb(x),wd(x),wd2(x),lk(x),lay(Zg,gm,x),gm(g+1)>gm(g-1)?1:0,a,b,g,m1(a)])}
   yield;
   // soft fields of the sky, looked up every third pixel
   const F=3,fw=fl(cols/F)+2,sf=new Float32Array(fw),sg=new Float32Array(fw),mw0=new Float32Array(fw),mw1=new Float32Array(fw);let A=sf,B=sg,M0=mw0,M1=mw1,fyr=-9;
-  const fill=(a,m,r)=>{const y=(r*F-u)*s+46;for(let i=0;i<fw;i++){const x=(i*F-l)*s+34;a[i]=fb(x*.05+3,y*.13);if(S>.25){const w1=(y+x*.5-20+sin(x*.13)*2)/8.5,w2=(y*.62+x*.8+92+sin(y*.04)*14)/26;m[i]=mxm(w1*w1<6?Math.exp(-w1*w1)*fb(x*.16,y*.16+5):0,y<-14&&w2*w2<6?Math.exp(-w2*w2)*fb(x*.06,y*.06+5)*1.1:0)}}};
-  for(let Y=0;Y<rows;Y++){const y=(Y-u)*s+46,Yb=Y-u,v0=cl((y-top)/(hz-top)),e0=v0**(1.15+cl((-top-20)/300)*1.1)*6.2;
+  const fill=(a,m,r)=>{const y=Zs.y+((r*F-u)*s+46-Zs.A)/Zs.r;for(let i=0;i<fw;i++){const x=34+(i*F-l)*s/Zs.r;a[i]=fb(x*.05+3,y*.13);if(S>.25){const w1=(y+x*.5-20+sin(x*.13)*2)/8.5,w2=(y*.62+x*.8+92+sin(y*.04)*14)/26;m[i]=mxm(w1*w1<6?Math.exp(-w1*w1)*fb(x*.16,y*.16+5):0,y<-14&&w2*w2<6?Math.exp(-w2*w2)*fb(x*.06,y*.06+5)*1.1:0)}}};
+  for(let Y=0;Y<rows;Y++){const y=(Y-u)*s+46,Yb=Y-u,v0=cl((y-top)/(hz-top)),e0=v0**(1.15+cl((-tops-20)/300)*1.1)*6.2,ys=Zs.y+(y-Zs.A)/Zs.r;
     if(y<hz+3){const r=fl(Y/F);if(r!==fyr){if(r===fyr+1){const a=A,m=M0;A=B;B=a;M0=M1;M1=m}else fill(A,M0,r);fill(B,M1,r+1);fyr=r}}const ft1=Y/F-fyr;
     const near=y>22&&y<50;
     for(let X=0;X<cols;X++){
@@ -3307,35 +3386,35 @@ function* paintLand(o){
     else if(y>=w[10]){m=2;const e=y<w[10]+e1;c=e?mix(FO[2],mist,.2):FO[3];d=L+6-(e?8:0)}
     else if(y>=w[6]){m=3;const k=y-w[6],z=fb(x*.24,y*.42);if(k<14||y<54){c=k<e1?gs:k<1+e1?(q<.55?ed:gd):z>.6?mix(gd,ed,.35):z<.36?dp:gd;d=L+(k<e1?-6:k<1+e1?-3:0)+(z-.5)*14;if(k>2&&hs(X-l,Yb)>.991)c=mix(gd,ed,.8)}
       else{const sl=ns(x*.55+3,k*.05);c=sl>.62?mix(gd,ed,.4):sl<.36?dp:gd;if(fr(k*.13+ns(x*.08,k*.1)*1.2)<.12)c=dp;d=L+4+(sl>.62?-6:2)+(z-.5)*10;if(y>w[9]&&q>.45)c=mix(c,FO[3],.6)}}
-    else if(y>=w[2]||y>42){m=2;let j=0;for(let a=3;a>0;a--)if(y>=w[2+a]){j=a;break}const nx=j<3?f0[j+1](x):mxm(w[6],46),k=(y-f0[j](x))/mxm(1,nx-f0[j](x)),e=y<w[2+j]+e1;c=FO[j];if(j<3&&k>.28+q*.7)c=mix(FO[j],mist,.34-.09*j);if(e)c=mix(c,mist,.16+.05*j);d=L+26-j*4-(e?10:0);
+    else if(y>=w[2]||y>43.4){m=2;let j=0;for(let a=3;a>0;a--)if(y>=w[2+a]){j=a;break}const dj=ZW[j],b0=lay(dj,f0[j],x),nx=j<3?lay(ZW[j+1],f0[j+1],x):mxm(w[6],46),k=(y-b0)/mxm(e1,nx-b0),e=y<w[2+j]+e1,[xj,yj]=dIn(dj,x,y);c=FO[j];if(j<3&&k>.28+q*.7)c=mix(FO[j],mist,.34-.09*j);if(e)c=mix(c,mist,.16+.05*j);d=far0(dj,xj,yj)+26-j*4-(e?10:0);
       // to the sides of the ridge the woods go on down to the shore, row after row
       if(j===3&&y>48){const a=fl((y-48)/7.4),z=53.4+a*7.4+sin(x*.05+a*2)*1.6-tree(x+a*11,4+a*.5,5.5,a+11);c=y>=z&&y<z+e1?mix(FO[2],mist,.28):y<z?mix(FO[3],mist,.1):mix(FO[3],FO[2],.35+(a&1)*.25);d=L+16}
-      if(y>33&&y<44&&x>38&&x<60){const [rx,rw]=rv(y);if(abs(x-rx)<mxm(rw,s*.6)){m=5;c=ns(x*.5,y*2.2)>.62?gl:riv;d=L+12}}}
-    else if(y>=w[1]){m=1;const k=y-w[1],f=w[8]*.9+(ns((x+k*.9)*.34,k*.16+3)-.5)*1.5+(q-.5)*.6;c=k<e1?NM[2]:f<-.1?NM[1]:NM[0];if(k>4)c=mix(c,mist,cl((k-4)/9)*.4*(q>.4?1:.4));d=L+30-(f<-.1?6:0)-(k<e1?5:0)}
-    else if(y>=w[0]){m=1;const k=y-w[0],f=w[7]*.8+(ns((x+k)*.3,k*.14)-.5)*1.5+(q-.5)*.6,sn=k<2.6+ns(x*.6,8)*3.4-(w[0]-13)*.3;c=sn?(f<.1?FM[3]:q>.6?FM[1]:FM[2]):k<e1?FM[2]:f<-.05?FM[1]:FM[0];if(k>5)c=mix(c,mist,cl((k-5)/10)*.45*(q>.4?1:.45));d=L+38-(f<-.05?6:0)-(k<e1?4:0)}
-    else{let g=0;if(y>=w[13])g=9;else if(y>GY-20&&x>GT.x-14&&x<GT.x+14)g=gate(x,y,s);
-      if(g){const hv=cl((GT.b-y)/GT.h);m=g===3?0:1;d=L+56;
+      const [xr,yr]=dIn(Z.w1,x,y);if(yr>33&&yr<44&&xr>38&&xr<60){const [rx,rw]=rv(yr);if(abs(xr-rx)<mxm(rw,s/Z.w1.r*.6)){m=5;c=ns(xr*.5,yr*2.2)>.62?gl:riv;d=far0(0,xr,yr)+12}}}
+    else if(y>=w[1]){m=1;const kb=y-w[1],k=kb/Z2.r,xm=w[16],f=w[8]*.9+(ns((xm+k*.9)*.34,k*.16+3)-.5)*1.5+(q-.5)*.6;c=kb<e1?NM[2]:f<-.1?NM[1]:NM[0];if(k>4)c=mix(c,mist,cl((k-4)/9)*.4*(q>.4?1:.4));d=far0(0,xm,Z2.y+(y-Z2.A)/Z2.r)+30-(f<-.1?6:0)-(kb<e1?5:0)}
+    else if(y>=w[0]){m=1;const kb=y-w[0],k=kb/Z1.r,xm=w[15],f=w[7]*.8+(ns((xm+k)*.3,k*.14)-.5)*1.5+(q-.5)*.6,sn=k<2.6+ns(xm*.6,8)*3.4-(w[18]-13)*.3;c=sn?(f<.1?FM[3]:q>.6?FM[1]:FM[2]):kb<e1?FM[2]:f<-.05?FM[1]:FM[0];if(k>5)c=mix(c,mist,cl((k-5)/10)*.45*(q>.4?1:.45));d=far0(0,xm,Z1.y+(y-Z1.A)/Z1.r)+38-(f<-.05?6:0)-(kb<e1?4:0)}
+    else{let g=0;const xg=w[17],yg=Zg.y+(y-Zg.A)/Zg.r,xs=34+(x-34)/Zs.r;if(y>=w[13])g=9;else if(yg>GY-20&&xg>GT.x-14&&xg<GT.x+14)g=gate(xg,yg,sG);
+      if(g){const hv=cl((GT.b-yg)/GT.h);m=g===3?0:1;d=far0(0,xg,yg)+56;
         if(g===3)c=mix(sky[0],0,.5);else if(g<3)c=g===2?mix(FM[1],FM[2],.62):mix(FM[0],FM[1],.95);
-        else{const k=y-w[13],z=rock(x,y,q),up=w[14];c=z===0?mix(FM[0],sky[0],.35):z===1?mix(FM[0],FM[1],.15):mix(FM[1],FM[2],z===2?.22:.68);if(k<e1)c=up?mix(FM[0],FM[1],.8):mix(FM[2],FM[3],.12);else if(k<e1*2.4&&!up&&q>.45&&hv>.2)c=mix(FM[1],FM[2],.85);
+        else{const k=y-w[13],z=rock(xg,yg,q),up=w[14];c=z===0?mix(FM[0],sky[0],.35):z===1?mix(FM[0],FM[1],.15):mix(FM[1],FM[2],z===2?.22:.68);if(k<e1)c=up?mix(FM[0],FM[1],.8):mix(FM[2],FM[3],.12);else if(k<e1*2.4&&!up&&q>.45&&hv>.2)c=mix(FM[1],FM[2],.85);
           // the stairs, turn after turn
-          const t=(y-GY)/GT.h;if(s<=1&&t>.03&&t<.8&&(fl(y/s)&1)&&abs(x-GT.x+sin(t*21)*(2.5+t*17))<mxm(.45,s*.5))c=mix(FM[2],FM[3],.25);c=mix(c,sky[5],((1-hv)**1.7*.6+.03)*(q>.35?1:.6));if(z>1)d-=6}
+          const t=(yg-GY)/GT.h;if(sG<=1&&t>.03&&t<.8&&(fl(yg/sG)&1)&&abs(xg-GT.x+sin(t*21)*(2.5+t*17))<mxm(.45,sG*.5))c=mix(FM[2],FM[3],.25);c=mix(c,sky[5],((1-hv)**1.7*.6+.03)*(q>.35?1:.6));if(z>1)d-=6}
         if(g===3)bare[i]=op(c)}
-      else{const fx=X/F,a=fl(fx),t=fx-a,n=(A[a]+(A[a+1]-A[a])*t)*(1-ft1)+(B[a]+(B[a+1]-B[a])*t)*ft1;c=sky[cl(fl(e0+(q-.5)*1.05+(n-.5)*1.5),0,6)];d=L+46;
+      else{const fx=X/F,a=fl(fx),t=fx-a,n=(A[a]+(A[a+1]-A[a])*t)*(1-ft1)+(B[a]+(B[a+1]-B[a])*t)*ft1;c=sky[cl(fl(e0+(q-.5)*1.05+(n-.5)*1.5),0,6)];d=far0(0,xs,ys)+46;
         // light behind the gate
-        const gx=x-GT.x,gy=(y-GY+5)*1.15,ga=gx*gx+gy*gy;if(ga<900){const r=Math.sqrt(ga);if(q<(1-r/30)*.85)c=r<14?mix(c,FM[1],.62):mix(c,mix(FM[0],FM[1],.5),.5)}
+        const gx=xg-GT.x,gy=(yg-GY+5)*1.15,ga=gx*gx+gy*gy;if(ga<900){const r=Math.sqrt(ga);if(q<(1-r/30)*.85)c=r<14?mix(c,FM[1],.62):mix(c,mix(FM[0],FM[1],.5),.5)}
         bare[i]=op(c);
-        if(S>.25){const mw=(M0[a]+(M0[a+1]-M0[a])*t)*(1-ft1)+(M1[a]+(M1[a+1]-M1[a])*t)*ft1,z=hs(X-l,Yb),lim=1-(mw>.3?.027:.007)*S,milk=mw>.4+q*.3,star=z>lim&&y<24;if(milk||star){if(who(x,y)){}else{if(milk)c=mix(c,C('7a74d6'),.34*S);if(star)c=z>1-.0016*S?WHITE:z>1-.006*S?C('aab8f8'):C('606cb8')}}}
-        else if(S<.05){const hi=y<-16,k=hi?fb(x*.021+9,y*.062+4):fb(x*.05+9,y*.17+2)-cl((y-4)/40)*.05,lv=hi?.63+cl((-y-60)/500)*.06:.6;if(k>lv+(q-.5)*.05)c=mix(c,C('eefcf0'),k>lv+.08?.6:.34)}}}
+        if(S>.25){const mw=(M0[a]+(M0[a+1]-M0[a])*t)*(1-ft1)+(M1[a]+(M1[a+1]-M1[a])*t)*ft1,z=o.hc?hs(fl(((X-l)*o.hc+o.fx)/2.7),fl((Yb*o.hc+o.fy)/2.7)-300):hs(X-l,Yb),lim=1-(mw>.3?.027:.007)*S,milk=mw>.4+q*.3,star=z>lim&&ys<24;if(milk||star){if(who(xs,ys)){}else{if(milk)c=mix(c,C('7a74d6'),.34*S);if(star)c=z>1-.0016*S?WHITE:z>1-.006*S?C('aab8f8'):C('606cb8')}}}
+        else if(S<.05){const hi=ys<-16,k=hi?fb(xs*.021+9,ys*.062+4):fb(xs*.05+9,ys*.17+2)-cl((ys-4)/40)*.05,lv=hi?.63+cl((-ys-60)/500)*.06:.6;if(k>lv+(q-.5)*.05)c=mix(c,C('eefcf0'),k>lv+.08?.6:.34)}}}
     col[i]=op(c);mat[i]=m;dst[i]=d}
     if((Y&7)===7)yield}
   // the towers stand on their own lines of hills
-  for(const [tx,k,z] of TW){const b=(k?m2:m1)(tx)+1.2,g=k?NM:FM,x0=fl((tx-2.6-34)/s)+l,x1=Math.ceil((tx+2.6-34)/s)+l,y0=fl((b-z-46)/s)+u,y1=Math.ceil((b+1.6-46)/s)+u;for(let Y=mxm(0,y0);Y<=y1&&Y<rows;Y++)for(let X=mxm(0,x0);X<=x1&&X<cols;X++){const x=(X-l)*s+34,y=(Y-u)*s+46,i=Y*cols+X;if(mat[i]>2||mat[i]===2&&y>=W[X][2]+2)continue;const t=tower(x-tx,y,b,z,mxm(s,.5));if(t){col[i]=op(t===3?dp:t===2?mix(g[2],WHITE,.06):mix(g[0],dp,.35));mat[i]=1;dst[i]=hyp(x-33,(y-30)*1.2)+(k?24:32)-(t===2?5:0)}}}
-  // tonight's moon. It keeps its place in the picture, near or far
-  if(S>.05){const ph=o.ph,fa=s>.6,my=fa?top+o.see0*s*.2:mxm(-6,top+11.8),R=fa?mn(mxm(6,s*7.5),o.see0*s*.09):4.5,a=ph*2*PI;let mx=fa?(o.mw*.7-l)*s+34:34.6;while(mx>(o.mw*.2-l)*s+34&&(gm(mx+R)<my+R+2||gm(mx)<my+R+2))mx-=1;const ca=cos(a),X0=fl((mx-R*2.7-34)/s)+l,X1=Math.ceil((mx+R*2.7-34)/s)+l,Y0=fl((my-R*2.7-46)/s)+u,Y1=Math.ceil((my+R*2.7-46)/s)+u;
-    for(let Y=mxm(0,Y0);Y<=Y1&&Y<rows;Y++)for(let X=mxm(0,X0);X<=X1&&X<cols;X++){const x=(X-l)*s+34-mx,y=(Y-u)*s+46-my,r=hyp(x,y),i=Y*cols+X;if(r>R*2.7||mat[i])continue;const q=by(X-l,Y-u);if(r<=R){const e=Math.sqrt(R*R-mn(R*R,y*y))*ca,lit=ph<.5?x>e:x<-e,cr=[[-.4,-.28,.28],[.3,.27,.34],[.38,-.48,.17],[-.24,.55,.2]].some(([p,t,z])=>hyp(x/R-p,y/R-t)<z);col[i]=op(lit?(cr?C('e2dece'):r>R-.9&&q<.5?C('dedeec'):C('fcf9e6')):mix(sky[2],C('606cb8'),.3))}else{const g=(1-(r-R)/(R*1.7))*(1-abs(ph-.5)*1.1);if(q<g*.7)col[i]=op(mix(col[i]&0xffffff,C('a9b6f4'),.2))}}}
+  for(const [tx,k,z] of TW){const dk=k?Z2:Z1,b=(k?m2:m1)(tx)+1.2,g=k?NM:FM,[xa,ya]=dOut(dk,tx-2.6,b-z),[xb,yb]=dOut(dk,tx+2.6,b+1.6),x0=fl((xa-34)/s)+l,x1=Math.ceil((xb-34)/s)+l,y0=fl((ya-46)/s)+u,y1=Math.ceil((yb-46)/s)+u;for(let Y=mxm(0,y0);Y<=y1&&Y<rows;Y++)for(let X=mxm(0,x0);X<=x1&&X<cols;X++){const [x,y]=dIn(dk,(X-l)*s+34,(Y-u)*s+46),i=Y*cols+X;if(mat[i]>2||mat[i]===2&&(Y-u)*s+46>=W[X][2]+2)continue;const t=tower(x-tx,y,b,z,mxm(s/dk.r,.5));if(t){col[i]=op(t===3?dp:t===2?mix(g[2],WHITE,.06):mix(g[0],dp,.35));mat[i]=1;dst[i]=hyp(x-33,(y-30)*1.2)+(k?24:32)-(t===2?5:0)}}}
+  // tonight's moon. It keeps its size and its place on the screen, near or far
+  if(S>.05){const ph=o.ph,R=(o.hc?20/o.hc:7)*s,my=o.hc?46+(o.my-o.fy)/o.hc*s:top+o.see0*s*.2,mx=o.hc?34+(o.mx-o.fx)/o.hc*s:(o.mw*.7-l)*s+34,a=ph*2*PI,ca=cos(a),X0=fl((mx-R*2.7-34)/s)+l,X1=Math.ceil((mx+R*2.7-34)/s)+l,Y0=fl((my-R*2.7-46)/s)+u,Y1=Math.ceil((my+R*2.7-46)/s)+u;
+    for(let Y=mxm(0,Y0);Y<=Y1&&Y<rows;Y++)for(let X=mxm(0,X0);X<=X1&&X<cols;X++){const x=(X-l)*s+34-mx,y=(Y-u)*s+46-my,r=hyp(x,y),i=Y*cols+X;if(r>R*2.7||mat[i])continue;const q=by(X-l,Y-u);if(r<=R){const e=Math.sqrt(R*R-mn(R*R,y*y))*ca,lit=ph<.5?x>e:x<-e,cr=[[-.4,-.28,.28],[.3,.27,.34],[.38,-.48,.17],[-.24,.55,.2]].some(([p,t,z])=>hyp(x/R-p,y/R-t)<z);col[i]=op(lit?(cr?C('e2dece'):r>R-.9&&q<.5?C('dedeec'):C('fcf9e6')):mix(sky[2],C('606cb8'),.3))}else{const g=(1-(r-R)/(R*1.7))*(1-abs(ph-.5)*1.1);if(q<g*.7)col[i]=op(mix(col[i]&0xffffff,C('a9b6f4'),.2))}}o.moon=[(mx-34)/s+l,(my-46)/s+u,R/s]}
   o.done=true}
-const landKey=c=>[c.U,c.h,c.l,c.r,c.u,c.d,c.see,HOME.time()[0],HOME.wk].join();
-function landFor(c){const key=landKey(c);let o=LANDS.get(key);if(!o){const [b,,P,ph]=HOME.time(),cols=c.l+c.r+1,rows=c.u+c.d+1,n=cols*rows;o={key,U:c.U,h:c.h,s:c.s,l:c.l,r:c.r,u:c.u,d:c.d,see:c.see,see0:c.see0,mw:c.mw,cols,rows,P,ph,wk:HOME.wk,col:new Uint32Array(n),mat:new Uint8Array(n),dst:new Float32Array(n),bare:new Uint32Array(n),lit:new Map(),done:false};o.g=paintLand(o);LANDS.set(key,o);
+const landKey=c=>[c.q,c.fx,c.fy,c.U,c.h,c.l,c.r,c.u,c.d,c.see,HOME.time()[0],HOME.wk].join();
+function landFor(c){const key=landKey(c);let o=LANDS.get(key);if(!o){const [b,,P,ph]=HOME.time(),cols=c.l+c.r+1,rows=c.u+c.d+1,n=cols*rows;o={key,q:c.q||1,Z:depth(c.q||1),hc:c.hc,fx:c.fx,fy:c.fy,mx:c.mx,my:c.my,U:c.U,h:c.h,s:c.s,l:c.l,r:c.r,u:c.u,d:c.d,see:c.see,see0:c.see0,mw:c.mw,cols,rows,P,ph,wk:HOME.wk,col:new Uint32Array(n),mat:new Uint8Array(n),dst:new Float32Array(n),bare:new Uint32Array(n),lit:new Map(),done:false};o.g=paintLand(o);LANDS.set(key,o);
     // the last ones used stay, and none from another time of day
     for(const [k,q] of LANDS)if(q!==o&&q.P!==P&&k!==key)LANDS.delete(k);while(LANDS.size>9)LANDS.delete(LANDS.keys().next().value)}else{LANDS.delete(key);LANDS.set(key,o)}return o}
 // how far the light reaches: by form, by heat, and more when something hits
@@ -3354,28 +3433,29 @@ return{gr,CX,TW,GT,at:null,wk:0,pair:false,power,ns,fb,h1,mix,C,op,by,LANDS,land
  ahead(c,ms){const o=landFor(c);if(o.done)return true;const t=performance.now();while(!o.g.next().done)if(performance.now()-t>ms)return false;return true},
  // the picture of the land with everything that moves on it, on a small canvas. c: the camera (see wldCam), r: how hard something just hit
  paint(o,t,r,c,more){
-  const L=landFor(c);if(!L.done){while(!L.g.next().done);HOME.lands++}const {cols,rows,l,u,s,mat,P}=L,line=TONE[o.line]?o.line:'sun',T=TONE[line],pw=HOME.pw||power(o.f,o.heat,r),step=Math.round((pw+(r>.02?0:[0,.6,-.4,.3,.9,-.6,0,.4][(t>>2)&7]))*1.25),key=step+line;
+  const L=landFor(c);if(!L.done){while(!L.g.next().done);HOME.lands++}const {cols,rows,l,u,s,mat,P,Z}=L,line=TONE[o.line]?o.line:'sun',T=TONE[line],pw=HOME.pw||power(o.f,o.heat,r),step=Math.round((pw+(r>.02?0:[0,.6,-.4,.3,.9,-.6,0,.4][(t>>2)&7]))*1.25),key=step+line;
   let q=L.lit.get(key);if(!q){if(L.lit.size>8)L.lit.delete(L.lit.keys().next().value);q=lit(L,step/1.25,T,P.l);L.lit.set(key,q)}
   if(PX.width!==cols||PX.height!==rows||!IMG){PX.width=cols;PX.height=rows;IMG=PC.createImageData(cols,rows);D=new Uint32Array(IMG.data.buffer)}
   D.set(q);const set=(x,y,k,m)=>{const X=Math.round((x-34)/s)+l,Y=Math.round((y-46)/s)+u;if(X<0||Y<0||X>=cols||Y>=rows)return;const i=Y*cols+X;if(m!==undefined&&mat[i]!==m)return;D[i]=k},U=T.map(op),WH=op(C('ffffff')),st1=op(C('7f8ce0')),x0=(0-l)*s+34,x1=(cols-l)*s+34,y0=(0-u)*s+46;
   // grass on the edge, bent by the hit
   if(s<=1)for(let X=0;X<cols;X++){const x=(X-l)*s+34,z=h1((X-l)*3+7),d=abs(x-CX);if(z<.5||d<20.5||d>46||abs(x-MEN.x)<3)continue;const n=1+fl((z-.5)*9),y=gr(x),g=sin(t*.09+x*.35)*.5+(x-CX)/mxm(6,d)*r*2.4,Y=Math.round((y-46)/s)+u,k=Y>=0&&Y<rows?q[Y*cols+X]:0;if(k)for(let j=1;j<=n;j++)set(x+g*j*.22,y-j*.5,j===n&&P.l>.6&&d<20+o.f*2.4?U[1]:k)}
   // the river and the lake move, stars twinkle, one falls now and then
-  for(let i=0;i<26;i++){const y=34+fr(h1(i)+t*.004)*9,[a,w]=rv(y);if((t+i*5)%19<9)set(a+(h1(i+50)-.5)*w*1.7,y,op(P.c[5][1]),5)}
+  for(let i=0;i<26;i++){const y=34+fr(h1(i)+t*.004)*9,[a,w]=rv(y);if((t+i*5)%19<9){const q=dOut(Z.w1,a+(h1(i+50)-.5)*w*1.7,y);set(q[0],q[1],op(P.c[5][1]),5)}}
   if((rows-u)*s+46>100){const k=op(mix(P.c[5][0],P.c[4][0],.5));for(let i=0;i<40;i++){const y=97+h1(i+3)*70,x=x0+h1(i+200)*(x1-x0);if((t+i*7)%37<11)for(let j=0;j<2+i%4;j++)set(x+j*s,y,k,6)}
     // two threads that nobody has explained yet
     if(P.s>.6&&s>=1)for(const [x,k,a] of [[-41,'7af0ff',0],[107,'ff8ae0',170]]){const n=(t+a)%340;if(n<22)for(let j=0;j<4;j++)set(x+sin(n*.3+j)*2,150-n*2.2+j*s,op(C(k)),6)}}
-  if(P.s>.2)for(let i=0;i<(s>.6?34:14);i++){const x=x0+h1(i+70)*(x1-x0),y=y0+2+h1(i+90)*(26-y0),n=(t+i*17)%70;if(n<10&&!who(x,y)){set(x,y,WH,0);if(n>2&&n<7){set(x+s,y,st1,0);set(x-s,y,st1,0);set(x,y+s,st1,0);set(x,y-s,st1,0)}}}
+  if(P.s>.2)for(let i=0;i<(s>.6?34:14);i++){const x=x0+h1(i+70)*(x1-x0),y=y0+2+h1(i+90)*(26-y0),n=(t+i*17)%70;if(n<10&&!who(...dIn(Z.sky,x,y))){set(x,y,WH,0);if(n>2&&n<7){set(x+s,y,st1,0);set(x-s,y,st1,0);set(x,y+s,st1,0);set(x,y-s,st1,0)}}}
   if(P.s>.6){const n=t%410;if(n<15){const k=s*2,x=x1-(4+n*3.4)*k,y=y0+(7+n*1.6)*k+h1(fl(t/410))*8;for(let j=0;j<22;j++)set(x+j*.9*k,y-j*.42*k,op(C(j<2?'ffffff':j<8?'beccff':'5b67b0')),0)}}
+  if(foOK&&foMode())FOS.land({D,cols,rows,vis:c.see,ox:-l+34/s,oy:-u+46/s,sp:s,mat,bare:L.bare,t,moon:L.moon,sky:(x,y)=>dOut(Z.sky,x,y)});
   if(more)more({D,cols,rows,vis:c.see,ox:-l+34/s,oy:-u+46/s,sp:s,set,mat,bare:L.bare,t,P,T,U,x0,x1,L:q});
   // the fires on the towers
-  const nf=HOME.fires!==undefined?HOME.fires:mn(8,mxm(0,o.f-1)),e2=mxm(s,.5),FU=['ffcf5a','ff8a2b','e0481c','fff2c0'].map(h=>op(C(h))),HOT=C('ff7828'),halo=(cx,cy,R,ky,k,a,b)=>{const X0=Math.round((cx-34)/s)+l,Y0=Math.round((cy-46)/s)+u;for(let y=-R;y<=R;y++)for(let x=-R;x<=R;x++){const d=hyp(x,y*ky),X=X0+x,Y=Y0+y;if(d>R||X<0||Y<0||X>=cols||Y>=rows||by(X-l,Y-u)>(1-d/R)*a)continue;const i=Y*cols+X;D[i]=op(mix(D[i]&0xffffff,k,b))}};
-  for(let a=0;a<nf;a++){const [tx,m,z]=TW[a],b=(m?m2:m1)(tx)+1.2-z,k=[0,1,.4,1.3,.7,.2][(t+a*3)%6];halo(tx,b,6,1,HOT,.62,.34);for(let y=0;y<4;y++)for(let x=-1;x<=1;x++)if(abs(x)<2-y*.5-(x<0?k*.4:0)+(y===3?k-.6:0))set(tx+x*e2,b-y*e2,y===0?FU[3]:y<2?FU[0]:y<3?FU[1]:FU[2])}
-  if(HOME.pair){const [cx,cy]=CA,B=op(C('4a387a')),E=op(C('ffd6ec')),R=op(C('ff78b2')),X0=Math.round((cx-34)/s)+l-4,Y0=Math.round((cy-46)/s)+u-7;halo(cx,cy-3*s,10,1.2,C('ff6eb4'),.55,.36);for(let y=0;y<7;y++)for(let x=0;x<9;x++){const k=CAS[y][x],X=X0+x,Y=Y0+y;if(k==='.'||X<0||Y<0||X>=cols||Y>=rows)continue;D[Y*cols+X]=k==='#'?B:k==='o'?E:t%14<7?R:E}}
+  const nf=HOME.fires!==undefined?HOME.fires:mn(8,mxm(0,o.f-1)),e2=s,FU=['ffcf5a','ff8a2b','e0481c','fff2c0'].map(h=>op(C(h))),HOT=C('ff7828'),halo=(cx,cy,R,ky,k,a,b)=>{const X0=Math.round((cx-34)/s)+l,Y0=Math.round((cy-46)/s)+u;for(let y=-R;y<=R;y++)for(let x=-R;x<=R;x++){const d=hyp(x,y*ky),X=X0+x,Y=Y0+y;if(d>R||X<0||Y<0||X>=cols||Y>=rows||by(X-l,Y-u)>(1-d/R)*a)continue;const i=Y*cols+X;D[i]=op(mix(D[i]&0xffffff,k,b))}};
+  for(let a=0;a<nf;a++){const [tw,m,z]=TW[a],[tx,b]=dOut(m?Z.m2:Z.m1,tw,(m?m2:m1)(tw)+1.2-z),k=[0,1,.4,1.3,.7,.2][(t+a*3)%6];halo(tx,b,6,1,HOT,.62,.34);for(let y=0;y<4;y++)for(let x=-1;x<=1;x++)if(abs(x)<2-y*.5-(x<0?k*.4:0)+(y===3?k-.6:0))set(tx+x*e2,b-y*e2,y===0?FU[3]:y<2?FU[0]:y<3?FU[1]:FU[2])}
+  if(HOME.pair){const [cx,cy]=dOut(Z.w0,...CA),B=op(C('4a387a')),E=op(C('ffd6ec')),R=op(C('ff78b2')),X0=Math.round((cx-34)/s)+l-4,Y0=Math.round((cy-46)/s)+u-7;halo(cx,cy-3*s,10,1.2,C('ff6eb4'),.55,.36);for(let y=0;y<7;y++)for(let x=0;x<9;x++){const k=CAS[y][x],X=X0+x,Y=Y0+y;if(k==='.'||X<0||Y<0||X>=cols||Y>=rows)continue;D[Y*cols+X]=k==='#'?B:k==='o'?E:t%14<7?R:E}}
   // coals in the hole, and sparks that rise
   for(let i=0;i<26;i++){const x=CX-16+h1(i+40)*32,y=gr(x)+.8+h1(i+60)*2.6,n=.5+.5*sin(t*.11+i*1.9);if(!o.heat&&i%4)continue;const k=n>.66?U[3]:n>.3?U[2]:U[1];set(x,y,k);if(s<.7)set(x+.5,y,k)}
   if(o.heat)for(let i=0;i<4+o.heat*4;i++){const n=fr(t*.010*(1+h1(i)*.6)+h1(i+9)),x=CX-15+h1(i+20)*30+sin(n*9+i)*2.4,y=46-n*40;if(n<.92)set(x,y,n<.4?U[3]:n<.7?U[2]:U[1])}
-  PC.putImageData(IMG,0,0);return{cv:PX,x:-l,y:-u,s:c.h}}
+  PC.putImageData(IMG,0,0);return{cv:PX,x:-l,y:-u,s:c.h,now:{D,mat,cols,rows,l,u,s,Z,h:c.h,U:c.U}}}
 }})();
 // ---- places seen from further away: stars or clouds above them, and a ground that gets darker towards you. Rooms have a ceiling in the dark
 const WROOM='podium gymroom pool train family throne library dayoff forge dungeon clock arcade hoard cave'.split(' '),WTIN=new Map();
@@ -3409,7 +3489,7 @@ function wldSkies(b,id,t){
 function play(v,id,o){if(v===VIEWS[0]&&id!=='stir'){WOKE=Date.now();if(ZZ)zzTick()}
   const f=o&&o.to?o.to[1]:E.f;
   if(reduce){if(VIEWS.includes(v))SFX.play(f>9?COMET.SP[f].snd[id]:{strike:'impact',feed:'full',evolve:'reborn',tap:'tap'}[id],{line:o&&o.to?o.to[0]:E.line,f});return}
-  v.an={id,i:0,...o};
+  v.an={id,i:0,...o};if(foOK&&id==='strike'&&v===VIEWS[0])FOS.hit(v.an);
 }
 // The sport behind the second flame: the one you do most after the sport of Ember's path.
 const secondLine=line=>{const u=(MX||mix()).use,q=SPORTS.map(x=>x[0]).filter(id=>id!==line&&u[id]>0).sort((a,b)=>u[b]-u[a]);return q[0]||line};
@@ -3441,7 +3521,7 @@ function paint(v){
   const t=v.item?20:still?0:tk,sk=L.spark[4],rain=L.spark[0]==='rainbow'||L.spark[0]==='prism',an=!still&&v.an&&((VQ?f<10||COMET.SP[f].AN[v.an.id]:E.f<10||v.an.to||COMET.SP[E.f].AN[v.an.id])?v.an:(v.an=null));
   const zz=ZZ&&v===VIEWS[0]&&(!an||v.an.id==='stir');if(zz)hs=0;
   // what each look adds, with the stage of the relics; a relic you don't have yet is tried on fully grown
-  const wst=c=>RS[c+':'+L[c][0]]||4,LS=[];for(const c in L)if(ART.LX[c+':'+L[c][0]])LS.push([c+':'+L[c][0],wst(c)]);
+  const wst=c=>RS[c+':'+L[c][0]]||4,LS=[];for(const c in L)if(ART.LX[c+':'+L[c][0]])LS.push([c+':'+L[c][0],wst(c)]);if(foOK&&v===VIEWS[0]&&L.bg[0]!=='none'&&foMode())LS.push(['bg:fo4',1]);
   const aside=LS.reduce((a,[k])=>a+(ART.LX[k].x||0),0)-(gu?15:0),scene=L.bg[0]!=='none';
   const o={line,f,heat:hs,t:FC?FC.t:still?4:zz?tk*.3:!VQ?tk:VQ.s==='stone'?12:VQ.s==='far'?tk*.5:tk,zz,wear:{wear:L.wear[0]==='none'?'':ART.wear(L.wear[0],wst('wear')),face:L.face[0],back:L.back[0],tint:rain?RB:sk?[].concat(sk):null},hit:ART.HITS[L.hit[0]],spark:rain?RB:sk?[].concat(sk):null,scene:scene||WD,dx:aside,last:f>9?f:0};
   if(v.item&&X.c==='hit'&&!o.last){const n=(o.hit||{}).th||13;o.p=COMET.ANIM.strike[n];o.k='strike';o.n=n} // a strike effect is shown at its best frame
@@ -3454,24 +3534,24 @@ function paint(v){
     o.k=an.id;o.n=an.i;o.r=Math.sin(Math.PI*an.i/(o.last?COMET.SP[o.last].AN:COMET.ANIM)[an.id].length);
     if(o.last&&COMET.SP[o.last].skyAt[an.id]===an.i&&VIEWS.includes(v))skyStart(cv,o.last);
     if(an.at===an.i&&an.fn)an.fn();
-    if(++an.i>=(o.last?COMET.SP[o.last].AN:COMET.ANIM)[an.id].length)v.an=null;
+    if(foOK&&v===VIEWS[0]&&FOS.held(an)){}else if(++an.i>=(o.last?COMET.SP[o.last].AN:COMET.ANIM)[an.id].length)v.an=null;
   }
   // Close by, the picture ends just under the ground instead of at the foot of the stage. It never shows more than the stage is wide,
   // and it moves aside for what stands on the right: a buddy, or the ring of a relic that is fully grown.
   let n=camera(v,line,f,L,an),u=Math.max(1,Math.floor(Math.min(H/n,W/((COMET.SP[o.last]||{}).wide||Math.min(ST,n*1.1)))));
   const wide=ST+2*COMET.MX;if(u*wide<W&&H*wide/W>=47)u=Math.ceil(W/wide);if(WD&&u>3)u-=u&1;n=Math.min(n,H/u);
   let right=LS.reduce((a,[k,g])=>Math.max(a,ART.LX[k].r||(ART.LX[k].sd==='relic'&&g>3?66:0)),L.aura[0]==='none'?0:61),gx=VQ?Math.round(W*.67-(o.last?41:35)*u)+(v.slide?[1,14,5,-2,1,-1,1][v.slide<0?7+v.slide:5-v.slide]*u:0):gu?Math.round(W/2-(o.last?47:41)*u):Math.round((W-ST*u)/2-Math.min(Math.max(0,(right-28)*u-W/2),Math.max(0,(W-ST*u)/2+13*u))),dp=devicePixelRatio||1,gy0=Math.round(H/2-(ST-(ST-n)*.45-n/2)*u),lab=v===VIEWS[0]&&f<5?H-Math.round(35*dp)-50*u:1e9,gy=gy0>lab&&L.wear[0]==='none'&&H>300*dp?lab:gy0;/* lab: as low as the ground may be to stay above the name label */
-  const Z=WD?wldCam(u,gx,gy+WT,scene,f,!!gu):null;let buf=COMET.stage(o);const land=WD&&!scene&&!buf.bg;if(WD&&scene&&!buf.bg)buf=wldBuf(buf,Z);if(VQ&&!buf.bg)vSkin(buf,VGL>1&&VGL<4&&!reduce?'flash':VQ.s,vCol(VQ),wk);if(VQ&&v.slide)v.slide-=Math.sign(v.slide);if(wk>=0&&++VWK.n>15){const w=VWK;VWK=null;setTimeout(w.fn)}if(gy>lab&&!scene)for(const r of buf)for(let x=0;x<r.length;x++)if(r[x]==='shadow')r[x]=null;
+  const Z=WD?wldCam(u,gx,gy+WT,scene,f,!!gu):null;let buf=COMET.stage(o);const land=WD&&!scene&&!buf.bg;const NR=WD&&scene&&!buf.bg&&!ZZ&&Z.z>WLD.zb*1.02;WLD.pl=null;if(WD&&scene&&!buf.bg&&!NR)buf=wldBuf(buf,Z);if(VQ&&!buf.bg)vSkin(buf,VGL>1&&VGL<4&&!reduce?'flash':VQ.s,vCol(VQ),wk);if(VQ&&v.slide)v.slide-=Math.sign(v.slide);if(wk>=0&&++VWK.n>15){const w=VWK;VWK=null;setTimeout(w.fn)}if(gy>lab&&!scene)for(const r of buf)for(let x=0;x<r.length;x++)if(r[x]==='shadow')r[x]=null;
   const own=zz?buf.map(r=>r.map(k=>k&&k!=='shadow'?1:0)):null;
   if(!buf.bg&&!(o.last&&o.an)){
-    const ev=o.k==='evolve',use=ev?LS.filter(x=>x[0].startsWith('bg')):LS,ar=!still&&!ev&&v.arr||null;
+    const ev=o.k==='evolve',BG=x=>x[0].startsWith('bg');if(NR)wldPlace(LS.filter(BG),o,t,L.bg[0],Z);const use=ev?NR?[]:LS.filter(BG):NR?LS.filter(x=>!BG(x)):LS,ar=!still&&!ev&&v.arr||null;
     ART.dress(buf,use,o,t,o.k==='strike'?o.n:-1,ev?0:o.r||0,ar);
     if(ar&&++ar.i>=(ar.big?34:16))v.arr=null;
-  }else if(WD&&scene&&!buf.bg)ART.dress(buf,LS.filter(x=>x[0].startsWith('bg')),o,t,-1,0,null);
+  }else if(NR)wldPlace(LS.filter(x=>x[0].startsWith('bg')),o,t,L.bg[0],Z);else if(WD&&scene&&!buf.bg)ART.dress(buf,LS.filter(x=>x[0].startsWith('bg')),o,t,-1,0,null);
   if(gu)TGS.guest(buf,gu,t,{x:o.last?70:60,zz,hop:an&&an.id==='strike'&&o.n>8&&o.n<17?(o.n-8)/9:an&&an.id==='feed'&&o.n>5&&o.n<14?(o.n-5)/9:tgHop>0?1-tgHop--/9:0});
   if(zz)ART.night(buf,own,o,t,scene||WD);
   if(FC){FC.post(buf,o);const [a,b,c]=FC.at(buf);blit(cx,buf,a,b,c,scene&&!FC.black);return}
-  if(WD){if(scene&&!buf.bg)wldSkies(buf,L.bg[0],t);wldDraw(buf,Z,land,zz?{...o,heat:0}:o,t);return}
+  if(WD){if(scene&&!buf.bg&&!NR)wldSkies(buf,L.bg[0],t);wldDraw(buf,Z,land,zz?{...o,heat:0}:o,t);return}
   if(gu)TGS.tall(buf,H/u);v.gx=gx;v.gy=gy;v.u=u;blit(cx,buf,gx,gy,u,scene||zz);
 }
 // Light that leaves the stage and crosses the whole screen. Only the forms in COMET.SP use it.
@@ -3507,7 +3587,7 @@ VIEWS.forEach(v=>{v.cx=v.cv.getContext('2d');v.ro=new ResizeObserver(()=>{const 
 const boxNow=()=>TRY&&TRY.c==='box'?TRY.id:looks().box[0];
 function boxDraw(){const b=$('lookbox');if(!b.hidden&&b.offsetWidth)drawFrame($('lookf'),b,{line:formAt(E.f).line,f:E.f,t:reduce?0:tk,skin:boxNow(),tag:Math.round($('lookn').offsetWidth/FU)})}
 let lastT=0;
-function loop(t){if(!reduce&&!document.hidden&&t-lastT>85){lastT=t;tk++;if(!jrFull)wldTick();if(TGX)tgMix();jrLoop();boxDraw();if(CURT==='ember')$('pks').classList.toggle('busy',!!(VIEWS[1].an||VIEWS[1].arr))}requestAnimationFrame(loop)}
+function loop(t){if(!reduce&&!document.hidden&&t-lastT>85){lastT=t;tk++;if(!jrFull&&(!FLM||FLM.lit>=0)&&!(foOK&&FOS.still()))wldTick();if(TGX)tgMix();jrLoop();boxDraw();if(CURT==='ember')$('pks').classList.toggle('busy',!!(VIEWS[1].an||VIEWS[1].arr))}requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
 function calmSet(){reduce=!!UI.calm;document.documentElement.classList.toggle('calm',reduce);VIEWS.forEach(v=>{v.an=null;v.arr=null;v.near=0});drawEmber()}
 // Tap Ember and it flares back.
@@ -3697,7 +3777,7 @@ const S={
  h_meteor:(K,t)=>[0,.12,.26,.36].forEach((d,i)=>{K.tone(t+d,1300-i*120,{to:120,d:.13,v:.1,type:'sine'});K.tone(t+d+.11,150-i*14,{to:36,d:.4,v:.6,type:'sine'});K.hiss(t+d+.11,2600,{to:200,d:.3,v:.4,type:'lowpass',crush:1})}),
  h_dragonr:(K,t)=>{K.tone(t,130,{to:58,a:.05,d:.9,v:.4,type:'sawtooth',cut:1000,vib:24});K.tone(t,196,{to:88,a:.05,d:.8,v:.2,type:'sawtooth',cut:1500,vib:18});K.hiss(t+.06,500,{to:3200,a:.25,d:.6,v:.5,crush:1,q:.5});K.hiss(t+.5,3800,{to:300,d:.5,v:.3,q:.6})},
  h_nova:(K,t)=>{K.tone(t,2600,{to:40,d:.18,v:.2,type:'sine'});K.tone(t+.16,95,{to:24,d:1.3,v:1,type:'sine'});K.hiss(t+.16,7500,{to:140,d:1.1,v:.5,type:'lowpass',crush:1});choir(K,t+.2,[50,57,62,69,74],.055,.08,1.2);[86,90,93,98].forEach((n,i)=>bell(K,t+.4+i*.1,n,.1,.8))},
- talk:(K,t,o)=>{const L=o.line,f=o.f||0,n=(f>9?57:f<2?76-f*3:({run:74,gym:55,swim:67}[L]||70)-(f>>1)*2)+[0,3,-2,5,1][(o.i||0)%5];K.tone(t,NOTE(n),{to:NOTE(n)*(L==='swim'?1.12:.94),type:L==='gym'?'sawtooth':L==='swim'?'sine':'square',cut:L==='gym'?900:2200,v:.12,d:.035,e:f>5?.4:.1})},
+ talk:(K,t,o)=>{const FQ=foF(o.f);if(FQ&&FQ.talk)return FQ.talk(K,t,o);const L=o.line,f=o.f||0,n=(f>9?57:f<2?76-f*3:({run:74,gym:55,swim:67}[L]||70)-(f>>1)*2)+[0,3,-2,5,1][(o.i||0)%5];K.tone(t,NOTE(n),{to:NOTE(n)*(L==='swim'?1.12:.94),type:L==='gym'?'sawtooth':L==='swim'?'sine':'square',cut:L==='gym'?900:2200,v:.12,d:.035,e:f>5?.4:.1})},
  update:(K,t)=>{bell(K,t,79,.18,.16);bell(K,t+.12,83,.18,.16);bell(K,t+.24,86,.2,.5)},
  // the last form
  z_tap:(K,t)=>{[98,103,105,110].forEach((n,i)=>K.tone(t+i*.018,NOTE(n-12),{type:'sine',v:.12,d:.6,e:.9}));K.tone(t,110,{to:164,d:.4,v:.3,type:'sine'});K.hiss(t,8000,{to:3000,d:.16,v:.12,q:3})},
@@ -3801,17 +3881,18 @@ const topx=(K,b,j,c,t,d)=>{const q=b%8;
  if(b>23&&j===6&&b%2)bell(K,t,near(c[1],88),.05,1);
  if(b>39&&j%3===0)K.tone(t,NOTE(near(c[(j/3)%3],76)),{type:'sine',v:.05,d:.6,e:1})};
 // Plays one step. i: step in the song, t: time, T: tier.
+let GAP=false; // the melody is missing
 function mstep(K,n,i,t,T){
- const s=SONG[n],q=score(n),N=q.length,b=Math.floor(i/s.bar)%s.c.length,j=i%s.bar,c=s.c[b],d=s.step,z=n==='last'||n==='top',quiet=z&&b<s.intro,w=quiet?SONG[s.who[b]]:s,x=q[i%N];K.m=MLEV[n][T-1];
+ const s=SONG[n],q=score(n),N=q.length,b=Math.floor(i/s.bar)%s.c.length,j=i%s.bar,c=s.c[b],d=s.step,z=n==='last'||n==='top',quiet=z&&b<s.intro,w=quiet?SONG[s.who[b]]:s,x=q[i%N];K.m=(MLEV[n]||(MLEV[n]=[0,1,2,3].map(i=>{const v=[].concat(s.lv||1.6);return v[i]||v[0]})))[T-1];
  const D=(k,f)=>{if(f)k()},fill=b%8===7&&j>=s.bar-4;
- if(x){const L=w.lead,len=x[1]*d;K.tone(t,NOTE(x[0]),{type:L.type,cut:L.cut||0,v:L.v,a:.008,d:len*.95,e:L.e,vib:x[1]>=6?3.5:0});
+ if(x&&!(GAP&&K===M)){const L=w.lead,len=x[1]*d;K.tone(t,NOTE(x[0]),{type:L.type,cut:L.cut||0,v:L.v,a:.008,d:len*.95,e:L.e,vib:x[1]>=6?3.5:0});
   if(T>2&&!quiet){let h=x[0]-3;while(!c.includes(((h%12)+12)%12))h--;K.tone(t,NOTE(h),{type:L.type,cut:(L.cut||2400)*.7,v:L.v*.5,a:.01,d:len*.9,e:L.e})}
   if(T>3&&x[1]>=4)K.tone(t+.012,NOTE(x[0]+(x[0]>84?-12:12)),{type:'triangle',v:L.v*.35,a:.01,d:len*.8,e:.7})}
  const a=at(s.arp.p,j);D(()=>{const k=+a,A=s.arp,m=near(c[k%3],A.o)+(k>2?12:0);K.tone(t,NOTE(m),{type:A.type,cut:A.cut||0,v:A.v,d:d*1.7,e:A.e})},a!=='.'&&(!quiet||j%2===0));
  const y=at(s.bass.p,j);D(()=>{const B=s.bass,m=near(y==='2'?c[2]:c[0],y==='3'?40:33);K.tone(t,NOTE(m),{type:B.type,cut:B.cut||0,v:B.v,a:.006,d:d*(quiet?6:2.1)})},y!=='.'&&(!quiet||j===0));
  // sustained chord
  if(j===0&&(T>2||quiet))c.forEach((p,k)=>[-1,1].forEach(o=>K.tone(t,NOTE(near(p,52+k*2))*(1+o*.0025),{type:k%2?'triangle':'sawtooth',cut:quiet?1100:850,v:quiet?.034:.022,a:.12,d:d*s.bar*.95,e:.6})));
- if(n==='top')topx(K,b,j,c,t,d);
+ if(n==='top')topx(K,b,j,c,t,d);if(s.x)s.x(K,b,j,c,t,d);
  if(quiet&&b!==7)return;
  const kick=at(s.kick,j)==='x',sn=at(s.snare,j)==='x',hat=at(s.hat,j)==='x';
  if(kick&&(T>1||j===0))K.tone(t,150,{to:44,d:.13,v:.5,type:'sine',k:.5});
@@ -3851,10 +3932,10 @@ const music={want(n,T=1,keep){goal=n?{n,T,keep}:null;if(!goal)mstop();else mgo()
 ['click','keydown'].forEach(e=>document.addEventListener(e,()=>{touch=Date.now();if(goal&&!cur)setTimeout(mgo,0)},true));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)mstop(60);else{touch=Date.now();setTimeout(mgo,300)}});
 const LOUD=new Set(['mv_slam','mv_open','impact','burst','level','star','award','goal','record','reborn','relic','arr_leg','arr_epic','thunder']);
-const play=(n,o={})=>{if(!S[n]||!ready())return;try{const k=live();if(k){hit(k,n,k.C.currentTime+.012,o);rest(6000);if(LOUD.has(n)||/^([eyz]_|egg$)/.test(n))music.duck(/_theme$/.test(n)?3:.7)}}catch(e){}};
+const play=(n,o={})=>{if(!S[n]||!ready()||self.alt&&self.alt(n,o))return;try{const k=live();if(k){hit(k,n,k.C.currentTime+.012,o);rest(6000);if(LOUD.has(n)||/^([eyz]_|egg$)/.test(n))music.duck(/_theme$/.test(n)?3:.7)}}catch(e){}};
 // cue plays the sound that belongs to frame i of an animation. o: line and f of the form on stage.
-return{S,LEVEL,names:()=>Object.keys(S),kit,hit,CUES,CUEZ,play,SONG,music,score,mlen,mrender,cue(an,i,o){if(o.f>9){const q=((o.f===10?CUEY:CUEZ)[an]||{})[i];if(q)play(q[0],{i,k:q[1]})}else{const n=(CUES[an]||{})[i];if(n)play(n,{...o,i})}},
-  wake(){if(ready())try{if(live())rest(6000)}catch(e){}},set(v){vol=v;on=v>0;if(K){K.out.gain.value=v;if(!on)rest(0)}}}})();
+const self={S,LEVEL,alt:null,gap(v){GAP=v},raw(d){if(ready())try{const k=live(),b=k.C.createBuffer(1,d.length,44100),s=k.C.createBufferSource();b.copyToChannel(d,0);s.buffer=b;s.connect(k.out);s.start();rest(6000)}catch(e){}},names:()=>Object.keys(S),kit,hit,CUES,CUEZ,play,SONG,music,score,mlen,mrender,cue(an,i,o){if(o.f>9){const q=((o.f>11?(foF(o.f)||{}).cue||{}:o.f===10?CUEY:CUEZ)[an]||{})[i];if(q)play(q[0],{i,k:q[1]})}else{const n=(CUES[an]||{})[i];if(n)play(n,{...o,i})}},
+  wake(){if(ready())try{if(live())rest(6000)}catch(e){}},set(v){vol=v;on=v>0;if(K){K.out.gain.value=v;if(!on)rest(0)}}};return self})();
 // Off, soft or full. Kept on this phone only, and not part of backups.
 const SNDK='ember.sound.v1',SVOL=[0,.35,.8],SNAME=['off','soft','full'];
 let snd=1;try{const v=localStorage.getItem(SNDK);if(v!==null&&SVOL[+v]!==undefined)snd=+v}catch(e){}
@@ -3897,7 +3978,7 @@ function gstats(st){
     const kg=weightOn(k);if(kg)g.kc+=kcal(o,kg);
     run=prev===y?run+1:1;prev=k;g.row=Math.max(g.row,run);
   }
-  const on=k=>!!wk[k]&&wk[k].c>=GOAL,first=ks.length?key(monday(parse(ks[0]))):'';
+  const TD=foTies(Object.fromEntries(Object.keys(wk).map(w=>[w,wk[w].c]))),on=k=>!!wk[k]&&wk[k].c+(TD[k]||0)>=GOAL,first=ks.length?key(monday(parse(ks[0]))):'';
   for(const w in wk){const W=wk[w],n=Object.keys(W.s).length;g.wdays=Math.max(g.wdays,W.c);g.wkM=Math.max(g.wkM,W.m);if(W.c===7)g.seven++;if(W.e>1)g.wend++;if(n>1)g.two++;if(W.s.run&&W.s.gym&&W.s.swim)g.triw++;SPORTS.forEach(([id])=>{g[id+'W']=Math.max(g[id+'W'],W.s[id]||0)});
     if(on(w)){g.hits++;if(w>first&&!on(key(add(parse(w),-7))))g.back++}}
   // a month (or quarter) is full when every week that starts in it hit the goal
@@ -4110,7 +4191,7 @@ const REW={};for(const c in COS)COS[c][1].forEach(it=>{if(it.length>2&&!'$@!&^'.
 const COIN={blk:20,week:200,row:20,rowN:10,one:50,rest:10,lv:50,egg:150},SHOP=[];for(const c in COS)COS[c][1].forEach(it=>{if(it[2]==='$')SHOP.push({c,it,k:c+':'+it[0]})});
 // The streak bonus of a week that is the nth on goal in a row
 const rowPay=n=>COIN.row*Math.min(COIN.rowN,Math.max(0,n-1)),blocks=g=>Math.floor(g.tot/STEP)+g.tk;
-const coinsOf=(g,A)=>tgPay()+jrPay()+blocks(g)*COIN.blk+g.hits*COIN.week+g.seq.reduce((a,n)=>a+rowPay(n),0)+Object.keys(g.first).length*COIN.one+g.sw*COIN.rest+Math.max(0,g.lv-1)*COIN.lv+eggN()*COIN.egg+A.co;
+const coinsOf=(g,A)=>tgPay()+jrPay()+foPay()+blocks(g)*COIN.blk+g.hits*COIN.week+g.seq.reduce((a,n)=>a+rowPay(n),0)+Object.keys(g.first).length*COIN.one+g.sw*COIN.rest+Math.max(0,g.lv-1)*COIN.lv+eggN()*COIN.egg+A.co;
 const spentCoins=()=>SHOP.reduce((a,x)=>a+(OWN[x.k]?x.it[3]:0),0)+vaultSpent();
 const coinTxt=n=>n.toLocaleString('en')+' cinder'+(n===1?'':'s');
 // ---------- weekly quests ----------
@@ -4210,7 +4291,7 @@ function freezeCheck(){
   for(const k of Object.keys(FZ.used))if(st.hit(k)){delete FZ.used[k];if(FZ.have.length<FZMAX)FZ.have.push(k);else FZ.n=Math.max(0,FZ.n-1);ch=true;QN.push('Streak freeze returned · that week hit the goal after all')}
   if(FZ.have.length){
     const gap=[];let w=add(monday(today()),-7);
-    while(!st.hit(key(w))&&!FZ.used[key(w)]&&gap.length<=FZ.have.length){gap.unshift(key(w));w=add(w,-7)}
+    while(!st.hit(key(w))&&!FZ.used[key(w)]&&!foSafe(key(w))&&gap.length<=FZ.have.length){gap.unshift(key(w));w=add(w,-7)}
     if(gap.length&&gap.length<=FZ.have.length){
       const have=[...FZ.have].sort();let ok=true;
       for(const g of gap){const i=have.findIndex(b=>b<=g);if(i<0){ok=false;break}have.splice(i,1)}
@@ -4250,7 +4331,7 @@ function game(st){
   return{g,A,earned,fuel:Math.max(0,earned-fed),coins,bal:Math.max(0,coins-spentCoins()-FZ.n*FZP)}}
 function renderXP(GM){
   if(GM)FUEL=GM.fuel;
-  const lv=levelOf(shown??fed),tf=formOf(lv.L),G=formOn(),f=EGG.on?EGGF:G?G.f:E.hold??tf,F=formAt(f);E.f=f;E.line=F.line||'sun';Object.assign(E,marksAt(E.hold==null?lv.L:FORM_LV[f]));if(f>9)E.marks=E.stars=E.near=0;
+  const lv=levelOf(shown??fed),tf=formOf(lv.L),G=formOn(),f=EGG.on?EGGF:G?G.f:E.hold??foNew(tf),F=formAt(f);E.f=f;E.line=F.line||'sun';Object.assign(E,marksAt(E.hold==null?lv.L:FORM_LV[f]));if(f>9)E.marks=E.stars=E.near=0;
   $('formname').textContent=titled(F.name)+' · '+(ZZ?'Asleep':HEAT[E.heat]);if(E.stars)$('formname').insertAdjacentHTML('afterbegin','<span class="gst" role="img" aria-label="'+E.stars+' gold star'+(E.stars>1?'s':'')+'">'+'<i></i>'.repeat(E.stars)+'</span>');
   $('lvn').textContent='Level '+lv.L;$('xpn').textContent=Math.floor(lv.into)+' / '+lv.need+' XP';$('xpbar').style.width=(lv.into/lv.need*100).toFixed(1)+'%';
   renderNext(lv,EGG.on?tf:G?E.hold??tf:f);
@@ -4273,24 +4354,24 @@ function weekPay(st,g){
   let m=0,t=0;const m0=monday(today());for(let i=0;i<7;i++){const o=days[key(add(m0,i))];if(active(o)){const n=mins(o);if(n)m+=n;else t++}}
   const first=Object.values(g.first).filter(k=>key(monday(parse(k)))===st.cw).length,q=QST.w===st.cw?QST.list.reduce((a,x,i)=>a+(QST.done[i]?QR[qTier(x)][0]:0),0)+(QST.sw?SWEEP[0]:0):0;
   let rsw=0;for(let i=0;i<7;i++){const k=key(add(monday(today()),i));if(goodNight(k)&&active(days[k]))rsw++}
-  return rsw*COIN.rest+(Math.floor(g.tot/STEP)-Math.floor((g.tot-m)/STEP)+t)*COIN.blk+(st.hitNow?COIN.week+rowPay(st.s):0)+first*COIN.one+q}
+  return (foSteps('a')>=7||FO.met.a?foTwice().reduce((a,x)=>a+(key(monday(parse(x[0])))===st.cw?x[1]:0),0):0)+rsw*COIN.rest+(Math.floor(g.tot/STEP)-Math.floor((g.tot-m)/STEP)+t)*COIN.blk+(st.hitNow?COIN.week+rowPay(st.s):0)+first*COIN.one+q}
 // The next form as a dark shape, and what it still takes at that pace: workouts when it is close, weeks or months when it is not.
 let nextKey='',FUEL=0;
 function renderNext(lv,f){
   const n=f+1,end=f>=LASTF,line=n<2||n>9?'sun':(MX||mix()).line,k=end?'':n+line;$('nextcv').hidden=end;
   if(k!==nextKey){nextKey=k;if(!end)sprite($('nextcv'),line,n,'#4A4A45',true,44)}
-  if(end){$('nextform').textContent='The last evolution';return}
+  if(end){$('nextform').textContent=foTitle();return}
   let xp=lv.need-lv.into;for(let L=lv.L+1;L<FORM_LV[n];L++)xp+=need(L);
   const who=n===LASTF?'Level 70':n<2?NAMES[n]:LINES[line].names[n-2];
   if(E.hold!=null&&!feeding){$('nextform').textContent='Ember is about to change';return}
-  if(feeding){$('nextform').textContent=n===LASTF?'Last evolution at level 70':who+' at level '+FORM_LV[n];return}
+  if(feeding){$('nextform').textContent=n===LASTF?'One form for every path at level 70':who+' at level '+FORM_LV[n];return}
   xp-=FUEL;const p=pace(),w=Math.ceil(xp/p.each),k7=xp/p.wk;
   $('nextform').textContent=xp<=0?'Feed Ember to reach '+who:who+' · '+(w===1?'1 workout':w<13?w+' workouts':k7<9?'about '+Math.max(2,Math.round(k7))+' weeks':'about '+Math.round(k7/4.35)+' months')+' to go';
 }
 // What the new level brought, in one line.
 function levelLine(L,f){
   const m=marksAt(L),n=f<LASTF?' Next form at level '+FORM_LV[f+1]+'.':'';
-  if(f===LASTF)return'Nothing stands above it.';
+  if(f===LASTF)return'Its light reaches further than any light before it.';
   if(m.near)return m.near===1?'Something is starting to change around Ember.':'Whatever it is, it is getting closer. Level 70.';
   if(starAt(L))return'The sparks around Ember became a gold star. That makes '+m.stars+'.';
   if(m.marks)return(m.marks===1?'A spark now circles Ember.':m.marks+' sparks now circle Ember.')+(L>50?m.marks>1?' One more level makes a gold star.':' Two more levels make a gold star.':n);
@@ -4301,7 +4382,7 @@ const unhold=()=>{if(E.hold!=null&&!feeding){E.hold=null;render()}};
 const POWER={6:' Its strike now ends in its own way.',7:' It carries a second flame, for your other sport.',8:' The ground reacts to it now.'};
 function levelUp(L,grew,f0){
   const f=formOf(L),F=formAt(f),V=VIEWS[2],end=f===LASTF,m=marksAt(L);V.form=grew||!formOn()?[F.line||'sun',f]:[E.line,E.f];V.an=null;const was=grew?formOn()?[E.line,E.f]:[formAt(f0).line||'sun',f0]:null,change=()=>{if(LOOK.form!=='none'){LOOK.form='none';mirror();setTimeout(render)}};if(grew&&reduce)change();
-  const say=()=>{$('lvh').textContent=end&&grew?F.name:'Level '+L;$('lvp').textContent=grew?end?'Ember reached its last evolution at level '+L+'. '+levelLine(L,f):'Ember grew into '+F.name+'!'+(POWER[f]||(!F.line?'':F.line==='sun'?' Your mix keeps it on the Sun path.':' Your '+{run:'endurance work',gym:'strength work',swim:'time in the water'}[F.line]+' set it on the '+LINES[F.line].name+' path.')):levelLine(L,f)};
+  const say=()=>{$('lvh').textContent=end&&grew?F.name:'Level '+L;$('lvp').textContent=grew?end?'Every path leads here. Ember reached it at level '+L+'. '+levelLine(L,f):'Ember grew into '+F.name+'!'+(POWER[f]||(!F.line?'':F.line==='sun'?' Your mix keeps it on the Sun path.':' Your '+{run:'endurance work',gym:'strength work',swim:'time in the water'}[F.line]+' set it on the '+LINES[F.line].name+' path.')):levelLine(L,f)};
   say();
   if(grew){const o={from:was,to:V.form,at:end?COMET.SP[f].skyAt.evolve:8,fn:()=>{change();unhold();if(end)say()}};if(end&&!reduce){$('lvh').textContent='Level '+L;$('lvp').textContent='…'}play(V,'evolve',o)}
   else SFX.play(end?COMET.SP[f].snd.level:starAt(L)?'star':'level');
@@ -4443,7 +4524,7 @@ function renderBySport(){
   $('bysp').innerHTML='<tr><th scope="col"><span class="vh">Sport</span></th><th scope="col">Week</th><th scope="col">Last wk</th><th scope="col">Best</th><th scope="col">Days</th><th scope="col">Last</th></tr>'+topOf(cnt,3).slice(0,12).map(s=>{const d=last[s]&&parse(last[s]);return'<tr><td>'+TY[s].n+'</td><td>'+m(a.s[s])+'</td><td>'+m(b.s[s])+'</td><td>'+m(best[s])+'</td><td>'+(cnt[s]||'—')+'</td><td>'+(d?d.getDate()+' '+MON[d.getMonth()]:'—')+'</td></tr>'}).join('');
 }
 function renderWeeks(st){
-  $('wktb').innerHTML='<tr><th scope="col"><span class="vh">Week of</span></th><th scope="col">Days</th><th scope="col">Time</th><th scope="col">Kcal</th><th scope="col">Goal</th></tr>'+[0,-1,-2,-3,-4,-5].map(o=>{const w=wkOf(o),k=key(w.m0),h=w.c>=GOAL;return'<tr><td>'+w.m0.getDate()+' '+MON[w.m0.getMonth()]+'</td><td>'+w.c+'</td><td>'+(w.m?w.m<60?w.m+'m':Math.floor(w.m/60)+'h'+(w.m%60?' '+w.m%60+'m':''):'—')+'</td><td>'+(w.k?num(w.k):'—')+'</td><td'+(h?' class="y"':'')+'>'+(h?'Hit':st.frz(k)?'Frozen':w.c+'/'+GOAL)+'</td></tr>'}).join('');
+  $('wktb').innerHTML='<tr><th scope="col"><span class="vh">Week of</span></th><th scope="col">Days</th><th scope="col">Time</th><th scope="col">Kcal</th><th scope="col">Goal</th></tr>'+[0,-1,-2,-3,-4,-5].map(o=>{const w=wkOf(o),k=key(w.m0),h=st.hit(k);return'<tr><td>'+w.m0.getDate()+' '+MON[w.m0.getMonth()]+'</td><td>'+w.c+'</td><td>'+(w.m?w.m<60?w.m+'m':Math.floor(w.m/60)+'h'+(w.m%60?' '+w.m%60+'m':''):'—')+'</td><td>'+(w.k?num(w.k):'—')+'</td><td'+(h?' class="y"':'')+'>'+(h?'Hit':st.frz(k)?'Frozen':w.c+'/'+GOAL)+'</td></tr>'}).join('');
 }
 // ---------- render ----------
 // Only the tab on screen is redrawn; showTab draws the others when they open.
@@ -4529,12 +4610,12 @@ function render(){
   const t=today(),tkey=key(t),st=stats(),QW=questCheck();
   if(ARM&&ARM.t<=Date.now())ARM=null;
   clearTimeout(andT);andT=setTimeout(()=>{remSync(st);wdgSync(st)},900);
-  tgSync(st);jrSync();const GM=game(st),heat=heatNow();MX=mix();ensurePaths(levelOf(fed).L);E.heat=heatState(heat);
+  tgSync(st);jrSync();foSync();const GM=game(st),heat=heatNow();MX=mix();ensurePaths(levelOf(fed).L);E.heat=heatState(heat);
   UNL={};const AD={};GM.A.list.forEach(x=>{AD[x.a[0]]=x.d});RS=relics(GM.A.list);BR.forEach(b=>{if(b[3])AD['@'+b[0]]=RS[b[3]]});for(const c in COS)COS[c][1].forEach(it=>{if(it.length>2&&(it[2]==='$'?OWN[c+':'+it[0]]:it[2]==='&'?tgWon(it[3]):it[2]==='^'?jrWon(it[3]):it[2][0]==='!'?eggHas(it[2].slice(1)):AD[it[2]]>=it[3]))UNL[c+':'+it[0]]=1});
-  renderXP(GM);const form=EGG.on?formOf(levelOf(fed).L):formOn()?E.hold??formOf(levelOf(shown??fed).L):E.f,hcls=E.heat<2?' dim':E.heat>2?' hot':'';drawEmber();
+  renderXP(GM);const form=EGG.on?formOf(levelOf(fed).L):formOn()?E.hold??formOf(levelOf(shown??fed).L):Math.min(LASTF,E.f),hcls=E.heat<2?' dim':E.heat>2?' hot':'';drawEmber();
   lookCheck();
   $('stage').className='stage'+hcls+(ZZ?' zz':'');$('lookstage').className='stage look'+hcls;{const q=looks(),ti=tryItem();let b='';for(const c in q){const n=rar(ti&&TRY.c===c?ti:q[c]);if(n==='legendary'||(n==='relic'&&b!=='legendary')||(n==='epic'&&!b))b=n}if(b)$('lookstage').classList.add('r-'+b)}
-  HOME.wk=Math.min(25,st.s);HOME.pair=TG.n>0;tgRender(st);jrRender();
+  HOME.wk=Math.min(25,st.s);HOME.pair=TG.n>0;tgRender(st);jrRender();foRender(st);
   sprite($('logo'),E.line,E.f,null,true,24);
   $('heatlb').textContent='Heat '+heat+' · '+HEAT[E.heat];$('heatbar').style.width=heat+'%';
   $('heathint').textContent=active(days[tkey])?'Stoked today':heat?'Cools 12 a day':'Work out to light it';
@@ -4579,7 +4660,7 @@ function render(){
   if(VIEW.ember==='vault'||WIDE.matches)renderVault(GM.bal);
   // evolution
   const mt=MX.tot,tcell=(k,f,cls,lit)=>'<div class="form'+cls+'"><canvas data-k="'+k+'" data-f="'+f+'" data-lit="'+(lit?1:0)+'" width="8" height="8" aria-hidden="true"></canvas><b>'+(f>9?lit?COMET.SP[f].name:'???':k?LINES[k].names[f-2]:NAMES[f])+'</b><p class="lb">'+(f===LASTF?'Level ':'Lv ')+FORM_LV[f]+'</p></div>';
-  $('evtitle').textContent=form<2?'Not branched yet':form===LASTF?'The last evolution':LINES[paths[form]].name+' path';
+  $('evtitle').textContent=form<2?'Not branched yet':form===LASTF?'Level 70'+(foTitle()?' · '+foTitle():''):LINES[paths[form]].name+' path';
   $('mixbar').innerHTML=mt?PATHS.map(id=>'<i style="width:'+(MX.use[id]/mt*100).toFixed(1)+'%;background:'+LINES[id].pal.body+'"></i>').join(''):'';
   $('evmix').textContent=mt?(MX.recent?'Last 8 weeks: ':'All time: ')+PATHS.map(id=>LINES[id].name+' '+Math.round(MX.use[id]/mt*100)+'%').join(' · ')+(form<9?' · next form: '+LINES[MX.line].name+' path':''):'Log workouts to set a path';
   const pv=PATHV||(form<2||form===LASTF?MX.line:paths[form]);
@@ -4643,11 +4724,11 @@ function render(){
   // history
   const cw=monday(t);let hits=0;
   const weeks=Array.from({length:16},(_,i)=>add(cw,(i-15)*7));
-  $('hist').innerHTML=weeks.map(w=>{const k=key(w),c=Math.min(7,st.counts[k]||0),h=c>=GOAL;if(h)hits++;const fzw=st.frz(k);
+  $('hist').innerHTML=weeks.map(w=>{const k=key(w),c=Math.min(7,st.counts[k]||0),h=st.hit(k);if(h)hits++;const fzw=st.frz(k);
     return'<div class="w'+(h?' hit':'')+(fzw?' fz':'')+(k===st.cw?' now':'')+'" title="Week of '+w.getDate()+' '+MON[w.getMonth()]+': '+c+' active days'+(fzw?', streak freeze used':'')+'">'+Array.from({length:7},(_,j)=>'<i class="'+(6-j<c?'f':'')+'"></i>').join('')+'<span>'+(w.getDate()<=7?MON[w.getMonth()]:w.getDate())+'</span></div>'}).join('')+'<div class="goal" style="bottom:calc(18px + (100% - 18px) * 4 / 7)"></div>';
   $('histtitle').textContent=hits+' of 16 weeks hit the goal';
   }
-  $('undo').disabled=!undoStack.length;
+  $('undo').disabled=!undoStack.length;if(foOK)FOS.tabs(st);
   return st;
 }
 
@@ -4727,7 +4808,7 @@ function snack(t,sub){
 }
 $('snku').addEventListener('click',()=>{snack();undo()});
 $('logbtn').addEventListener('click',()=>openLog(key(today())));
-$('logsave').addEventListener('click',saveLog);
+$('logsave').addEventListener('click',()=>{if(!(foOK&&LOG&&logDirty()&&FOS.save(saveLog,LOG.k)))saveLog()});
 $('logx').addEventListener('click',askLog);
 $('logkeep').addEventListener('click',()=>$('logask').close());
 $('logdrop').addEventListener('click',closeLog);
@@ -4780,7 +4861,7 @@ $('pickx').addEventListener('click',()=>$('pick').close());
 $('wkn').textContent=PICKS.length;$('shopn').textContent=SHOP.length;$('medn').textContent=ACH.reduce((n,a)=>n+a[3].length,0);$('achn').textContent=ACH.length;
 
 // ---------- events ----------
-$('chart').addEventListener('click',e=>{const b=e.target.closest('.col');if(b&&!b.disabled)openLog(b.dataset.k)});
+$('chart').addEventListener('click',e=>{const b=e.target.closest('.col');if(b&&!b.disabled&&!(foOK&&FOS.day(b)))openLog(b.dataset.k)});
 $('tick').addEventListener('click',()=>{LOG.o.tick=!LOG.o.tick;SFX.play(LOG.o.tick?'more':'less');renderLog()});
 $('sports').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b||b.disabled)return;if(!LOG)return;const s=b.dataset.s;if('pick' in b.dataset){pickOpen('log');return}if(b.dataset.i){LOG.o=put(LOG.o,s,getM(LOG.o,s),+b.dataset.i);SFX.play('more',{i:+b.dataset.i*2})}else{const v=clampM(getM(LOG.o,s)+b.dataset.d*STEP);LOG.o=put(LOG.o,s,v,getL(LOG.o,s));SFX.play(b.dataset.d>0?'more':'less',{i:Math.min(12,v/STEP)})}renderLog()});
 $('prev').addEventListener('click',()=>{off=Math.max(-2,off-1);render()});
@@ -4832,23 +4913,30 @@ $('clsgo').addEventListener('click',()=>{SFX.play('tab');showTab('awards','next'
 // LOOK.form is 'none' while Ember wears its newest form, else the key of another one: g0 Spark, g1 Flicker, sun4, run4 … The forms Ember grew through are yours for good.
 // Those of the other paths stand there as stone. Cinders wake them, once Ember is as far as they are.
 const VPRICE=[0,0,300,500,800,1200,1700,2300,3000,4000];let VSEL=null,VSIG='',VPATH='';
-const vOf=k=>k[0]==='g'&&k.length===2?{line:null,f:+k[1]}:{line:k.slice(0,-1),f:+k.slice(-1)};
-function vKey(l,f){return f<2?'g'+f:l+f}
+const vOf=k=>/^k1\d$/.test(k)?{line:null,f:+k.slice(1)}:k[0]==='g'&&k.length===2?{line:null,f:+k[1]}:{line:k.slice(0,-1),f:+k.slice(-1)};
+function vKey(l,f){return f>9?'k'+f:f<2?'g'+f:l+f}
 function vName(l,f){return f<2?NAMES[f]:LINES[l].names[f-2]}
 function topF(){return formOf(levelOf(fed).L)}
 function vMine(l,f){return topF()>=f&&(f<2||paths[f]===l)}
 function vHas(l,f){return vMine(l,f)||topF()>=f&&!!OWN['form:'+vKey(l,f)]}
-function formOn(){const k=LOOK.form;if(EGG.on||!k||!/^(g[01]|(sun|run|gym|swim)[2-9])$/.test(k))return null;const g=k[0]==='g'&&k.length===2?{line:null,f:+k[1]}:{line:k.slice(0,-1),f:+k.slice(-1)};return vHas(g.line,g.f)?g:null}
+function formOn(){const k=LOOK.form;if(!EGG.on&&/^k1\d$/.test(k||'')){const f=+k.slice(1);return foHas(f)?{line:null,f}:null}if(EGG.on||!k||!/^(g[01]|(sun|run|gym|swim)[2-9])$/.test(k))return null;const g=k[0]==='g'&&k.length===2?{line:null,f:+k[1]}:{line:k.slice(0,-1),f:+k.slice(-1)};return vHas(g.line,g.f)?g:null}
+// ---- after level 70. Five more doors in the vault: one for every chapter, and the last one. fo: the tile belongs to them
+const FOT=['k12','k13','k14','k15','k16'],foCh=f=>['Chapter one','Chapter two','Chapter three','Chapter four','The end'][f-12],FODOOR=['Nobody has the key.','This one always stays shut. Almost always.','The key is somewhere between here and there.','You’ve already been in here. You just don’t know it yet.','The last door.'];
+// the newest form: the one of the level, then the one of whoever left last, then the very last
+const foTop=()=>{const f=FO.end?16:11+FOI.filter(i=>FO.met[i]).length;return FO.up&&f>11&&COMET.SP[f]?f:0},foNew=f=>f===LASTF&&foTop()||f;
+function foInfo(k){const m=/^k(1[2-6])$/.exec(k||'');if(m){const f=+m[1],c=vCur();return{line:null,f,w:k,fo:1,s:foHas(f)?c===k||f===foTop()&&c==='none'?'on':'own':'gate'}}const T=foTop();if(!T)return null;const c=vCur();return k==='none'?{line:null,f:T,s:c==='none'?'on':'own',w:'none'}:k==='last'?{line:null,f:LASTF,s:c==='k10'?'on':'own',w:'k10'}:null}
+// under the bar once level 70 is reached
+const foTitle=()=>{const N=FN;return!N?'':N.all?'The whole story':N.id?foCh(12+FOI.indexOf(N.id)):N.due==='five'||N.rest?'Chapter five':'The end'};
 function vaultSpent(){let n=0;for(const k in OWN)if(k.startsWith('form:'))n+=[0,0,300,500,800,1200,1700,2300,3000,4000][+k.slice(-1)]||0;return n}
 // A tile picks a form (VSEL, null: the one Ember wears), the big picture shows it, and its button wears it or wakes it. The big picture is a view of its own (VIEWS[3]).
 // Keys: g0, sun4 … a form · 'none' grows with me · 'last' the end of every path · 'z' the hidden one
 const vCur=()=>{if(EGG.on)return'z';const g=formOn();return g?vKey(g.line,g.f):'none'};
-const vPick=()=>{if(VSEL)return VSEL;const c=vCur(),top=topF();return c!=='none'?c:top>9?'last':vKey(paths[top]||null,top)};
+const vPick=()=>{if(VSEL)return VSEL;const c=vCur(),top=topF();if(c==='k10')return'last';if(c==='none'&&foNew(top)>11)return'k'+foNew(top);return c!=='none'?c:top>9?'last':vKey(paths[top]||null,top)};
 // what is behind a tile. s: 'on' worn, 'own', 'stone' can be woken, 'far' not yet, 'gate' the closed door. w: what wearing it stores
-function vInfo(k){const top=topF(),cur=vCur();if(k==='last'&&top<10)return{line:null,f:0,s:'gate'};if(k==='none'||k==='last')return{line:top>1&&paths[top]||null,f:top,s:cur==='none'?'on':'own',w:'none'};if(k==='z')return{line:null,f:EGGF,s:cur==='z'?'on':'own',w:'z'};
+function vInfo(k){const fo=foInfo(k);if(fo)return fo;const top=topF(),cur=vCur();if(k==='last'&&top<10)return{line:null,f:0,s:'gate'};if(k==='none'||k==='last')return{line:top>1&&paths[top]||null,f:top,s:cur==='none'?'on':'own',w:'none'};if(k==='z')return{line:null,f:EGGF,s:cur==='z'?'on':'own',w:'z'};
   const g=vOf(k);return{line:g.line,f:g.f,w:k,s:vHas(g.line,g.f)?cur===k||cur==='none'&&g.f===top&&vMine(g.line,g.f)?'on':'own':top>=g.f?'stone':'far'}}
 // light, main, deep, dark and black of a path
-const VLL={sun:['#ffd873','#ff8a2b','#c23a14','#4a140c','#1c0a0a'],run:['#fff0a8','#ffb03b','#d86a14','#5a2a0a','#1e1208'],gym:['#ffc890','#ff5a2a','#a81e1a','#3a1016','#170a0e'],swim:['#dff4ff','#4fb0ff','#1f5fc0','#12265a','#080e24'],top:['#fff4d0','#e0b45a','#8a5a2a','#3a2416','#140d0a']},vCol=q=>VLL[q.f>9?'top':q.line||'sun'];
+const VLL={sun:['#ffd873','#ff8a2b','#c23a14','#4a140c','#1c0a0a'],run:['#fff0a8','#ffb03b','#d86a14','#5a2a0a','#1e1208'],gym:['#ffc890','#ff5a2a','#a81e1a','#3a1016','#170a0e'],swim:['#dff4ff','#4fb0ff','#1f5fc0','#12265a','#080e24'],top:['#fff4d0','#e0b45a','#8a5a2a','#3a2416','#140d0a']},vCol=q=>(foF(q.f)||{}).col||VLL[q.f>9?'top':q.line||'sun'];
 const VSTONE=['#191519','#332c32','#51484f','#776c73','#a3989b','#cdc4c4'],vLum=c=>{const h=parseInt(c.slice(1),16);return((h>>16)*.3+(h>>8&255)*.59+(h&255)*.11)/255},vBay=(x,y)=>(WFB[(y&3)*4+(x&3)]+.5)/16,vH=n=>{const v=Math.sin(n*12.9898)*43758.5453;return v-Math.floor(v)};
 const mixC=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
 // A form that is not yours yet, painted over its finished picture. wk: the moment a statue wakes, 0 to 15: cracks of light, a flash, flying stone
@@ -4880,30 +4968,30 @@ const VTL=new Map();function vTile(c){const q=vInfo(c.parentNode.dataset.g),d=de
     else{const buf=COMET.stage({line:q.line||'sun',f:q.f,heat:2,t:12,bare:true,second:'',marks:0,stars:0,near:0,last:0,ek:s==='far'?VEYE:'',wear:{wear:'',face:'none',back:'none',tint:null}}),X=Math.round(w/2)+(q.f<2?1:2)-35-buf.mx,Y=(q.f<2?18:21)-27-buf.my;vSkin(buf,s,P);buf.forEach((r,y)=>r.forEach((k,i)=>{if(k)R(i+X,y+Y,k)}))}}
   c.width=W;c.height=H;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(p,0,0,w*u,h*u)}
 let VGL=0,VSAY=0,VTALK=false; // VGL: a statue shows for a moment what it is like alive. VSAY: which of its words the form says, VTALK: the page has loaded them
-const vWords=(q,bal)=>{const n=(VPRICE[q.f]||0)-bal;return q.s==='gate'?'Every path ends behind this gate.':q.s==='far'?'Still in the dark. You meet it from level '+FORM_LV[q.f]+' on.':q.s==='stone'&&!VGL?(n>0?coinTxt(n).replace(' cinder',' more cinder')+' and it wakes. ':'Stone, for now. ')+'Tap it for a glimpse.':VSEL==='none'?'Always the newest form. When Ember grows, so does this.':VTALK?'“'+sayOf(q.line||'sun',q.f,['hi','tap','save','hit','feed','rest'][VSAY%6])+'”':''};
+const vWords=(q,bal)=>{const n=(VPRICE[q.f]||0)-bal;return q.fo&&q.s==='gate'?FODOOR[q.f-12]:q.s==='gate'?'Every path leads through this gate.':q.s==='far'?'Still in the dark. You meet it from level '+FORM_LV[q.f]+' on.':q.s==='stone'&&!VGL?(n>0?coinTxt(n).replace(' cinder',' more cinder')+' and it wakes. ':'Stone, for now. ')+'Tap it for a glimpse.':VSEL==='none'?'Always the newest form. When Ember grows, so does this.':VTALK?'“'+sayOf(q.line||'sun',q.f,['hi','tap','save','hit','feed','rest'][VSAY%6])+'”':''};
 // name, words and button of the one in the big picture
 function vText(bal){const k=vPick(),q=vInfo(k),b=$('vdo'),n=$('vnm'),arm=ARM&&ARM.k==='form:'+k,p=VPRICE[q.f]||0,nm=q.s==='gate'?'???':q.f>9?COMET.SP[q.f].name:vName(q.line,q.f),st=$('vst'),lv=q.s==='gate'||q.f>9?70:FORM_LV[q.f];
-  st.style.setProperty('--c',vCol(q)[1]);st.dataset.s=q.s;$('vtg').textContent=(VSEL==='none'?'Grows with me':(k==='z'?'Easter egg':q.f>9||q.s==='gate'?'Every path':q.line?LINES[q.line].name:'The start')+(k==='z'?'':' · Level '+lv)).toUpperCase();
+  st.style.setProperty('--c',vCol(q)[1]);st.dataset.s=q.s;$('vtg').textContent=(VSEL==='none'?'Grows with me':(k==='z'?'Easter egg':q.fo?'After level 70':q.f>9||q.s==='gate'?'Every path':q.line?LINES[q.line].name:'The start')+(k==='z'?'':' · '+(q.fo?foCh(q.f):'Level '+lv))).toUpperCase();
   if(st.clientWidth&&(n.textContent!==nm||n.w!==st.clientWidth)){n.w=st.clientWidth;n.textContent=nm;n.style.fontSize='';const r=n.w*.54/(n.scrollWidth||1);if(r<1)n.style.fontSize=Math.max(20,Math.floor(38*r))+'px'}
   $('vsy').textContent=vWords(q,bal);b.className='vdo'+(VWK||q.s==='on'?' w':q.s==='far'||q.s==='gate'?' no':arm?' arm':q.s==='stone'&&bal<p?' few':'');b.disabled=!!VWK||q.s==='on'||q.s==='far'||q.s==='gate';
-  b.innerHTML=VWK?'Waking':q.s==='on'?'Worn':q.s==='own'?'Wear':q.s==='stone'?arm?'Wake it?':'<i class="coin"></i>'+p.toLocaleString('en')+' <span>Wake</span>':'<svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h4v1H2zM1 1h2v2H1zM5 1h2v2H5zM0 3h8v5H0z"/></svg>Level '+lv;
+  b.innerHTML=VWK?'Waking':q.s==='on'?'Worn':q.s==='own'?'Wear':q.s==='stone'?arm?'Wake it?':'<i class="coin"></i>'+p.toLocaleString('en')+' <span>Wake</span>':'<svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h4v1H2zM1 1h2v2H1zM5 1h2v2H5zM0 3h8v5H0z"/></svg>'+(q.fo?foCh(q.f):'Level '+lv);
   b.setAttribute('aria-label',q.s==='on'?nm+' is worn':q.s==='own'?'Wear '+nm:q.s==='stone'?'Wake '+nm+' for '+p+' cinders':nm+', from level '+lv);
   if(b.offsetWidth)st.style.setProperty('--bw',b.offsetWidth+'px');$('vault').querySelectorAll('button[data-g]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.g===k))}
 function renderVault(bal){
   const top=topF(),on=formOn(),cur=vCur(),cnt=l=>FORMN.filter(f=>vHas(l,f)).length,own=[0,1].filter(f=>vHas(null,f)).length+Object.keys(LINES).reduce((a,l)=>a+cnt(l),0),ok=eggOK();
-  if(!VPATH)VPATH=on&&on.line||paths[Math.min(9,top)]||(MX||mix()).line;$('vcount').textContent=own+' of 34';
-  const sig=[top,cur,VPATH,own,VPRICE.map(p=>+(bal>=p)).join(''),ok].join('|');
+  if(!VPATH)VPATH=on&&on.line||paths[Math.min(9,top)]||(MX||mix()).line;const mo=FO.up?FOT.filter(k=>foHas(+k.slice(1))).length:0;$('vcount').textContent=own+mo+' of '+(FO.up?39:34);
+  const sig=[FO.up,FO.end,foOK,mo,top,cur,VPATH,own,VPRICE.map(p=>+(bal>=p)).join(''),ok].join('|');
   if(sig!==VSIG||!$('vault').firstChild){VSIG=sig;
     const tile=k=>{const q=vInfo(k),s=q.s,n=k==='none'?'Grows with me':s==='gate'?'???':q.f>9?COMET.SP[q.f].name:vName(q.line,q.f),p=VPRICE[q.f],lv=s==='gate'||q.f>9?70:FORM_LV[q.f];
-      return'<button type="button" class="vt '+s+'" data-g="'+k+'" style="--c:'+vCol(q)[1]+'" aria-label="'+n+(s==='on'?', worn':s==='stone'?', stone, '+p+' cinders':s==='far'||s==='gate'?', from level '+lv:'')+'"><canvas aria-hidden="true"></canvas><em'+(s==='stone'&&bal<p?' class="few"':'')+'>'+(k==='none'?s==='on'?'On':'Newest':s==='on'?'Worn':s==='stone'?'<i class="coin"></i>'+p.toLocaleString('en'):'Lv '+lv)+'</em><u'+(n.length>11?' class="sm"':'')+'>'+n+'</u></button>'};
-    $('vault').innerHTML='<div class="vpz" role="group" aria-label="Path">'+Object.keys(LINES).map(l=>'<button type="button" data-vp="'+l+'" aria-pressed="'+(l===VPATH)+'" style="--c:'+VLL[l][1]+'"><span>'+LINES[l].name+'<small>'+cnt(l)+'/8</small></span></button>').join('')+'</div><div class="vgr">'+FORMN.map((f,i)=>tile(vKey(VPATH,f))).join('')+['none','g0','g1','last'].map(tile).join('')+'</div>'+(ok?'<button type="button" class="vz" data-g="z">'+COMET.SP[EGGF].name+'<small>'+(cur==='z'?'Worn':'Easter egg')+'</small></button>':'')}
+      return'<button type="button" class="vt '+s+'" data-g="'+k+'" style="--c:'+vCol(q)[1]+'" aria-label="'+n+(s==='on'?', worn':s==='stone'?', stone, '+p+' cinders':s==='far'||s==='gate'?', from level '+lv:'')+'"><canvas aria-hidden="true"></canvas><em'+(s==='stone'&&bal<p?' class="few"':'')+'>'+(k==='none'?s==='on'?'On':'Newest':s==='on'?'Worn':s==='stone'?'<i class="coin"></i>'+p.toLocaleString('en'):q.fo?s==='gate'?q.f===16?'The end':'Ch. '+(q.f-11):foCh(q.f):'Lv '+lv)+'</em><u'+(n.length>11?' class="sm"':'')+'>'+n+'</u></button>'};
+    $('vault').innerHTML='<div class="vpz" role="group" aria-label="Path">'+Object.keys(LINES).map(l=>'<button type="button" data-vp="'+l+'" aria-pressed="'+(l===VPATH)+'" style="--c:'+VLL[l][1]+'"><span>'+LINES[l].name+'<small>'+cnt(l)+'/8</small></span></button>').join('')+'</div><div class="vgr">'+FORMN.map((f,i)=>tile(vKey(VPATH,f))).join('')+['none','g0','g1','last'].map(tile).join('')+'</div>'+(FO.up?'<p class="lb" style="margin:14px 0 6px">After level 70</p><div class="vgr five">'+FOT.map(tile).join('')+'</div>':'')+(ok?'<button type="button" class="vz" data-g="z">'+COMET.SP[EGGF].name+'<small>'+(cur==='z'?'Worn':'Easter egg')+'</small></button>':'')}
   $('vault').querySelectorAll('.vt canvas').forEach(c=>{if(!c.done||c.done!==c.clientWidth){c.done=c.clientWidth;vTile(c)}});vText(bal);
 }
 let VWK=null; // a statue that is waking: n counts its pictures, fn is what comes after
 const vBal=()=>game(stats()).bal,vSee=()=>{const q=$('vst').getBoundingClientRect();if(q.top<0||q.bottom>innerHeight)$('vst').scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'})};
 // Ember leaps up and comes down in the form it puts on
 function vStrike(fn,f=0){const v=VIEWS[3];if(reduce||!v.cv.offsetWidth){fn();SFX.play('wear');render();return}let did=0;v.an=null;const big=f>9;play(v,big?'tap':'strike',{at:big?2:9,fn:()=>{if(did++)return;fn();setTimeout(render)}})}
-function wearForm(k){if(k!=='none'&&k!=='z'){const g=vOf(k);if(g.f===topF()&&vMine(g.line,g.f))k='none'}vStrike(()=>{const m=VSEL==='none';VSEL=null;ARM=null;EGG.on=k==='z'?1:0;LOOK.form=k==='z'?'none':k;if(m&&k==='none')VSEL='none';mirror()},k==='z'?EGGF:k==='none'?topF():vOf(k).f)}
+function wearForm(k){if(foTop()&&k==='k'+foTop())k='none';if(k!=='none'&&k!=='z'){const g=vOf(k);if(g.f===topF()&&vMine(g.line,g.f))k='none'}vStrike(()=>{const m=VSEL==='none';VSEL=null;ARM=null;EGG.on=k==='z'?1:0;LOOK.form=k==='z'?'none':k;if(m&&k==='none')VSEL='none';mirror()},k==='z'?EGGF:k==='none'?foNew(topF()):vOf(k).f)}
 function vDo(){const k=vPick(),q=vInfo(k),v=VIEWS[3];if(VWK||v.an&&v.an.id==='strike')return;if(q.s==='own'){wearForm(q.w);return}if(q.s!=='stone')return;
   const n=vName(q.line,q.f),p=VPRICE[q.f],bal=vBal();if(bal<p){SFX.play('nope');toast('Need '+coinTxt(p-bal).replace(' cinder',' more cinder'));return}
   if(!ARM||ARM.k!=='form:'+k){ARM={k:'form:'+k,t:Date.now()+3000};render();SFX.play('more',{i:4});setTimeout(render,3100);return}
@@ -4983,7 +5071,7 @@ function showTab(t,v,quiet){
   if(v)VIEW[t]=v;
   if(t!=='today'){sayHide();$('snk').hidden=true;document.body.classList.remove('snk')}
   CURT=t;document.body.className=document.body.className.replace(/\bv-\w+/g,'').trim();document.body.classList.add('v-'+(VIEW[t]||t));
-  document.querySelectorAll('main [data-tab]').forEach(x=>{const q=x.dataset.v;x.hidden=x.dataset.tab!==t||(!!q&&!WIDE.matches&&!q.split(' ').includes(VIEW[t]))});
+  document.querySelectorAll('main [data-tab]').forEach(x=>{const q=x.dataset.v;x.hidden=x.dataset.tab!==t||x.id==='fosec'&&!FN||(!!q&&!WIDE.matches&&!q.split(' ').includes(VIEW[t]))});
   document.querySelectorAll('.seg2[data-seg] button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.vs||b.dataset.v).split(' ').includes(VIEW[b.parentElement.dataset.seg])));bodyTabs();
   document.querySelectorAll('#tabs button').forEach(b=>{if(b.dataset.t===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   render();if(TUTS)tutDue();
@@ -4994,11 +5082,11 @@ WIDE.addEventListener('change',()=>showTab(CURT,null,true));
 function fold(id,open){const x=$(id);x.classList.toggle('open',open);const o=x.classList.contains('open');x.querySelector('[data-fold]').setAttribute('aria-expanded',o);if(id==='weeksec'&&!o&&off){off=0;render()}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fold]');if(b)fold(b.dataset.fold)});
 if(WIDE.matches)['hero','weeksec','questsec','sessec','hc'].forEach(x=>fold(x,true));
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(b){SFX.play('tab');showTab(b.dataset.t)}});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(b){SFX.play('tab');const go=()=>showTab(b.dataset.t);if(!(foOK&&b.dataset.t!==CURT&&FOS.page(go,b.dataset.t)))go()}});
 addEventListener('hashchange',()=>showTab(location.hash.slice(1),null,true));
 
 // ---------- backup ----------
-const backup=()=>JSON.stringify({app:'ember-streak',version:2,goal:GOAL,weightKg:curW(),weightLog:wlog,age,third:THIRD,fed,life:LIFE,paths,look:LOOK,own:Object.keys(OWN),duo:TG,journey:JRN,...qfOut(),sessions,hc:{steps:H.steps,imp:H.imp,last:H.last,more:H.more||0,sl:H.sl,rh:H.rh,rk:H.rk,sg:H.sg},days},null,1);
+const backup=()=>JSON.stringify({app:'ember-streak',version:2,goal:GOAL,weightKg:curW(),weightLog:wlog,age,third:THIRD,fed,life:LIFE,paths,look:LOOK,own:Object.keys(OWN),duo:TG,journey:JRN,...(FO.up?{four:FO}:{}),...qfOut(),sessions,hc:{steps:H.steps,imp:H.imp,last:H.last,more:H.more||0,sl:H.sl,rh:H.rh,rk:H.rk,sg:H.sg},days},null,1);
 const bmsg=m=>{$('bkmsg').textContent=m};
 $('bkopen').addEventListener('click',()=>{bmsg('');$('bk').showModal();$('bk').scrollTop=0;abShow();abCopies();const P=abP();if(P)P.status().then(s=>{ABS=s;abShow()},()=>{})});
 $('bkclose').addEventListener('click',()=>$('bk').close());
@@ -5020,7 +5108,7 @@ function restore(txt){
   if(clampAge(j.age)&&!age)age=clampAge(j.age);
   if(Number(j.fed)>fed)fed=Math.round(Number(j.fed));
   if(Array.isArray(j.sessions)){const have=new Set(sessions.map(x=>x.t));j.sessions.filter(okSes).map(cleanSes).forEach(x=>{if(!have.has(x.t))sessions.push(x)});sessions.sort((a,b)=>b.t-a.t);loadLife(j);trimSessions();saveSessions()}
-  loadLook(j);tgMerge(j.duo);jrMerge(j.journey);loadQF(j);
+  loadLook(j);tgMerge(j.duo);jrMerge(j.journey);foMerge(j.four);loadQF(j);
   // Watch workouts already in the restored days must not be added again. Older backups don't say which, so skip everything up to now on those days.
   if(j.hc&&typeof j.hc==='object'){loadH(j.hc);USU.at=0;SLV++}else H.skip={at:Date.now(),d:got};
   saveH();
@@ -5627,7 +5715,7 @@ function remPlan(st){
     if(at.getTime()<=now+30000)continue;
     const str=same&&st.s>0,keep=str?' to keep your '+st.s+'-week streak':'';
     out.push({id:REMIDS[i],at,title:slack?'Ember Streak':str?'Streak at risk':'Weekly goal at risk',
-      body:line1(slack?'hi':'risk')+' '+(slack?needs+' more active day'+(needs===1?'':'s')+' needed by Sunday'+keep+'. Today is a good day for one.':needs===1?'Last chance this week: one workout today'+(keep||' hits your goal')+'.':'You need a workout today and every day left this week'+keep+'.')});
+      body:(foOK&&FOS.remind()||line1(slack?'hi':'risk'))+' '+(slack?needs+' more active day'+(needs===1?'':'s')+' needed by Sunday'+keep+'. Today is a good day for one.':needs===1?'Last chance this week: one workout today'+(keep||' hits your goal')+'.':'You need a workout today and every day left this week'+keep+'.')});
   }
   return out;
 }
@@ -5645,8 +5733,8 @@ async function remSync(st){
 }
 // The widget shows what it was last told, so it gets the week, the streak, and the streak to show once a new week starts.
 function wdgSync(st){
-  if(!WGP)return;
-  const m0=monday(today()),sig=JSON.stringify({wk:st.cw,week:[0,1,2,3,4,5,6].map(i=>active(days[key(add(m0,i))])?1:0),goal:GOAL,streak:st.s,next:st.hitNow||FZ.have.length?st.s:0,...(u=>u?{bed:u.bed,wake:u.wake}:{})(usual()),...wdgNote()});
+  if(!WGP||FN&&FN.here&&foMode()&&!foOK&&!foBad)return;
+  const m0=monday(today()),sig=JSON.stringify({wk:st.cw,week:[0,1,2,3,4,5,6].map(i=>active(days[key(add(m0,i))])?1:0),goal:GOAL-st.tie,streak:st.s,next:st.hitNow||FZ.have.length?st.s:0,...(u=>u?{bed:u.bed,wake:u.wake}:{})(usual()),...wdgNote()});
   const lk=wdgKey();if(sig+lk===wdgLast)return;wdgLast=sig+lk;
   try{WGP.set({data:sig}).then(r=>{if(r&&typeof r.look==='string')wdgLook(r.look)}).catch(()=>{wdgLast=''})}catch(e){wdgLast=''}
 }
@@ -5830,7 +5918,7 @@ if(S){runTimer();lockScreen();lnote('Your '+slow(S.sport)+' session is still run
 const FU=3,FM=6,FPAL={start:['#F2F2EF','#A3A39E','#24110A','#EB5A1E'],sun:['#FFE08A','#F0A030','#33180A','#F2B53A'],run:['#FFD07A','#F2801E','#33180A','#F2902E'],gym:['#C9C4CE','#77717F','#2E0D0A','#F0603F'],swim:['#BDEBFF','#3EA6F2','#0A2036','#5CB8F7'],last:['#FFFFFF','#D9B0FF','#1B1030','#FFE9A8']};
 const BAY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],EMB={start:'1038386c7c7c3800',sun:'995a3ce7e73c5a99',run:'10183c7c7e7e3c18',gym:'7e7e7e7e18181818',swim:'0066ff9966ff9900',last:'18183c7eff7e3c18'};
 const TOPC=['#ebfaf9','#c59f5a','#ffe45c','#f58585','#fd4a3b','#c4edf7'];FPAL.top=['#fff6e7','#c4edf7','#191e3d','#ebfaf9'];EMB.top='99db7e3c18183c7e';
-const frameKey=(line,f)=>f===LASTF?'top':f===EGGF?'last':f<2?'start':line||'sun';
+const frameKey=(line,f)=>foF(f)?'k'+f:f===LASTF?'top':f===EGGF?'last':f<2?'start':line||'sun';
 const emblem=k=>{let d='';for(let y=0;y<8;y++){const v=parseInt(EMB[k].slice(y*2,y*2+2),16);for(let x=0;x<8;x++)if(v&(128>>x))d+='M'+x+' '+y+'h1v1h-1z'}return'<svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="'+d+'"/></svg>'};
 // Text boxes from the shop and from medals. They bring their own material: p are the edge colours like in FPAL, bg/ink/dim/h/e the colours
 // of the box, its text, small print, highlighted line and name tag. The box still grows with Ember: studs, crest and light stay, unless flat.
@@ -5850,7 +5938,7 @@ const SKIN={
  heartx:{p:['#FF7A9A','#C4284A','#3A0A18','#FF4D6D'],bg:'#14080C',ink:'',dim:'#D8A4B2',h:'#FFB3C4',e:'#FF7F98',edge(q,m){const {L,X,U,Y,t}=m,S=[0,0,0,0,0,0,1,2,1,0,0,-2,5,-4,2,0,0,1,2,2,1,0,0,0,0,0,0,0,0,0],v=x=>S[((x-t*2)%30+30)%30];let p=0;for(let x=L+6;x<=X-6;x++){const y=v(x),a=Math.min(p,y),b=Math.max(p,y);if(Math.abs(x-m.mid)>8)for(let j=a;j<=b;j++)q(Math.abs(y)>2?'#FFFFFF':'#FF4D6D',x,Y-Math.max(-4,Math.min(4,j)));p=y}const b=t%15<3||t%15>5&&t%15<8;for(const x of [L-1,X-5]){const y=U-4+(b?0:1);q('#5A0A1C',x-1,y,9,7);[[0,0,2,1],[4,0,2,1],[-0,1,7,2],[1,3,5,1],[2,4,3,1],[3,5,1,1]].forEach(([i,j,w,h])=>q(b?'#FF7A9A':'#FF4D6D',x+i,y+j,w,h));q('#FFFFFF',x+1,y+1)}}}
 };
 function drawFrame(cv,box,o){
-  const W=Math.round(box.offsetWidth/FU)+FM*2,H=Math.round(box.offsetHeight/FU)+FM*2;if(W<30||H<18)return;
+  {if(foF(o.f)&&!SKIN[o.skin])o={...o,skin:'k'+o.f}}const W=Math.round(box.offsetWidth/FU)+FM*2,H=Math.round(box.offsetHeight/FU)+FM*2;if(W<30||H<18)return;
   if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}cv.style.width=box.offsetWidth+FM*2*FU+'px';cv.style.height=box.offsetHeight+FM*2*FU+'px';
   const g=cv.getContext('2d'),SK=SKIN[o.skin],IN=SK?o.dark&&SK.ink?'#241A10':SK.bg:'#0E0E0D',k=SK?'skin':frameKey(o.line,o.f),T=o.f>9?5:o.f<2?0:o.f>>1,t=o.t||0,[A,B,D,C]=SK?SK.p:FPAL[k],K='#0B0B0B',L=FM,X=W-FM-1,U=FM,Y=H-FM-1,q=(c,x,y,w=1,h=1)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
   g.clearRect(0,0,W,H);
@@ -5897,7 +5985,7 @@ function drawFrame(cv,box,o){
 let FR=0,frT=0;
 function frameGo(cv,box,opt){clearInterval(FR);const d=()=>{if(!box.offsetWidth){clearInterval(FR);return}const F=formAt(E.f);drawFrame(cv,box,{line:F.line,f:E.f,t:reduce?0:frT++,skin:looks().box[0],...opt()})};d();if(!reduce)FR=setInterval(d,110)}
 // The name tag: emblem of the path, the form's name and the level.
-function nameTag(el,F,skin=looks().box[0]){const SK=SKIN[skin],p=el.parentElement,set=(n,v)=>v?p.style.setProperty(n,v):p.style.removeProperty(n),k=frameKey(F.line,E.f);el.innerHTML=emblem(k)+'<span></span><em>Lv '+levelOf(fed).L+'</em>';el.children[1].textContent=F.name;set('--e',SK?SK.e:FPAL[k][3]);set('--h',SK?SK.h:k==='start'?'#FFB27A':k==='gym'?'#FFA184':FPAL[k][0]);set('--tx',SK&&SK.ink);set('--dim',SK&&SK.dim)}
+function nameTag(el,F,skin=looks().box[0]){const SK=SKIN[skin]||(foF(E.f)?SKIN['k'+E.f]:undefined),p=el.parentElement,set=(n,v)=>v?p.style.setProperty(n,v):p.style.removeProperty(n),k=frameKey(F.line,E.f);el.innerHTML=emblem(k)+'<span></span><em>Lv '+levelOf(fed).L+'</em>';el.children[1].textContent=F.name;set('--e',SK?SK.e:FPAL[k][3]);set('--h',SK?SK.h:k==='start'?'#FFB27A':k==='gym'?'#FFA184':FPAL[k][0]);set('--tx',SK&&SK.ink);set('--dim',SK&&SK.dim)}
 // A close-up of Ember's face for boxes on pages where it isn't on stage.
 function face(cv){const c=document.createElement('canvas');c.width=c.height=ST;paint({cv:c,cx:c.getContext('2d'),plain:true,still:true,form:[formAt(E.f).line||'sun',E.f]});cv.width=cv.height=24;const x=cv.getContext('2d');x.clearRect(0,0,24,24);const [a,b]=E.f>9?COMET.SP[E.f].face:[23,14];x.drawImage(c,a,b,24,24,0,0,24,24)}
 
@@ -5907,10 +5995,10 @@ const MUSK='ember.music.v1',MVOL=[0,.5,1];
 let mus=snd?1:0,JB=null; // JB: a song picked in the panel
 try{const v=localStorage.getItem(MUSK);if(v!==null&&MVOL[+v]!==undefined)mus=+v}catch(e){}
 SFX.music.set(MVOL[mus]);
-const songOf=(line,f)=>f===LASTF?'top':f===EGGF?'last':f<2?'start':line||'sun',tierOf=f=>f>9?4:f<2?f+1:Math.min(4,f>>1);
+const songOf=(line,f)=>foF(f)&&foF(f).song?'k'+f:f===LASTF?'top':f===EGGF?'last':f<2?'start':line||'sun',tierOf=f=>f>9?4:f<2?f+1:Math.min(4,f>>1);
 // The song follows the form on stage. It is quiet during a live session, when you may have music of your own on.
 let FLM=null; // the opening film while it plays
-function musicSync(){if(FLM)SFX.music.want(null);else if(JB)SFX.music.want(JB,4,true);else if($('jrn').open)SFX.music.want('space',jrFull?4:3);else if(S||ZZ||$('lvup').open)SFX.music.want(null);else{const F=formAt(E.f);SFX.music.want(songOf(F.line,E.f),tierOf(formOn()?Math.max(E.f,topF()):E.f))}}
+function musicSync(){if(FLM)SFX.music.want(null);else if(foTune)SFX.music.want(SFX.SONG[foTune]?foTune:null,3,true);else if(JB)SFX.music.want(JB,4,true);else if($('jrn').open)SFX.music.want('space',jrFull?4:3);else if(S||ZZ||$('lvup').open)SFX.music.want(null);else{const F=formAt(E.f);SFX.music.want(songOf(F.line,E.f),tierOf(Math.min(LASTF,formOn()?Math.max(E.f,topF()):E.f)))}}
 const JUKE=[['start','First forms'],['sun','Sun path'],['run','Wildfire path'],['gym','Forge path'],['swim','Tide path'],['space','Space journey'],['top','Level 70'],['last','Secret form']];
 function renderSnds(){
   const seg=(id,v,L)=>{$(id).innerHTML=L.map((n,i)=>'<button type="button" data-n="'+i+'" aria-pressed="'+(i===v)+'">'+n+'</button>').join('')};
@@ -6003,7 +6091,7 @@ swim7:{hi:'Old maps drew me in the corner. We’re going there.',tap:'Scales. Go
 swim8:{hi:'No light down here except ours. That’s enough.',tap:'You found the lamp.',save:'It’s very quiet after that one.',hit:'Four days deep. Nobody’s been here before.',feed:'Something down here just woke up.',rest:'It’s always night at the bottom. Sleep.'},
 swim9:{hi:'I’m the reason sailors look up. Look up.',tap:'Static. Sorry. Not sorry.',save:'Lightning does strike twice. You proved it.',hit:'Four days. They’re naming this storm after you.',feed:'Rain’s on. Lights too.',rest:'Even the sky runs out of thunder. Let it.'}
 };
-const sayOf=(line,f,k)=>{const o=TKF[line+f];return o&&o[k]||TKV[voiceOf(line,f)].split('|')[TKO.indexOf(k)]},line1=k=>sayOf(formAt(E.f).line,E.f,k);
+const sayOf=(line,f,k)=>{const Q=foF(f),w=Q&&Q.words[k];if(w)return Array.isArray(w)?w[Math.floor(Math.random()*w.length)]:w;const o=TKF[line+f];return o&&o[k]||TKV[voiceOf(line,f)].split('|')[TKO.indexOf(k)]},line1=k=>sayOf(formAt(E.f).line,E.f,k);
 const growLine=(line,f)=>f===LASTF?TKG.y:f===EGGF?TKG.z:f<2?TKG.s1:TKG[line||'sun'].split('|')[f-2];
 const lastAct=()=>{const t=key(today());let b='';for(const k in days)if(k<=t&&k>b&&active(days[k]))b=k;return b};
 // Where the week stands, in one short sentence.
@@ -6029,6 +6117,7 @@ function weekLine(st){
   const m=monday(today()),sum=o=>{let a=0,c=0;for(let i=0;i<=((today().getDay()+6)%7);i++){const k=key(add(m,i+o)),x=days[k];if(x){a+=mins(x);c+=kcal(x,weightOn(k))||0}}return[a,c]},[a,c]=sum(0),[b]=sum(-7),d=a-b;
   return st.week+' of '+GOAL+' days, '+(a?fmtM(a):'0 min')+(c?', about '+c.toLocaleString('en')+' kcal':'')+'.|'+(d>0?fmtM(d)+' ahead of last week at this point.':d<0?fmtM(-d)+' behind last week at this point.':'Level with last week.');
 }
+const sayOff=()=>{if(!(foOK&&FOS.unsay()))sayHide()};
 const sayBusy=()=>TGA||S||LOG||feeding||document.hidden||CURT!=='today'||!!document.querySelector('dialog[open]');
 function sayHide(){if(!SAY)return;clearInterval(SAY.iv);clearTimeout(SAY.to);SAY=null;TGT='';clearInterval(FR);$('say').hidden=true;document.body.classList.remove('saying');$('sayl').textContent=''}
 // Types a line out with a small voice. A | splits what Ember says from the facts, which get their own line and colour.
@@ -6044,7 +6133,7 @@ function say(txt,re=[],ms){
   if(!TK.on||sayBusy())return false;sayHide();
   const F=formAt(E.f);nameTag($('sayn'),F);$('sayl').textContent=plain(txt);$('sayr').innerHTML=re.map(([n],i)=>'<button type="button" data-r="'+i+'">'+n+'</button>').join('');$('sayr').hidden=!re.length;$('say').hidden=false;$('say').classList.remove('on','pop');void $('say').offsetWidth;$('say').classList.add('pop');document.body.classList.add('saying');
   frameGo($('sayf'),$('say'),()=>({tail:sayTail(.64),tag:Math.round(($('sayn').offsetWidth+12)/FU)}));
-  SAY={txt,re,end:false};const me=SAY,done=()=>{if(SAY!==me)return;me.end=true;$('say').classList.add('on');me.to=setTimeout(()=>{if(SAY===me&&!$('say').contains(document.activeElement))sayHide()},ms||(re.length?15000:8000))};
+  SAY={txt,re,end:false};const me=SAY,done=()=>{if(SAY!==me)return;me.end=true;$('say').classList.add('on');me.to=setTimeout(()=>{if(SAY===me&&!$('say').contains(document.activeElement))sayOff()},ms||(re.length?15000:8000))};
   me.iv=typeOut($('sayt'),txt,done);return true;
 }
 $('sayx').addEventListener('click',sayHide);
@@ -6068,6 +6157,7 @@ function greet(n=0){
   if(sayBusy()||tutWait()||(hcBusy&&n<4)){setTimeout(()=>greet(n+1),1500);return}
   if(ZZ){TK.t=Date.now();tkSave();say(DREAM[today().getDate()%DREAM.length]+'|'+usualSay(),[RE.log]);return}
   if(mornDue()){morning();return}
+  if(foOK&&FOS.greet()||foEcho()){TK.t=Date.now();tkSave();return}
   if(jrDue().length){TK.t=Date.now();tkSave();if(jrGreet())return}
   const b=lastAct(),gone=b?Math.round((today()-parse(b))/864e5):0,left=GOAL-st.week,d7=7-((today().getDay()+6)%7);TK.t=Date.now();tkSave();
   if(!b)say(line1('hi')+'|Log your first workout and watch.',[RE.log,RE.idea]);
@@ -6078,7 +6168,7 @@ function greet(n=0){
 }
 // After a save, a meal or an evolution. It waits for the animation.
 const sayLater=(fn,ms)=>setTimeout(()=>{if(!sayBusy())fn()},reduce?200:ms);
-function saySaved(txt,hitNew){const st=stats();TK.t=Date.now();TK.n++;tkSave();sayLater(()=>say(line1(hitNew?'hit':TK.n%2?'save':'save2')+'|'+(txt?txt+'. ':'')+weekFact(st),[],7000),E.f>9?3000:1500)}
+function saySaved(txt,hitNew){if(FN&&FN.here&&foOK&&foMode()){TK.t=Date.now();tkSave();foTell(E.f>9?3600:2300);return}const st=stats();TK.t=Date.now();TK.n++;tkSave();sayLater(()=>say(line1(hitNew?'hit':TK.n%2?'save':'save2')+'|'+(txt?txt+'. ':'')+weekFact(st),[],7000),E.f>9?3000:1500)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)sayHide();else setTimeout(greet,900)});
 
 // ---- on the stage
@@ -6108,7 +6198,7 @@ function tgSay(app,txt,re=[],ms){
   if(sayBusy())return false;if(app===ME)return TK.on?say(txt,re,ms):false;sayHide();const v=tgV(),el=$('sayn');nameTag(el,{line:v?v.line:'sun',name:TNM[app]},'tg');el.innerHTML='<svg viewBox="0 0 9 8" width="18" height="16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="'+(app==='B'?'M1 0h2v1h1v1h1V1h1V0h2v1h1v3H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V1h1z':'M4 0h1v2h1v1h1v1h1v3H7v1H2V7H1V4h1V3h1V2h1z')+'"/></svg><b></b><small>'+(v?'Lv '+v.lv:'')+'</small>';el.children[1].textContent=TNM[app];
   $('sayl').textContent=plain(txt);$('sayr').innerHTML=re.map(([n],i)=>'<button type="button" data-r="'+i+'">'+n+'</button>').join('');$('sayr').hidden=!re.length;$('say').hidden=false;$('say').classList.remove('on','pop');void $('say').offsetWidth;$('say').classList.add('pop');document.body.classList.add('saying');
   frameGo($('sayf'),$('say'),()=>({skin:'tg',tail:sayTail(.8,1),tag:Math.round(($('sayn').offsetWidth+12)/FU)}));
-  SAY={txt,re,end:false};const me=SAY,done=()=>{if(SAY!==me)return;me.end=true;$('say').classList.add('on');me.to=setTimeout(()=>{if(SAY===me&&!$('say').contains(document.activeElement))sayHide()},ms||16000)};TGT='tg_talk'+app;me.iv=typeOut($('sayt'),txt,done);return true}
+  SAY={txt,re,end:false};const me=SAY,done=()=>{if(SAY!==me)return;me.end=true;$('say').classList.add('on');me.to=setTimeout(()=>{if(SAY===me&&!$('say').contains(document.activeElement))sayOff()},ms||16000)};TGT='tg_talk'+app;me.iv=typeOut($('sayt'),txt,done);return true}
 // ---- the window: home with the bridge, sending, and opening the door
 let TGWIN='home',tgIv=0,tgTk=0,TGD=null,tgWord='';
 const tgDots=(n,c)=>'<div class="tgd">'+Array.from({length:GOAL},(_,i)=>'<i class="'+(i<n?c:'')+'"></i>').join('')+'</div>',tgErr=m=>{const p=$('tgmsg');if(p)p.textContent=m||''},TGG=[['wear:berrybow','Berry’s bow',0],['pet:lilberry','Little Berry',6],['bg:bridge','The bridge',12]];
@@ -6133,7 +6223,7 @@ function tgBridge(){
 function tgText(w,c){const S=ME==='E'?'Ember is on the way to you! ☄️':'Berry is on her way to you! 🍓',H=ME==='E'?'Open Berry Streak, tap the pink bow above the picture and paste this whole message.':'Open Ember Streak, tap Together and paste this whole message.';return S+'\n“'+w+'”\n\n'+H+'\n\n'+(ME==='E'?'ember':'berry')+'·'+c}
 async function tgCopy(t){try{await navigator.clipboard.writeText(t);return true}catch(e){}try{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;left:0;top:0;opacity:0';$('tg').append(a);a.select();const ok=document.execCommand('copy');a.remove();return ok}catch(e){return false}}
 async function tgSend(copy){
-  const own=[...$('tgown').value.replace(/\s+/g,' ').trim()].slice(0,60).join(''),w=own||tgWord||TGW[ME][0],st=stats(),t=tgText(w,tgCode(w)),done=m=>{TG.told=[...new Set([...TG.told,...Object.keys(st.counts).filter(k=>k>=TG.w0&&st.counts[k]>=GOAL)])].sort();tgSave();SFX.play('tg_send');toast(m);render();TGWIN='home';tgView()};
+  const own=[...$('tgown').value.replace(/\s+/g,' ').trim()].slice(0,60).join(''),w=own||tgWord||TGW[ME][0],st=stats(),t=tgText(w,tgCode(w)),done=m=>{TG.told=[...new Set([...TG.told,...Object.keys(st.counts).filter(k=>k>=TG.w0&&st.hit(k))])].sort();tgSave();SFX.play('tg_send');toast(m);render();TGWIN='home';tgView()};
   if(copy){if(await tgCopy(t))done('Copied. Paste it into your chat');else tgErr('Copying was blocked. Use the other button.');return}
   if(false){try{await navigator.share({text:t});done('Ember is on its way')}catch(e){if(e&&e.name==='AbortError')return;window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener');done('Ember is on its way')}return}
   window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener');done('Ember is on its way')}
@@ -6259,6 +6349,54 @@ function jrGreet(){
   return say(jrHere(id)+'|Come and look.',[['Show me',()=>jrOpen()],RE.log],16000)}
 addEventListener('storage',e=>{if(e.key===JRK){JRN=jrJoin(JRN,jrRead());render()}});
 
+// ---------- the four: what the page does ----------
+// what four/scene.js sees of this page
+const foBridge={$,VIEWS,WLD,HOME,SFX,UI,COMET,ART,TY,DAY,DAYL,MON,MONL,GOAL,STEP,COIN,FOI,FON,key,today,parse,add,monday,active,mins,parts,fmtM,stats,play,render,drawEmber,showTab,sayHide,toast,buzz,wldOn,openLog,wldFar:()=>wldFar(),wldFull:()=>wldFull(),musicSync,nameTag,frameGo,drawFrame,typeOut,layText,plain,SKIN,FM,FU,dayXP,jrDay:k=>jrDay(k),levelOf,formOf,formAt:f=>formAt(f),quests:()=>questMet(),ST,seen:k=>{FO=foJoin(FO,foRead());FO.lo=k;foSave()},dlabel,plural,
+  get tk(){return tk},get E(){return E},get reduce(){return reduce},get CURT(){return CURT},get FN(){return FN},get FO(){return FO},get days(){return days},get OK(){return foOK},get SAY(){return SAY},get LOG(){return LOG},get busy(){return!!(TGA||S||LOG||FLM||feeding||document.hidden||document.querySelector('dialog[open]'))},
+  on:(i,k)=>foOn(i,k),past:i=>foPast(i),mode:()=>foMode(),say:(...a)=>foSay(...a),letIn:i=>foLet(i),met:i=>foMet(i),hold:()=>{if(!formOn())E.hold=E.f},steps:i=>foSteps(i),grow:f=>foGrow(f),me:()=>tgMe(),speak:(t,re,ms)=>say(t,re,ms),voice:v=>{TGT=v},tune:n=>{foTune=n;musicSync()},native:NATIVE,pay:()=>foTwice().reduce((a,x)=>a+x[1],0),fact:()=>weekFact(stats()),lit:()=>stats().week>0,film:()=>introPlay(),filmKit:()=>filmMake()};
+// the song a scene brings with it
+let foTune=null;
+// with every render: has level 70 come, is somebody at the door, which change is new
+function foSync(){
+  if(!FO.up){if(levelOf(fed).L<FORM_LV[LASTF]){FN=null;return}FO=foJoin(FO,foRead());if(!FO.up)FO.up=key(today());foSave()}
+  FN=foNow();if(UI.four&&!foOK)foLoad().then(()=>{FN=foNow();render();musicSync()},()=>{});
+  const N=FN;if(N.here){let ch=false;for(let k=1;k<=FO8;k++)if(k>N.n&&FO.told[N.id+k]){delete FO.told[N.id+k];ch=true}if(ch)foSave()}}
+// let in: the workout this day already has stays outside. Already pays a day ahead, as much as a workout of yours usually brings
+function foLet(id){
+  if(!FN||FN.id!==id||FN.here)return;const t=key(today());FO=foJoin(FO,foRead());if(!FO.in[id]){FO.in[id]=t;if(active(days[t]))FO.lt[id]=1;
+    if(id==='r'){const t0=key(add(today(),-28)),L=Object.keys(days).filter(k=>k>t0&&active(days[k]));FO.adv=Math.max(40,Math.min(240,Math.round((L.reduce((a,k)=>a+(Math.floor(mins(days[k])/STEP)||1),0)/Math.max(1,L.length)))*COIN.blk))}foSave()}
+  render()}
+// its last scene has been watched: it goes, and leaves its form
+function foMet(id){FO=foJoin(FO,foRead());const t=key(today());if(FOI.includes(id)){if(!FO.met[id])FO.met[id]=t}else if(id==='five'){if(!FO.five){FO.five=t;if(active(days[t]))FO.lt.e=1}}else if(id==='end'&&!FO.end)FO.end=t;foSave();render()}
+// ---- what was new after a workout. One announcement for each step, in its own words, once the hit is over
+function foTell(ms){clearTimeout(foT);foT=setTimeout(()=>{
+  const N=FN;if(!foOK||!N||!N.here||!N.n||foMode()<1)return;const L=[];for(let k=1;k<=N.n;k++)if(!FO.told[N.id+k])L.push(k);if(!L.length)return;
+  if(TGA||S||LOG||FLM||feeding||SAY||document.hidden||CURT!=='today'||VIEWS[0].an||FOS.busy()||document.querySelector('dialog[open]')){foTell(900);return}
+  L.forEach(k=>{FO.told[N.id+k]=1});foSave();FOS.news(N.id,L)},ms)}
+// ---- the text box of one of them
+function foSay(id,txt,re=[],ms){
+  if(!foOK||sayBusy())return false;sayHide();const el=$('sayn');nameTag(el,{line:'sun',name:FON[id]||'???'},'fo'+(FON[id]?id:'q'));el.innerHTML=FOS.tag(id);
+  $('sayl').textContent=plain(txt);$('sayr').innerHTML=re.map(([n],i)=>'<button type="button" data-r="'+i+'">'+n+'</button>').join('');$('sayr').hidden=!re.length;$('say').hidden=false;$('say').classList.remove('on','pop');void $('say').offsetWidth;$('say').classList.add('pop');document.body.classList.add('saying');
+  frameGo($('sayf'),$('say'),()=>({skin:'fo'+(FON[id]?id:'q'),tail:sayTail(.74,1),tag:Math.round(($('sayn').offsetWidth+12)/FU)}));
+  SAY={txt,re,end:false,who:id};const me=SAY,done=()=>{if(SAY!==me)return;me.end=true;$('say').classList.add('on');me.to=setTimeout(()=>{if(SAY===me&&!$('say').contains(document.activeElement))sayOff()},ms||(re.length?20000:9000))};TGT='fo_t'+id;me.iv=typeOut($('sayt'),txt,done);return true}
+// ---- the row on Today
+function foRender(st){
+  const N=FN,b=$('fosec'),on=!!N&&foMode()>0&&foOK&&!(N.id&&!N.here&&!N.due&&!N.rest);b.hidden=!on||CURT!=='today';if(!on)return;const [h,s]=FOS.words(N);$('foh0').textContent=h;$('fos0').textContent=s;$('fobtn').classList.toggle('due',!!N.due);b.dataset.w=N.id||N.rest||'e';FOS.draw(st)}
+$('fobtn').addEventListener('click',()=>{if(foOK&&FN)FOS.open()});
+addEventListener('storage',e=>{if(e.key===FOK){FO=foJoin(FO,foRead());render()}});
+// ---- a new form, like an evolution. f: 12 to 16
+function foGrow(f){
+  if(!COMET.SP[f]){E.hold=null;return false}const V=VIEWS[2],Q=foF(f),was=[E.line,E.f];V.form=['sun',f];V.an=null;const put=()=>{E.hold=null;LOOK.form='none';EGG.on=0;mirror();setTimeout(render)},say=()=>{$('lvh').textContent=COMET.SP[f].name;$('lvp').textContent=(Q&&Q.gain)||''};
+  $('lvlb').textContent=f===16?'':'A new form';sayHide();$('lvup').showModal();musicSync();if(reduce){put();say();return true}$('lvh').textContent='…';$('lvp').textContent='';play(V,'evolve',{from:was,to:['sun',f],at:COMET.SP[f].skyAt.evolve,fn:()=>{put();say()}});buzz([30,50,80]);return true}
+// ---- long before that, from level 20 on: now and then a strange line in a box without a name. At most every three days, and never the same one twice in a row
+const ECHO=['Nobody is looking for you.','Always is a long time to keep your eyes open.','You used to hang between the stars.','Somebody is already on the way.','Nobody saw you fall.','The moon is always a little too round.','There’s something between the stars. It’s holding on.','This has already happened once.'],ECK='ember.echo.v1';
+SKIN.foq={p:['#8f9fe0','#3a4488','#10132a','#8f9fe0'],bg:'#06070f',ink:'#d8dcff',dim:'#8f9fe0',h:'#8f9fe0',e:'#8f9fe0',ring:1,rc:(i,j)=>(i>>1)&1?'#8f9fe0':'#3a4488',edge(){}};
+SFX.S.fo_tq=(K,t,o)=>K.tone(t,440*2**((47+[0,3,-2,5,1][(Math.floor((o.i||0)/3)*7+3)%5]-69)/12),{type:'triangle',cut:800,v:.16,d:.045,e:.5});
+function foEcho(force){
+  const L=levelOf(fed).L;if(L<20||FO.up||!TK.on||sayBusy())return false;let q={};try{q=JSON.parse(localStorage.getItem(ECK)||'{}')||{}}catch(e){}const t=key(today());if(!force&&(q.d&&q.d>key(add(today(),-3))||Math.random()<.45))return false;
+  let i=Math.floor(Math.random()*ECHO.length);if(i===q.i)i=(i+1)%ECHO.length;try{localStorage.setItem(ECK,JSON.stringify({d:t,i}))}catch(e){}
+  sayHide();const el=$('sayn'),txt=ECHO[i];nameTag(el,{line:'sun',name:''},'foq');el.innerHTML='<span>???</span>';$('sayl').textContent=txt;$('sayr').hidden=true;$('say').hidden=false;$('say').classList.remove('on','pop');void $('say').offsetWidth;$('say').classList.add('pop');document.body.classList.add('saying');
+  frameGo($('sayf'),$('say'),()=>({skin:'foq',tail:sayTail(.7,1),tag:Math.round((el.offsetWidth+12)/FU)}));SAY={txt,re:[],end:false};const me=SAY;TGT='fo_tq';me.iv=typeOut($('sayt'),txt,()=>{if(SAY!==me)return;me.end=true;$('say').classList.add('on');me.to=setTimeout(()=>{if(SAY===me)sayHide()},9000)});return true}
 // ---------- two fingers on Ember's world ----------
 // Out: the cards slide away and only the world is left. In: they come back, and closer still if you like. How far they have slid follows from the zoom
 let WPN=null,WAN=0;
@@ -6336,7 +6474,7 @@ $('tutagain').addEventListener('click',()=>{tutSeen.clear();tutSave();$('guide')
 $('introagain').addEventListener('click',()=>{$('guide').close();introPlay()});
 
 // ---------- the opening film ----------
-// 16 shots, 45 seconds, painted while it plays. Made anew every time, so it costs nothing before and after.
+// 22 shots, 64 seconds, painted while it plays. Made anew every time, so it costs nothing before and after.
 const filmMake=()=>{
 // ---------- the opening film: pixels ----------
 // Everything is drawn into small pictures of 84 or 126 pixels across and blown up by the browser. A colour is one number (ABGR), 0 is empty.
@@ -6424,10 +6562,12 @@ const C3=x=>136+16*sin(x*.052+.35)-5*sin(x*.021),C2=x=>168-17*sin(x*.034+1.75)+6
 const PATH=[[30,C0(30)+1,48,4],[102,C1(102)+3,30,3],[63,C2(63)+3,19,2],[97,C3(97)+3,14,1],[46,C3(46)+3,10,1],[84,106,7,0],[66,86,5,0]];
 // the gate on the summit: a pointed arch between two horns of stone, u its size, k the colour of the light inside
 const gateS=(g,x,y,u,k,C=FAR)=>{const h=u*2.3,j0=u*1.1,wi=j=>u*.62*(1-cl((j-j0)/(h-j0))**1.7)**.8,th=u*.34,DK=hx('050914');
- for(const s of[-1,1])for(let j=0;j<u*3.1;j++){const v=j/(u*3.1),c=x+s*(u*1.12+sin(v*2.6)*u*.34-v*v*u*.42),w=u*.3*(1-v**1.4)+.35;for(let i=-w;i<=w;i++)g.set(c+i,y-j,rp(C,.42-i/w*.26-(s>0?.1:0)+(k&&i*s<0?.35:0)-(j%mxx(2,fl(u*.4))===0?.1:0),fl(c+i),fl(y-j),.4))}
+ for(const[H,R,B,W]of[[3.5,1.7,.52,.33],[2.7,1.16,.34,.26]])for(const s of[-1,1])for(let j=0;j<u*H;j++){const v=j/(u*H),c=x+s*(u*R+sin(v*2.7)*u*B-v*v*u*R*.62),w=u*W*(1-v**1.5)+.35;for(let i=-w;i<=w;i++)g.set(c+i,y-j,rp(C,.42-i/w*.26-(s>0?.1:0)+(k&&i*s<0?.35:0)-(j%mxx(2,fl(u*.4))===0?.1:0),fl(c+i),fl(y-j),.4))}
  for(let j=0;j<h+th;j++){const a=j<h?wi(j):0,b=(j<h?wi(j):u*.1*(1-(j-h)/th))+th*(j>j0?1-.35*cl((j-j0)/(h-j0)):1);for(let i=-b;i<=b;i++)g.set(x+i,y-j,abs(i)<=a&&j<h?k||DK:rp(C,(i<0?.62:.34)+(k&&abs(i)<a+1.2?.5:0)-(fl(j)%mxx(2,fl(u*.35))===0?.14:0),fl(x+i),fl(y-j),.4))}};
 // somebody is standing up there. He was there already
 const hourS=(g,x,y,h)=>{for(let j=0;j<h;j++){const v=abs(j-(h-1)/2)/((h-1)/2),w=.4+v**1.5*h*.3;for(let i=-w;i<=w;i++)g.set(x+i,y-j,rp(MID,i>w-1?.62:j===h-1?.45:.12,fl(x+i),fl(y-j),.2))}};
+// the same one once you know who it is: lit from inside, k 0 to 1
+const hourL=(g,x,y,h,k=1)=>{g.glow(x,y-h/2,h*2.1,hx('ff5a3a'),.5*k);for(let j=0;j<h;j++){const v=abs(j-(h-1)/2)/((h-1)/2),w=.4+v**1.5*h*.3;for(let i=-w;i<=w;i++){if(h2((x+i|0)*3+j,j*7)>k)continue;const o=i<=-w+1||i>w-1||j===0||j===h-1;g.set(x+i,y-j,hx(v<.24?'ffffff':o?'16090c':(fl(i+9)+j*2)%5===0?'2a0f10':v<.55?'ffc08a':'f0402a'))}}};
 const skyP=(g,C,top,bot,{stars=90,w=g.w,sd=41}={})=>{g.all((x,y)=>rp(C,(y-top)/(bot-top),x,y,1));const Q=rng(sd),[s1,s2,s3]=pal('ffffff a9c4ea 4d6796');for(let i=0;i<stars;i++){const x=Q()*w,y=Q()*(bot-14),b=Q();g.set(x,y,b>.86?s1:b>.55?s2:s3);if(b>.94)for(const[a,c]of[[-1,0],[1,0],[0,-1],[0,1]])g.mix(x+a,y+c,s1,.4)}};
 const moon=(g,mx_,my,r)=>{const[a,b,c]=pal('8fb4de b9d2ee e4f1ff');g.glow(mx_,my,r*3.7,hx('6f9bd0'),.35);g.disc(mx_,my,r,(x,y,d)=>d>.9?a:fbm(x*.22,y*.22,63,3)>.55?b:c);g.disc(mx_-3,my-2,r*.24,b);g.disc(mx_+3,my+3,r*.18,b)};
 // Painted once, in layers from far to near, each with room below for the camera to look up.
@@ -6457,8 +6597,62 @@ const CPS=30,SH=[],shot=(id,d,w,st,bake,draw,o)=>{const p=SH[SH.length-1];SH.pus
 const shake=(t,a)=>{const n=fl(t*24);F.sx=(h2(n,1)-.5)*2*a;F.sy=(h2(n,2)-.5)*2*a};
 const fade=(g,k,a)=>{if(a>0)g.all((x,y,c)=>mx(c,k,rd(a*8+BY[(y&3)<<2|x&3]-.5)/8))};
 const snow=(g,t,n,{sl=.9,len=2,sd=5,v=1,a=.9}={})=>{const Q=rng(sd),k=hx('cfe4fa'),W=g.w*1.3,T=t*12*v;for(let i=0;i<n;i++){const z=Q(),x=((Q()*g.w*1.6-T*(1.5+z*3)*sl)%W+W)%W-10,y=(Q()*g.h+T*(1+z*2))%g.h,l=z>.75?len+2:len*z;for(let d=0;d<=l;d++)g.mix(x+d*sl,y-d,k,z>.7?a:.35+z*.4)}};
-// 1: the ridge
-shot('ridge',4,126,3.3,bakeRidge,(g,t)=>{const c=sm(.35,3.1,t);ridge(g,t,c);snow(g,t,120);
+// ---------- the four, as the film sees them ----------
+// Somebody: how far a point is from the edge of the figure. 105, 57 is its middle, it is 107 high
+const MANB=[[105,23,3.2,105,30,4],[95,33.5,4.4,115,33.5,4.4],[105,33,9.2,105,56,7],[94,33.5,4.2,88,48,3.2],[88,48,3.2,85,64,2],[116,33.5,4.2,122,48,3.2],[122,48,3.2,125,64,2],[103,56,6.4,101,76,4.6],[101,76,4.6,100,97,3],[107,56,6.4,109,76,4.6],[109,76,4.6,110,97,3]],
+ manD=(x,y)=>{let d=hyp((x-105)*1.05,(y-17.5)*.92)-6.8;for(const[a,b,r,c,e,q]of MANB){const X=c-a,Y=e-b,u=cl(((x-a)*X+(y-b)*Y)/(X*X+Y*Y));d=mn(d,hyp(x-a-X*u,y-b-Y*u)-lerp(r,q,u))}return d},
+ // the great eye. s: half its width, o: how far it is open, gx, gy: where it looks, pu: what is in its pupil
+ eyeP=(g,x,y,s,o,gx,gy,t,{pu,lash=1,pr=.36}={})=>{const H=s*.56,R=s*.42,ix=gx*s*.36,iy=gy*(H-R*.75)*.9,[au,a2,a3,l1,l2,w1,w2,w3,w4,i0,i1,i2,i3,i4]=pal('ffdf8a b8862e 5a4a24 164850 0b2c36 f2fefb d8efee a6d2d4 4f8c96 07313a b6f7fa 58dfe6 259aa6 115662');
+  if(lash)for(let k=0;k<25;k++){const a=-PI*(k+.5)/25,e=s*(k===12?.5:k%2?.2:.36);for(let d=0;d<e;d+=.6){const X=x+cos(a)*(s*1.02+d),Y=y+sin(a)*(H*1.12+d*.95);if(1-d/e>dz(fl(X),fl(Y))*.8)g.set(X,Y,d<e*.3?au:d<e*.65?a2:a3)}}
+  for(let j=mxx(0,fl(y-H-2));j<=mn(g.h-1,y+H+2);j++)for(let i=mxx(0,fl(x-s));i<=mn(g.w-1,x+s);i++){const X=i-x,Y=j-y,L=H*(1-abs(X/s)**2.1);if(L<abs(Y)-1.4)continue;const top=-L*(o<1?lerp(-.55,1,o):1),low=L*.92,q=dz(i,j);if(Y<top-1){if(-L<=Y)g.set(i,j,top-Y<1.6?au:tn(X*.12+40,Y*.3+40)+(q-.5)*.3>.56?l1:l2);continue}if(Y>low+1.2)continue;if(Y<top||Y>low){g.set(i,j,au);continue}
+   const dx=X-ix,dy=Y-iy,r=hyp(dx,dy),e=mn(Y-top,low-Y);if(r<R*pr){g.set(i,j,pu&&pu(dx/(R*pr),dy/(R*pr),q)||hx('010409'));continue}if(r<R){const a=Math.atan2(dy,dx),u=(r-R*pr)/(R*(1-pr)),f=tn(a*4.5+30,r*.05)*.6+tn(a*11+80,r*.12)*.4+(q-.5)*.24+(dy>0?.1:-.06);g.set(i,j,u>.9?i0:u<.09?WH:f>.62?i1:f>.5?i2:f>.38?i3:i4);continue}const sh=cl(1-e/(s*.16))+(q-.5)*.5+cl((-dy-R*.3)/R)*.2;g.set(i,j,sh>.85?w4:sh>.4?w3:tn(X*.16+60,Y*.5+40)>.86&&hyp(X/s,Y/H)>.6?w2:w1)}
+  if(o>.4&&s<80)g.rect(x+ix-R*.42,y+iy-R*.42,mxx(1,R*.3),mxx(1,R*.24),WH)},
+ // one of the hands that hold everything, painted once. s: -1 a left one, 1 a right one, z: its size. Its palm is at ax, ay
+ handP=(s,z,c,c2)=>{const w=Math.ceil(74*z)+8,h=Math.ceil(150*z)+8,g=new P(w,h),x=s<0?w-30*z-4:30*z+4,y=22*z+4,m=new Uint8Array(w*h),K=hx('0a0514'),dot=(X,Y,r)=>{for(let j=fl(Y-r);j<=Y+r;j++)for(let i=fl(X-r);i<=X+r;i++)if(i>=0&&j>=0&&i<w&&j<h&&hyp(i+.5-X,j+.5-Y)<=r)m[j*w+i]=1},
+  ln=(p,r0,r1)=>{const n=p.length-1;for(let u=0;u<=1;u+=.02){const q=mn(n-1,fl(u*n)),f=u*n-q,A=p[mxx(0,q-1)],B=p[q],C=p[q+1],D=p[mn(n,q+2)],k=e=>.5*((2*B[e])+(-A[e]+C[e])*f+(2*A[e]-5*B[e]+4*C[e]-D[e])*f*f+(-A[e]+3*B[e]-3*C[e]+D[e])*f*f*f);dot(k(0),k(1),lerp(r0,r1,u))}},draw=()=>{for(let j=1;j<h-1;j++)for(let i=1;i<w-1;i++)if(m[j*w+i])g.c[j*w+i]=!m[j*w+i-1]||!m[j*w+i+1]||!m[(j-1)*w+i]||!m[(j+1)*w+i]?c:tn(i*.2+9,j*.2+9)+(dz(i,j)-.5)*.4>.72?c2:K;m.fill(0)};
+  ln([[x+s*30*z,y+130*z],[x+s*22*z,y+62*z],[x+s*9*z,y+26*z],[x+s*4*z,y+10*z]],11*z,6.5*z);dot(x+s*4*z,y+8*z,9.5*z);draw();for(let f=0;f<4;f++){const a=y-9*z+f*6.6*z,l=[19,23,22,17][f]*z;ln([[x+s*7*z,y+4*z+f*2.4*z],[x-s*3*z,a-1.5*z],[x-s*l*.72,a-1*z],[x-s*l,a+2.6*z]],3.5*z,2.1*z);draw();g.rect(x-s*l-(s>0?0:1),a+1.4*z,2,2,WH)}ln([[x+s*8*z,y+14*z],[x+s*1*z,y+24*z],[x-s*9*z,y+24*z]],3.6*z,2.2*z);draw();g.ax=x;g.ay=y;return g},
+ HCOL=pal('7af0ff 123a4a ff8ae0 3f1440'),
+ // a thread: light runs along it
+ thrP=(g,x0,y0,x1,y1,t,sag=0,a=1,w=1)=>{const n=Math.ceil(hyp(x1-x0,y1-y0)*1.4),[c1,c2]=pal('58dcff ff70cc');for(let i=0;i<=n;i++){const u=i/n,x=lerp(x0,x1,u),p=((u*1.5-t*.36)%1+1)%1,k=p<.06?WH:mx(c1,c2,cl(x/g.w));for(let q=0;q<w;q++)g.mix(x+q,lerp(y0,y1,u)+sin(u*PI)*sag,k,p<.06?mn(1,a*1.6):a)}},
+ // a galaxy, r its size, a how far it has turned
+ GALP=['fff4d0 ffb86a c86a5a 5a3a6a','eaf6ff 8ac8ff 4a7ad0 2a3a7a','ffe8f4 ff9ac8 a84a9a 4a2a6a','f4ffe8 a8f0c8 3aa89a 1c4a5a'].map(pal),galP=(g,x,y,r,a,k,til=.5)=>{const C=GALP[k&3],c=cos(k*1.7),s=sin(k*1.7);if(r<1.2){if(r>.3)g.set(x,y,C[1]);return}for(let j=-Math.ceil(r);j<=r;j++)for(let i=-Math.ceil(r*1.1);i<=r*1.1;i++){const u=i*c+j*s,v=(-i*s+j*c)/til,d=hyp(u,v)/r;if(d>1)continue;const w=.5+.5*cos(Math.atan2(v,u)*2+d*7-a),q=(1-d)*1.25*(.35+w*.8)+(d<.2?.6:0)+(dz(fl(x+i),fl(y+j))-.5)*.34;if(q>.3)g.set(x+i,y+j,q>1.02?C[0]:q>.74?C[1]:q>.5?C[2]:C[3])}},
+ // the one small light
+ LIT5=pal('ffffff fff0b8 ffb84a e0561c'),liteP=(g,x,y,r,t,k=1)=>{g.glow(x,y,r*8*k,ORG,.75*k);g.glow(x,y,r*3.4*k,GOLD,.8*k);for(let j=-Math.ceil(r*1.8);j<=r*1.2;j++)for(let i=-Math.ceil(r);i<=r;i++){const d=hyp(i/r,(j<0?j*.62:j)/r)+(sin(t*7+j)+1)*.06;if(d<1)g.set(x+i,y+j,LIT5[d<.4?0:d<.66?1:d<.86?2:3])}for(let i=0;i<5;i++){const u=(t*.5+h2(i,3))%1;g.set(x+(h2(i,5)-.5)*r*2.4+sin(u*6+i)*1.4,y-r-u*r*5,u<.5?GOLD:ORG)}};
+// ---------- before everything: why something fell. Seen, not explained ----------
+// 1: one light, and somebody next to it. They stand there for so long that the galaxies grow around them
+const L0={};
+shot('light',4,126,3.6,function*(){const W=126,H=252,g=L0.g=new P(W,H),C=pal('020208 05050f 0a0a1e 12102e 1c1642 2a1e5a'),D=L0.D=new Float32Array(W*H),Z=.92;L0.mx=46;L0.my=138;for(let y=0;y<H;y++){for(let x=0;x<W;x++){const v=(fbm(x*.022+3,y*.022,5)*.8+fbm(x*.07,y*.07,9,2)*.2-.3)*1.7;g.set(x,y,rp(C,v,x,y,.9));D[y*W+x]=manD((x+.5-L0.mx)/Z+105,(y+.5-L0.my)/Z+57)*Z}if(y%60===59)yield}
+ const Q=rng(5);L0.s=[];for(let i=0;i<150;i++)L0.s.push([Q()*W,Q()*H,Q(),Q()]);L0.G=[];for(let i=0;i<34;i++){const a=i*2.4,r=34+i*3.5;L0.G.push([66+cos(a)*r*.8,122+sin(a)*r*1.05,3+Q()*6.5,i,.4+Q()*.4])}L0.T=[[3,8],[8,11],[11,16],[5,13],[13,18],[10,15],[15,20],[2,7],[7,12],[17,22],[14,19],[9,14],[21,26],[12,17]];yield},
+(g,t)=>{const W=126,lx=70+sin(t*1.3)*1.2,ly=124,on=eo((t-.15)/.9),z=1+sm(1.6,4,t)*.0,gr=t-1.5;g.c.fill(hx('010104'));const bg=cl(gr/1.8);if(bg>0)g.all((x,y,_,n)=>dz(x,y)<bg*1.05&&hyp(x-66,y-122)<gr*110?L0.g.c[n]:0);
+ for(const[x,y,a,b]of L0.s){const r=hyp(x-66,y-122),k=cl((gr*84-r)/16);if(k>0&&(a>.3||sin(t*3+b*9)>-.4))g.set(x,y,b>.8?WH:b>.4?hx('8f9fe0'):hx('4a4a8a'))}
+ // threads from one to the next, and the one the light hangs on
+ for(const[a,b]of L0.T){const A=L0.G[a],B=L0.G[b],k=cl((gr*62-hyp(A[0]-66,A[1]-122))/20);if(k>0)thrP(g,A[0],A[1],lerp(A[0],B[0],k),lerp(A[1],B[1],k),t+a,3,.42)}
+ for(const[x,y,r,k,q]of L0.G){const v=cl((gr*62-hyp(x-66,y-122))/14);if(v>0)galP(g,x,y,r*pop(v),t*.6+k,k,q)}
+ // somebody. No light comes through, only the side that faces the warmth can be seen
+ for(let y=78,n=78*W;y<186;y++)for(let x=0;x<W;x++,n++){const e=L0.D[n];if(e>2.2)continue;if(e>0){if(e<1.4&&gr>0&&dz(x,y)<cl(gr)*.8)g.c[n]=hx('6a6ae0');continue}const d=hyp(x-lx,y-ly),v=(cl(1.42-d/62)-dz(x,y)*.5)*on;g.c[n]=e>-2&&x>L0.mx-3&&v>.1?hx(v>.62?'ffe0a0':v>.4?'e08a3a':v>.2?'7a3a1c':'2a1518'):h2(x*3,y*5,8)>.988&&gr>.6?hx('8f9fe0'):hx('010103')}
+ if(on>0){thrP(g,lx-sin(t*1.3)*2.4,-2,lx,ly-6,t,0,.5+.35*cl(gr));liteP(g,lx,ly,1.6+3.1*on+.25*sin(t*6.28),t,on)}fade(g,DRK,1-t/.5)},{say:[.55,'','start',0,'Once there was one light.<br>Nobody stood next to it.'],v:.42});
+// 2: an eye that looks at it and at nothing else
+shot('eye',2,84,.9,function*(){yield},(g,t)=>{const cx=42,cy=76,k=eo(t/1.25),s=lerp(250,37,k),shut=ei((t-1.62)/.36),o=1-shut,j=t>1.1&&t<1.6?(h2(fl(t*24),3)-.5)*1.4:0,C=pal('01040a 04141c 07222c 0b3038');g.all((x,y)=>rp(C,cl(1.05-hyp(x-cx,(y-cy)*.8)/74)*.9+(tf(x*.05+t*.1,y*.05)-.5)*.5,x,y,.9));const pu=(a,b,q)=>{const d=hyp(a,b*(b<0?.72:1));return d<.16?WH:d<.24?CREAM:d<.33?AMB:d<.42?ORG:d<.86&&q<(.9-d)*.9?hx('7a2a10'):0};
+ eyeP(g,cx+j,cy,s,o,(sin(t*3)*.12)*(k>.9?1:0),.1,t,{pu,lash:s<90,pr:lerp(.62,.42,k)});
+ // when it has closed there is only the line of its lashes, and then not even that
+ if(shut>.98)g.all(()=>hx('010204'));shake(t,shut>0&&shut<1?1.2:0)},{say:[.2,'','start',0,'Always kept an eye on it.',{end:1.62}],v:.42});
+// 3: it blinks. In that one moment a thread breaks
+const S3={};
+shot('snap',2,126,1.02,function*(){S3.l=handP(-1,.78,HCOL[0],HCOL[1]);yield;S3.r=handP(1,.78,HCOL[2],HCOL[3]);yield;S3.d=handP(1,.66,hx('d86ac8'),hx('321034'));yield},(g,t)=>{const W=126,H=252,u=t-.5,cx=63,cy=112;g.c.fill(hx('010104'));
+ if(u<0){ // the closed lid, seen from inside
+  const v=cl(t/.12)*(1-cl((t-.36)/.12));for(let x=0;x<W;x++){const y=cy+9*(1-((x-cx)/63)**2);if(dz(x,fl(y))<v)g.set(x,y,hx('ffdf8a'));if(x%8===3)for(let d=0;d<11;d++)if(dz(x,d)<v*.8)g.set(x+(x-cx)/63*d*.7,y+1+d,hx(d<6?'c8963a':'6a5020'))}return}
+ const C=pal('05030c 0d0518 170829 240e3a 3a1450'),fl_=u<.08;if(fl_){g.c.fill(u<.04?WH:hx('010104'))}else g.all((x,y)=>rp(C,cl(1-hyp(x-cx,(y-cy)*.7)/110)*.8+(tf(x*.03+4,y*.03-t*.2)-.45)*.7,x,y,.9));for(let i=0;i<60;i++)if(!fl_)g.set(h2(i,1)*W,(h2(i,2)*H-u*50+400)%H,i%3?hx('6a4a9a'):hx('c8a8f0'));
+ // the ends fly apart, and two hands get hold of them
+ const r=eo(u/.22),hold=eo((u-.3)/.18),wh=(1-hold)*Math.exp(-u*1.2),A=[lerp(cx-1,24,r*.75+hold*.1),cy-22*r*.6+sin(u*46)*9*wh],B=[lerp(cx+1,102,r*.75+hold*.1),cy-14*r*.6-sin(u*42)*10*wh];thrP(g,-4,cy-52,A[0],A[1],t,8*wh,1,2);thrP(g,W+4,cy-40,B[0],B[1],t,-8*wh,1,2);for(const[q,s]of[[A,1],[B,-1]])for(let i=0;i<5;i++)for(let d=0;d<4+h2(i,3)*6;d++)g.set(q[0]+s*d,q[1]+(i-2)*d*.35+sin(u*30+i)*(1+wh*2),d>4?hx('ffcf5a'):WH);
+ if(u<.3)for(let i=0;i<46;i++){const a=h2(i,1)*tau,d=(12+h2(i,2)*70)*eo(u/.3);for(let e=0;e<5;e++)g.set(cx+cos(a)*(d-e*2),cy+sin(a)*(d-e*2),e<2?WH:hx('ffcf5a'))}
+ if(u>.22){const e=eo((u-.22)/.2);g.blit(S3.l,lerp(-70,A[0]-7,e)-S3.l.ax,A[1]-1-S3.l.ay);g.blit(S3.r,lerp(W+70,B[0]+7,e)-S3.r.ax,B[1]-1-S3.r.ay)}
+ // the light falls. One hand reaches after it
+ const f=mxx(0,u-.1),y=cy+6+f*f*230,x=cx+sin(f*5)*3;if(y<H+30){for(let d=0;d<mn(70,f*160);d++)for(let q=0;q<(d<20?3:d<44?2:1);q++)g.set(x+q-1+sin(d*.16+t*20)*.9,y-3-d,d<8?CREAM:d<24?AMB:d<46?ORG:hx('6a1c20'));liteP(g,x,y,4.4,t)}
+ if(u>.5){const e=pop((u-.5)/.3),q=u>.82?eo((u-.82)/.2):0;g.blit(S3.d,cx+lerp(70,15,e)-S3.d.ax,lerp(250,196,e)+q*8-S3.d.ay)}
+ shake(t,u<.35?4*(1-u/.35):0);if(u>1.2)fade(g,DRK,(u-1.2)/.28)},{say:[.52,'','start',0,'It hung between the stars.'],v:.45});
+// 1: the ridge. c: the camera, k: how much light is in the one who stands there
+const first=(g,t,c,k)=>{const D=RG.D=ridge(g,t,c);if(k)hourL(g,112,RG.hg+D[2],15,k);snow(g,t,120)};RG.hg=C3(112)+1;
+shot('ridge',4,126,3.3,bakeRidge,(g,t)=>{const c=sm(.35,3.1,t);first(g,t,c,FO.met.r?1:0);
  // far up, something has started to fall
  if(t>3){const u=t-3,x=6+u*11,y=8+u*15,r=1+u*3;g.glow(x,y,6+u*9,ORG,.8);g.line(x-6*u,y-8*u,x,y,GOLD);for(let d=-r;d<=r;d++){g.set(x+d,y,CREAM);g.set(x,y+d,CREAM)}}
  fade(g,DRK,1-t/.8)},{say:[.7,'???','start',0,'Nothing burns up here.<br>Not yet.']});
@@ -6698,6 +6892,51 @@ const dressed=(o,p,keys)=>{const id=c=>(keys.find(k=>k.startsWith(c+':'))||c+':'
 const piece=k=>{const o={line:'sun',f:4},a=dressed(o,{},[]),b=dressed(o,{},[k]);let x0=99,y0=99,x1=0,y1=0;const px=[];for(let y=0;y<b.length;y++)for(let x=0;x<b[0].length;x++)if(b[y][x]&&b[y][x]!==a[y][x]&&b[y][x]!=='shadow'){px.push([x,y,b[y][x]]);x0=mn(x0,x);x1=mxx(x1,x);y0=mn(y0,y);y1=mxx(y1,y)}const g=new P(x1-x0+1,y1-y0+1);for(const[x,y,c]of px)g.set(x-x0,y-y0,hc(c));return g};
 const LN={},TT=[.5,1,1.5,2,2.5,3,3.5];
 // 13: the line. One tower for every drum hit
+// 11: all the forms. A new one on every half beat, and below them the row you pick from
+const FR={L:[['run',5],['gym',6],['swim',6],['sun',7],['run',8],['gym',8],['swim',9],['sun',9]]};
+shot('forms',2,84,1.1,function*(){const W=84,H=168,a=FR.a=new Float32Array(W*H),d=FR.d=new Float32Array(W*H);for(let y=0;y<H;y++)for(let x=0;x<W;x++){a[y*W+x]=(Math.atan2(y-78,x-42)/tau+.5)*26;d[y*W+x]=1-hyp(x-42,(y-78)*.8)/74+(dz(x,y)-.5)*.12}const w=word('32',0,0,27,7.2,5,20);FR.K=maskOf(W,34,w.L,(x,y)=>[x-42+w.w/2,y-3]);yield},
+(g,t)=>{const k=mn(7,fl(t*4)),u=t*4-k,[ln,f]=FR.L[k],C=VLL[ln].map(hc),T=t*12,W=84,o=t*1.6*(k%2?1:-1),B=[C[3],mx(C[2],C[3],.65),C[2],mx(C[1],C[2],.6),C[1]],hit=u<.16;
+ // the burst of the vault, in the colours of the path
+ g.all((x,y,_,n)=>{const z=FR.d[n]+(fl(FR.a[n]+o)&1?.12:-.04);return hit&&u<.08?(FR.a[n]+o)%2<1?WH:C[1]:B[z>.86?4:z>.66?3:z>.42?2:z>.2?1:0]});for(let i=0;i<40;i++){const x=h2(i,3)*W,y=(h2(i,50)*168-t*60*(.5+h2(i,1))+400)%168;g.set(x,y,i%3?C[1]:C[0]);if(i%5===0)g.set(x+1,y,C[0])}
+ // the black slash its name stands on
+ for(let x=0;x<W;x++){const y=124-x*.16;for(let j=0;j<15;j++)g.set(x,y+j,j<1?C[0]:j<2?C[1]:C[4])}
+ const q=eo(u/.45),z=1.12+(1-q)*.7,dx=(k%2?1:-1)*(1-q)*34;g.glow(42,84,40,C[1],.45);stageZ(g,EMB_({line:ln,f,t:fl(T)+k*5,second:ln==='gym'?'run':'gym'},{w:-2.3+.1*sin(T*.4),l:1.18,e:hit?'glare':'burn',m:k%3===1?'roar':'smirk',hot:1}),42+dx,82+sin(T*.35),z,hit&&u<.08?()=>C[4]:0);
+ for(let i=0;i<9;i++){const a=i/9*tau+k,r=22+q*34;if(u<.6)for(let e=0;e<7*(1-u);e++)g.set(42+cos(a)*(r+e),82+sin(a)*(r+e),C[0])}
+ {const nm=LINES[ln].names[f-2].toUpperCase();text(g,nm,VIS.l+3+(1-q)*-60,121,tw(nm,2)<79-VIS.l*2?2:1,C[0],C[4])}
+ // the row. The one that is chosen stands out
+ for(let i=0;i<8;i++){const c=VLL[FR.L[i][0]].map(hc),X=42-36+i*9.2,Y=139-(i===k?1:0),s=i===k?10:8;g.rect(X-1,Y-1,s,s+1,i===k?WH:DRK);g.rect(X,Y,s-2,s-1,c[i===k?1:2]);g.rect(X+1,Y+2,s-4,s-4,c[0])}
+ // how many there are
+ const y0=mxx(5,VIS.t+3)+(1-eo(t/.25))*-40,K=FR.K;for(let y=0;y<34;y++)for(let x=0;x<W;x++){const n=y*W+x,Y=y+y0;if(!K.M[n]){if(K.at(x,y-1)||K.at(x,y-2)||K.at(x-1,y-1)||K.at(x-1,y))g.set(x,Y,DRK);else if(K.out[n]<=1.6)g.set(x,Y,DRK);continue}g.set(x,Y,!K.at(x,y+1)?C[2]:rp([C[1],C[0],WH],.1+(30-y)/30,x,y,.8))}
+ textC(g,'FORMS',42,y0+30,2,WH,DRK,1);shake(t,hit?2.4*(1-u*6):0)},{say:[.12,'Ember','sun',9,'Thirty-two of me. Pick one.']});
+// Ember's stage at any size, its middle at x, y
+const stageZ=(g,b,x,y,z,f)=>{const X0=-28-b.mx,Y0=-28-b.my,w=b[0].length,h=b.length;for(let j=mxx(0,fl(y+Y0*z));j<=mn(g.h-1,y+(Y0+h)*z);j++){const r=b[fl((j+.5-y)/z-Y0)];if(!r)continue;for(let i=mxx(0,fl(x+X0*z));i<=mn(g.w-1,x+(X0+w)*z);i++){const s=r[fl((i+.5-x)/z-X0)];if(s&&s!=='shadow')g.c[j*g.w+i]=f?f(hc(s),i,j):hc(s)}}};
+// 12: the land the app has now. The camera pulls back on every beat, and each time the sky is hours further
+const WD={S:[[.62,6.2],[1.15,12],[2.2,18],[4.4,23]],L:[],FX:42,FY:104};
+shot('world',4,84,3.3,function*(){const W=84,H=168,at0=HOME.at,fi=HOME.fires,pr=HOME.pair,wk=HOME.wk;for(let i=0;i<4;i++){const [s,h]=WD.S[i],sp={i:'f'+i,q:s/4.4,U:1/s,h:1,s,l:WD.FX,r:W-WD.FX,u:WD.FY,d:H-WD.FY,see:WD.FY,see0:H,mw:W};const o={heat:3,f:[2,4,6,9][i],line:'sun',l:0},g=new P(W,H);
+  const T0=new Date(2026,11,23,fl(h),rd(h%1*60));HOME.at=T0;let n=0;while(!HOME.ahead(sp,6)&&n++<900){HOME.at=at0;yield;HOME.at=T0}HOME.fires=[1,2,5,8][i];HOME.pair=false;HOME.paint(o,20,0,sp,q=>{for(let y=0;y<H;y++)for(let x=0;x<W;x++)g.c[y*W+x]=q.D[mn(q.rows-1,y)*q.cols+mn(q.cols-1,x)]});HOME.at=at0;HOME.fires=fi;HOME.pair=pr;WD.L.push(g);yield}},
+(g,t)=>{const k=mn(3,fl(t)),u=t-k,T=t*12,W=84,e=k?eo(u/.42):1,z0=k?WD.S[k][0]/WD.S[k-1][0]:1,z=lerp(z0,1,e),A=WD.L[k],B=WD.L[k-1],{FX,FY}=WD,mixq=k?cl(u/.34):1;
+ g.all((x,y)=>{const old=B&&dz(x,y)>=mixq,q=old?z/z0:z,X=fl((x+.5-FX)/q+FX),Y=fl((y+.5-FY)/q+FY);if(old&&X>=0&&Y>=0&&X<W&&Y<168)return B.c[Y*W+X];const X1=cl(fl((x+.5-FX)/z+FX),0,W-1),Y1=cl(fl((y+.5-FY)/z+FY),0,167);return A.c[Y1*W+X1]});
+ // sparks over the coals, and Ember on them
+ const s=WD.S[k][0]*(k?1/z*1:1),r=1/(WD.S[k][0]/z);const f=[2,4,6,9][k],hop=mxx(0,sin(cl(u/.5)*PI))*3*r;for(let i=0;i<8;i++){const v=(t*.5+h2(i,7))%1;g.set(FX+(h2(i,5)-.5)*20*r+sin(v*7+i)*2,FY-v*34*r,v<.5?GOLD:ORG)}g.glow(FX,FY-12*r,26*r+5,ORG,.42);stageZ(g,EMB_({line:'sun',f,t:fl(T),second:'gym'},{w:-2.35+.08*sin(T*.3),l:1.12,e:k===3?'happy':'open'}),FX+3*r,FY-17*r-hop,r);
+ // two fingers
+ if(k&&u<.5){const p=eo(u/.36),a=u>.36?1-(u-.36)/.14:1,d=lerp(31,9,p);for(const q of[-1,1]){const X=42+q*d*.72,Y=92-q*d;if(a>.3){for(let j=-6;j<=6;j++)for(let i=-6;i<=6;i++){const v=hyp(i,j);if(v<5.2)g.mix(X+i,Y+j,WH,.34);else if(v<6.6)g.set(X+i,Y+j,WH)}}}}
+ // what time it is there
+ const [H1,M1]=[['6','12'],['12','00'],['18','00'],['23','00']][k];const x0=VIS.l+4,y0=mxx(7,VIS.t+4);if(u>.12||!k){text(g,H1,x0,y0,3,CREAM,DRK,1);const X=x0+tw(H1,3)+3;for(const j of[3,9]){g.rect(X-1,y0+j-1,5,5,DRK);g.rect(X,y0+j,3,3,CREAM)}text(g,M1,X+6,y0,3,CREAM,DRK,1)}
+ if(k&&u<.06)g.all((x,y,c)=>mx(c,WH,.5));shake(t,k&&u<.12?1.6:0)},{say:[.25,'Ember','sun',9,'This is where I landed.<br>Two fingers. Go far away.']});
+// 13: the way back up. Every kilometre is a kilometre further out
+const JO={P:[['MOON',10,34,'6b6a78 8f8e9c b9b8c4 dcdbe4 ffffff',1],['MARS',40,30,'5a1c14 93321c c4552a e88a4a ffc890',2],['JUPITER',160,46,'6a3a28 a86844 d8a070 f0cfa0 fff2d8',3],['SATURN',250,31,'7a5a34 b08a4c d8b674 f2dca4 fffbe0',4],['URANUS',360,29,'1c5a6a 2f8a98 5cbcc4 9ae4e4 e0ffff',5],['NEPTUNE',490,33,'14286a 2446a8 3f74d8 78b0f4 d0ecff',6],['NEBULA',810,0,'',7]]};
+const planet=(g,x,y,r,C,kind,t)=>{const ring=f=>{for(let a=0;a<tau;a+=.006){const s=sin(a);if((s>0)!==f)continue;for(let q=1.32;q<1.95;q+=.045){if(q>1.6&&q<1.67)continue;g.set(x+cos(a)*r*q-s*r*q*.12,y+s*r*q*.24+cos(a)*r*q*.16,rp(C,.42+(q-1.3)*.6+cos(a)*-.2,fl(a*40),fl(q*30),.8))}}};
+ if(kind===4)ring(false);g.disc(x,y,r,(i,j,d)=>{const X=(i-x)/r,Y=(j-y)/r,li=-X*.62-Y*.6+Math.sqrt(mxx(0,1-d*d))*.45,n=kind===3||kind===4?.5*sin(Y*11+fbm(X*2+t*.2,Y*7,5)*3.4)+(fbm(X*3+t*.3,Y*14,9)-.5)*.6:kind===6||kind===5?.22*sin(Y*7+X)+(fbm(X*2+t*.1,Y*5,3)-.5)*.5:(fbm(X*3+7+t*.04,Y*3+3,kind)-.5)*1.3;let v=.5+li*.52+n*.3;if(kind===1){const c=fbm(X*2.1+3,Y*2.1+9,44,3);if(c>.58)v-=.2}if(kind===3&&hyp((X-.3)*1.1,(Y-.32)*2.2)<.3)return C[1];return d>.965?C[li>0?4:0]:rp(C,v,i,j,.9)},r);if(kind===4)ring(true)};
+shot('journey',4,84,1.75,function*(){for(const p of JO.P)p[5]=p[3]?pal(p[3]):null;yield},(g,t)=>{const T=t*12,W=84,SK=pal('030309 070716 0d0c28 171340 241a54'),Q=rng(77),b=mn(6,fl(t*2)),nb=cl((t-2.9)/.5);
+ g.all((x,y)=>{const v=(tf(x*.03+t*.5,y*.03+2)-.35)*1.5+nb*(tf(x*.045+t*.9+5,y*.045)-.38)*1.7;return nb&&dz(x,y)<nb&&v>.5?rp(pal('241a54 5a2470 a8347a e8604a ffb45a fff1c0'),(v-.5)*1.7,x,y,.9):rp(SK,v,x,y,.9)});
+ for(let i=0;i<70;i++){const z=Q(),x=((Q()*110-t*(20+z*150))%110+110)%110-12,y=Q()*168;const l=1+z*z*13;for(let e=0;e<l;e++)g.set(x+e,y,z>.7?WH:z>.35?hx('8f9fe0'):hx('4a4a8a'))}
+ // they fly past, one on every beat
+ for(let i=0;i<6;i++){const [,,r,,k,C]=JO.P[i],u=(t-i*.5+.18)/1.05;if(u<0||u>1)continue;planet(g,lerp(W+r*2,-r*2.1,u),[52,120,64,112,50,118][i]+(i%2?-6:6)*u,r,C,k,t)}
+ // Ember, at full speed
+ const ex=40+sin(T*.21)*3,ey=88+sin(T*.33)*2.4;g.glow(ex,ey,34,ORG,.5);for(let i=0;i<34;i++){const v=(Q()+t*2.2)%1;g.rect(ex-14-v*60,ey+(Q()-.5)*(10+v*20),v<.4?2:1,1,v<.3?CREAM:v<.6?AMB:ORG)}g.stage(EMB_({line:'run',f:8,t:fl(T),second:'gym'},{w:-3.02+.05*sin(T*.5),l:1.6,e:'burn',m:'smirk',s:[1.06,.98],hot:1}),ex,ey);
+ // how far it is
+ const v=t*2%1;let km=t>=3.4?lerp(810,1600,eo((t-3.4)/.4)):lerp(b?JO.P[b-1][1]:0,JO.P[b][1],eo(v/.34));const s=String(rd(km)),y0=mxx(6,VIS.t+4),be=1-cl((t*2%1)/.3),x0=VIS.l+4,z4=s.length>3?3:4;text(g,s,x0,y0+(z4<4?3:0),z4,(x,y)=>rp([ORG,GOLD,CREAM,WH],.2+(y0+20-y)/22+be*.3,x,y,.8),DRK,1);text(g,'KM',x0+tw(s,z4)+4,y0+(z4<4?8:10),2,GOLD,DRK,1);
+ const nm=t>3.4?'FURTHER':JO.P[b][0];text(g,nm,x0,y0+25,2,WH,DRK,1);shake(t,be>.7?1.2:0)},{say:[.2,'Ember','run',8,'I fell from up here.<br>Every kilometre takes me back.']});
 shot('line',5,126,4.6,function*(){const tops=PATH.map(([x,y,s])=>[x,y-s*1.12]),pts=LN.p=[[-8,196],...tops,[70,30],[84,-20]];LN.at=t=>{const u=t<.5?t*2:t<3.5?1+(t-.5)*2:t<3.9?7+(t-3.5)*.5:7.2+(t-3.9)*2.6,i=mn(pts.length-2,fl(u)),f=u-i,a=pts[mxx(0,i-1)],b=pts[i],c=pts[i+1],d=pts[mn(pts.length-1,i+2)],q=n=>.5*(2*b[n]+(c[n]-a[n])*f+(2*a[n]-5*b[n]+4*c[n]-d[n])*f*f+(3*b[n]-a[n]-3*c[n]+d[n])*f*f*f);return[q(0),q(1)-sin(mn(f,1)*PI)*9*(1-mn(i,7)*.12)]};yield;
  const C=pal('c23a1c f0531c ff8a2b ffc04a ffe39a fffbe6'),K=hx('140a14');LN.n=[];for(const s of['6','7','8','9','10','11','12']){const L=s.length>1?[slab('1',4,6,17,34,7.5),slab(s[1],s[1]==='1'?25:25,6,s[1]==='1'?17:25,34,7.5)]:[slab(s,4,6,25,34,7.5)],m=maskOf(56,48,L),g=new P(56,48);for(let y=0;y<48;y++)for(let x=0;x<56;x++){const n=y*56+x;if(m.M[n])g.c[n]=!m.at(x,y-1)?C[5]:rp(C,1-(y-6)/50+(fbm(x*.13,y*.13,31,3)-.5)*.8,x,y,.8);else if(m.out[n]<=2.3)g.c[n]=K}LN.n.push(g);yield}},(g,t)=>{const T=t*12,D=ridge(g,t+4,1,{mist:hx('46406a')}),st=sm(2.4,3.9,t),W=126,n=TT.filter(a=>t>=a).length,ice=t-4;
  let flash=0;for(let i=6;i>=0;i--){const u=t-TT[i];if(u<0)continue;let v=u<.12?1.5:1+.3*Math.exp(-(u-.12)*5);if(i===1&&t>3.55&&ice<0)v*=lerp(1,.16,sm(3.55,3.95,t));beacon(g,t,i,v,D,1+(u<.12?.6:0));flash=mxx(flash,1-u/.12)}
@@ -6732,23 +6971,36 @@ shot('armoury',4,84,3.55,function*(){const Q=rng(14),W=[];let a0=0;while(a0<tau)
 const GT={ox:0,oy:36,U:2};
 GT.pose=t=>{const u=t-GT.U,q=mxx(0,u),b=4.19+(u<0?u*1.3:q*4.189),in_=sm(-.5,-.1,u),on=sm(.32,.75,u);
  return{b,f:(u<-.05?.9+.05*sin(t*5)*(1-in_)+.1*in_:mxx(-.12,1-pop((u+.05)/.5)))+on*(.04-.1*sin(b)),l:u<0?1:1.05+.06*Math.exp(-u*4),s:0,y:u<0?1.4*in_:-3*Math.exp(-u*5)-1.4*sin(b)*on}};
+// The four. The signs on the doors light up one after another, and once the light is out it shows who has been standing here
+const GT4={S:['183c183c5a182424','003c429999423c00','0000247e7e240000','ff7e3c18183c7eff'],C:pal('c8ccff ffdf8a ff9ae0 ff5a3a'),T:[.12,.37,.62,.87],
+ doors(g,t,op,cx,fy){for(let i=0;i<4;i++){const s=i%2?1:-1,X0=cx+s*11-4+s*op*13,Y0=fy-(i<2?60:38),on=t-this.T[i],k=cl(on/.1),C=this.C[i],D=hx('060914'),b=on>0&&on<.12;if(op>.75)return;const wz=1-op*.8;for(let y=-2;y<10;y++)for(let x=-2;x<10;x++){const e=x<0||y<0||x>7||y>7,cn=(x<-1||x>8)&&(y<-1||y>8);if(cn)continue;const v=!e&&parseInt(this.S[i].substr(y*2,2),16)&(128>>x),X=X0+4+(x-4)*wz;if(e){if(x===-2||y===-2||x===9||y===9)g.mix(X,Y0+y,b?WH:C,k*.8);else g.set(X,Y0+y,D);continue}g.set(X,Y0+y,v?mx(hx('2a3a5c'),b?WH:C,k):D)}if(on>0)g.glow(X0+4,Y0+4,b?22:13,C,b?.8:.34)}},
+ bk(){const M=[],K=.33;for(let y=0;y<38;y++)for(let x=0;x<18;x++)M.push(manD((x-9+.5)/K+105,(y-19+.5)/K+57)*K);this.m=M;this.l=handP(-1,.3,HCOL[0],HCOL[1]);this.r=handP(1,.3,HCOL[2],HCOL[3])},
+ guard(g,t,u,li,cx,fy){if(!this.m)this.bk();const wk=a=>cl((u-a)/.16),ST=pal('070a16 0f1730 1b2949 2e4166 4c6188 8296b8'),fl4=a=>u>=a&&u<a+.09;
+  // the eye in the keystone
+  {const y=fy-97,k=wk(.25),b=u>2.55&&u<2.67?.1:1;if(!k){for(let j=-7;j<=7;j++)for(let i=-13;i<=13;i++){const l=7*(1-(i/13)**2);if(abs(j)<=l)g.set(cx+i,y+j,rp(ST,(abs(j)>l-1.3?.85:.42)+li*.25-abs(i)*.01,cx+i,y+j,.6))}for(let i=-12;i<=12;i++)g.set(cx+i,y+3.4*(1-(i/13)**2),ST[1])}else{if(fl4(.25))g.glow(cx,y,34,hx('ffdf8a'),.9);eyeP(g,cx,y,13,k*b,u<2.2?0:sin(t*1.3)*.4,u<2.2?.9:.3,t,{lash:u>.4?1:0,pu:(a,c)=>hyp(a,c)<.5?AMB:0})}}
+  // hands around the top of the arch
+  {const k=wk(1),y=fy-84;for(const[H,s]of[[this.l,-1],[this.r,1]]){const X=cx+s*15,Y=y+(k?sin(t*2+s)*.4:0);if(k){if(fl4(1))g.glow(X,Y,20,HCOL[s<0?0:2],.9);g.blit(H,X-H.ax+s*3,Y-H.ay)}else for(let j=0;j<H.h;j++)for(let i=0;i<H.w;i++){const c=H.c[j*H.w+i];if(c)g.set(X-H.ax+s*3+i,Y-H.ay+j,rp(ST,(c===HCOL[s<0?0:2]?.8:.35)+li*.2,fl(X+i),fl(Y+j),.5))}}}
+  // somebody on the left, in a niche full of stars, and the hourglass on the right
+  {const k=wk(.5),X=cx-32,Y=fy-14;if(fl4(.5))g.glow(X,Y,26,hx('c8ccff'),.9);for(let y=0,n=0;y<38;y++)for(let x=0;x<18;x++,n++){const e=this.m[n],a=X-9+x,b=Y-19+y;if(e>1.3)continue;if(k)g.set(a,b,e>0?(tn(x*.4+t*2,y*.4)>.4?WH:hx('b8c4ff')):h2(x*3,y*5,8)>.86-(sin(t*3+x+y)>.6?.1:0)?WH:hx('05050f'));else g.set(a,b,rp(ST,(e>-1?.8:.42)+li*.25-(x-9)*.02,fl(a),fl(b),.6))}g.rect(X-9,Y+19,18,3,ST[4]);g.rect(X-9,Y+20,18,2,ST[2])}
+  {const k=wk(.75),X=cx+32,Y=fy-14;if(fl4(.75))g.glow(X,Y,26,hx('ff5a3a'),.9);for(let j=-18;j<=18;j++){const v=abs(j)/18,w=1.4+7.4*v**1.35*(v>.9?.86:1);for(let i=-w;i<=w;i++){const e=abs(i)>w-1.2||abs(j)>16.6,s=(fl(i+20)*3+j*2+60)%7<2;g.set(X+i,Y+j,k?e?hx('16090c'):v<.22?WH:s?hx('1a0a0c'):hx(v<.5?'ffb08a':v<.75?'ff5a3a':'d81f18'):rp(ST,(e?.8:.4)+li*.25-i*.02-(s?.14:0),fl(X+i),Y+j,.6))}}if(k)g.glow(X,Y,15,hx('ff5a3a'),.34);g.rect(X-9,Y+19,18,3,ST[4]);g.rect(X-9,Y+20,18,2,ST[2])}}};
 shot('gate',5,84,3.7,function*(){const W=84,H=168,cx=42,fy=128,ST=pal('070a16 0f1730 1b2949 2e4166 4c6188 8296b8 cfdcf0'),[w1,w2,w3,w4]=pal('ffb45a fff1c0 ff9a45 ffe39a'),a=GT.a=new Float32Array(W*H),d=GT.d=new Float32Array(W*H),A=GT.A=new Uint8Array(W*H),D2=GT.D2=new Float32Array(W*H);for(let y=0;y<H;y++)for(let x=0;x<W;x++){const X=x-cx,Y=(y-54)*1.1,n=y*W+x;d[n]=hyp(X,Y);a[n]=(Math.atan2(Y,X)+PI)*R5/2;A[n]=(Math.atan2(y-70,x+.5-cx)+PI)/tau*255;D2[n]=hyp(x+.5-cx,y-70)}yield;
  // the stone, painted twice: dead, and with the light on it
  GT.s=[];for(const L of[0,1]){const g=new P(W,H);
-  for(const s of[-1,1])for(let j=0;j<134;j++){const v=j/134,c=cx+s*(31+sin(v*2.7)*8-v*v*17),w=9.5*(1-v**1.7)+1.2;for(let i=-w;i<=w;i++){const n=rid((c+i-1)*.09,(j-1)*.05,33+s)-rid((c+i+1)*.09,(j+1)*.05,33+s),inn=-i*s/w,k=.3+n*1.5+(L?inn>.55?.42:inn>.2?.14:0:inn>.55?.06:-.06)-(j%13===0?.16:0);g.set(c+i,fy+2-j,L?mx(rp(ST,k,fl(c+i),fy-j,.6),w1,inn>.55?.42*(1-v*.5):0):rp(ST,k*.8,fl(c+i),fy-j,.6))}}
+  for(const[H,R,B,Q1,W1]of[[128,40,9,34,8.5],[112,30,5,21,6]])for(const s of[-1,1])for(let j=0;j<H;j++){const v=j/H,c=cx+s*(R+sin(v*2.8)*B-v**2.2*Q1),w=W1*(1-v**1.9)+1;for(let i=-w;i<=w;i++){const n=rid((c+i-1)*.09,(j-1)*.05,33+s)-rid((c+i+1)*.09,(j+1)*.05,33+s),inn=-i*s/w,k=.3+n*1.5+(L?inn>.55?.42:inn>.2?.14:0:inn>.55?.06:-.06)-(j%13===0?.16:0)+(L&&abs(i-w*.1*s)<.8&&j%13>2?.5:0);g.set(c+i,fy+2-j,L?mx(rp(ST,k,fl(c+i),fy-j,.6),w1,inn>.55?.42*(1-v*.5):0):rp(ST,k*.8,fl(c+i),fy-j,.6))}}
   for(let j=0;j<104;j++){const a=j<96?GT.wi(j):0,b=(j<96?a:0)+6*(j>96?1-(j-96)/8:1);for(let i=-Math.ceil(b);i<=b;i++){const X=cx+i,Y=fy-j,e=abs(i)-a;if(e<=0){g.set(X,Y,0);continue}const c=rp(ST,.52-(j%9===0?.3:0)+(i<0?.1:-.06)+(h2(fl(X)>>1,Y>>1,3)-.5)*.2-(L?0:.2),fl(X),Y,.6);g.set(X,Y,L?e<1.3&&j<96?w2:mx(c,w3,cl(1-e/5)*.6):c)}}
   for(let y=fy;y<H;y++)for(let x=0;x<W;x++){const v=y-fy,n=fl(Math.sqrt(v*2.6+.2)),e=fl(Math.sqrt((v-1)*2.6+.2))!==n||v===0,hw=25+v*.95,d=abs(x-cx);if(d>hw){const m=rid(x*.07,y*.08,51);g.set(x,y,rp(ST,.2+(m-.5)*.8-(d-hw)*.012+(d-hw<1.5?.25:0),x,y,.8));continue}const l=L?cl(1-d/(17+v*.75)):0;g.set(x,y,mx(rp(ST,(e?.78:.3+(h2(x>>2,n,3)-.5)*.16)-(L?0:.22),x,y,.5),e?w4:w3,rd((l*(e?.95:.6))*7+dz(x,y)-.5)/7))}GT.s.push(g);yield}
  // what stands in the light: the last form's own figure, moved by its own animation, and only ever its outline. One picture for every step
  const Q=COMET.SP[10],fig=t=>{const p=GT.pose(t),f=Q.fig({beat:p.b,ph:t*12,len:p.l,fold:p.f,sweep:p.s});f.dy=rd(p.y);return f},w=84,on=(c,x,y)=>x>=0&&y>=0&&x<w&&y<w&&!!c[y*w+x];
  GT.o=[];GT.T=[];for(let t=.4;t<5;t+=t>1.9&&t<2.5?1/24:1/12)GT.T.push(t);yield;
- for(const t of GT.T){const f=fig(t),c=f.c,o=new Uint8Array(W*H);for(let y=0;y<w;y++)for(let x=0;x<w;x++)if(c[y*w+x]){const n=on(c,x-1,y)+on(c,x+1,y)+on(c,x,y-1)+on(c,x,y+1),X=x+GT.ox,Y=y+GT.oy+f.dy;if(n&&X>=0&&X<W&&Y>=0&&Y<H)o[Y*W+X]=n<4?1:2+mn(3,fl((.25+(y-7)/67*.55)*3+BY[(Y&3)<<2|X&3]))}GT.o.push(o);yield}},(g,t)=>{const T=t*12,W=84,cx=42,fy=128,u=t-GT.U,G=u<0?0:Math.exp(-u*4.2),op=sm(.35,1.6,t),stroke=u<0?0:sin(GT.pose(t).b)*sm(.2,.6,u),li=mn(1,op*1.25)*(.96+.04*sin(T*.7))*(u<0?1-.28*sm(-.42,-.04,u):1+.3*G),C=pal('04060f 0a1024 141d3a 28305a 54476a a8604a ffb45a'),ST=pal('070a16 0f1730 1b2949 2e4166 4c6188 8296b8 cfdcf0'),LT=pal('ff9a3c ffc04a ffe39a fff6d8 ffffff'),w5=hx('ffe39a'),Q=rng(15);
+ for(const t of GT.T){const f=fig(t),c=f.c,o=new Uint8Array(W*H);for(let y=0;y<w;y++)for(let x=0;x<w;x++)if(c[y*w+x]){const n=on(c,x-1,y)+on(c,x+1,y)+on(c,x,y-1)+on(c,x,y+1),X=x+GT.ox,Y=y+GT.oy+f.dy;if(n&&X>=0&&X<W&&Y>=0&&Y<H)o[Y*W+X]=n<4?1:2+mn(3,fl((.25+(y-7)/67*.55)*3+BY[(Y&3)<<2|X&3]))}GT.o.push(o);yield}},(g,t)=>{const T=t*12,W=84,cx=42,fy=128,u=t-GT.U,G=u<0?0:Math.exp(-u*4.2),op=sm(1.15,1.92,t),stroke=u<0?0:sin(GT.pose(t).b)*sm(.2,.6,u),li=mn(1,op*1.25)*(.96+.04*sin(T*.7))*(u<0?1-.28*sm(-.42,-.04,u):1+.3*G),C=pal('04060f 0a1024 141d3a 28305a 54476a a8604a ffb45a'),ST=pal('070a16 0f1730 1b2949 2e4166 4c6188 8296b8 cfdcf0'),LT=pal('ff9a3c ffc04a ffe39a fff6d8 ffffff'),w5=hx('ffe39a'),Q=rng(15);
  // a storm turning round the summit, and light that falls out of the gate
  const RY=new Float32Array(256);for(let i=0;i<256;i++)RY[i]=cl((tn(i/8+t*.25,3)*.6+tn(i/4-t*.4,9)*.4-.38)*2.1);
  g.all((x,y,_,n)=>{const d=GT.d[n];let c=rp(C,.12+(tf(GT.a[n]+d*.035-t*.16,d*.05+20-t*.25)-.45)*(1+li*.7)+cl(1-d/78)*.35*li,x,y,.9);if(li>.05){const q=RY[GT.A[n]]*cl(1.15-GT.D2[n]/105)*li*(1+.3*stroke);c=mx(c,GOLD,rd(q*7+BY[(y&3)<<2|x&3]-.5)/7*.62)}return c});
  for(let j=0;j<96;j++){const a=GT.wi(j);for(let i=-Math.ceil(a);i<=a;i++){const X=cx+i,Y=fy-j;if(op<1&&abs(i)>op*21)continue;g.set(X,Y,rp(LT,(1.18-hyp(i/21,(j-46)/52)*.85+(tn(X*.2,Y*.2+30-T*.5)-.5)*.2)*(.6+.4*li),fl(X),Y,.8))}}
  // two doors that swing towards you
- const [d1,d2]=pal('ffb45a 050812');for(const s of[-1,1])for(let j=0;j<96;j++){const a=GT.wi(j),lo=lerp(0,20,op);if(op>=1&&j>74)continue;for(let i=lo;i<=a;i++){const v=(i-lo)/mxx(1,a-lo),X=cx+s*i-(s<0?1:0);if(op>.6&&j>96-(op-.6)*55)continue;g.set(X,fy-j,i-lo<1&&op>.02?d1:mx(rp(ST,.3-v*.14+(j%12<1?.2:0)+(fl(v*4)%2?.05:0),fl(X),fy-j,.6),d1,v<.3?.55*li:.1*li))}if(op<=.02&&a>=1)g.set(cx+(s<0?-1:0),fy-j,d2)}
- const S0=GT.s[0].c,S1=GT.s[1].c;g.all((x,y,c,n)=>{const a=S0[n];return a?mx(a,S1[n],rd(li*8+BY[(y&3)<<2|x&3]-.5)/8):0});
+ const [d1,d2]=pal('ffb45a 050812');for(const s of[-1,1])for(let j=0;j<96;j++){const a=GT.wi(j),lo=lerp(0,20,op);if(op>=1&&j>74)continue;for(let i=lo;i<=a;i++){const v=(i-lo)/mxx(1,a-lo),X=cx+s*i-(s<0?1:0);if(op>.6&&j>96-(op-.6)*55)continue;g.set(X,fy-j,i-lo<1&&op>.02?d1:mx(rp(ST,.34-v*.12+(j%16<1?.22:j%16===1?-.12:0)+(v<.07||v>.9?.14:0)+(tn(X*.3,j*.12)-.5)*.16,fl(X),fy-j,.6),d1,v<.3?.55*li:.1*li))}if(op<=.02&&a>=1)g.set(cx+(s<0?-1:0),fy-j,d2)}
+ GT4.doors(g,t,op,cx,fy);
+ const S0=GT.s[0].c,S1=GT.s[1].c;g.all((x,y,c,n)=>{const a=S0[n];return a?mx(a,S1[n],rd(li*8+BY[(y&3)<<2|x&3]-.5)/8):0});GT4.guard(g,t,u,li,cx,fy);
  // the outline: behind the doors until it spreads, then in front of the whole gate
  let k=0;while(k<GT.T.length-1&&GT.T[k+1]<=t+1e-6)k++;const O=GT.o[k],gap=u<-.05?op*20:99,E=[0,...pal('a8481f 2a0d12 4a1614 7a2a18')];E[1]=mx(E[1],hx('ffc878'),G*.85);if(op<1)for(let i=1;i<5;i++)E[i]=mx(E[i],hx('ff9a3c'),(1-op)*.6);if(op>0)for(let n=0,y=0;y<168;y++)for(let x=0;x<W;x++,n++)if(O[n]&&abs(x-41.5)<=gap)g.c[n]=E[O[n]];
  if(u>=.16&&u<.285){const K0=hx('04050b'),W1=hx('fffdf4'),R1=hx('ffd27a');for(let n=0,y=0;y<168;y++)for(let x=0;x<W;x++,n++){const o=O[n],j=fy-y,d=x+.5-cx,q=!o&&j>=0&&j<96&&abs(d)<=GT.wi(j);if(o)g.c[n]=o>1?K0:q?K0:R1;else if(q)g.c[n]=W1;else{const r=GT.D2[n],a=(GT.A[n]*2.3+h2(GT.A[n]*.4,fl(u*24),2)*40)%22;g.c[n]=r>47&&a<1.5+(r-47)*.025&&r>47+h2(GT.A[n]*.4,7)*30?mx(g.c[n],R1,.8):mx(g.c[n],K0,.74)}}}
@@ -6765,6 +7017,7 @@ GT.wi=j=>j<52?21:21*(1-((j-52)/44)**1.7)**.75;
 // 16: your turn. The film stands still here until the button is pressed. F.lit is the time since then
 // a fire big enough to stand in front of
 const blaze=(g,cx,by,W,H,t)=>{for(let y=mxx(0,fl(by-H*1.2));y<=by;y++){const u=(by-y)/H,w=W*(u<.14?.78+u*1.6:1)*mxx(0,1-u/1.22)**.72,s=(sin(u*5-t*7)*.2+sin(u*11-t*11)*.08)*u*W;for(let x=fl(cx+s-w-3);x<=cx+s+w+3;x++){const d=(x+.5-cx-s)/(w+1),n=tn(x*.13+20,y*.085+t*4.2+9)*.62+tn(x*.3+9,y*.19+t*8+9)*.38,h=(1-d*d)*(1.18-u*.86)+(n-.5)*(.5+u*1.15)-.05;if(h>.1)g.set(x,y,rp(HOTP,h*1.05,x,y,.8))}}};
+const moonEye=(g,X,Y,r,o,gx)=>{const [li,ed,wh,ir,i2,pu]=pal('9fb4dc 3a4f88 f4fffb 2f9aa6 8af0f4 04101a');for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){if(i*i+j*j>r*r)continue;const l=o*r*.66*(1-(i/r)**2),e=abs(j);if(e>l+1){g.set(X+i,Y+j,li);continue}if(e>l){g.set(X+i,Y+j,ed);continue}const d=hyp(i-gx*r*.4,j-l*.12);g.set(X+i,Y+j,d<r*.2?pu:d<r*.36?ir:d<r*.46?i2:wh)}if(o>.5)g.set(X+gx*r*.4-1,Y-1,WH)};
 const TN={},FAR3=[[70,76,12,.5],[12,92,18,.75]];
 shot('turn',2,84,1.2,function*(){const W=84,H=168,cx=42,by=104,g=TN.g=new P(W,H);skyP(g,NIGHT,-30,120,{stars:70});moon(g,66,22,8);yield;
  mount(g,24,40,46,50,120,FAR,14,{top:3,snow:.8});gateS(g,24,41,5,0);yield;const cr=(f,C,sd)=>{for(let x=0;x<W;x++){const y0=f(x)+(vn(x*.2,sd,2)-.5)*5;for(let y=fl(y0);y<H;y++){const v=y-y0;g.set(x,y,rp(C,(v<1.4?.95:v<4?.75:.5-v*.012)+(vn(x*.12-y*.16,y*.07,sd)-.5)*.5,x,y,.6))}}};
@@ -6775,6 +7028,7 @@ shot('turn',2,84,1.2,function*(){const W=84,H=168,cx=42,by=104,g=TN.g=new P(W,H)
  const B1=pal('3a4a66 8db8de e6f3ff'),B2=pal('07080d 11141d 1f2533 38445c 5f779c');for(let j=0;j<18;j++){const w=29*Math.sqrt(1-(j/19)**2);for(let i=-w;i<=w;i++){const u=i/w;b.set(cx+i,by+j-2,j<2?rp(B1,.7-u*.4,fl(cx+i),by+j,.5):rp(B2,.5-u*.4-j*.012+(abs(u+.45)<.07?.35:0),fl(cx+i),by+j,.7))}}yield;
  const WC=pal('0d0a10 1f1820 3a2c30 5a4540'),[e1,e2,e3]=pal('2a2026 6a4f44 4a3630'),Q=rng(19),LOG=(x0,y0,x1,y1,w)=>{const L=hyp(x1-x0,y1-y0),nx=-(y1-y0)/L,ny=(x1-x0)/L;for(let d=0;d<=L;d+=.4)for(let q=-w;q<=w;q+=.4){const x=lerp(x0,x1,d/L)+nx*q,y=lerp(y0,y1,d/L)+ny*q,v=-q*ny/w;b.set(x,y,v>.62?i3:v>.3?i4:rp(WC,.4+v*.35+(vn(d*.5,q*1.4,7)-.5)*.6,fl(x),fl(y),.6))}b.disc(x0,y0,w*.9,(x,y,d)=>d>.75?e1:fl(d*5)%2?e2:e3)};LOG(18,99,62,92,3.4);LOG(66,101,26,90,3.2);LOG(28,95,60,99,3);LOG(34,88,54,95,2.6);for(let i=0;i<9;i++){const x=20+i*5.4,l=2+Q()*7;for(let j=0;j<l;j++)b.set(x,by-1+j,j<l*.5?i3:i2)}},(g,t)=>{const T=t*12,cx=42,by=104,L=F.lit,on=L>=0,li=on?cl((L-.28)/.12):0,Q=rng(19),HO=hx('ff8a3c');g.blit(TN.g);
  for(let y=8;y<60;y++)for(let x=0;x<84;x++){const v=tf(x*.045+3+t*.03,y*.12+9);if(v>.56)g.mix(x,y,hx('3a5a8c'),rd((v-.56)*22+dz(x,y)-.5)/7)}
+ if(!on){const q=t%12.5-9.6;if(q>0&&q<1.6)moonEye(g,66,22,8,q<.12||q>1.48?.4:q>.8&&q<.9?.08:1,q<.5?-.5:q<1.1?.1:0)}
  // the others answer
  for(const[x,y,s,a]of FAR3)if(on&&L>a){const v=mn(1,(L-a)/.1);g.glow(x,y-s,s*1.6+6,ORG,.7*v);fire(g,x,y-s-1,rd(s*.14)+1,s*.6*v,T+x)}if(on&&L>1){g.glow(24,37,12,GOLD,.7);const dk=hx('050914');for(let y=26;y<42;y++)for(let x=19;x<30;x++)if(g.get(x,y)===dk)g.set(x,y,GOLD)}
  if(li){g.glow(cx,by-10,90,ORG,.55*li,80);g.all((x,y,c)=>mx(c,HO,.16*li))}
@@ -6785,7 +7039,7 @@ shot('turn',2,84,1.2,function*(){const W=84,H=168,cx=42,by=104,g=TN.g=new P(W,H)
  snow(g,t,60,{sd:2});
  // a wall of fire runs up the picture and leaves the app behind
  if(on&&L>1.15){const y0=190-(L-1.15)/.55*270,C=HOTP;for(let x=0;x<84;x++){const e=y0+(tn(x*.13+3,T*.5)-.5)*26+(tn(x*.45+9,T*.9)-.5)*10;for(let y=mxx(0,fl(e));y<168;y++){const v=(y-e)/62;if(v>1)g.c[y*84+x]=0;else{const h=v<.5?.25+v*1.6:1.05-(v-.5)*1.7,k=v>.72&&dz(x,y)<(v-.72)*3.6;g.c[y*84+x]=k?0:rp(C,h+(tn(x*.2+5,y*.12+t*9)-.5)*.5,x,y,.9)}}}}},{say:[.35,'Ember','start',0,'Your move.',{up:1}],wait:1});
-return{SH,P,F,VIS,FM,CPS};
+return{SH,P,F,VIS,FM,CPS,RG,first};
 };
 // ---------- the opening film: the player ----------
 // Plays once, the first time the app opens, and again from Help. The rest of the app waits, as it does for any open dialog.
@@ -6804,8 +7058,8 @@ function introPlay(){
   // which rows of it can be seen. A shot may ask to lose less at the top (v)
   lay=()=>{if(!f||cur<0)return;const v=f.SH[cur].v||.5,no=innerHeight-168*z,r=$('insk').getBoundingClientRect(),V=f.VIS;P1.style.top=P2.style.top=no*v+'px';V.t=-no*v/z;V.b=-no*(1-v)/z;V.c=-no/z;V.l=Math.max(0,(84*z-(innerWidth<innerHeight*.63?innerWidth:innerHeight*.5625))/2/z);if(r.height){V.i=V.t+Math.max(0,r.top-12)/z;V.s=V.t+(r.bottom+5)/z}if(!f.FM.hw)f.FM.hw=Math.min(1080,Math.round(84*z*(devicePixelRatio||1)))};
   // ---- sound: two tracks made for this film, effects and music, so both volumes count. A browser only lets them start after a touch, so they can join at any moment.
-  // Each holds the film, then (48 to 56 s) the wait at the end as a loop, then (from 58 s) the answer to the tap
-  const WAIT=48,LAP=8,TAP=58,VOL=[0,.46,.77];let C=null,out=null,trk=null,PL=[],t0=0,p0=0,off=0,rung=false;
+  // Each holds the film, then (66 to 74 s) the wait at the end as a loop, then (from 76 s) the answer to the tap
+  const WAIT=66,LAP=8,TAP=76,VOL=[0,.46,.77];let C=null,out=null,trk=null,PL=[],t0=0,p0=0,off=0,rung=false;
   const late=()=>Math.min(.25,C.outputLatency||.04),hush=(w,d)=>{for(const[s,h]of PL){h.gain.setTargetAtTime(0,w,d);s.stop(w+d*8)}PL=[]};
   // play from this place in the tracks; ramp: how long the fade-in takes
   const from=(pos,ramp,loop,lead=.02)=>{const w=C.currentTime+lead;t0=w;p0=Math.max(0,pos+lead);const q=loop&&p0>=WAIT+LAP?WAIT+(p0-WAIT)%LAP:p0;trk.forEach((b,i)=>{if(!b)return;const s=C.createBufferSource(),g=C.createGain(),h=C.createGain();s.buffer=b;s.loop=loop;s.loopStart=WAIT;s.loopEnd=WAIT+LAP;g.gain.setValueAtTime(0,w);g.gain.linearRampToValueAtTime(VOL[i?mus:snd],w+ramp);s.connect(g);g.connect(h);h.connect(out);s.start(w,q);PL.push([s,h])})};
@@ -6820,7 +7074,7 @@ function introPlay(){
     else if(!PL.length)from(pos,.12,true);else if(me.T<WAIT&&Math.abs(p0+C.currentTime-t0-pos)>.08){if(++off>12){off=0;hush(C.currentTime,.01);from(pos,.03,true)}}else off=0};
   // ---- the box Ember talks in: the same one as in the app
   const box=(s,t)=>{const q=s.say,o=q&&q[5]||{},on=q&&t>=q[0]&&!(o.end&&t>=o.end)&&!(me.lit>=0);if(!on){if(shown){B.hidden=true;shown=''}return}const[t0,who,ln,fo,tx]=q,k=ln==='start'?'start':ln,N=tx.replace(/<br>/g,'').length,to=o.to||N;
-    if(shown!==s.id){shown=s.id;line='';B.hidden=false;B.className='sayb'+(o.top?' top':'')+(o.up?' up':'');B.style.setProperty('--e',FPAL[k][3]);$('inn').innerHTML=(who==='Ember'?emblem(k):'')+'<span></span>';$('inn').lastElementChild.textContent=who;$('int').innerHTML=tx;tagW=Math.round(($('inn').offsetWidth+12)/FU);$('inl').textContent=(who==='Ember'?'':'? ')+tx.replace(/<br>/g,' ')}
+    if(shown!==s.id){shown=s.id;line='';B.hidden=false;B.className='sayb'+(o.top?' top':'')+(o.up?' up':'');B.style.setProperty('--e',FPAL[k][3]);$('inn').hidden=!who;$('inn').innerHTML=(who==='Ember'?emblem(k):'')+'<span></span>';$('inn').lastElementChild.textContent=who==='???'&&FO.met.r?'Already':who;$('int').innerHTML=tx;tagW=who?Math.round(($('inn').offsetWidth+12)/FU):0;$('inl').textContent=(who==='Ember'||!who?'':'? ')+tx.replace(/<br>/g,' ')}
     let n=reduce?to:Math.min(to,(o.from||0)+Math.floor((t-t0)*f.CPS)+1),p=0;while(n>0&&p<tx.length){if(tx.startsWith('<br>',p))p+=4;else{p++;n--}}const h=tx.slice(0,p)+(p<tx.length?'<span class="un">'+tx.slice(p)+'</span>':'');if(h!==line){line=h;$('int').innerHTML=h}
     drawFrame($('inq'),B,{line:k==='start'?'sun':ln,f:fo,t:reduce?0:Math.floor(t*9),tag:tagW})};
   // ---- one picture. T: seconds since the film began
@@ -6828,7 +7082,7 @@ function introPlay(){
     const t=reduce?s.st:T-s.at;f.F.sx=f.F.sy=0;f.F.lit=me.lit<0?-1:T-me.lit;s.draw(g,t);ctx.putImageData(img,0,0);if(s.hi){if(P2.width!==f.FM.hw){P2.width=f.FM.hw;P2.height=f.FM.hw*2}const x=P2.getContext('2d'),q=P2.width/504;x.setTransform(q,0,0,q,0,0);x.clearRect(0,0,504,1008);s.hi(x,t,504,1008)}
     const sx=reduce?0:f.F.sx*84/s.w,sy=reduce?0:f.F.sy*84/s.w,m=Math.max(Math.abs(sx)/42,Math.abs(sy)/84);P1.style.transform=P2.style.transform=m?'translate('+(sx*z).toFixed(1)+'px,'+(sy*z).toFixed(1)+'px) scale('+(1+m).toFixed(3)+')':'';
     if(s.wait&&me.lit<0&&T-s.at>.7&&$('ingo').hidden)$('ingo').hidden=false;box(s,T-s.at)};
-  const buz=t=>{for(const[a,p]of[[6.33,60],[14,[40,30,60]],[37.5,40],[41,[30,40,70]]])if(me.T<a&&t>=a&&navigator.userActivation&&navigator.userActivation.hasBeenActive)buzz(p)};
+  const buz=t=>{for(const[a,p]of[[6.5,[70,30,40]],[14.33,60],[22,[40,30,60]],[55.5,40],[59,[30,40,70]]])if(me.T<a&&t>=a&&navigator.userActivation&&navigator.userActivation.hasBeenActive)buzz(p)};
   const loop=now=>{if(FLM!==me)return;me.raf=requestAnimationFrame(loop);if(document.hidden||me.hold){last=now;return}const dt=now-last;let T=me.T+Math.min(1,dt/1e3);last=now;buz(T);
     // a phone that can't keep up gets a less sharp panel (log and hit), or half as many pictures
     if(!P2.hidden&&f.FM.hw>600&&(lag=lag*.88+Math.min(200,dt)*.12)>45){f.FM.hw=f.FM.hw*.6|0;lag=16}
@@ -6877,21 +7131,22 @@ function tapFx(x,y){
 const saveUI=()=>{try{localStorage.setItem(UIK,JSON.stringify(UI))}catch(e){}};
 const chev='<i aria-hidden="true">›</i>',strow=(id,n,sub,v)=>'<button type="button" class="str" data-set="'+id+'"><span>'+n+(sub?'<small>'+sub+'</small>':'')+'</span><em>'+(v||'')+'</em>'+chev+'</button>';
 function renderSet(){
-  abShow();
+  abShow();if(!updRun)updMsg='';updRow();
   const seg=(id,v,L)=>{$(id).innerHTML=L.map((n,i)=>'<button type="button" data-n="'+i+'" aria-pressed="'+(i===v)+'">'+n+'</button>').join('')},w=curW(),F=formAt(E.f);
-  seg('stsfx',snd,['Off','Soft','Full']);seg('stmus',mus,['Off','Soft','Full']);seg('sttalk',TK.on?1:0,['Off','On']);seg('stmove',reduce?0:1,['Calm','Full']);seg('sttap',UI.tap?1:0,['Off','On']);seg('stvib',UI.vib?1:0,['Off','On']);seg('stask',UI.ask?1:0,['At once','Ask']);$('staskr').hidden=!NATIVE&&!APPWIN();
+  seg('stsfx',snd,['Off','Soft','Full']);seg('stmus',mus,['Off','Soft','Full']);seg('sttalk',TK.on?1:0,['Off','On']);seg('stmove',reduce?0:1,['Calm','Full']);seg('sttap',UI.tap?1:0,['Off','On']);$('stfourr').hidden=!FO.up;seg('stfour',UI.four,['Off','World','All']);seg('stvib',UI.vib?1:0,['Off','On']);seg('stask',UI.ask?1:0,['At once','Ask']);$('staskr').hidden=!NATIVE&&!APPWIN();
   $('stsongs').innerHTML=strow('songs','Songs','Hear the song of each path',songName(songOf(F.line,E.f)));
   $('sttrain').innerHTML=strow('third','Third workout','The row under Run and Gym',TY[THIRD].n)+strow('weight','Weight','Makes the calories fit you',w?w+' kg':'Not set')+(NATIVE&&!$('hc').hidden?strow('watch','Watch and steps','From Health Connect',H&&H.on?'On':''):'');
   $('setage').value=age??'';
   $('stremh').hidden=$('strem').hidden=$('remlink').hidden;
   if(!$('remlink').hidden)$('strem').innerHTML=strow('rem',NTP?'Reminders, updates, widget':'Widget',NTP?'When your week is at risk':'Ember on your home screen',NTP?(REM.on?pad(REM.h)+':'+pad(REM.m):'Off'):'');
-  $('sthelp').innerHTML=strow('help','How it works','Levels, paths, cinders, quests')+strow('tut','Tutorials','Show them again on every tab')+strow('film','Opening film','45 seconds, drawn live')+strow('news','What’s new','','Version '+NEWS[0].v)+strow('eggs','Secrets','Riddles, and what you found',eggN()+' of '+EGGN);
+  $('sthelp').innerHTML=strow('help','How it works','Levels, paths, cinders, quests')+strow('tut','Tutorials','Show them again on every tab')+strow('film','Opening film','64 seconds, drawn live')+strow('news','What’s new','','Version '+NEWS[0].v)+strow('eggs','Secrets','Riddles, and what you found',eggN()+' of '+EGGN);
 }
 $('setopen').addEventListener('click',()=>{sayHide();renderSet();$('set').showModal();$('setl').scrollTop=0;$('seth').focus({preventScroll:true})});
 $('setx').addEventListener('click',()=>$('set').close());
 const setN=(id,fn)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(!b)return;fn(+b.dataset.n);renderSet();$(id).querySelector('[data-n="'+b.dataset.n+'"]').focus({preventScroll:true})});
 setN('stsfx',setSnd);setN('stmus',setMus);setN('sttalk',setTalk);
 setN('sttap',n=>{UI.tap=n;saveUI();SFX.play('tab')});
+setN('stfour',n=>{UI.four=n;saveUI();SFX.play('tab');render();if(foOK)FOS.off()});
 setN('stvib',n=>{UI.vib=n;saveUI();buzz(40);SFX.play('tab')});
 setN('stmove',n=>{UI.calm=n?0:1;saveUI();calmSet();SFX.play('tab')});
 // ---------- the Back button ----------
@@ -7062,7 +7317,7 @@ const eggHint=()=>{const L=EGGS.filter(g=>!EGG.got[g[0]]);return L.length&&Math.
 // the frame of its text box, and the lines it can say. It is only sent again when one of those changes.
 // Older app files don't know "look". They answer set with nothing and keep their simple widget.
 const wdgNote=()=>{const L=levelOf(fed),m0=monday(today()),q=questMet();return{lv:L.L,xp:Math.round(L.into/L.need*100),q:q.filter(Boolean).length,qn:q.length,min:[0,1,2,3,4,5,6].map(i=>mins(days[key(add(m0,i))]||{})||0)}};
-const wdgKey=()=>{const L=looks();return JSON.stringify([2,formAt(E.f).name,E.line,E.f,E.marks,E.near,E.stars,E.f>6&&E.f<LASTF?secondLine(E.line):'',Object.keys(L).map(c=>[c,L[c][0],RS[c+':'+L[c][0]]||0])])};
+const wdgKey=()=>{const L=looks();return JSON.stringify([2,formAt(E.f).name,E.line,E.f,E.marks,E.near,E.stars,E.f>6&&E.f<LASTF?secondLine(E.line):'',Object.keys(L).map(c=>[c,L[c][0],RS[c+':'+L[c][0]]||0]),foOK?FOS.homeKey():''])};
 function wdgArt(){
   const mk=()=>{const c=document.createElement('canvas');c.width=120;c.height=ST;return c},o={},was=[E.heat,E.boost];E.boost=0;
   try{[['sleep',0],['risk',1],['calm',2],['blaze',3]].forEach(([n,h])=>{const c=mk();E.heat=h;paint({cv:c,cx:c.getContext('2d'),still:true});o[n]=c.toDataURL('image/png').split(',')[1]})}finally{[E.heat,E.boost]=was}
@@ -7072,7 +7327,7 @@ function wdgLook(have){
   const sig=wdgKey();if(have===sig)return;
   const F=formAt(E.f),k=frameKey(F.line,E.f),say=(...a)=>{const l=a.map(n=>sayOf(F.line,E.f,n)),s=l.filter(x=>x.length<=46);return s.length?s:l.sort((p,q)=>p.length-q.length).slice(0,1)};
   WGP.look({data:JSON.stringify({sig,name:F.name,...(SK=>SK?{hi:SK.p[0],lo:SK.p[1],bg:SK.p[2],main:SK.e,fact:SK.ink?SK.p[0]:SK.h,over:FM}:{hi:FPAL[k][0],lo:FPAL[k][1],bg:FPAL[k][2],main:FPAL[k][3],fact:k==='start'?'#FFB27A':k==='gym'?'#FFA184':FPAL[k][0],over:E.f>3?FM:1})(SKIN[looks().box[0]]),icon:EMB[k],
-    say:{calm:say('hi','hi2','tap2','tap3'),blaze:say('done','save','save2'),hit:say('hit','done'),risk:say('risk'),sleep:['Zzz.',...say('rest')]},art:wdgArt()})}).catch(()=>{});
+    say:{calm:say('hi','hi2','tap2','tap3'),blaze:say('done','save','save2'),hit:say('hit','done'),risk:say('risk'),sleep:['Zzz.',...say('rest')]},...(foOK&&FOS.homeKey()?FOS.home({}):{art:wdgArt()})})}).catch(()=>{});
 }
 // A tap on the widget opens the right place. It never saves anything by itself.
 function wdgGo(to){
@@ -7090,9 +7345,10 @@ if(WGP&&WGP.addListener)try{WGP.addListener('go',e=>wdgGo(e&&e.to))}catch(e){}
 // ---------- update log ----------
 // Newest first. NEWS[0].v must be the number in sw.js. Each update adds one entry; it opens once by itself on phones that had an older version.
 const NEWSK='ember.news.v1',NEWS=[
-  {v:28,d:'27 Dec 2026',l:[['New','Ember’s world','Ember has left the card. The whole screen is its world now, from behind the title to behind your cards: the ridge where it fell, the valley, the lake, and far away the gate.'],['New','Zoom with two fingers','Come closer, or go so far out that the cards slide away and only the land is left. Zoom in or press Back and they return. The app remembers how close you like it.'],['New','A sky that follows your clock','Dawn, day, dusk and night, and always the real moon of that night.'],['New','Ember lights the land','Every evolution reaches further and puts the fire back on one more tower. The stone next to Ember gets a scratch for every week of your streak.'],['New','Every place fills the screen','The scenes from the shop, the awards and the space journey go from edge to edge, and you can zoom in and out of them too.'],['New','Look closely','Once Berry is connected, somebody has a light on in the hills. And in two places of the night sky there are no stars at all.']]},
-  {v:27,d:'26 Dec 2026',l:[['New','The space journey','Ember wants to know where it fell from. Every kilometre you move takes it further out: steps, workouts and weeks on goal. Tap the new row on Today to set off.'],['New','Twelve places','From the Moon to the edge of the map. Each one is a scene that answers what Ember says. Look closely. Somebody may have been there before you.'],['New','Postcards','Every stop gives you a stamped card you can send, 100 to 1,000 cinders, and the place as a scene to wear.'],['New','The flight and the map','See how near the next stop is, what today added, and the whole way. The last stop stays a secret.'],['New','A song for the way','The journey has music of its own. After the lift-off it is in the list of songs as well.']]},
-  {v:26,d:'25 Dec 2026',l:[['New','Every form, cooler','All 32 forms are drawn anew in the same style: bigger fire, real horns, wings, waves and planets. When Ember blazes, a second fire burns behind it.'],['New','The vault: choose your fighter','Tap a form to see it large, with its own words. One more tap and Ember wears it. Statues crack open when you wake them.'],['New','Ember and Berry together','Send Ember over to Berry in a chat message. It lands on her meadow in the outfit it wears that day, says your words and stays. Berry visits you the same way. Tap Together on Today.'],['New','What they do together','Tap the guest: a greeting, marshmallows, a flower crown and a night light. Every visit brings another one.'],['New','The bridge','Every week you both reach your goal adds one of twelve parts and pays 100 cinders. A missed week takes nothing away.'],['New','Three gifts','Berry’s bow, Little Berry as a buddy, and the bridge as a scene. Only the two of you can earn them.']]},
+  {v:29,d:'25 Dec 2026',l:[['New','Level 70 is no longer the end','Four somebodies have been standing in the dark around Ember all along. After level 70 they come to the ridge, one after another.'],['New','They change the app','Each stays for eight days with a workout, and every one of those days it changes a little more: the land, the way from tab to tab, the hit after a workout, the other tabs, your home screen, what your fingers do. When it leaves, something stays.'],['New','Five more forms','One from each of the four, with its own words, moves and song. And one at the very end. The vault has a door for each of them.'],['New','A new opening','The film begins earlier now, where the story begins. The gate has a new look, and there are shots of the forms, the land and the way back. Settings plays it any time.'],['New','Come closer, and only Ember grows','The moon, the mountains and the gate keep the size and the place they have from far away. So do the places you wear.'],['Better','Updates get through','A download that breaks off goes on where it stopped, and tries again by itself. Settings has a button that looks for an update right away. In the Android app this comes with the new app file.']]},
+  {v:28,d:'24 Dec 2026',l:[['New','Ember’s world','Ember has left the card. The whole screen is its world now, from behind the title to behind your cards: the ridge where it fell, the valley, the lake, and far away the gate.'],['New','Zoom with two fingers','Come closer, or go so far out that the cards slide away and only the land is left. Zoom in or press Back and they return. The app remembers how close you like it.'],['New','A sky that follows your clock','Dawn, day, dusk and night, and always the real moon of that night.'],['New','Ember lights the land','Every evolution reaches further and puts the fire back on one more tower. The stone next to Ember gets a scratch for every week of your streak.'],['New','Every place fills the screen','The scenes from the shop, the awards and the space journey go from edge to edge, and you can zoom in and out of them too.'],['New','Look closely','Once Berry is connected, somebody has a light on in the hills. And in two places of the night sky there are no stars at all.']]},
+  {v:27,d:'24 Dec 2026',l:[['New','The space journey','Ember wants to know where it fell from. Every kilometre you move takes it further out: steps, workouts and weeks on goal. Tap the new row on Today to set off.'],['New','Twelve places','From the Moon to the edge of the map. Each one is a scene that answers what Ember says. Look closely. Somebody may have been there before you.'],['New','Postcards','Every stop gives you a stamped card you can send, 100 to 1,000 cinders, and the place as a scene to wear.'],['New','The flight and the map','See how near the next stop is, what today added, and the whole way. The last stop stays a secret.'],['New','A song for the way','The journey has music of its own. After the lift-off it is in the list of songs as well.']]},
+  {v:26,d:'24 Dec 2026',l:[['New','Every form, cooler','All 32 forms are drawn anew in the same style: bigger fire, real horns, wings, waves and planets. When Ember blazes, a second fire burns behind it.'],['New','The vault: choose your fighter','Tap a form to see it large, with its own words. One more tap and Ember wears it. Statues crack open when you wake them.'],['New','Ember and Berry together','Send Ember over to Berry in a chat message. It lands on her meadow in the outfit it wears that day, says your words and stays. Berry visits you the same way. Tap Together on Today.'],['New','What they do together','Tap the guest: a greeting, marshmallows, a flower crown and a night light. Every visit brings another one.'],['New','The bridge','Every week you both reach your goal adds one of twelve parts and pays 100 cinders. A missed week takes nothing away.'],['New','Three gifts','Berry’s bow, Little Berry as a buddy, and the bridge as a scene. Only the two of you can earn them.']]},
   {v:25,d:'24 Dec 2026',l:[['New','A report for every watch workout','Your heart rate as a wall of fire, your highest beat, your time in five zones, and how it compares with the last ones. It opens by itself when a workout comes in. The awards for heart rate count them too.'],['New','Sleep','Ember sleeps when you do. Stats, Body shows your nights with all their stages, and a good night makes your next workout worth 10 XP and 10 cinders more. A short one costs nothing.'],['New','Resting heart rate','A line over the months. It usually falls slowly as you get fitter.'],['New','Ember as a watch face','Your Ember in the exact size of your watch, in four styles. On the Ember tab: Wear this Ember on your watch.'],['New','A branch for rest','Seven achievements, a relic that wakes up, and looks that only good sleepers get.'],['Better','The widget sleeps when you do','Once Ember knows your nights, it no longer goes by fixed hours.']]},
   {v:24,d:'24 Dec 2026',l:[['New','Backups by themselves','The app keeps a copy of everything after every change, in Downloads and, if you like, in Google Drive. It needs the newest app file. Settings, Backup shows when the last one was made.'],['New','A second move','Tap Ember twice. From level 5 on, every path answers in its own way: a wheel of fire, a dash through the whole picture, rocks that rise and fall, or a dive into the floor.'],['New','Every form has its own words','32 forms, and each one says hello, cheers and rests in its own way.'],['New','The vault','Every form Ember grew through burns in an alcove of its own and can be worn again. The forms of the other paths stand there as stone, and cinders wake them for good.'],['Fixed','New looks after an update','The banner that shows them waits until the other windows are closed, so you don’t miss it.']]},
   {v:23,d:'22 Dec 2026',l:[['New','An opening film','Ember’s story in 45 seconds, with its own phonk soundtrack, the first time you open the app. Skip is always there. Help and Settings play it again.'],['New','Everything within a year','Levels cost less. Four half-hour workouts a week reach level 70 in about ten months. The XP you already fed counts, so Ember may jump some levels.'],['New','A new last evolution','Level 70 has a new form, with its own moves, sounds and song. You only see its outline until you get there.'],['New','Twelve secrets','They hide all over the app. Find six and something old wakes up. Settings has a riddle for each.'],['New','297 more looks','Faces, back items, trails, strike effects, text boxes and titles are new, plus many more of everything else. Of all 375, 219 are in the shop, 142 come from achievements and 14 from secrets.'],['New','New looks are announced','When an achievement unlocks a look, a banner shows it on Ember. Wear it with one tap, or find it in the wardrobe, where it is marked until you’ve seen it.'],['New','Poke Ember in the shop','Tap Ember on the preview, or press Strike or Feed, to see what a look does before you buy it.'],['New','Back asks first','The Back button closes what is open, then goes to Today, and only then asks if you want to exit. Settings can switch the question off.'],['New','Settings','Tap the gear at the top for sounds, movement, reminders, backup and more.'],['Better','Training pays more','20 cinders for every 15 minutes, 200 for a week on goal and 50 for each level. New: up to 200 more a week for a long streak, and 50 the first time you do a workout. What you logged before counts too.'],['Fixed','Looks that sat wrong','Every look is checked on every form, from the smallest flame to the last one.']]},
@@ -7175,7 +7431,7 @@ $('updno').addEventListener('click',()=>{try{localStorage.setItem(LATERK,JSON.st
 // Android: files that are downloaded and waiting, then a newer app file.
 function luShow(st){
   if(!st||!st.version)return;const n=vnum(st.pending);
-  verLine(st.version,n?' Version '+n+' is ready.':'');
+  verLine(st.version,n?' Version '+n+' is ready.':st.error?' The last look for a newer one didn’t get through.':'');
   if(n)updOffer({kind:'live',v:n,notes:Array.isArray(st.notes)?st.notes:[]});
 }
 const luCheck=()=>LUP.status().then(luShow).catch(()=>{});
@@ -7198,6 +7454,17 @@ if(LUP){
   on('open',()=>setTimeout(()=>luCheck().then(()=>{if(UPD&&UPD.kind==='live'&&!updBusy())updGo()}),600)); // the update notification was tapped
   on('install',e=>{if(!e)return;if(e.state==='download')updSay('Downloading… '+e.pct+'%',false);else if(e.state==='confirm')updSay('Tap Update in the Android window.',true);else if(e.state==='failed')updSay('Not installed'+(e.message?': '+e.message:'')+'. You can try again.',true)});
 }
+// The row in the settings looks right away and says what came of it, so nobody has to guess why no update shows up
+let updRun=false,updMsg='';
+function updRow(){$('updcks').textContent=updMsg||'You have version '+NEWS[0].v;$('updck').disabled=updRun}
+async function updLook(){
+  if(updRun)return;updRun=true;updMsg='Looking…';updRow();SFX.play('tab');const slow=setTimeout(()=>{updMsg='Still busy. New files can take a minute';updRow()},5000);let r='You have the newest version ('+NEWS[0].v+')';
+  try{
+    if(LUP){const st=await(typeof LUP.check==='function'?LUP.check():LUP.status());luShow(st);if(st&&!vnum(st.pending)){if(st.error)r='Couldn’t reach the website. Check your internet and tap again ('+String(st.error).slice(0,70)+')';else{appT=0;await appCheck()}}}
+    else if(!navigator.onLine)r='You’re offline';else{try{sessionStorage.removeItem('ember.tried')}catch(e){}await webCheck()}
+  }catch(e){r='Couldn’t look for updates. Tap to try again'}
+  clearTimeout(slow);updRun=false;updMsg=r;if(UPD){updMsg=UPD.kind==='app'?'A new app file is ready':'Version '+UPD.v+' is ready';if($('set').open){$('set').close();updOpen()}}updRow()}
+$('updck').addEventListener('click',updLook);
 updCheck();setInterval(updCheck,18e5);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')updCheck()});
 // Notifications about updates while the app is closed. They need Android's permission, which one tap asks for.

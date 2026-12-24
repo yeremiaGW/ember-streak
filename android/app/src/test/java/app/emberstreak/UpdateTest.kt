@@ -64,6 +64,45 @@ class UpdateTest {
         assertNull(WebFiles(ctx) { dir }.pendingDir())
     }
 
+    /** The website as it would be on a bad connection: the third file breaks off the first time it is asked for. */
+    @Test
+    fun aDownloadGoesOnWhereItStopped() {
+        val asked = mutableListOf<String>()
+        val cut = java.util.concurrent.atomic.AtomicBoolean(true)
+        val page = "<html>Ember Streak" + "x".repeat(21000) + "</html>"
+        val list = "const VERSION = 'ember-v97';\nconst FILES = ['./', './index.html', './a.js', './b/c.webm', './d.js'];"
+        val server = com.sun.net.httpserver.HttpServer.create(java.net.InetSocketAddress("127.0.0.1", 0), 0)
+        server.createContext("/") { x ->
+            val name = x.requestURI.path.removePrefix("/")
+            val body = (when (name) { "sw.js" -> list; "index.html" -> page; else -> "file $name" }).toByteArray()
+            synchronized(asked) { asked.add(name) }
+            if (name == "b/c.webm" && cut.getAndSet(false)) {
+                x.sendResponseHeaders(200, 5000L) // it promises more than it sends
+                x.responseBody.write(body)
+                x.close()
+            } else {
+                x.sendResponseHeaders(200, body.size.toLong())
+                x.responseBody.use { it.write(body) }
+            }
+        }
+        server.start()
+        try {
+            val web = WebFiles(ctx, "http://127.0.0.1:${server.address.port}/")
+            assertTrue(runCatching { web.sync() }.isFailure)
+            assertNull(web.pendingDir())
+            assertEquals(listOf("sw.js", "index.html", "a.js", "b/c.webm"), asked)
+            asked.clear()
+            assertEquals("ember-v97", web.sync())
+            assertEquals(listOf("sw.js", "b/c.webm", "d.js"), asked) // the first two had arrived already
+            val dir = web.pendingDir()!!
+            assertEquals("file b/c.webm", File(dir, "b/c.webm").readText())
+            assertEquals(5, dir.walkTopDown().count { it.isFile })
+            assertNull(web.sync())
+        } finally {
+            server.stop(0)
+        }
+    }
+
     private fun release(tag: String = "android-v31", url: String = "https://github.com/a/b/releases/download/x/ember-streak.apk", extra: String = "") =
         """{"tag_name":"$tag","draft":false,"prerelease":false$extra,"assets":[{"name":"notes.txt","size":1,"browser_download_url":"https://github.com/n"},
         {"name":"ember-streak.apk","size":5200000,"browser_download_url":"$url","digest":"sha256:${"ab".repeat(32)}"}]}"""

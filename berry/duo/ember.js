@@ -613,7 +613,7 @@ function portrait(line,f,ink,full){const b=body(line,f,{ph:2,flat:ink||!full?1:0
   const n=Math.max(S,x1-x0+3,y1-y0+3),ox=Math.round((x0+x1+1-n)/2),oy=Math.round((y0+y1+1-n)/2),o=[];for(let y=0;y<n;y++){const r=[];for(let x=0;x<n;x++){const X=x+ox,Y=y+oy,k=X>=0&&Y>=0&&X<BW&&Y<BW?b[Y*BW+X]:null;r.push(k&&ink?ink:k)}o.push(r)}return o}
 function still(line,f,ink,full){const Q=full&&f>9&&SP[f].cam,g=Q?new G(S+22,S+22,11,10):new G(S);if(Q)place(g,SP[f].fig({beat:.8}),28,30);else if(f>9)place(g,SP[f].fig({beat:.8,...SP[f].sm}),28,SP[f].zy||30);else if(f>1)return portrait(line,f,ink,full);else{const q=spec(line,f);place(g,body(line,f,{ph:2}),28+q.t[0][1]*.48,28+q.t[0][1]*.3,1.5,1.5)}
   const o=[];for(let y=0;y<g.h;y++)o.push(g.c.slice(y*g.w,y*g.w+g.w).map(c=>c&&ink?ink:c));return o}
-return{stage,still,ANIM,SP,NAMES,PAL,WEAR,G,mix,GR,F,HEAT,BW,MX,HIDE,FACE,BACK,STRAP}})();
+return{stage,still,ANIM,SP,NAMES,PAL,WEAR,G,mix,GR,F,HEAT,BW,MX,HIDE,FACE,BACK,STRAP,KIT:{tongue,rays,flare,shell,shock,burst,chunk,GLASS,EXT,orbit,GROUND,FIN,spec,nz,nz2,room,onTail,tpt,spike,polar,adiff,bow,lick,sweep,fire,glyph,globe,feather,streak,vapor,slashes,wing,COALT,STEEL,BASALT,stone,horn,HORNS,fist,cone,shard,debris,CHIP,worlds,blade,drops,foam,curl,bez,BOLT,bolt,web,body,place,shadow,crumbs,FX,UP,MV,cl,lerp,hex,rng,wide,BC,MY,PAL,ROCK}}})();
 // Looks that do more than sit on Ember: outfits that move, buddies, auras, scenes, relics that grow in four stages, and what each adds to a strike.
 // LX lists them. An effect gets the stage s, Ember's head q (x, y, r), the clock t, the strike frame i (-1 when none), the relic stage g and how far any animation has swung (r, 0 to 1).
 // s.back draws behind what is there already, s.set in front of it.

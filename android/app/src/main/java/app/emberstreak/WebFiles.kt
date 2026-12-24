@@ -12,11 +12,12 @@ import java.net.URL
  * When that version is newer, the files go into the app's private storage and Capacitor serves them
  * from there instead of the copy bundled in the APK. The address the page runs on does not change,
  * so everything saved on the phone stays. Installing a new APK goes back to its bundled copy.
+ * Files that have arrived are kept between tries: a download that was cut off goes on where it stopped.
  *
  * Used by the open app (LiveUpdatePlugin) and by the check that runs while it is closed (UpdateJob).
  * [served] is the downloaded folder on screen, or null while the page comes from the APK or the app is closed.
  */
-class WebFiles(private val context: Context, private val served: () -> File? = { null }) {
+class WebFiles(private val context: Context, private val base: String = BASE, private val served: () -> File? = { null }) {
     private val root: File get() = File(context.filesDir, "liveweb")
     val own: SharedPreferences get() = context.getSharedPreferences("LiveUpdate", Context.MODE_PRIVATE)
 
@@ -87,7 +88,7 @@ class WebFiles(private val context: Context, private val served: () -> File? = {
 
     /** Asks the website for its version and downloads it when it is newer. Returns that version, or null when there is nothing new. */
     fun sync(): String? = synchronized(LOCK) {
-        val sw = fetchText(BASE + "sw.js?t=" + System.currentTimeMillis())
+        val sw = fetchText(base + "sw.js?t=" + System.currentTimeMillis())
         val latest = versionOf(sw) ?: throw IOException("The website did not give a version")
         if (!NAME_RE.matches(latest)) throw IOException("Unexpected version name")
         val have = maxOf(number(servedVersion()), number(nextVersion()))
@@ -101,23 +102,23 @@ class WebFiles(private val context: Context, private val served: () -> File? = {
         val files = filesIn(sw) ?: throw IOException("The website did not list its files")
         if ("index.html" !in files) throw IOException("The website did not list its page")
 
-        val tmp = File(root, "tmp-$version")
-        tmp.deleteRecursively()
-        if (!tmp.mkdirs()) throw IOException("Could not make room for the update")
-        try {
-            for (f in files) fetchTo(BASE + f + "?v=" + version, File(tmp, f))
-            File(tmp, "sw.js").writeText(sw)
-            val html = File(tmp, "index.html").readText()
-            if (html.length < 20000 || !html.contains("</html>") || !html.contains("Ember Streak")) {
-                throw IOException("The downloaded page looks incomplete")
-            }
-            val dir = File(root, version)
-            dir.deleteRecursively()
-            if (!tmp.renameTo(dir)) throw IOException("Could not save the update")
-            cap.edit().putString(CAP_PATH, dir.absolutePath).commit()
-        } finally {
-            tmp.deleteRecursively()
+        val part = File(root, PART + version)
+        root.listFiles()?.forEach { if (it.name.startsWith(PART) && it != part) it.deleteRecursively() }
+        if (!part.isDirectory && !part.mkdirs()) throw IOException("Could not make room for the update")
+        for (f in files) {
+            val target = File(part, f)
+            if (!target.isFile) fetchTo(base + f + "?v=" + version, target)
         }
+        val html = File(part, "index.html").readText()
+        if (html.length < 20000 || !html.contains("</html>") || !html.contains("Ember Streak")) {
+            part.deleteRecursively()
+            throw IOException("The downloaded page looks incomplete")
+        }
+        File(part, "sw.js").writeText(sw)
+        val dir = File(root, version)
+        dir.deleteRecursively()
+        if (!part.renameTo(dir)) throw IOException("Could not save the update")
+        cap.edit().putString(CAP_PATH, dir.absolutePath).commit()
     }
 
     /** Removes downloaded folders that are neither on screen (now or when the page last ran) nor waiting to be shown. */
@@ -155,13 +156,15 @@ class WebFiles(private val context: Context, private val served: () -> File? = {
         }
     }
 
+    /** The file only gets its own name once all of it is there. */
     private fun fetchTo(url: String, target: File) {
         val c = open(url)
+        val tmp = File(target.path + ".tmp")
         try {
             target.parentFile?.mkdirs()
             var total = 0L
             c.inputStream.use { input ->
-                target.outputStream().use { out ->
+                tmp.outputStream().use { out ->
                     val buf = ByteArray(16384)
                     while (true) {
                         val n = input.read(buf)
@@ -176,7 +179,9 @@ class WebFiles(private val context: Context, private val served: () -> File? = {
             if (total == 0L || (expected > 0 && c.contentEncoding == null && expected != total)) {
                 throw IOException("A file did not download completely")
             }
+            if (!tmp.renameTo(target)) throw IOException("Could not save a file")
         } finally {
+            tmp.delete()
             c.disconnect()
         }
     }
@@ -184,6 +189,7 @@ class WebFiles(private val context: Context, private val served: () -> File? = {
     companion object {
         private val LOCK = Any()
         private const val BASE = "https://yeremiagw.github.io/ember-streak/"
+        private const val PART = "part-"
         private const val CAP_PREFS = "CapWebViewSettings"
         private const val CAP_PATH = "serverBasePath"
         private const val MAX_TRIES = 3

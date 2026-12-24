@@ -1,12 +1,12 @@
 // Ember Streak offline cache. Bump VERSION whenever any file below changes.
-const VERSION = 'ember-v28';
+const VERSION = 'ember-v29';
 // What the update pop-up and the Android notification say about this version: up to five short lines.
 const NOTES = [
-  'Ember has left the card: the whole screen is its world now',
-  'Zoom in and out with two fingers, until only the land is left',
-  'The sky follows your clock, with the real moon of that night',
-  'Every evolution lights the fire on one more tower',
-  'Places from the shop, awards and the journey fill the screen too'
+  'Level 70 is no longer the end: somebody waits behind it, four of them',
+  'Each stays for eight workouts and changes a little more of the app each time',
+  'Five more forms, each with its own words, moves and song',
+  'A new opening that begins where the story begins, and a new gate',
+  'Zoom in, and only Ember comes closer'
 ];
 const FILES = [
   './', './index.html', './manifest.webmanifest',
@@ -17,7 +17,8 @@ const FILES = [
   './fonts/jetbrains-mono-latin-500-normal.woff2', './fonts/jetbrains-mono-latin-700-normal.woff2',
   './film/effects.webm', './film/music.webm',
   './duo/scene.js', './duo/berry.js',
-  './journey/scene.js'
+  './journey/scene.js',
+  './four/scene.js', './four/forms.js'
 ];
 
 self.addEventListener('install', e => {
