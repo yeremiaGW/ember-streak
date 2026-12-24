@@ -7953,7 +7953,7 @@ function gHas(l,f){return gMine(l,f)||topF()>=f&&!!OWN['gown:'+gKey(l,f)]}
 function gownOn(){const k=LOOK.gown;if(EGG.on||!k||!/^(g[01]|(sun|run|gym|swim)[2-9])$/.test(k))return null;const g=k[0]==='g'&&k.length===2?{line:null,f:+k[1]}:{line:k.slice(0,-1),f:+k.slice(-1)};return gHas(g.line,g.f)?g:null}
 function gownSpent(){let n=0;for(const k in OWN)if(k.startsWith('gown:'))n+=[0,0,300,500,800,1200,1700,2300,3000,4000][+k.slice(-1)]||0;return n}
 function renderCloset(bal){
-  const top=topF(),on=gownOn(),cur=EGG.on?'z':on?gKey(on.line,on.f):'none',cnt=l=>FORMN.filter(f=>gHas(l,f)).length,L=Object.keys(LINES).map(l=>[l,cnt(l),FORMN.filter(f=>gMine(l,f)).pop()||0]).sort((a,b)=>b[1]-a[1]||b[2]-a[2]).map(x=>x[0]),own=[0,1].filter(f=>gHas(null,f)).length+L.reduce((a,l)=>a+cnt(l),0),nw=top>9?COMET.SP[LASTF].name:gName(paths[top],top),ok=eggOK();
+  const top=topF(),on=gownOn(),cur=EGG.on?'z':on?gKey(on.line,on.f):'none',cnt=l=>FORMN.filter(f=>gHas(l,f)).length,L=Object.keys(LINES).map(l=>{const m=FORMN.filter(f=>gMine(l,f));return[l,m.length,m.pop()||0]}).sort((a,b)=>b[1]-a[1]||b[2]-a[2]).map(x=>x[0]),own=[0,1].filter(f=>gHas(null,f)).length+L.reduce((a,l)=>a+cnt(l),0),nw=top>9?COMET.SP[LASTF].name:gName(paths[top],top),ok=eggOK();
   $('gwcount').textContent=own+' of 34';
   const sig=[top,cur,GTRY,ARM&&ARM.k,own,GPRICE.map(p=>+(bal>=p)).join(''),ok].join('|');if(sig===GSIG)return;GSIG=sig;
   const box=$('gowns'),keep=[...box.querySelectorAll('.grail')].map(x=>x.scrollLeft),first=!keep.length;
