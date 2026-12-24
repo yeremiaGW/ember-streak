@@ -1,12 +1,12 @@
 // Ember Streak offline cache. Bump VERSION whenever any file below changes.
-const VERSION = 'ember-v26';
+const VERSION = 'ember-v27';
 // What the update pop-up and the Android notification say about this version: up to five short lines.
 const NOTES = [
-  'All 32 forms drawn anew: bigger fire, real horns, wings, waves and planets',
-  'The vault is a fighter select now: tap a form, see it large, wear it',
-  'Ember and Berry visit each other: send Ember over in a chat message',
-  'Greetings, marshmallows and a bridge you build together, week by week',
-  'Three gifts only the two of you can earn'
+  'A space journey: every kilometre you move takes Ember further out',
+  'Twelve places from the Moon to the edge of the map, each a scene of its own',
+  'Stamped postcards you can send, and up to 1,000 cinders at a stop',
+  'Every place can be worn as a scene behind Ember',
+  'The flight day by day, a map of the whole way, and a song for it'
 ];
 const FILES = [
   './', './index.html', './manifest.webmanifest',
@@ -16,7 +16,8 @@ const FILES = [
   './fonts/archivo-latin-800-normal.woff2', './fonts/archivo-latin-900-normal.woff2',
   './fonts/jetbrains-mono-latin-500-normal.woff2', './fonts/jetbrains-mono-latin-700-normal.woff2',
   './film/effects.webm', './film/music.webm',
-  './duo/scene.js', './duo/berry.js'
+  './duo/scene.js', './duo/berry.js',
+  './journey/scene.js'
 ];
 
 self.addEventListener('install', e => {
