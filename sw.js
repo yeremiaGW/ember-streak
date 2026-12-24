@@ -2,6 +2,7 @@
 const VERSION = 'ember-v24';
 // What the update pop-up and the Android notification say about this version: up to five short lines.
 const NOTES = [
+  'Backups by themselves: in Downloads and, if you like, in Google Drive (with the newest app file)',
   'The banner for new looks no longer gets pushed away after an update'
 ];
 const FILES = [

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The same as backup_rules.xml, for Android 11 and earlier. -->
+<full-backup-content>
+    <exclude domain="file" path="liveweb/" />
+    <exclude domain="sharedpref" path="CapWebViewSettings.xml" />
+    <exclude domain="sharedpref" path="LiveUpdate.xml" />
+    <exclude domain="sharedpref" path="AutoBackup.xml" />
+</full-backup-content>

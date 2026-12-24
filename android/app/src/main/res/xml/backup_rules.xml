@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What Android's own backup takes along to a new phone (Android 12 and later): everything except the downloaded
+     web files, which the app fetches again, and settings that only make sense on this phone. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="file" path="liveweb/" />
+        <exclude domain="sharedpref" path="CapWebViewSettings.xml" />
+        <exclude domain="sharedpref" path="LiveUpdate.xml" />
+        <exclude domain="sharedpref" path="AutoBackup.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="file" path="liveweb/" />
+        <exclude domain="sharedpref" path="CapWebViewSettings.xml" />
+        <exclude domain="sharedpref" path="LiveUpdate.xml" />
+        <exclude domain="sharedpref" path="AutoBackup.xml" />
+    </device-transfer>
+</data-extraction-rules>

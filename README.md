@@ -58,9 +58,11 @@ It's plain HTML, CSS and JavaScript, with no build step.
 
 ## Your data
 
-Everything is saved **on the phone only**, in the browser's storage for this site. Nothing is sent anywhere.
+Everything is saved **on the phone only**, in the browser's storage for this site. Nothing is sent anywhere, unless you add a place for backups yourself.
 
-- Use **Backup → Download backup** now and then. Clearing Chrome's site data, or uninstalling the app, deletes your data.
+- **The Android app keeps copies by itself** (app files from version 24 on). After every change it saves everything to `Download/Ember Streak` on the phone; the last four days with a change stay there, even if you delete the app. In **Settings → Backup and restore** you can add a file in Google Drive (or another place) once. It is kept up to date from then on and survives a lost phone.
+- **On a new phone**, tap **Had Ember before?** on the Today tab and choose the file. If the phone still has a copy, Ember asks at the first start.
+- On the website, use **Backup → Download backup** now and then: a website can't save files by itself, and clearing Chrome's site data deletes everything.
 - **Moving from the Claude version:** in the Claude artifact, tap **Copy data**. In this app, open **Backup**, paste the text and tap **Restore**.
 - Restoring replaces days with the same date. **Undo** reverses a restore.
 

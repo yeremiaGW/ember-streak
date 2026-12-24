@@ -633,6 +633,10 @@ input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible,c
 #exf b{font-size:21px;white-space:nowrap}#excv{display:block;width:100%;height:148px;image-rendering:pixelated;border-radius:10px;background:radial-gradient(#2A1509,#141311 70%)}
 #lookcv{cursor:pointer}.pkb{position:absolute;right:8px;top:8px;display:grid;gap:6px;z-index:4}.pkb button{min-width:66px;min-height:44px;border:0;border-radius:10px;background:rgba(11,11,11,.74);color:var(--ink);font:800 13px/1 Archivo,sans-serif;padding:0 10px;display:flex;align-items:center;justify-content:center;gap:6px}.pkb svg{width:12px;height:12px;fill:#F2C94C;shape-rendering:crispEdges;flex:none}.pkb.busy{opacity:0;pointer-events:none}
 #pkh{position:absolute;left:10px;top:12px;bottom:auto;transform:none;margin:0;z-index:3;pointer-events:none;color:#F2C94C}@media(prefers-reduced-motion:no-preference){#pkh{animation:pkh 1.2s steps(2) infinite}@keyframes pkh{50%{transform:translateY(4px)}}}
+.abl{list-style:none;margin:6px 0 0;padding:0}.abl li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:11px 0 11px 24px;border-bottom:1px solid #2A2A27;position:relative}.abl b{font:700 16px/1.2 Archivo,sans-serif}.abl em{font:500 13px/1.2 'JetBrains Mono',monospace;font-style:normal;color:var(--ink);text-align:right}.abl span{grid-column:1/-1;font:500 12.5px/1.35 'JetBrains Mono',monospace;color:var(--dim)}.abl i{display:block;font-style:normal;color:#FF9466}
+.abl li::before{content:'';position:absolute;left:0;top:14px;width:14px;height:14px;background:#33332F}.abl li.ok::before{background:conic-gradient(#0B0B0B 0 0) 6px 8px/2px 2px no-repeat,conic-gradient(#0B0B0B 0 0) 4px 6px/2px 2px no-repeat,conic-gradient(#0B0B0B 0 0) 8px 6px/2px 2px no-repeat,conic-gradient(#0B0B0B 0 0) 10px 4px/2px 2px no-repeat,#7FD18B}.abl li.bad::before{background:conic-gradient(#0B0B0B 0 0) 6px 2px/2px 6px no-repeat,conic-gradient(#0B0B0B 0 0) 6px 10px/2px 2px no-repeat,#FF9466}#abcp li{padding-left:0}#abcp li::before{display:none}
+.abb{grid-column:1/-1;display:flex;gap:8px;margin-top:8px}#abc{width:100%;min-height:52px;margin-top:12px}#bk h2{margin:0}#abcph{margin-top:12px}#bkfl{margin:16px 0 6px}#bkopen em.bad{color:#FF9466}#wbk h2{font:900 30px/1.05 Archivo,sans-serif}#wbk p{font-size:17px;line-height:1.4}#wbk .go,#wbk .ghost{width:100%;min-height:54px;margin-top:10px}#wbk .ghost{min-height:48px;color:var(--ink)}
+#bknew{display:block;margin:12px auto 0;padding:10px 6px;min-height:44px;background:none;border:0;color:var(--ink);font:600 15px Archivo,sans-serif;text-decoration:underline;text-underline-offset:3px}#bknew[hidden]{display:none}
 </style>
 <script id="pre">try{if(localStorage.getItem('ember.intro.v1')!=='1'&&!localStorage.getItem('ember.live.v1')&&!location.hash)document.documentElement.classList.add('pre')}catch(e){}</script>
 </head>
@@ -665,6 +669,7 @@ input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible,c
       <canvas id="nextcv" width="8" height="8" aria-hidden="true"></canvas>
     </div>
     <div class="btns"><button type="button" class="go" id="logbtn">Log workout</button><button type="button" class="go alt" id="feed" disabled>Nothing to feed</button></div>
+    <button type="button" id="bknew" hidden>Had Ember before? Bring it back</button>
     <div class="f4" id="f4"></div>
     <div class="wx more">
       <p class="lb" id="streaknote">Hit 4 active days this week</p>
@@ -921,17 +926,33 @@ input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible,c
     <button type="button" class="setver" id="setver">Ember Streak</button>
   </div>
 </dialog>
-<dialog id="bk">
-  <h2>Backup</h2>
+<dialog id="bk" aria-labelledby="bkh">
+  <div class="row"><h2 id="bkh">Backup</h2><button type="button" id="bkclose" class="ghost">Close</button></div>
   <p class="lb" id="status">Saved on this phone</p>
-  <p>Your data is saved on this phone only. Download a backup now and then, and use it to move to a new phone.</p>
+  <div id="abk" hidden>
+    <div class="sdr"><span>Automatic<small>After every change</small></span><div class="seg2" id="abon" role="group" aria-label="Automatic backup"></div></div>
+    <ul class="abl" id="abl"></ul>
+    <p class="note" id="abn"></p>
+    <button type="button" class="go" id="abc">Add Google Drive</button>
+  </div>
+  <p class="note" id="abw" hidden></p>
+  <h3>Save one yourself</h3>
   <div class="bkrow"><button type="button" id="bkdl" class="go">Download backup</button><button type="button" id="bkcp" class="ghost">Copy</button></div>
-  <h3>Restore</h3>
-  <p>Choose a backup file, or paste the text from “Copy data” in the Claude version. Matching days are replaced.</p>
-  <input type="file" id="bkfile" accept=".json,application/json,text/plain">
-  <textarea id="bktext" rows="4" placeholder="Paste backup text here"></textarea>
-  <div class="bkrow"><button type="button" id="bkgo" class="go">Restore</button><button type="button" id="bkclose" class="ghost">Close</button></div>
-  <p class="lb" id="bkmsg" style="margin-top:12px"></p>
+  <h3 id="bkrh">Restore</h3>
+  <p>Days that are in the copy are replaced, everything else stays. Undo reverses it.</p>
+  <p class="lb" id="abcph" hidden>Copies on this phone</p>
+  <ul class="abl" id="abcp"></ul>
+  <p class="lb" id="bkfl">A backup file, or its text</p>
+  <input type="file" id="bkfile" accept=".json,application/json,text/plain" aria-labelledby="bkfl">
+  <textarea id="bktext" rows="3" placeholder="Paste backup text here"></textarea>
+  <div class="bkrow"><button type="button" id="bkgo" class="go">Restore</button></div>
+  <p class="lb" id="bkmsg" role="status" style="margin-top:12px"></p>
+</dialog>
+<dialog id="wbk" aria-labelledby="wbh">
+  <h2 id="wbh">Welcome back</h2>
+  <p id="wbp"></p>
+  <button type="button" class="go" id="wbgo">Bring it back</button>
+  <button type="button" class="ghost" id="wbno">Start from zero</button>
 </dialog>
 <dialog id="share" aria-labelledby="shh">
   <h2 id="shh">Share card</h2>
@@ -1033,7 +1054,10 @@ input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible,c
   <details><summary>Calories and weight</summary>
     <ul><li>Log your weight on <b>Stats</b>. Calories are estimated from the sport, intensity, minutes and your weight.</li></ul></details>
   <details><summary>Backup and moving phones</summary>
-    <ul><li>Everything is saved on this phone only. Open <b>Settings</b> (the gear at the top), then <b>Backup and restore</b>, to download a file, and use <b>Restore</b> on the new phone.</li></ul></details>
+    <ul><li>The Android app keeps a copy by itself after every change, in <b>Downloads / Ember Streak</b>. The last four days with a change stay there, even if you delete the app.</li>
+    <li>For a lost or broken phone, open <b>Settings</b> (the gear at the top), then <b>Backup and restore</b>, and add Google Drive once. That copy is kept up to date from then on.</li>
+    <li>On a new phone, install Ember, tap <b>Had Ember before?</b> on Today and choose the file from Drive or Downloads.</li>
+    <li>The website can’t save files by itself: use <b>Download backup</b> there now and then.</li></ul></details>
   <details><summary>Updates</summary>
     <ul><li>When a new version is there, a pop-up says so. Tap <b>Update now</b> and you’re on it a second later. Your data stays on the phone.</li>
     <li><b>Later</b> hides the pop-up until the next day. The bar at the top stays, so you can update whenever you like. It never interrupts a workout.</li>
@@ -3720,6 +3744,7 @@ function render(){
   renderQuests(QW);renderFacts(GM,heat);
   const sn=$('streak');sn.textContent=st.s;sn.classList.toggle('zero',!st.s);
     const left=Math.max(0,GOAL-st.week);
+  $('bknew').hidden=Object.keys(days).length>0;
   $('streaknote').textContent=st.hitNow?'This week counts':left+' more active day'+(left===1?'':'s')+' this week';
   $('best').textContent=st.best;
   $('wk').textContent=st.week+'/'+GOAL;
@@ -4026,15 +4051,16 @@ addEventListener('hashchange',()=>showTab(location.hash.slice(1),null,true));
 // ---------- backup ----------
 const backup=()=>JSON.stringify({app:'ember-streak',version:2,goal:GOAL,weightKg:curW(),weightLog:wlog,age,third:THIRD,fed,life:LIFE,paths,look:LOOK,own:Object.keys(OWN),...qfOut(),sessions,hc:{steps:H.steps,imp:H.imp,last:H.last,more:H.more||0},days},null,1);
 const bmsg=m=>{$('bkmsg').textContent=m};
-$('bkopen').addEventListener('click',()=>{bmsg('');$('bk').showModal()});
+$('bkopen').addEventListener('click',()=>{bmsg('');$('bk').showModal();$('bk').scrollTop=0;abShow();abCopies();const P=abP();if(P)P.status().then(s=>{ABS=s;abShow()},()=>{})});
 $('bkclose').addEventListener('click',()=>$('bk').close());
+const bkHand=()=>{AB.m=Date.now();abKeep();abShow()};
 $('bkdl').addEventListener('click',async()=>{
   const name='ember-streak-backup-'+key(today())+'.json',txt=backup();
   if(NATIVE){ // web views can't download files: hand it to Android's share sheet
     const P=plug('ShareCard');if(!P||typeof P.file!=='function'){bmsg('This version of the app can’t save files yet. Tap Copy and paste the backup somewhere safe, or install the newest app file.');return}
-    try{await P.file({data:await b64(new Blob([txt])),name});bmsg('Choose where to keep the file, such as Drive or Files')}catch(e){bmsg('Couldn’t save the file. Tap Copy instead.')}return}
-  const a=document.createElement('a'),u=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);bmsg('Backup file downloaded')});
-$('bkcp').addEventListener('click',()=>{navigator.clipboard.writeText(backup()).then(()=>bmsg('Backup copied'),()=>bmsg('Copy was blocked — use Download instead'))});
+    try{await P.file({data:await b64(new Blob([txt])),name});bkHand();bmsg('Choose where to keep the file, such as Drive or Files')}catch(e){bmsg('Couldn’t save the file. Tap Copy instead.')}return}
+  const a=document.createElement('a'),u=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);bkHand();bmsg('Backup file downloaded')});
+$('bkcp').addEventListener('click',()=>{navigator.clipboard.writeText(backup()).then(()=>{bkHand();bmsg('Backup copied')},()=>bmsg('Copy was blocked — use Download instead'))});
 function restore(txt){
   let j;try{j=JSON.parse(txt)}catch(e){return'That isn’t a backup.'}
   if(!j||typeof j!=='object'||!j.days||typeof j.days!=='object')return'No days found in that backup.';
@@ -5378,6 +5404,7 @@ function tapFx(x,y){
 const saveUI=()=>{try{localStorage.setItem(UIK,JSON.stringify(UI))}catch(e){}};
 const chev='<i aria-hidden="true">›</i>',strow=(id,n,sub,v)=>'<button type="button" class="str" data-set="'+id+'"><span>'+n+(sub?'<small>'+sub+'</small>':'')+'</span><em>'+(v||'')+'</em>'+chev+'</button>';
 function renderSet(){
+  abShow();
   const seg=(id,v,L)=>{$(id).innerHTML=L.map((n,i)=>'<button type="button" data-n="'+i+'" aria-pressed="'+(i===v)+'">'+n+'</button>').join('')},w=curW(),F=formAt(E.f);
   seg('stsfx',snd,['Off','Soft','Full']);seg('stmus',mus,['Off','Soft','Full']);seg('sttalk',TK.on?1:0,['Off','On']);seg('stmove',reduce?0:1,['Calm','Full']);seg('sttap',UI.tap?1:0,['Off','On']);seg('stvib',UI.vib?1:0,['Off','On']);seg('stask',UI.ask?1:0,['At once','Ask']);$('staskr').hidden=!NATIVE&&!APPWIN();
   $('stsongs').innerHTML=strow('songs','Songs','Hear the song of each path',songName(songOf(F.line,E.f)));
@@ -5589,7 +5616,7 @@ if(WGP&&WGP.addListener)try{WGP.addListener('go',e=>wdgGo(e&&e.to))}catch(e){}
 // ---------- update log ----------
 // Newest first. NEWS[0].v must be the number in sw.js. Each update adds one entry; it opens once by itself on phones that had an older version.
 const NEWSK='ember.news.v1',NEWS=[
-  {v:24,d:'23 Dec 2026',l:[['Fixed','New looks after an update','The banner that shows them waits until the other windows are closed, so you don’t miss it.']]},
+  {v:24,d:'24 Dec 2026',l:[['New','Backups by themselves','The app keeps a copy of everything after every change, in Downloads and, if you like, in Google Drive. It needs the newest app file. Settings, Backup shows when the last one was made.'],['Fixed','New looks after an update','The banner that shows them waits until the other windows are closed, so you don’t miss it.']]},
   {v:23,d:'22 Dec 2026',l:[['New','An opening film','Ember’s story in 45 seconds, with its own phonk soundtrack, the first time you open the app. Skip is always there. Help and Settings play it again.'],['New','Everything within a year','Levels cost less. Four half-hour workouts a week reach level 70 in about ten months. The XP you already fed counts, so Ember may jump some levels.'],['New','A new last evolution','Level 70 has a new form, with its own moves, sounds and song. You only see its outline until you get there.'],['New','Twelve secrets','They hide all over the app. Find six and something old wakes up. Settings has a riddle for each.'],['New','297 more looks','Faces, back items, trails, strike effects, text boxes and titles are new, plus many more of everything else. Of all 375, 219 are in the shop, 142 come from achievements and 14 from secrets.'],['New','New looks are announced','When an achievement unlocks a look, a banner shows it on Ember. Wear it with one tap, or find it in the wardrobe, where it is marked until you’ve seen it.'],['New','Poke Ember in the shop','Tap Ember on the preview, or press Strike or Feed, to see what a look does before you buy it.'],['New','Back asks first','The Back button closes what is open, then goes to Today, and only then asks if you want to exit. Settings can switch the question off.'],['New','Settings','Tap the gear at the top for sounds, movement, reminders, backup and more.'],['Better','Training pays more','20 cinders for every 15 minutes, 200 for a week on goal and 50 for each level. New: up to 200 more a week for a long streak, and 50 the first time you do a workout. What you logged before counts too.'],['Fixed','Looks that sat wrong','Every look is checked on every form, from the smallest flame to the last one.']]},
   {v:22,d:'22 Dec 2026',l:[['New','Ember talks','It says hello, tells you what the week needs and answers when you tap it. Every stage has its own voice.'],['New','Music','A theme song for every path. It grows with Ember, and the last evolution has its own. Tap the speaker to hear them or turn them off.'],['New','Tutorials','Ember shows you around the first time you open each tab. Help can start them again.'],['New','A new home screen widget','Android app: Ember lives on your home screen, in three sizes. It changes with your day and has buttons for logging. It needs the new app file, which the app offers by itself.'],['Better','Taps','Buttons sink in and throw off pixels in the colours of your path. The blue flash is gone.']]},
   {v:21,d:'22 Dec 2026',l:[['New','More than 140 workouts','The third row in the log is yours: tap Change and search. Run and Gym stay where they are.'],['New','More from your watch','Rides, walks, badminton, yoga and more now sync too.'],['Better','A bigger Ember','The scene on Today is about twice as tall and the view moves in close. It backs off as Ember grows.'],['Fixed','Buddies at the edge','A scene no longer stretches them sideways.']]},
@@ -5708,7 +5735,75 @@ async function updN(want){
 $('updnbtn').addEventListener('click',()=>updN($('updnbtn').getAttribute('aria-pressed')!=='true'));
 $('newsnt').addEventListener('click',()=>updN(true));
 renderUpdN();
-if(introDue())introPlay();document.documentElement.classList.remove('pre');newsDue();TUTS=true;tutDue();setTimeout(greet,1400);musicSync();
+// ---------- automatic backup ----------
+// The Android app (app files from version 24 on) keeps copies by itself, see AutoBackupPlugin.kt: inside the app, in Downloads/Ember Streak, and in a place
+// the person picked once, such as Google Drive. The page hands over a new one 15 seconds after a change and when the app goes to the background.
+// Per phone: on, h: what the last copy looked like, at: when it was made, m: the last one made by hand, w: the last warning.
+const ABK='ember.bk.v1';let AB={on:1,h:0,at:0,m:0,w:0},ABS=null,abT=0,abRun=false,abAsk='';
+try{const x=JSON.parse(localStorage.getItem(ABK)||'null');if(x&&typeof x==='object')for(const k in AB)if(Number.isFinite(x[k]))AB[k]=x[k]}catch(e){}
+const abP=()=>{const P=plug('AutoBackup');return P&&typeof P.save==='function'?P:null},abKeep=()=>{try{localStorage.setItem(ABK,JSON.stringify(AB))}catch(e){}};
+// the time of the last sync with Health Connect changes all the time and doesn't count as news
+const abSig=t=>{t=t.replace(/"last": ?\d+/,'');let h=2166136261;for(let i=0;i<t.length;i++)h=Math.imul(h^t.charCodeAt(i),16777619);return h>>>0};
+const abWhen=t=>{if(!t)return'Not yet';const d=new Date(t),k=key(d);return(k===key(today())?'Today':k===key(add(today(),-1))?'Yesterday':d.getDate()+' '+MON[d.getMonth()])+' '+pad(d.getHours())+':'+pad(d.getMinutes())};
+const abText=async(P,id)=>new TextDecoder().decode(Uint8Array.from(atob((await P.read({id})).data),c=>c.charCodeAt(0)));
+// what is in a backup: active days, level and the last day. null when it isn't one
+const abInfo=t=>{try{const j=JSON.parse(t),D=Object.keys(j.days).filter(k=>isKey(k)&&!empty(clean(j.days[k]))).sort();return{n:D.length,L:levelOf(Math.max(0,Math.round(+j.fed||0))).L,last:D[D.length-1]||''}}catch(e){return null}};
+// An empty app never saves: that would push the good copies out.
+async function abSave(force){
+  clearTimeout(abT);abT=0;const P=abP();if(!P||!AB.on||!Object.keys(days).length)return;if(abRun){abT=setTimeout(abSave,3e3);return}
+  const t=backup(),h=abSig(t);if(force!==true&&h===AB.h&&Date.now()-AB.at<6048e5)return;
+  abRun=true;try{ABS=await P.save({data:await b64(new Blob([t])),name:'ember-streak-backup-'+key(today())+'.json'});AB.h=h;AB.at=Date.now();abKeep()}catch(e){}abRun=false;abShow()}
+{const keep=mirror;mirror=()=>{keep();if(!abT&&AB.on)abT=setTimeout(abSave,15e3)}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)abSave()});
+async function abStart(){
+  const P=abP();if(!P)return;try{ABS=await P.status()}catch(e){return}
+  await abSave(!ABS.own||!!ABS.phone&&!ABS.phone.at); // a first copy, also on a phone that got its data from Android's own backup
+  const c=ABS&&ABS.chosen;if(AB.on&&c&&c.error&&Date.now()-c.at>2592e5&&Date.now()-AB.w>6048e5){AB.w=Date.now();abKeep();toast('No new copy in '+c.title+': see Settings, Backup')}abShow()}
+setTimeout(abStart,6e3);
+// The row in Settings and the window.
+const abBad=()=>!!ABS&&!!(ABS.phone&&ABS.phone.error||ABS.chosen&&ABS.chosen.error);
+function abShow(){
+  const P=!!abP(),r=$('bkopen'),last=ABS&&ABS.phone?ABS.phone.at:AB.at;
+  r.querySelector('small').textContent=P?AB.on?'Ember keeps a copy by itself':'Automatic backup is off':'Everything is saved on this phone only';
+  const m=r.querySelector('em');m.textContent=P&&AB.on?abBad()?'Check':abWhen(last):AB.m?abWhen(AB.m):'';m.classList.toggle('bad',P&&!!AB.on&&abBad());
+  if(!$('bk').open)return;$('abk').hidden=!P;$('abw').hidden=P;
+  if(!P){$('abw').textContent=NATIVE?'Automatic backup comes with the newest app file. Ember offers it as soon as it is out.':'The website can’t save files by itself, only the Android app can.'+(AB.m?' Your last backup: '+abWhen(AB.m)+'.':'');return}
+  $('abon').innerHTML=['Off','On'].map((n,i)=>'<button type="button" data-n="'+i+'" aria-pressed="'+(i===AB.on)+'">'+n+'</button>').join('');
+  const c=ABS&&ABS.chosen,p=ABS&&ABS.phone,row=(x,t,s,b)=>'<li'+(x&&x.error?' class="bad"':x&&x.at?' class="ok"':'')+'><b>'+t+'</b><em>'+(x&&x.error?'Not saved':abWhen(x?x.at:0))+'</em><span>'+s+(x&&x.error?'<i>'+x.error+'</i>':'')+'</span>'+(b||'')+'</li>',same=c&&/^(Downloads|A folder on this phone)$/.test(c.title);
+  $('abl').hidden=$('abn').hidden=$('abc').hidden=!AB.on;
+  $('abl').innerHTML=(p?row(p,'This phone','Downloads / Ember Streak'+(ABS.files>1?', the last '+ABS.files+' days with a change':'')):row({at:ABS?ABS.own:0},'This phone','Inside the app'))+(c?row(c,esc(c.title),esc(c.file),'<div class="abb"><button type="button" class="ghost" data-ab="change">'+(c.error?'Choose again':'Change')+'</button><button type="button" class="ghost" data-ab="stop">Stop</button></div>'):'');
+  $('abc').hidden=!AB.on||!!c;$('abn').textContent=c?c.error?'Ember can’t write to that file any more. Choose the place again.':same?'Both copies are on this phone. If it gets lost, only a copy in a place like Google Drive is left.':'If this phone gets lost, the copy in '+c.title+' is still there.':'A copy on this phone doesn’t help when the phone gets lost. One in Google Drive does. In the window that opens, tap the menu at the top left, then Drive, then Save.';
+}
+async function abCopies(){
+  const P=abP(),u=$('abcp');abAsk='';u.innerHTML='';$('abcph').hidden=true;if(!P)return;
+  try{const L=(await P.copies()).copies;$('abcph').hidden=!L.length;u.innerHTML=L.slice(0,6).map(c=>'<li><b>'+abWhen(c.at)+'</b><button type="button" class="ghost" data-rs="'+esc(c.id)+'">Restore</button><span>'+(/before/.test(c.name)?'From before you started again':Math.max(1,Math.round(c.size/1024))+' KB')+'</span></li>').join('')}catch(e){}
+}
+$('abon').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;AB.on=+b.dataset.n;abKeep();SFX.play('tab');abShow();$('abon').querySelector('[data-n="'+AB.on+'"]').focus({preventScroll:true});if(AB.on)abSave(true).then(abCopies)});
+async function abChoose(){
+  const P=abP();if(!P)return;$('abc').disabled=true;bmsg('');
+  try{await abSave(true);ABS=await P.choose();if(!ABS.cancelled){const c=ABS.chosen;bmsg(c&&!c.error?'Ember keeps a copy in '+c.title+' from now on':'That place didn’t take the file: '+(c?c.error:''))}}catch(e){bmsg(e&&e.message||'That didn’t work')}
+  $('abc').disabled=false;abShow()}
+$('abc').addEventListener('click',abChoose);
+$('abl').addEventListener('click',async e=>{const b=e.target.closest('[data-ab]');if(!b)return;if(b.dataset.ab==='change')return abChoose();try{ABS=await abP().forget();bmsg('Stopped. The file stays where it is.')}catch(e){}abShow()});
+// The first tap says what is in a copy, the second one brings it back.
+$('abcp').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-rs]'),P=abP();if(!b||!P)return;const id=b.dataset.rs,s=b.parentElement.querySelector('span');
+  try{const t=await abText(P,id),i=abInfo(t);if(!i){s.textContent='This copy can’t be read';return}
+    if(abAsk!==id){$('abcp').querySelectorAll('[data-rs]').forEach(x=>x.textContent='Restore');abAsk=id;b.textContent='Sure?';s.textContent=plural(i.n,'active day')+', level '+i.L;return}
+    abAsk='';b.textContent='Restore';bmsg(restore(t));SFX.play('award')}catch(x){s.textContent='This copy can’t be read'}});
+// A new or emptied phone that still has a copy: Ember asks before anything else. True when the old data is back.
+async function wbAsk(){
+  const P=abP();if(!P)return false;let best=null;
+  try{const L=(await Promise.race([P.copies(),new Promise((_,no)=>setTimeout(no,2500))])).copies;for(const c of L.slice(0,5)){try{const t=await abText(P,c.id),i=abInfo(t);if(i&&i.n&&(!best||i.n>best.i.n))best={c,t,i}}catch(e){}}}catch(e){return false}
+  if(!best)return false;document.documentElement.classList.remove('pre');
+  const D=$('wbk'),d=parse(best.i.last);$('wbp').textContent='This phone has a copy of your Ember: '+plural(best.i.n,'active day')+' up to '+d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear()+', level '+best.i.L+'.';
+  return new Promise(done=>{let sure=0;const no=e=>e.preventDefault();D.addEventListener('cancel',no);D.showModal();
+    const end=v=>{D.removeEventListener('cancel',no);D.close();done(v)};
+    $('wbgo').onclick=()=>{restore(best.t);undoStack.length=0;introSet('1');tutSeen=new Set(Object.keys(TUT));tutSave();newsSeen();paceDone();render();end(true);toast('Welcome back. '+plural(best.i.n,'day')+' are here again.')};
+    $('wbno').onclick=async()=>{if(!sure++){$('wbno').textContent='Really start from zero?';return}try{await P.setAside({day:key(today())})}catch(e){}end(false)}})}
+$('bknew').addEventListener('click',()=>{$('bkopen').click();requestAnimationFrame(()=>$('bkrh').scrollIntoView({block:'start'}))});
+const go=()=>{if(introDue())introPlay();document.documentElement.classList.remove('pre');newsDue();TUTS=true;tutDue();setTimeout(greet,1400);musicSync();};
+if(NATIVE&&FRESH&&abP())wbAsk().then(go,go);else go();
 // After levels got cheaper, Ember goes from its old level to the new one in front of you, once.
 function paceDue(){
   if(!PACE)return;

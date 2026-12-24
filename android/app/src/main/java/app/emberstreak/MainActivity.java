@@ -13,6 +13,7 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        registerPlugin(AutoBackupPlugin.class);
         registerPlugin(HealthConnectPlugin.class);
         registerPlugin(HeartRatePlugin.class);
         registerPlugin(LiveUpdatePlugin.class);
