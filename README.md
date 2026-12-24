@@ -130,7 +130,7 @@ Without these, each build uses a temporary key. Android then refuses to update t
 
 ## Berry Streak
 
-A strawberry-themed sister app for iPhone lives in `berry/` and is served at https://yeremiagw.github.io/ember-streak/berry/. Open it in Safari, tap Share, then **Add to Home Screen**. It has the same streak rules with a pixel strawberry, three activities you choose, and no heart rate or watch sync (iPhone browsers have no Bluetooth). Its data is separate from Ember's. See `berry/README.md`. It has the same share card, so the two apps can trade cards.
+A strawberry-themed sister app for iPhone lives in `berry/` and is served at https://yeremiagw.github.io/ember-streak/berry/. Open it in Safari, tap Share, then **Add to Home Screen**. It has the same rules as Ember with a pixel strawberry, her own 375 looks, songs and sounds, three workouts you choose, and no heart rate or watch sync (iPhone browsers have no Bluetooth). Its data is separate from Ember's. See `berry/README.md`. It has the same share card, so the two apps can trade cards.
 
 ## Credits
 
