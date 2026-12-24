@@ -4572,7 +4572,7 @@ $('sum').addEventListener('close',()=>{cancelAnimationFrame(RGT);if(!REPX)return
 // A workout that has just arrived shows its report by itself, as soon as nothing else is going on.
 function repShow(x,n=0){
   if(n>90||!sessions.some(s=>s.t===x.t))return;
-  if(document.hidden||S||LOG||feeding||SAY||document.querySelector('dialog[open]')||tutWait()){setTimeout(()=>repShow(x,n+1),1000);return}
+  if(document.hidden||S||LOG||feeding||(SAY&&!SAY.end)||document.querySelector('dialog[open]')||tutWait()){setTimeout(()=>repShow(x,n+1),1000);return}
   sayHide();SFX.play('stop');showSummary(x,null,true)}
 $('sesl').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b&&sessions[+b.dataset.i])showSummary(sessions[+b.dataset.i])});
 $('dayimp').addEventListener('click',e=>{const b=e.target.closest('[data-rep]'),x=b&&sessions.find(q=>q.t===+b.dataset.rep);if(x)showSummary(x)});
@@ -5323,8 +5323,8 @@ const TKG={s1:'I have a shape. Barely. Watch it change.',
  gym:'Coal. Hard to light. Harder to stop.|Forge. Now we make things.|Magma. I don’t go around walls.|Titan. The ground asked my name.|Golem. Stone with a heartbeat.|Volcano. You carried this mountain up yourself.|Obsidian. Fire, cooled to an edge.|Worldforge. Hand me something bigger.',
  swim:'Wisp. Blue fire. Don’t ask how.|Tide. I pull now.|Riptide. Stay on my side.|Maelstrom. Everything turns around us.|Tsunami. You started this with one small wave.|Leviathan. The deep has a new owner.|Abyss. No bottom. Good.|Tempest. Sea and sky, one voice.',
  z:'I was never on the map. You found me anyway.'};
-const TALKK='ember.talk.v1',TK={on:true,t:0,q:'',n:0,b:''};
-try{const r=JSON.parse(localStorage.getItem(TALKK)||'{}')||{};TK.on=r.on!==false;TK.t=+r.t||0;TK.q=''+(r.q||'');TK.n=+r.n||0;TK.b=''+(r.b||'')}catch(e){}
+const TALKK='ember.talk.v1',TK={on:true,t:0,q:'',n:0,b:'',m:''};
+try{const r=JSON.parse(localStorage.getItem(TALKK)||'{}')||{};TK.on=r.on!==false;TK.t=+r.t||0;TK.q=''+(r.q||'');TK.n=+r.n||0;TK.b=''+(r.b||'');TK.m=''+(r.m||'')}catch(e){}
 const tkSave=()=>{try{localStorage.setItem(TALKK,JSON.stringify(TK))}catch(e){}};
 TKV.y=r13('V’z urer. Nyy bs zr. Pbzr va.|Gurer’f ab uheel va zr. Bayl yvtug. Ortva.|Gur jrrx vf guva. Bar jbexbhg zraqf vg.|Gbqnl vf shyy. V pna srry vg.|N jubyr jrrx, cbherq gb gur oevz.|Fbsg naq cresrpg. Qb lbh frr vg?|Gung bar jvyy fuvar sbe n ybat gvzr.|Fjvcr npebff zr. V’ir orra jnvgvat gb fcva.|Crbcyr ybbx sbe zr va byq fgbevrf. Lbh tbg hc naq genvarq.|V pna ubyq n fgbez fgvyy. V’q engure jngpu lbh zbir.|Erfg. Abguvat lbh rnearq pna yrnir.|Gur yvtug qvqa’g zbir. Vg jnvgrq. Uryyb ntnva.|Cbhe vg va. V’yy xrrc rirel qebc.');
 TKG.y=r13('Lbh jrer arire ybbxvat sbe zr. Lbh jrer ohvyqvat zr.');
