@@ -2,8 +2,8 @@
 const VERSION = 'ember-v29';
 // What the update pop-up and the Android notification say about this version: up to five short lines.
 const NOTES = [
-  'Level 70 is no longer the end: somebody waits behind it, four of them',
-  'Each stays for eight workouts and changes a little more of the app each time',
+  'At level 70 you climb to the gate and open it with your own fingers',
+  'Level 70 is no longer the end: four visitors wait behind it',
   'Five more forms, each with its own words, moves and song',
   'A new opening that begins where the story begins, and a new gate',
   'Zoom in, and only Ember comes closer'

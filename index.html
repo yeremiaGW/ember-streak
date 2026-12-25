@@ -735,6 +735,8 @@ header{position:relative;z-index:3}header .ghost{background:rgba(11,11,11,.86)}h
 #foseam{display:block;width:100%;height:27px;margin:9px 0 -4px;image-rendering:pixelated;touch-action:pan-y;cursor:pointer}#foseam[hidden]{display:none}
 .vgr.five{grid-template-columns:repeat(5,minmax(0,1fr))}
 .vgr.five .vt u{font-size:10.4px;letter-spacing:-.025em}.vgr.five .vt u.sm{font-size:9.8px;letter-spacing:-.045em}
+#fos.gate{touch-action:none;cursor:default;user-select:none;-webkit-user-select:none}#fos.gate .jn{display:none}#fos.gate #fosw{pointer-events:none}#fosw.top{bottom:auto;top:max(136px,calc(env(safe-area-inset-top,0px) + 128px),calc(var(--safe-area-inset-top,0px) + 128px))}.gcin #wback{display:none!important}
+@media(max-height:480px) and (min-width:600px){#fos.gate #fosw,#fos.gate #fosw.top{left:max(14px,env(safe-area-inset-left,0px));right:auto;top:auto;bottom:14px;width:min(34vw,320px);margin:0;transform:none}}
 </style>
 <script id="pre">try{if(localStorage.getItem('ember.intro.v1')!=='1'&&!localStorage.getItem('ember.live.v1')&&!location.hash)document.documentElement.classList.add('pre')}catch(e){}</script>
 </head>
@@ -1191,7 +1193,7 @@ header{position:relative;z-index:3}header .ghost{background:rgba(11,11,11,.86)}h
     <li>Ember’s light reaches further with every evolution, and further still when it’s hot. Each evolution lights the fire on one more tower. The stone counts the weeks of your streak.</li>
     <li>A place from the shop, an award or the space journey fills the screen as well. Choose it in <b>Ember</b>, under <b>Looks</b>.</li></ul>
   </details>
-  <details><summary>After level 70</summary><ul><li>Four visitors stand in the dark around Ember, long before you get there. Zoom out until the cards are gone, and look for what’s missing.</li><li>Once Ember has reached level 70, they come to the ridge, one after another. Each stays for eight days with a workout and changes a little more of the app on every one of them.</li><li>When one leaves you get its form, its song and a part of the story, and something of it stays for good. The next one comes the day after.</li><li>Nothing gets lost while they are here: no streak, no cinders, no level. Take as long as you like.</li><li>Settings, <b>Visitors</b>: let them change everything, only Ember’s world, or nothing. Your days count all the same.</li></ul></details>
+  <details><summary>After level 70</summary><ul><li>Four visitors stand in the dark around Ember, long before you get there. Zoom out until the cards are gone, and look for what’s missing.</li><li>At level 70 the gate on the mountain calls. You play the way up there with your fingers, in about a minute and a half. <b>Not now</b> is fine too: Ember keeps its form, and a row on Today leads back.</li><li>After that they come to the ridge, one after another. Each stays for eight days with a workout and changes a little more of the app on every one of them.</li><li>When one leaves you get its form, its song and a part of the story, and something of it stays for good. The next one comes the day after.</li><li>Nothing gets lost while they are here: no streak, no cinders, no level. Take as long as you like.</li><li>Settings, <b>Visitors</b>: let them change everything, only Ember’s world, or nothing. Your days count all the same.</li></ul></details>
 <details><summary>The space journey</summary>
     <ul><li>Tap the row under the week on <b>Today</b>. <b>Flight</b> shows how near the next stop is and what today added, <b>Map</b> the whole way, <b>Postcards</b> what you have so far.</li>
     <li>1,400 steps are 1 km. Every 15 minutes of anything that makes no steps, like gym, water or bike, add 1 km. A week on goal adds 5 km.</li>
@@ -1591,20 +1593,41 @@ function pull(){
 // FO. up: the day level 70 was first seen, in: the day each was let in (lt: that day already had its workout, so counting starts after it), met: the day its last scene was watched,
 // five, end: the same for the two scenes after them, told: steps that were announced, adv: what Already paid ahead, lo: the day whose letter was opened last. How many steps there are is counted from the log every time and never stored.
 // It is in backups and in Undo. foJoin only ever adds, so a restore or a second tab can't lose anything.
-const FOK='ember.four.v1',FOI=['n','a','b','r'],FON={n:'Nobody',a:'Always',b:'Between',r:'Already'},FO8=8,fo0=()=>({up:'',in:{},lt:{},met:{},five:'',end:'',told:{},adv:0,lo:''});let FO=fo0();
-function foClean(o){const q=fo0();if(!o||typeof o!=='object')return q;for(const k of ['up','five','end','lo'])if(isKey(o[k]))q[k]=o[k];for(const i of FOI){if(o.in&&isKey(o.in[i]))q.in[i]=o.in[i];if(o.met&&isKey(o.met[i])&&q.in[i])q.met[i]=o.met[i]}for(const i of [...FOI,'e'])if(o.lt&&o.lt[i])q.lt[i]=1;if(o.told&&typeof o.told==='object')for(const k in o.told)if(/^[nabr][1-8]$/.test(k))q.told[k]=1;q.adv=Math.min(400,posInt(o.adv));return q}
+const FOK='ember.four.v1',FOI=['n','a','b','r'],FON={n:'Nobody',a:'Always',b:'Between',r:'Already'},FO8=8,fo0=()=>({up:'',gate:'',in:{},lt:{},met:{},five:'',end:'',told:{},adv:0,lo:''});let FO=fo0();
+function foClean(o){const q=fo0();if(!o||typeof o!=='object')return q;for(const k of ['up','gate','five','end','lo'])if(isKey(o[k]))q[k]=o[k];for(const i of FOI){if(o.in&&isKey(o.in[i]))q.in[i]=o.in[i];if(o.met&&isKey(o.met[i])&&q.in[i])q.met[i]=o.met[i]}for(const i of [...FOI,'e'])if(o.lt&&o.lt[i])q.lt[i]=1;if(o.told&&typeof o.told==='object')for(const k in o.told)if(/^[nabr][1-8]$/.test(k))q.told[k]=1;q.adv=Math.min(400,posInt(o.adv));if(!q.gate&&FOI.some(i=>q.in[i]))q.gate=q.up;return q}
 const foRead=()=>{try{return foClean(JSON.parse(localStorage.getItem(FOK)||'null'))}catch(e){return fo0()}},foSave=()=>{try{localStorage.setItem(FOK,JSON.stringify(FO))}catch(e){}};
-function foJoin(a,b){const q=fo0(),first=(x,y)=>[x,y].filter(Boolean).sort()[0]||'';for(const k of ['up','five','end'])q[k]=first(a[k],b[k]);
+function foJoin(a,b){const q=fo0(),first=(x,y)=>[x,y].filter(Boolean).sort()[0]||'';for(const k of ['up','gate','five','end'])q[k]=first(a[k],b[k]);
   for(const i of FOI){const d=first(a.in[i],b.in[i]),m=first(a.met[i],b.met[i]);if(d){q.in[i]=d;if([a,b].some(x=>x.in[i]===d&&x.lt[i]))q.lt[i]=1}if(m)q.met[i]=m}if(a.lt.e||b.lt.e)q.lt.e=1;q.told={...a.told,...b.told};q.adv=Math.max(a.adv,b.adv);q.lo=a.lo>b.lo?a.lo:b.lo;return q}
 function foMerge(o){const q=foClean(o);if(q.up){FO=foJoin(FO,q);foSave()}}
 FO=foRead();
+// ---------- level 70: the gate ----------
+// At level 70 Ember doesn't change in a small window. It climbs up to the gate, and you do it together: four/87_gate.js has the scene. FO.gate is the day it was done.
+// Until then Ember keeps its form, the gate is awake, and the row on Today leads up there
+const gateDue=()=>levelOf(fed).L>=FORM_LV[LASTF]&&!FO.gate;
+// with every render. Somebody who reached level 70 before there was a scene has its form already: that can only be when the app opens
+let gateNew=true;
+function gateSync(){if(gateNew){gateNew=false;if(!FO.up&&levelOf(fed).L>=FORM_LV[LASTF])FO.gate=key(today())}gateShut=gateDue()}
+// it is done: from now on Ember is what it has become
+function gateDone(){FO=foJoin(FO,foRead());if(!FO.gate)FO.gate=key(today());foSave();gateShut=false;E.hold=null;LOOK.form='none';EGG.on=0;mirror();render()}
+// the gate calls, right after the XP that made it level 70. Without the scene's file the old window has to do
+function gateCall(L){foLoad().then(()=>{FN=foNow();render();FOS.gateCall()},()=>{const f0=formOf(L);gateDone();levelUp(L,true,f0)})}
+// what stands up in the smoke: its evolution, from the moment it bursts. Watched once more, Ember only says hello
+function gateShow(again){E.boost=9e15;const V=VIEWS[0],q=COMET.SP[LASTF];V.an=null;if(again||E.f!==LASTF){play(V,'tap');return}const n=q.skyAt.evolve;play(V,'evolve',{from:['sun',LASTF],to:['sun',LASTF],at:n});if(V.an)V.an.i=Math.max(0,n-2)}
+const gateName=again=>(again?formAt(E.f).name:COMET.SP[LASTF].name).toUpperCase();
+// where there is no land on the screen (wide windows, no movement) the window of a new level shows it
+function gateWin(again){if(again)return;levelUp(levelOf(fed).L,true,LASTF-1)}
+// what the scene knows about you: the workouts, spread over 70 steps, and three numbers that push the doors open
+function gateData(){
+  const K=Object.keys(days).filter(k=>active(days[k])).sort(),n=K.length,nm=k=>{const x=parse(k),t=x.getDate()+' '+MON[x.getMonth()].slice(0,3).toUpperCase(),p=parts(days[k]).sort((a,b)=>b[1]-a[1])[0];if(!p)return t;const w=TY[p[0]].n.toUpperCase().replace(/[^A-Z ]/g,''),q=w.length>5&&w.includes(' ')?w.split(' ')[0]:w,f=t+' '+q+' '+p[1];return f.length<15?f:(q+' '+p[1]).slice(0,14)},at=i=>n<2?0:Math.min(n-1,Math.round((i-1)/69*(n-1))),M=K.reduce((a,k)=>a+mins(days[k]),0),W=new Set(K.map(k=>key(monday(parse(k))))).size,long=K.reduce((a,k)=>mins(days[k])>mins(days[a]||{})?k:a,K[0]||'');
+  let ls=1;for(let i=1;i<=70;i++)if(K[at(i)]===long)ls=i;if(n&&K[at(ls)]!==long){const j=K.indexOf(long);ls=Math.max(3,Math.min(66,Math.round(j/(n-1||1)*69)+1))}
+  return{word:i=>n?nm(i===ls&&long?long:K[at(i)]):'',first:n?dlabel(K[0]):'',long:long?{at:ls,m:mins(days[long])}:null,nums:[[n.toLocaleString('en'),n===1?'WORKOUT':'WORKOUTS'],[Math.round(M/60).toLocaleString('en'),Math.round(M/60)===1?'HOUR':'HOURS'],[W.toLocaleString('en'),W===1?'WEEK':'WEEKS']].filter(q=>q[0]!=='0')}}
 // the days of a stay. One day with a workout is one step, however much you did
 const foEnd=i=>FO.met[i]||key(today()),foIn=(i,k)=>!!FO.in[i]&&(k>FO.in[i]||k===FO.in[i]&&!FO.lt[i])&&k<=foEnd(i),foSteps=i=>{let n=0;if(FO.in[i])for(const k in days)if(foIn(i,k)&&active(days[k]))n++;return Math.min(FO8,n)};
-// id: who it is, n: steps, here: it was let in. due: 'come' at the door, 'meet' the eighth day is done, 'five' and 'end' the scenes after the four. rest: it left today
+// id: who it is, n: steps, here: it was let in. due: 'gate' level 70 is reached, but Ember hasn't been up at the gate yet, 'come' at the door, 'meet' the eighth day is done, 'five' and 'end' the scenes after the four. rest: it left today
 function foNow(){
-  if(!FO.up)return null;const t=key(today()),id=FOI.find(i=>!FO.met[i]);
+  if(!FO.up)return null;if(!FO.gate)return{id:'',n:0,here:false,due:'gate'};const t=key(today()),id=FOI.find(i=>!FO.met[i]);
   if(!id){if(!FO.five)return{id:'',n:0,here:false,due:t>FO.met.r?'five':'',rest:t<=FO.met.r?'r':''};if(!FO.end){const w=Object.keys(days).some(k=>active(days[k])&&k<=t&&(k>FO.five||k===FO.five&&!FO.lt.e));return{id:'',n:0,here:false,due:w?'end':'',last:!w}}return{id:'',n:0,here:false,due:'',all:true}}
-  const p=FOI[FOI.indexOf(id)-1],d=p?FO.met[p]:FO.up;if(!FO.in[id])return{id,n:0,here:false,due:t>d?'come':'',rest:p&&t<=d?p:''};
+  const p=FOI[FOI.indexOf(id)-1],d=p?FO.met[p]:FO.gate;if(!FO.in[id])return{id,n:0,here:false,due:t>d?'come':'',rest:p&&t<=d?p:''};
   const n=foSteps(id);return{id,n,here:true,due:n>=FO8?'meet':''}}
 // ---- their rules, worked out from the log. They hold from the first day of a stay; each of them tells about it on the seventh
 // Nobody can break a streak: a missed week it was there for is held, like with a freeze, and no freeze is spent
@@ -2128,9 +2151,10 @@ return MV})();
 // One frame as rows of colours ('shadow' marks the shadow, null is empty), MX and MY pixels larger than the stage on each side. For the last form (10) an is the animation's name and i its frame.
 // o also takes toLine, spark (crumb colour), dx (moves it aside for a buddy) and near (the lights of levels 66 to 69).
 function stage(o){
-  let g;
-  if(o.last){const Q=SP[o.last];g=wide();Q.tint(o.spark);const A=o.an&&Q.AN[o.an];if(A)A[Math.min(A.length-1,o.i)](g,o.t||0,o);else Q.idle(g,o.t||0,o,o.heat)}else g=draw(o);
-  const b=[];for(let y=0;y<g.h;y++)b.push(g.c.slice(y*g.w,y*g.w+g.w));b.mx=MX;b.my=MY;
+  let g,R=0; // R: how many rows more there are above and below
+  if(o.last){const Q=SP[o.last];R=o.roomy&&Q.roomy||0;g=R?new G(S+2*MX,S+2*(MY+R),MX,MY+R):wide();Q.tint(o.spark);const A=o.an&&Q.AN[o.an];if(A)A[Math.min(A.length-1,o.i)](g,o.t||0,o);else Q.idle(g,o.t||0,o,o.heat)}else g=draw(o);
+  const b=[],n=g.bg?R:0;for(let y=n;y<g.h-n;y++)b.push(g.c.slice(y*g.w,y*g.w+g.w));b.mx=MX;b.my=MY+R-n;b.R=R-n;
+  if(b.R)for(let y=0;y<R;y++)for(let x=0;x<g.w;x++)if((BY4[(y&3)<<2|x&3]+.5)*R>=y*16)b[y][x]=b[g.h-1-y][x]=null;
   if(g.bg)b.bg=g.bg;return b}
 // A still figure without ground or crumbs, for small pictures. ink draws it as a flat shape.
 Object.assign(LAST,{snd:{strike:'z_break',feed:'z_open',evolve:'z_theme',tap:'z_tap',xp:'z_xp',level:'z_level'},face:[16,12],land:2.06,wait:2900,edge:['#FF7A2B','#FFC24F','#D6336C','#4AB4FF']});
@@ -2181,10 +2205,10 @@ function fig({beat=0,fold=0,ph=0,eyes='open',len=1,z=1,sweep=-1,wear='',crown=1,
   return g}
 const pf=(g,f,x=28,y=30,sx=1,sy=1,tint=null)=>place(g,fig(f),x,y,sx,sy,tint),sol=k=>()=>k,hold=(n,f)=>Array(n).fill(f),rep=(n,f)=>Array.from({length:n},(_,i)=>(g,t,o)=>f(g,t,o,n>1?i/(n-1):1,i));
 const ez=k=>k<.5?2*k*k:1-(2-2*k)**2/2,G1=['#2c386b','#232a59','#1c2048','#171a3b'],SW=S+2*MX;let mc=null;
-const each=(g,f)=>{for(let y=-MY;y<S+MY;y++)for(let x=-MX;x<S+MX;x++)f(x,y)};
-const ND=[],NA=[];each(0,(x,y)=>{ND.push(Math.hypot(x-27.5,(y-27)*1.08)+((x+y)&1)*1.1);NA.push(Math.atan2(x-27.5,y+34))});
-const b0=(g,k=1)=>{let n=0;each(g,(x,y)=>{const d=ND[n++];if(d<33*k)g.set(x,y,G1[cl(Math.floor(d/33/k*4.4),0,3)])})};
-const b1=(g,t,k=1)=>{const Q=[-3,-2,-1,0,1,2,3].map(i=>[i*.2+sin(t*.03+i)*.035,.045+.02*sin(t*.05+i*2),mix(BG,i%2?A2[1]:A1[2],.1*k),i%2?A2[1]:A1[2]]);let n=0;each(g,(x,y)=>{const q=NA[n++];if(y>GR+7)return;const i=Math.round(q*5)+3;for(let j=Math.max(0,i-1);j<=i+1&&j<7;j++)if(Math.abs(q-Q[j][0])<Q[j][1]){const c=g.get(x,y);g.set(x,y,c?mix(c,Q[j][3],.1*k):Q[j][2]);break}})};
+const each=(g,f)=>{for(let y=-g.my;y<g.h-g.my;y++)for(let x=-MX;x<S+MX;x++)f(x,y)};
+const ROWS=26,ND=[],NA=[];each({my:MY+ROWS,h:S+2*(MY+ROWS)},(x,y)=>{ND.push(Math.hypot(x-27.5,(y-27)*1.08)+((x+y)&1)*1.1);NA.push(Math.atan2(x-27.5,y+34))});
+const b0=(g,k=1)=>{let n=(MY+ROWS-g.my)*SW;each(g,(x,y)=>{const d=ND[n++];if(d<33*k)g.set(x,y,G1[cl(Math.floor(d/33/k*4.4),0,3)])})};
+const b1=(g,t,k=1)=>{const Q=[-3,-2,-1,0,1,2,3].map(i=>[i*.2+sin(t*.03+i)*.035,.045+.02*sin(t*.05+i*2),mix(BG,i%2?A2[1]:A1[2],.1*k),i%2?A2[1]:A1[2]]);let n=(MY+ROWS-g.my)*SW;each(g,(x,y)=>{const q=NA[n++];if(y>GR+7)return;const i=Math.round(q*5)+3;for(let j=Math.max(0,i-1);j<=i+1&&j<7;j++)if(Math.abs(q-Q[j][0])<Q[j][1]){const c=g.get(x,y);g.set(x,y,c?mix(c,Q[j][3],.1*k):Q[j][2]);break}})};
 const b2=(g,t,r,k=1)=>{const n=Math.ceil(r*7);for(let i=0;i<n;i++){const a=i/n*tau,c=cos(a),s=sin(a);g.set(28+c*r,29+s*r,mix(BG,A2[3],.55*k));if(Math.floor(a/tau*72+t*.12)%3===0)g.set(28+c*(r+2),29+s*(r+2),mix(BG,A1[4],.6*k))}for(let i=0;i<24;i++){const a=i/24*tau+t*.008,l=i%6?1.6:4;for(let d=0;d<l;d+=.6)g.set(28+cos(a)*(r-1-d),29+sin(a)*(r-1-d),mix(BG,i%6?A2[3]:A2[1],.6*k))}for(let i=0;i<4;i++){const a=i/4*tau-t*.013+PI/4,x=28+cos(a)*(r+1),y=29+sin(a)*(r+1);g.lay(g.poly(g.mask(),[[x-2,y],[x,y-2.6],[x+2,y],[x,y+2.6]]),mix(BG,A2[1],k),mix(BG,Q4[i],k),.6)}};
 const b3=(g,t,k=1)=>{for(let i=0;i<4;i++){const R=((t*.28+i*8.5)%34)+3,c=mix(BG,i%2?A2[2]:A1[3],(1-R/37)*.85*k);for(let a=0;a<tau;a+=.035)g.set(28+cos(a)*R,GR+9+sin(a)*R*.17,c)}for(let i=-11;i<=11;i++)if((i+Math.floor(t*.2))%3)g.set(28+i,GR+9,mix(BG,W,(1-Math.abs(i)/13)*.7*k))};
 const b4=(g,t,n=26,k=1)=>{const R=rng(57);for(let i=0;i<n;i++){const x=Math.floor(-14+R()*84),y=Math.floor(-6+R()*46),p=(sin(t*(.05+R()*.06)+R()*9)+1)/2,c=mix(BG,i%4?A1[1]:A2[1],(.25+p*.75)*k);g.set(x,y,c);if(p>.86&&i%3===0)for(const [u,v] of [[1,0],[-1,0],[0,1],[0,-1]])g.set(x+u,y+v,mix(BG,c,.5))}};
@@ -2248,7 +2272,7 @@ function sky(cx,w,h,ox,oy,k){cx.clearRect(0,0,w,h);const R=rng(7),far=Math.hypot
   const z=Math.min(w,h)*.46*ez(cl(k*2.4)),al=cl((.86-k)*4)*.9;if(z>4){cx.globalAlpha=al;const n=Math.ceil(z*3);for(let i=0;i<n;i++){px(ox+cos(i/n*tau)*z,oy+sin(i/n*tau)*z,1,A2[2]);if((i>>2)%3)px(ox+cos(i/n*tau)*(z-4),oy+sin(i/n*tau)*(z-4),1,A1[3])}for(let i=0;i<48;i++){const a=i/48*tau+k*1.6,l=i%12?3:9;for(let d=0;d<l;d++)px(ox+cos(a)*(z+3+d),oy+sin(a)*(z+3+d),1,i%12?A2[2]:A2[1])}for(let i=0;i<4;i++){const a=i/4*tau-k*1.6+PI/4,x=ox+cos(a)*z,y=oy+sin(a)*z;for(let d=-5;d<=5;d++)for(let e=-5;e<=5;e++)if(Math.abs(d)+Math.abs(e)<6)px(x+d,y+e,1,Math.abs(d)+Math.abs(e)>4?A2[1]:Q4[i])}}
   for(let i=0;i<60;i++){const s=.45+R()*.7,u=cl(k*1.15*s+.02),X=R()*w+sin(u*8+i)*9,Y=-14+u*(h*(.6+R()*.8)+14),q=sin(u*8+i)*.9,c=i%4?A1[1+i%2]:A2[1],l=3+i%3;cx.globalAlpha=cl((1-k)*3.2);for(let d=-l;d<=l;d++)px(X+cos(q)*d,Y+sin(q)*d,1,d===l?A2[2]:d>0?A1[3]:W);for(let d=1-l;d<l-1;d++)px(X+cos(q)*d-sin(q),Y+sin(q)*d+cos(q),1,c)}
   for(let i=0;i<70;i++){const x=R()*w,y=h*(1.1-((k*(.5+R())+R())%1)*1.2),p=(sin(k*30*(.5+R())+i)+1)/2;cx.globalAlpha=cl((1-k)*2.4)*p;px(x,y,i%5?1:2,PX[i%7])}cx.globalAlpha=1}
-return{name:r13('Fnatenry'),fig,AN:{strike,feed,evolve,tap,tap2,tap3,spin,greet},idle,near,sky,tint(c){mc=c||null},skyAt:{strike:13,evolve:93,greet:14},snd:{strike:'y_break',feed:'y_open',evolve:'y_theme',tap:'y_tap',tap2:'y_bow',tap3:'y_chime',spin:'y_spin',greet:'y_greet',xp:'y_xp',level:'y_level'},face:[16,13],land:1.72,wait:2700,edge:Q4,cam:66,wide:71,sm:{z:.7,len:.9,crown:.9},zy:28.5}})();
+return{name:r13('Fnatenry'),fig,AN:{strike,feed,evolve,tap,tap2,tap3,spin,greet},idle,near,sky,tint(c){mc=c||null},skyAt:{strike:13,evolve:93,greet:14},snd:{strike:'y_break',feed:'y_open',evolve:'y_theme',tap:'y_tap',tap2:'y_bow',tap3:'y_chime',spin:'y_spin',greet:'y_greet',xp:'y_xp',level:'y_level'},face:[16,13],land:1.72,wait:2700,edge:Q4,cam:66,wide:71,roomy:ROWS,sm:{z:.7,len:.9,crown:.9},zy:28.5}})();
 const SP={10:TOPF,11:LAST};
 // a path form in the middle of a square that is big enough for all of it
 function portrait(line,f,ink,full){const b=body(line,f,{ph:2,flat:ink||!full?1:0}).c;let x0=BW,x1=0,y0=BW,y1=0;b.forEach((k,i)=>{if(k){const x=i%BW,y=i/BW|0;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}});
@@ -3103,7 +3127,7 @@ const tgLoad=()=>tgP||(tgP=(async()=>{const D=window.DUO=window.DUO||{};D[ME]={C
 // Weeks both reached their goal become parts of the bridge. The first week counts from the first visit on.
 function tgSync(st){
   if(!TG.w0||!TG.n)return;const L=Object.keys(TG.pw).filter(w=>w>=TG.w0&&st.hit(w)&&!TG.br.includes(w));if(!L.length)return;
-  TG.br=[...TG.br,...L].sort();tgSave();tgNew+=L.length;clearTimeout(tgSync.t);tgSync.t=setTimeout(function f(){if(!tgNew)return;if(TGA||S||feeding||SAY||document.hidden||VIEWS[0].an||document.querySelector('dialog[open]')){tgSync.t=setTimeout(f,900);return}
+  TG.br=[...TG.br,...L].sort();tgSave();tgNew+=L.length;clearTimeout(tgSync.t);tgSync.t=setTimeout(function f(){if(!tgNew)return;if(TGA||S||feeding||SAY||document.hidden||VIEWS[0].an||winOn()){tgSync.t=setTimeout(f,900);return}
     const n=tgNew,p=Math.min(TPARTS,TG.br.length);tgNew=0;toast((n>1?'You both made '+n+' weeks':'You both made the week')+' · '+(TG.br.length>TPARTS?'':'the bridge has '+p+' of '+TPARTS+' parts · ')+'+'+n*TGIFT+' cinders');SFX.play('goal')},3200)}
 const tgWon=n=>TG.n>0&&TG.br.length>=n,tgHid=it=>it[2]==='&'&&ME==='B'&&!TG.n,tgNeed=it=>it[3]?'Together · '+it[3]+' bridge parts':'Together · the first visit',tgPay=()=>TG.br.length*TGIFT;
 // own weeks on goal the other one hasn't heard of yet
@@ -3229,13 +3253,15 @@ const WLD={mq:matchMedia('(max-width:879px)'),top:0,sh:0,vh:0,vw:0,n:0,m:-9,live
 try{const n=+localStorage.getItem(WZK);if(n>=-1&&n<=4)WLD.n=Math.round(n)}catch(e){}
 const wldOn=()=>WLD.mq.matches,WSTEP=1.28,WR1=.7,WR2=.54,wldP=r=>{const k=Math.max(0,Math.min(1,(WR1-r)/(WR1-WR2)));return k*k*(3-2*k)};
 // sizes: how high the title is, how high the stage and the whole first screen are
+// the canvas has as many dots as the screen shows there, from the first picture on (the ResizeObserver of the stage comes later)
+function wldSize(c,d){const r=c.getBoundingClientRect(),w=Math.max(1,Math.round(r.width*d)),h=Math.max(1,Math.round(r.height*d));if(r.width&&(c.width!==w||c.height!==h)){c.width=w;c.height=h}}
 function wldFit(){
   const on=wldOn(),R=document.documentElement,s=$('stage'),e=$('ember'),d=devicePixelRatio||1;if(!on){R.style.removeProperty('--hh');e.style.height='';$('wshade').width=1;WLD.top=0;return}
   if(!s.getClientRects().length)return;
   const hh=Math.round(document.querySelector('header').getBoundingClientRect().height+parseFloat(getComputedStyle(document.querySelector('main')).paddingTop));R.style.setProperty('--hh',hh+'px');
   // the bars of a browser come and go while you scroll. The world keeps the size it has without them
   if(WLD.vw!==innerWidth){WLD.vw=innerWidth;WLD.vh=0}WLD.vh=Math.max(WLD.vh,innerHeight);
-  const sh=s.clientHeight,wh=Math.max(WLD.vh,sh+230);WLD.top=Math.round(hh*d);WLD.sh=Math.round((sh-hh)*d);e.style.height=wh+'px';WLD.lv=0;for(let q=$('say').offsetParent||document.querySelector('.lvrow');q;q=q.offsetParent)WLD.lv+=q.offsetTop;wldShade(sh-20,wh)}
+  const sh=s.clientHeight,wh=Math.max(WLD.vh,sh+230);WLD.top=Math.round(hh*d);WLD.sh=Math.round((sh-hh)*d);e.style.height=wh+'px';wldSize(e,d);WLD.lv=0;for(let q=$('say').offsetParent||document.querySelector('.lvrow');q;q=q.offsetParent)WLD.lv+=q.offsetTop;wldShade(sh-20,wh)}
 function wldShade(y,wh){
   const c=$('wshade'),q=3.5,w=Math.ceil(innerWidth/q),h=Math.ceil((wh-y)/q);c.style.top=y+'px';c.style.height=wh-y+'px';if(c.width===w&&c.height===h)return;c.width=w;c.height=h;
   const x=c.getContext('2d'),I=x.createImageData(w,h),D=new Uint32Array(I.data.buffer),A=[0,.32,.6,.82,.95];for(let Y=0;Y<h;Y++){const k=Math.min(.96,.04+Y*.05)*4,f=Math.floor(k),r=k-f;for(let X=0;X<w;X++){const a=A[Math.min(4,f+(r*16>BY4[(Y&3)<<2|X&3]?1:0))];D[Y*w+X]=(Math.round(a*255)<<24|0x0b0b0b)>>>0}}x.putImageData(I,0,0)}
@@ -3243,22 +3269,22 @@ function wldShade(y,wh){
 const wldRnd=U=>U>=5*(devicePixelRatio||1)?Math.max(2,Math.round(U/2)*2):Math.max(1,Math.round(U));
 // how large a pixel of Ember can be, from far away to close up. u: as the form likes it
 function wldSteps(u,scene,W,f){
-  const d=devicePixelRatio||1,lo=scene?Math.max(2,Math.round(u*.5)):Math.max(1,Math.ceil(1.5*d)),hi=Math.max(u,Math.min(Math.round(13*d),Math.floor(W/(f<6?32:44)))),L=[u];
+  const d=devicePixelRatio||1,lo=scene?Math.max(2,Math.round(u*.5)):Math.max(1,Math.min(Math.ceil(1.5*d),Math.floor(u*.52))),hi=Math.max(u,Math.min(Math.round(13*d),Math.floor(W/(f<6?32:44)))),L=[u];
   for(let v=u*WSTEP;;v*=WSTEP){const U=wldRnd(v);if(U>hi)break;if(U>L[L.length-1])L.push(U)}{const U=hi-(hi&1);if(U>=L[L.length-1]*1.12)L.push(U)}
   let i=0;for(let v=u/WSTEP;;v/=WSTEP){const U=wldRnd(v);if(U<=lo)break;if(U<L[0]){L.unshift(U);i++}}if(lo<L[0]){L.unshift(lo);i++}return[L,i]}
 // where Ember's feet are and how large it is, for any zoom z
-const wldAt=z=>{const o=WLD.o,d=o.d,p=wldP(z/o.zb),U=z*d;let y=o.ay;const top=y-43*U,lim=WLD.top+4*d;if(top<lim)y=Math.min(y+lim-top,Math.max(y,WLD.top+WLD.sh-6*d));return{p,x:o.ax+(o.W/2+o.off*U-o.ax)*p,y:y+(.72*WLD.vh*d-y)*p}};
+const wldAt=(z,cin=WLD.cin||0)=>{const o=WLD.o,d=o.d,p=Math.max(cin,wldP(z/o.zb)),U=z*d;let y=o.ay;const top=y-43*U,lim=WLD.top+4*d;if(top<lim)y=Math.min(y+lim-top,Math.max(y,WLD.top+WLD.sh-6*d));return{p,x:o.ax+(o.W/2+o.off*U-o.ax)*p,y:y+(.72*WLD.vh*d-y)*p}};
 // one step of the zoom, with as much around it as is seen until the next one begins
 function wldSpec(i){
   const o=WLD.o,U=WLD.U[i],d=o.d,z=U/d,nx=(WLD.U[i+1]||U)/U,m=2.5*d,h=U/2>=m?U/2:U>=m?U:U*Math.ceil(m/U);let l=0,r=0,u=0,b=0;
-  for(let j=0;j<5;j++){const k=nx**(j/4),a=wldAt(z*k),q=h*k;l=Math.max(l,a.x/q);r=Math.max(r,(o.W-a.x)/q);u=Math.max(u,a.y/q);b=Math.max(b,(o.H-a.y)/q)}const a=wldAt(z);
+  for(let j=0;j<(WLD.cin?10:5);j++){const k=nx**(j%5/4),a=wldAt(z*k,j<5?WLD.cin:0),q=h*k;l=Math.max(l,a.x/q);r=Math.max(r,(o.W-a.x)/q);u=Math.max(u,a.y/q);b=Math.max(b,(o.H-a.y)/q)}const a=wldAt(z);
   return{i,U,h,q:WLD.U[0]/U,hc:h/d,fx:Math.round(a.x/d),fy:Math.round(a.y/d),mx:Math.round(o.W/d*.615),my:Math.round(WLD.top/d+20),s:h/U,l:Math.ceil(l)+1,r:Math.ceil(r)+1,u:Math.ceil(u)+1,d:Math.ceil(b)+1,see:Math.round(a.y/h),see0:Math.round(WLD.vh*d/h),mw:Math.round(o.W/h)}}
 // u, gx, gy: how the stage would be drawn without a zoom
 function wldCam(u,gx,gy,scene,f,guest){
   const d=devicePixelRatio||1,W=$('ember').width,H=$('ember').height;WLD.o={d,W,H,zb:u/d,ax:gx+34*u,ay:gy+46*u,off:guest?-7:6};WLD.zb=u/d;[WLD.U,WLD.i0]=wldSteps(u,scene,W,f);return wldNow()}
 function wldNow(){
   const L=WLD.U,o=WLD.o,N=L.length-1;let z=WLD.live;
-  if(!z){let i=Math.max(0,Math.min(N,WLD.i0+(WLD.m>-9?WLD.m:WLD.n)));if(WLD.m===-9)while(i<WLD.i0&&L[i]/L[WLD.i0]<WR1)i++;else while(i>0&&L[i]/L[WLD.i0]>WR2)i--;z=L[i]/o.d}
+  if(!z){let i=Math.max(0,Math.min(N,WLD.i0+(WLD.m>-9?WLD.m:WLD.n)));if(WLD.m===-9)while(i<WLD.i0&&L[i]/L[WLD.i0]<WR1)i++;else if(!WLD.cin)while(i>0&&L[i]/L[WLD.i0]>WR2)i--;z=L[i]/o.d}
   z=Math.max(L[0]/o.d,Math.min(L[N]/o.d,z));let i=N;while(i>0&&L[i]>z*o.d+.01)i--;const a=wldAt(z),k=z*o.d/L[i];if(a.p!==WLD.p)wldSlide(a.p);if(k<1.001){a.x=Math.round(a.x);a.y=Math.round(a.y)}
   if(a.p>=1){const y=Math.round(a.y/o.d-(E.f>3?47:42)*z-WLD.lv);if(y!==WLD.sy){WLD.sy=y;document.documentElement.style.setProperty('--sy',y+'px')}}return WLD.cam={...wldSpec(i),k:k<1.001?1:k,x:a.x,y:a.y,z,p:a.p}}
 // where the text box points. With the cards away it is a bubble above Ember's head, or above the guest's. k: the place on the box when it lies on its card
@@ -3272,7 +3298,7 @@ function wldPut(L,b){const n=b.length,m=b[0].length,c=L.c;if(c.width!==m||c.heig
 const WSPL=[wLay(),wLay(),wLay()],WSPD=[[.13,.36,30],[.48,.6,38],[1,1,46]];
 function wldFlat(x,c,N){
   if(!WLD.sp){WLD.sp=1;const {D,mat,cols,rows,u,s}=N,I=WSPL.map(L=>{if(L.c.width!==cols||L.c.height!==rows||!L.i){L.c.width=cols;L.c.height=rows;L.i=L.x.createImageData(cols,rows);L.u=new Uint32Array(L.i.data.buffer)}else L.u.fill(0);return L.u}),yr=Math.floor((45.4-46)/s)+u;
-    for(let Y=0,i=0;Y<rows;Y++)for(let X=0;X<cols;X++,i++){const m=mat[i];if(m)I[m===1?0:(m===2||m===5)&&Y<yr?1:2][i]=D[i]}WSPL.forEach(L=>L.x.putImageData(L.i,0,0))}
+    for(let Y=0,i=0;Y<rows;Y++)for(let X=0;X<cols;X++,i++){const m=mat[i];if(m)I[m===1?0:(m===2||m===5)&&Y<yr?1:2][i]=D[i]}for(const i of N.dr)I[0][i]=D[i];WSPL.forEach(L=>L.x.putImageData(L.i,0,0))}
   const h=N.h,q=N.Z.sky.r,a=wldAt(N.U/WLD.o.d);x.drawImage(WLD.lay[0][0],a.x-N.l*h,a.y-N.u*h,N.cols*h,N.rows*h);
   WSPL.forEach((L,j)=>{const [ds,dp,y]=WSPD[j],A=(y-46)*q**(1-dp)*N.U,k=c.k**ds;x.drawImage(L.c,c.x-N.l*h*k,c.y+A*c.k**dp-(N.u*h+A)*k,N.cols*h*k,N.rows*h*k)})}
 function wldShow(){const c=WLD.cam,v=VIEWS[0],x=v.cx;x.imageSmoothingEnabled=false;x.clearRect(0,0,v.cv.width,v.cv.height);if(WLD.bg){x.fillStyle=WLD.bg;x.fillRect(0,0,v.cv.width,v.cv.height)}
@@ -3281,7 +3307,7 @@ function wldShow(){const c=WLD.cam,v=VIEWS[0],x=v.cx;x.imageSmoothingEnabled=fal
 function wldMini(b){const n=b.length>>1,m=b[0].length>>1,o=[],q=[];for(let y=0;y<n;y++){const r=Array(m).fill(null),A=b[y*2],B=b[y*2+1];for(let x=0;x<m;x++){q.length=0;for(const c of [A[x*2],A[x*2+1],B[x*2],B[x*2+1]])if(c&&c!=='shadow')q.push(c);if(q.length<2)continue;let k=q[0],z=0;for(const c of q){let w=0;for(const a of q)if(a===c)w++;const l=wLum(c);w+=l<.12?.6:l*.5;if(w>z){z=w;k=c}}r[x]=k}o.push(r)}o.mx=b.mx/2;o.my=b.my/2;return o}
 function wldEmber(b,c){const far=c.U<2.5*(devicePixelRatio||1);if(far&&!b.f)b=wldMini(b);const q=wldPut(WL1,b),f=far?2:1;return[q,-(b.mx+34/f),-(b.my+46/f),c.U*f]}
 // the picture of the stage with room for everything the screen shows around it. The place that is worn paints it full
-function wldBuf(b,c){const s=c.s,l=Math.ceil(c.l*s)-34,r=Math.ceil(c.r*s)+35,t=Math.ceil(c.u*s)-46,d=Math.ceil(c.d*s)+47,m=b[0].length,o=[];for(let y=-t;y<d;y++){const R=Array(l+r).fill(null),q=b[y+b.my];if(q)for(let x=Math.max(-l,-b.mx);x<r&&x<m-b.mx;x++)R[x+l]=q[x+b.mx];o.push(R)}o.mx=l;o.my=t;return o}
+function wldBuf(b,c){const s=c.s,l=Math.ceil(c.l*s)-34,r=Math.ceil(c.r*s)+35,t=Math.ceil(c.u*s)-46,d=Math.ceil(c.d*s)+47,m=b[0].length,o=[];for(let y=-t;y<d;y++){const R=Array(l+r).fill(null),q=y+b.my<b.R||y+b.my>=b.length-b.R?0:b[y+b.my];if(q)for(let x=Math.max(-l,-b.mx);x<r&&x<m-b.mx;x++)R[x+l]=q[x+b.mx];o.push(R)}o.mx=l;o.my=t;o.far=b.R&&b;return o}
 // the place on its own, as large as it is without a zoom, for when Ember has come closer
 const WPL=wLay();function wldPlace(L,o,t,id,c){const U=WLD.U[WLD.i0],k=WLD.o,m=n=>Math.ceil(n/U)+3,b=[[null]];b.mx=b.my=0;const B=wldBuf(b,{s:1,l:m(c.x),r:m(k.W-c.x),u:m(c.y),d:m(k.H-c.y)});ART.dress(B,L,o,t,-1,o.r||0,null);wldSkies(B,id,t);for(const r of B)for(let x=0;x<r.length;x++)if(r[x]==='shadow')r[x]=null;WLD.pl=[wldPut(WPL,B),-(B.mx+34),-(B.my+46),U,1]}
 // a frame of a hit that fills the whole picture: its lines go on to the edges of the screen
@@ -3446,16 +3472,25 @@ return{gr,CX,TW,GT,at:null,wk:0,pair:false,power,ns,fb,h1,mix,C,op,by,LANDS,land
     if(P.s>.6&&s>=1)for(const [x,k,a] of [[-41,'7af0ff',0],[107,'ff8ae0',170]]){const n=(t+a)%340;if(n<22)for(let j=0;j<4;j++)set(x+sin(n*.3+j)*2,150-n*2.2+j*s,op(C(k)),6)}}
   if(P.s>.2)for(let i=0;i<(s>.6?34:14);i++){const x=x0+h1(i+70)*(x1-x0),y=y0+2+h1(i+90)*(26-y0),n=(t+i*17)%70;if(n<10&&!who(...dIn(Z.sky,x,y))){set(x,y,WH,0);if(n>2&&n<7){set(x+s,y,st1,0);set(x-s,y,st1,0);set(x,y+s,st1,0);set(x,y-s,st1,0)}}}
   if(P.s>.6){const n=t%410;if(n<15){const k=s*2,x=x1-(4+n*3.4)*k,y=y0+(7+n*1.6)*k+h1(fl(t/410))*8;for(let j=0;j<22;j++)set(x+j*.9*k,y-j*.42*k,op(C(j<2?'ffffff':j<8?'beccff':'5b67b0')),0)}}
-  if(foOK&&foMode())FOS.land({D,cols,rows,vis:c.see,ox:-l+34/s,oy:-u+46/s,sp:s,mat,bare:L.bare,t,moon:L.moon,sky:(x,y)=>dOut(Z.sky,x,y)});
+  if(foOK&&foMode()&&!WLD.cin)FOS.land({D,cols,rows,vis:c.see,ox:-l+34/s,oy:-u+46/s,sp:s,mat,bare:L.bare,t,moon:L.moon,sky:(x,y)=>dOut(Z.sky,x,y)});
   if(more)more({D,cols,rows,vis:c.see,ox:-l+34/s,oy:-u+46/s,sp:s,set,mat,bare:L.bare,t,P,T,U,x0,x1,L:q});
   // the fires on the towers
   const nf=HOME.fires!==undefined?HOME.fires:mn(8,mxm(0,o.f-1)),e2=s,FU=['ffcf5a','ff8a2b','e0481c','fff2c0'].map(h=>op(C(h))),HOT=C('ff7828'),halo=(cx,cy,R,ky,k,a,b)=>{const X0=Math.round((cx-34)/s)+l,Y0=Math.round((cy-46)/s)+u;for(let y=-R;y<=R;y++)for(let x=-R;x<=R;x++){const d=hyp(x,y*ky),X=X0+x,Y=Y0+y;if(d>R||X<0||Y<0||X>=cols||Y>=rows||by(X-l,Y-u)>(1-d/R)*a)continue;const i=Y*cols+X;D[i]=op(mix(D[i]&0xffffff,k,b))}};
   for(let a=0;a<nf;a++){const [tw,m,z]=TW[a],[tx,b]=dOut(m?Z.m2:Z.m1,tw,(m?m2:m1)(tw)+1.2-z),k=[0,1,.4,1.3,.7,.2][(t+a*3)%6];halo(tx,b,6,1,HOT,.62,.34);for(let y=0;y<4;y++)for(let x=-1;x<=1;x++)if(abs(x)<2-y*.5-(x<0?k*.4:0)+(y===3?k-.6:0))set(tx+x*e2,b-y*e2,y===0?FU[3]:y<2?FU[0]:y<3?FU[1]:FU[2])}
+  const gk=HOME.gate!==undefined?HOME.gate:FO.gate?1:gateShut?.5:0;
+  const dr=[]; // all the light around the gate belongs to its mountain and not to the sky behind it, also while the camera moves
+  if(gk){const r=s/Z.gt.r,pu=gk<1?.35+.65*abs(sin(t*.16)):1,[ax,ay]=dOut(Z.gt,GT.x,GY-4),LG=['fff6d8','ffe39a','ffc04a','ff9a3c'].map(h=>C(h)),G2=C('ffb347'),x0_=Math.floor((ax-34)/s)+l,y0_=Math.floor((ay-46)/s)+u,n=Math.ceil(17/r);
+    // light that falls out of it
+    halo(ax,ay,gk<1?9:15,1.1,G2,(gk<1?.5:.8)*pu,gk<1?.3:.42);
+    for(let y=-n-2;y<=n;y++)for(let x=-n;x<=n;x++){const X=x0_+x,Y=y0_+y;if(X<0||Y<0||X>=cols||Y>=rows)continue;const [gx,gy]=dIn(Z.gt,(X-l)*s+34,(Y-u)*s+46),c=gate(gx,gy,r),i=Y*cols+X,q=by(X-l,Y-u);if(c===3){const w=abs(gx-GT.x),h=GY-gy;if(gk<1){if(w<mxm(.42,r*.55))D[i]=op(LG[q<pu*.8?0:2])}else D[i]=op(LG[mn(3,fl((w/3*.5+(1-h/11)*.35+(q-.5)*.35)*3.2+.2))])}else if(c&&gk>=1){const w=abs(gx-GT.x);if(w<5.6&&q<.95-(w-3)*.3)D[i]=op(mix(D[i]&0xffffff,LG[1],.5))}}
+    // and a thin beam up into the sky
+    if(gk>=1)for(let y=0;y<y0_;y++){const h=(y0_-y)*s/Z.gt.r,w=(.8+h*.05)/r;for(let x=-Math.ceil(w);x<=w;x++){const X=x0_+x,i=y*cols+X;if(X>=0&&X<cols&&by(X-l,y-u)<(.5-h/170)*(1-abs(x)/(w+1)))D[i]=op(mix(D[i]&0xffffff,LG[1],.4))}}
+    const w=Math.ceil(30/r);for(let Y=0;Y<=y0_+w&&Y<rows;Y++)for(let X=mxm(0,x0_-w);X<=x0_+w&&X<cols;X++){const i=Y*cols+X;if(D[i]!==q[i])dr.push(i)}}
   if(HOME.pair){const [cx,cy]=dOut(Z.w0,...CA),B=op(C('4a387a')),E=op(C('ffd6ec')),R=op(C('ff78b2')),X0=Math.round((cx-34)/s)+l-4,Y0=Math.round((cy-46)/s)+u-7;halo(cx,cy-3*s,10,1.2,C('ff6eb4'),.55,.36);for(let y=0;y<7;y++)for(let x=0;x<9;x++){const k=CAS[y][x],X=X0+x,Y=Y0+y;if(k==='.'||X<0||Y<0||X>=cols||Y>=rows)continue;D[Y*cols+X]=k==='#'?B:k==='o'?E:t%14<7?R:E}}
   // coals in the hole, and sparks that rise
   for(let i=0;i<26;i++){const x=CX-16+h1(i+40)*32,y=gr(x)+.8+h1(i+60)*2.6,n=.5+.5*sin(t*.11+i*1.9);if(!o.heat&&i%4)continue;const k=n>.66?U[3]:n>.3?U[2]:U[1];set(x,y,k);if(s<.7)set(x+.5,y,k)}
   if(o.heat)for(let i=0;i<4+o.heat*4;i++){const n=fr(t*.010*(1+h1(i)*.6)+h1(i+9)),x=CX-15+h1(i+20)*30+sin(n*9+i)*2.4,y=46-n*40;if(n<.92)set(x,y,n<.4?U[3]:n<.7?U[2]:U[1])}
-  PC.putImageData(IMG,0,0);return{cv:PX,x:-l,y:-u,s:c.h,now:{D,mat,cols,rows,l,u,s,Z,h:c.h,U:c.U}}}
+  PC.putImageData(IMG,0,0);return{cv:PX,x:-l,y:-u,s:c.h,now:{D,mat,dr,cols,rows,l,u,s,Z,h:c.h,U:c.U}}}
 }})();
 // ---- places seen from further away: stars or clouds above them, and a ground that gets darker towards you. Rooms have a ceiling in the dark
 const WROOM='podium gymroom pool train family throne library dayoff forge dungeon clock arcade hoard cave'.split(' '),WTIN=new Map();
@@ -3473,6 +3508,7 @@ function wldGrow(b,id){
   // stars where it got dark
   const T=E0;if(T>12)for(let i=0;i<Math.round(T*m/110);i++){const X=Math.floor(H.h1(i*3+5)*m),Y=Math.floor(H.h1(i*7+2)*(T-6)),c=b[Y][X];if(c&&wLum(c)<.09)b[Y][X]=i%5?'#5a5f86':'#dfe4ff'}}
 function wldSkies(b,id,t){
+  if(!b.length)return;
   if(id==='bridge'||id==='jend'||id==='jneptune'||id==='jnebula'){wldGrow(b,id);return}
   const n=b.length,m=b[0].length,H=HOME,top=b.my-9;
   const G=[0,.2,.38,.54,.68].map(t=>wTint('#000000',t));for(let Y=b.my+68;Y<n;Y++){const R=b[Y],k=Math.min(.62,(Y-b.my-68)*.011)*4,f=Math.floor(k),r=(k-f)*16;for(let X=0;X<m;X++){const s=f+(r>BY4[(Y&3)<<2|X&3]?1:0);if(s&&R[X]&&R[X]!=='shadow')R[X]=G[s](R[X])}}
@@ -3482,7 +3518,7 @@ function wldSkies(b,id,t){
   if(id==='reef'){for(let Y=0;Y<top;Y++){const R=b[Y],y=Y-b.my,a=top-Y,u=a/Math.max(40,top),z=Math.min(1,a/14);for(let X=0;X<m;X++){const x=X-b.mx,q=(BY4[(Y&3)<<2|X&3]+.5)/16,v=u*3.4+((q-.5)*.9+(H.fb(x*.05+t*.01,y*.03)-.5)*1.3)*z,i=Math.max(0,Math.min(3,Math.floor(v))),ray=(x-y*.7+400)%31<5+u*6&&(x+y)&1,c=Math.sin(x*.3+y*.16+t*.07)+Math.sin(x*.17-y*.1-t*.05);
     R[X]=c>1.3+a*.011?['#7fe0f0','#8fe6f4','#b4f0f8','#d8f8fc'][i]:ray?['#4fb0d8','#66c4e4','#8edcf0','#c4f3fa'][i]:['#2f9ac8','#46aed6','#68c8e6','#9ae4f4'][i]}}for(let i=0;i<9;i++){const X=Math.floor(H.h1(i+4)*m+Math.sin(t*.1+i)*2),Y=top-1-Math.floor((H.h1(i+20)+t*.004*(1+H.h1(i)))%1*top);if(b[Y]&&X>0&&X<m-1){b[Y][X]='#d8f8ff';b[Y][X+1]='#d8f8ff'}}return}
   // only a plain sky gets something: one colour from side to side
-  const A=b[Math.max(0,top-6)],k=A[0];if(!k||k[0]!=='#')return;for(const c of A)if(c!==k)return;const l=wLum(k);
+  const A=b[Math.max(0,Math.min(n-1,top-6))],k=A[0];if(!k||k[0]!=='#')return;for(const c of A)if(c!==k)return;const l=wLum(k);
   if(l<.3){for(let i=0;i<Math.round(top*m/95);i++){const X=Math.floor(H.h1(i*3+5)*m),y=Math.floor(H.h1(i*7+2)*(top-1))-top,Y=y+top,w=(t+i*17)%80;if(b[Y][X]!==k)continue;b[Y][X]=wMix(k,'#ffffff',i%5?.34:.8);if(w<8&&i%3===0)for(const [a,c] of [[1,0],[-1,0],[0,1],[0,-1]])if(b[Y+c]&&b[Y+c][X+a]===k)b[Y+c][X+a]=wMix(k,'#ffffff',.3)}}
   else{const a=wMix(k,'#ffffff',.34),c=wMix(k,'#ffffff',.62),q=Math.floor(t/22);for(let Y=0;Y<top-3;Y++)for(let X=0;X<m;X++){if(b[Y][X]!==k)continue;const y=Y-b.my,x=X-b.mx+q,v=H.fb(x*.026+9,y*.085+4)+((BY4[(Y&3)<<2|X&3]+.5)/16-.5)*.05;if(v>.6)b[Y][X]=v>.68?c:a}}}
 // Starts one of the animations in a view. o can carry from and to ([line, form]) for an evolution. Only the app's own views make sound, not the share card.
@@ -3523,7 +3559,7 @@ function paint(v){
   // what each look adds, with the stage of the relics; a relic you don't have yet is tried on fully grown
   const wst=c=>RS[c+':'+L[c][0]]||4,LS=[];for(const c in L)if(ART.LX[c+':'+L[c][0]])LS.push([c+':'+L[c][0],wst(c)]);if(foOK&&v===VIEWS[0]&&L.bg[0]!=='none'&&foMode())LS.push(['bg:fo4',1]);
   const aside=LS.reduce((a,[k])=>a+(ART.LX[k].x||0),0)-(gu?15:0),scene=L.bg[0]!=='none';
-  const o={line,f,heat:hs,t:FC?FC.t:still?4:zz?tk*.3:!VQ?tk:VQ.s==='stone'?12:VQ.s==='far'?tk*.5:tk,zz,wear:{wear:L.wear[0]==='none'?'':ART.wear(L.wear[0],wst('wear')),face:L.face[0],back:L.back[0],tint:rain?RB:sk?[].concat(sk):null},hit:ART.HITS[L.hit[0]],spark:rain?RB:sk?[].concat(sk):null,scene:scene||WD,dx:aside,last:f>9?f:0};
+  const o={line,f,heat:hs,t:FC?FC.t:still?4:zz?tk*.3:!VQ?tk:VQ.s==='stone'?12:VQ.s==='far'?tk*.5:tk,zz,wear:{wear:L.wear[0]==='none'?'':ART.wear(L.wear[0],wst('wear')),face:L.face[0],back:L.back[0],tint:rain?RB:sk?[].concat(sk):null},hit:ART.HITS[L.hit[0]],spark:rain?RB:sk?[].concat(sk):null,scene:scene||WD,roomy:WD,dx:aside,last:f>9?f:0};
   if(v.item&&X.c==='hit'&&!o.last){const n=(o.hit||{}).th||13;o.p=COMET.ANIM.strike[n];o.k='strike';o.n=n} // a strike effect is shown at its best frame
   if(FC){if(FC.pose&&!o.last)o.p={y:27,...FC.pose};else if(o.last&&FC.an>=0){o.an='strike';o.i=FC.an}}
   if(!v.item){o.second=f>6?secondLine(line):'';o.marks=E.marks;o.stars=v===VIEWS[0]||v.preview?0:E.stars;o.near=E.near;if(VQ){o.marks=o.stars=o.near=0;o.bare=true;if(VQ.s==='far')o.ek=VEYE}} // on the app's stages the name label shows the stars
@@ -3551,7 +3587,9 @@ function paint(v){
   if(gu)TGS.guest(buf,gu,t,{x:o.last?70:60,zz,hop:an&&an.id==='strike'&&o.n>8&&o.n<17?(o.n-8)/9:an&&an.id==='feed'&&o.n>5&&o.n<14?(o.n-5)/9:tgHop>0?1-tgHop--/9:0});
   if(zz)ART.night(buf,own,o,t,scene||WD);
   if(FC){FC.post(buf,o);const [a,b,c]=FC.at(buf);blit(cx,buf,a,b,c,scene&&!FC.black);return}
-  if(WD){if(scene&&!buf.bg&&!NR)wldSkies(buf,L.bg[0],t);wldDraw(buf,Z,land,zz?{...o,heat:0}:o,t);return}
+  if(WD){if(buf.R&&buf[0].every(k=>k)){buf.splice(0,buf.R);buf.length-=buf.R;buf.my-=buf.R}if(scene&&!buf.bg&&!NR)wldSkies(buf,L.bg[0],t);
+    const q=!zz&&buf.far;if(q)q.forEach((r,Y)=>{const T=buf[Y-q.my+buf.my];if(T&&(Y<q.R||Y>=q.length-q.R))r.forEach((k,x)=>{x+=buf.mx-q.mx;if(k&&x>=0&&x<T.length)T[x]=k})});
+    wldDraw(buf,Z,land,zz?{...o,heat:0}:o,t);return}
   if(gu)TGS.tall(buf,H/u);v.gx=gx;v.gy=gy;v.u=u;blit(cx,buf,gx,gy,u,scene||zz);
 }
 // Light that leaves the stage and crosses the whole screen. Only the forms in COMET.SP use it.
@@ -3559,7 +3597,7 @@ let skyR=0;
 function skyStart(cv,f){
   const c=$('sky'),q=cv.getBoundingClientRect(),d=cv.closest('dialog'),z=3;(d||document.body).appendChild(c);
   c.width=Math.ceil(innerWidth/z);c.height=Math.ceil(innerHeight/z);c.hidden=false;const V=VIEWS[0],W=cv===V.cv&&wldOn()&&V.u,ed=devicePixelRatio||1,sx=W?q.left+(V.gx+28*V.u)/ed:q.left+q.width/2,sy=W?q.top+(V.gy+28*V.u)/ed:q.top+q.height/2;const x=c.getContext('2d'),id=++skyR,t0=performance.now(),ms=d?4200:2800;
-  const step=t=>{if(id!==skyR)return;const k=Math.max(0,(t-t0)/ms);if(k>=1||document.hidden){c.hidden=true;return}COMET.SP[f].sky(x,c.width,c.height,sx/z,sy/z,k);requestAnimationFrame(step)};requestAnimationFrame(step);
+  const step=t=>{if(id!==skyR)return;const k=Math.max(0,(t-t0)/ms);if(k>=1||document.hidden){c.hidden=true;return}COMET.SP[f].sky(x,c.width,c.height,sx/z,sy/z,k);requestAnimationFrame(step)};step(t0);
 }
 // A look arrives on the stage: epic ones land in a ring of light, legendary ones and relics take over for three seconds.
 function arrive(c,it,vs){
@@ -3957,7 +3995,8 @@ const XPB=[10,15,20],WEEKXP=50,RESTXP=10,FORM_LV=[1,2,5,10,18,25,31,37,43,50,70]
 // about ten months of four 30-minute workouts a week, with the weekly bonus, quests and medals. Lowering it is fine, raising it would take levels away.
 const need=L=>Math.min(190,60+5*(L-1));
 function levelOf(xp){let L=1;while(xp>=need(L)){xp-=need(L);L++}return{L,into:xp,need:need(L)}}
-const formOf=L=>{let f=0;FORM_LV.forEach((v,i)=>{if(L>=v)f=i});return f};
+let gateShut=false; // level 70 is reached, but nobody has been at the gate yet: the form of level 50 stays
+const formOf=L=>{let f=0;FORM_LV.forEach((v,i)=>{if(L>=v)f=i});return f===LASTF&&gateShut?LASTF-1:f};
 // Between forms from level 26, each level adds a circling spark. After level 50, every third level turns them into a gold star. From 66 on, something starts to change.
 const starAt=L=>L>50&&L<66&&(L-50)%3===0,marksAt=L=>({marks:L<26||L>65?0:L<50?L-FORM_LV[formOf(L)]:(L-50)%3,stars:L<53||L>=70?0:Math.min(5,Math.floor((L-50)/3)),near:L>65&&L<70?L-65:0});
 const dayXP=o=>{if(!active(o))return 0;let x=0;parts(o).forEach(([,m,l])=>{x+=m/STEP*XPB[l-1]});return x||10};
@@ -4319,7 +4358,7 @@ function wonMsg(L0,L1,full){
   const r0=relics(L0),r1=relics(L1);BR.forEach(b=>{const k=b[3];if(k&&r1[k]>r0[k])rws.unshift(r0[k]?b[4]+' grew to stage '+r1[k]:'Relic: '+b[4])});
   return won.length?(won.length===1?'Achievement: '+won[0]:won.length+' achievements unlocked')+(wx?' · +'+wx+' XP':'')+' · +'+wc+' cinders'+(full&&rws.length?' · '+rws[0]:''):''}
 // Tells about medals that came from something other than logging a workout.
-function sayWon(L0,ms){const m=wonMsg(L0,medals());if(!m)return;const go=()=>{if(document.querySelector('dialog[open]')){setTimeout(go,900);return}toast(m);ding(m);render()};setTimeout(go,ms||0)}
+function sayWon(L0,ms){const m=wonMsg(L0,medals());if(!m)return;const go=()=>{if(winOn()){setTimeout(go,900);return}toast(m);ding(m);render()};setTimeout(go,ms||0)}
 const tierName=(a,n)=>a[1]+(a[3].length>1?' '+ROMAN[n-1]:'');
 function achieve(g){let xp=0,n=0,tot=0,co=0;const list=ACH.map(a=>{const v=g[a[0]]||0;let d=0;a[3].forEach(([t,x],i)=>{tot++;if(v>=t){d++;n++;xp+=x;co+=payOf(a,i)}});return{a,v,d}});return{list,xp,n,tot,co}}
 function game(st){
@@ -4361,6 +4400,7 @@ function renderNext(lv,f){
   const n=f+1,end=f>=LASTF,line=n<2||n>9?'sun':(MX||mix()).line,k=end?'':n+line;$('nextcv').hidden=end;
   if(k!==nextKey){nextKey=k;if(!end)sprite($('nextcv'),line,n,'#4A4A45',true,44)}
   if(end){$('nextform').textContent=foTitle();return}
+  if(gateShut&&!feeding){$('nextform').textContent='The gate is awake';return}
   let xp=lv.need-lv.into;for(let L=lv.L+1;L<FORM_LV[n];L++)xp+=need(L);
   const who=n===LASTF?'Level 70':n<2?NAMES[n]:LINES[line].names[n-2];
   if(E.hold!=null&&!feeding){$('nextform').textContent='Ember is about to change';return}
@@ -4393,7 +4433,8 @@ function feedEmber(){
   const G=game(stats());if(!G.fuel||feeding)return;
   const from=fed,to=fed+G.fuel,l0=levelOf(from).L,L0=G.A.list;
   fed=to;mirror();buzz(25)
-  const done=()=>{const l1=levelOf(to).L;shown=null;feeding=false;E.hold=!reduce&&formOf(l1)>formOf(l0)?formOf(l0):null;render();if(l1>l0)levelUp(l1,formOf(l1)>formOf(l0),formOf(l0));else{toast('Ember ate '+G.fuel.toLocaleString('en')+' XP');const q=levelOf(to);sayLater(()=>say(line1('feed')+'|'+(q.need-q.into).toLocaleString('en')+' XP to level '+(q.L+1)+'.',[],6000),500)}sayWon(L0,l1>l0?1200:2800)};
+  if(levelOf(to).L>=FORM_LV[LASTF]&&!FO.gate)foLoad().catch(()=>{});
+  const done=()=>{const l1=levelOf(to).L;shown=null;feeding=false;gateShut=gateDue();E.hold=!reduce&&formOf(l1)>formOf(l0)?formOf(l0):null;render();if(l1>l0&&gateShut)gateCall(l1);else if(l1>l0)levelUp(l1,formOf(l1)>formOf(l0),formOf(l0));else{toast('Ember ate '+G.fuel.toLocaleString('en')+' XP');const q=levelOf(to);sayLater(()=>say(line1('feed')+'|'+(q.need-q.into).toLocaleString('en')+' XP to level '+(q.L+1)+'.',[],6000),500)}sayWon(L0,l1>l0?1200:2800)};
   if(reduce){done();return}
   sayHide();feeding=true;shown=from;E.hold=formOf(l0);renderXP(G);E.boost=Date.now()+1700;play(VIEWS[0],'feed');
   const t0=performance.now(),dur=Math.min(2200,900+G.fuel*2);let lt=0,ln=0,ll=l0;
@@ -4555,6 +4596,8 @@ function lookCheck(){
     lnBulk=first&&add.length>0;LNQ=LNQ.filter(k=>now[k]);lnSave();if(lnOn.some(k=>!now[k]))lookBye(true);if(LNQ.length)lookTell(Date.now()-lastTap<15e3?1200:4000)}
   lnQuiet=false;lnDots();
 }
+// a window is open, or a scene plays in Ember's world, or somebody there waits for your answer
+function winOn(){const b=$('fob');return document.querySelector('dialog[open]')||WLD.cin||foOK&&FOS.busy()||b&&!b.hidden||null}
 function lnDots(){const on=LN.n.size>0;document.querySelector('#tabs [data-t=ember]').classList.toggle('dot',on);document.querySelector('[data-seg=ember] [data-v=looks]').classList.toggle('nw',on)}
 // What is on screen in the wardrobe counts as seen after two seconds. The marks on the tiles stay until you move on.
 function lookSeen(ks){
@@ -4564,7 +4607,7 @@ function lookSeen(ks){
 // The banner waits for Ember's animation, for open windows and for the end of a workout. In the first minute the film, the news, the level jump
 // and the tutorial open one after another, so it also waits until none of them has been open for a while.
 function lookTell(ms){clearTimeout(lnT);lnT=setTimeout(()=>{
-  if(!LNQ.length)return;const now=performance.now(),win=document.querySelector('dialog[open]');if(win)lnDlg=now;
+  if(!LNQ.length)return;const now=performance.now(),win=winOn();if(win)lnDlg=now;
   if(S||FLM||PACE||feeding||lnOn.length||document.hidden||VIEWS[0].an||TGA||TGT&&SAY||win||now-lnDlg<(now<6e4?4300:600)||$('eggb').matches('.on,:popover-open')){lookTell(400);return}
   // with two tabs open only one of them tells, and the one you just used is faster
   const o=lnLoad(),L=LNQ.splice(0).filter(k=>!(o&&o.b&&o.b[0]!==(LN.b||[])[0]&&Date.now()-o.b[0]<6e5&&o.b[1].includes(k)));if(L.length)lookBan(L)},ms)}
@@ -4582,7 +4625,7 @@ function lookBan(L){
   void b.offsetWidth;b.classList.add('in');SFX.play(one&&rel?'relic':'look');if(!navigator.userActivation||navigator.userActivation.hasBeenActive)buzz([20,40,60]);
   if(!reduce){lookLines(br[1]);const r=$('lkp').getBoundingClientRect();setTimeout(()=>{if(lnOn===L)tapFx(r.left+r.width/2,r.top+r.height/2)},190)}
   // it goes by itself after nine seconds, but not under a finger, and at once when a window opens. If that was too soon to read it, it comes back
-  let left=9000,t0=performance.now();clearInterval(lnW);lnW=setInterval(()=>{const t=performance.now(),d=t-t0;t0=t;if(document.querySelector('dialog[open]')||S){if(t-lnAt<4000){LNQ.unshift(...lnOn);lnBulk=lnAll}lookBye(true);return}if(!document.hidden&&!b.matches(':hover,:focus-within'))left-=d;b.style.setProperty('--l',Math.max(0,Math.ceil(left/9000*30)/30));if(left<=0)lookBye()},120);
+  let left=9000,t0=performance.now();clearInterval(lnW);lnW=setInterval(()=>{const t=performance.now(),d=t-t0;t0=t;if(winOn()||S){if(t-lnAt<4000){LNQ.unshift(...lnOn);lnBulk=lnAll}lookBye(true);return}if(!document.hidden&&!b.matches(':hover,:focus-within'))left-=d;b.style.setProperty('--l',Math.max(0,Math.ceil(left/9000*30)/30));if(left<=0)lookBye()},120);
 }
 function lookBye(now){
   clearInterval(lnW);if(!lnOn.length)return;lnOn=[];const b=$('lkb'),off=()=>{b.style.transform='';b.classList.remove('on','bye','in');try{if(b.hidePopover&&b.matches(':popover-open'))b.hidePopover()}catch(e){}$('lksr').textContent=''};
@@ -4979,12 +5022,12 @@ function vText(bal){const k=vPick(),q=vInfo(k),b=$('vdo'),n=$('vnm'),arm=ARM&&AR
   if(b.offsetWidth)st.style.setProperty('--bw',b.offsetWidth+'px');$('vault').querySelectorAll('button[data-g]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.g===k))}
 function renderVault(bal){
   const top=topF(),on=formOn(),cur=vCur(),cnt=l=>FORMN.filter(f=>vHas(l,f)).length,own=[0,1].filter(f=>vHas(null,f)).length+Object.keys(LINES).reduce((a,l)=>a+cnt(l),0),ok=eggOK();
-  if(!VPATH)VPATH=on&&on.line||paths[Math.min(9,top)]||(MX||mix()).line;const mo=FO.up?FOT.filter(k=>foHas(+k.slice(1))).length:0;$('vcount').textContent=own+mo+' of '+(FO.up?39:34);
+  if(!VPATH)VPATH=on&&on.line||paths[Math.min(9,top)]||(MX||mix()).line;const mo=FO.up?FOT.filter(k=>foHas(+k.slice(1))).length:0;$('vcount').textContent=own+mo+' of '+(FO.gate?39:34);
   const sig=[FO.up,FO.end,foOK,mo,top,cur,VPATH,own,VPRICE.map(p=>+(bal>=p)).join(''),ok].join('|');
   if(sig!==VSIG||!$('vault').firstChild){VSIG=sig;
     const tile=k=>{const q=vInfo(k),s=q.s,n=k==='none'?'Grows with me':s==='gate'?'???':q.f>9?COMET.SP[q.f].name:vName(q.line,q.f),p=VPRICE[q.f],lv=s==='gate'||q.f>9?70:FORM_LV[q.f];
       return'<button type="button" class="vt '+s+'" data-g="'+k+'" style="--c:'+vCol(q)[1]+'" aria-label="'+n+(s==='on'?', worn':s==='stone'?', stone, '+p+' cinders':s==='far'||s==='gate'?', from level '+lv:'')+'"><canvas aria-hidden="true"></canvas><em'+(s==='stone'&&bal<p?' class="few"':'')+'>'+(k==='none'?s==='on'?'On':'Newest':s==='on'?'Worn':s==='stone'?'<i class="coin"></i>'+p.toLocaleString('en'):q.fo?s==='gate'?q.f===16?'The end':'Ch. '+(q.f-11):foCh(q.f):'Lv '+lv)+'</em><u'+(n.length>11?' class="sm"':'')+'>'+n+'</u></button>'};
-    $('vault').innerHTML='<div class="vpz" role="group" aria-label="Path">'+Object.keys(LINES).map(l=>'<button type="button" data-vp="'+l+'" aria-pressed="'+(l===VPATH)+'" style="--c:'+VLL[l][1]+'"><span>'+LINES[l].name+'<small>'+cnt(l)+'/8</small></span></button>').join('')+'</div><div class="vgr">'+FORMN.map((f,i)=>tile(vKey(VPATH,f))).join('')+['none','g0','g1','last'].map(tile).join('')+'</div>'+(FO.up?'<p class="lb" style="margin:14px 0 6px">After level 70</p><div class="vgr five">'+FOT.map(tile).join('')+'</div>':'')+(ok?'<button type="button" class="vz" data-g="z">'+COMET.SP[EGGF].name+'<small>'+(cur==='z'?'Worn':'Easter egg')+'</small></button>':'')}
+    $('vault').innerHTML='<div class="vpz" role="group" aria-label="Path">'+Object.keys(LINES).map(l=>'<button type="button" data-vp="'+l+'" aria-pressed="'+(l===VPATH)+'" style="--c:'+VLL[l][1]+'"><span>'+LINES[l].name+'<small>'+cnt(l)+'/8</small></span></button>').join('')+'</div><div class="vgr">'+FORMN.map((f,i)=>tile(vKey(VPATH,f))).join('')+['none','g0','g1','last'].map(tile).join('')+'</div>'+(FO.gate?'<p class="lb" style="margin:14px 0 6px">After level 70</p><div class="vgr five">'+FOT.map(tile).join('')+'</div>':'')+(ok?'<button type="button" class="vz" data-g="z">'+COMET.SP[EGGF].name+'<small>'+(cur==='z'?'Worn':'Easter egg')+'</small></button>':'')}
   $('vault').querySelectorAll('.vt canvas').forEach(c=>{if(!c.done||c.done!==c.clientWidth){c.done=c.clientWidth;vTile(c)}});vText(bal);
 }
 let VWK=null; // a statue that is waking: n counts its pictures, fn is what comes after
@@ -5063,7 +5106,7 @@ const WIDE=matchMedia('(min-width:880px)');
 let BODYV='weight';
 function bodyTabs(){const on=NATIVE||hasSleep()||hasRest();if(!on&&(VIEW.stats==='sleep'||VIEW.stats==='heart')){VIEW.stats='weight';$('wsec').hidden=CURT!=='stats'}if('weight sleep heart'.split(' ').includes(VIEW.stats))BODYV=VIEW.stats;$('bodyb').textContent=on?'Body':'Weight';if(!on)['bodyseg','slsec','rhsec'].forEach(id=>{$(id).hidden=true})}
 function showTab(t,v,quiet){
-  if(WLD.p>0){WAN++;WLD.live=0;WLD.m=-9;wldSlide(0)}
+  if(WLD.p>0){WAN++;WLD.live=0;WLD.m=-9;if(WLD.cin)E.boost=0;WLD.cin=0;wldSlide(0)}
   if(t==='records')t='awards';
   if(t==='weight'){t='stats';v='weight'}
   if(!TABS.includes(t))t='today';
@@ -5299,7 +5342,7 @@ $('sum').addEventListener('close',()=>{cancelAnimationFrame(RGT);if(!REPX)return
 // A workout that has just arrived shows its report by itself, as soon as nothing else is going on.
 function repShow(x,n=0){
   if(n>90||!sessions.some(s=>s.t===x.t))return;
-  if(document.hidden||S||LOG||feeding||(SAY&&!SAY.end)||document.querySelector('dialog[open]')||tutWait()){setTimeout(()=>repShow(x,n+1),1000);return}
+  if(document.hidden||S||LOG||feeding||(SAY&&!SAY.end)||winOn()||tutWait()){setTimeout(()=>repShow(x,n+1),1000);return}
   sayHide();SFX.play('stop');showSummary(x,null,true)}
 $('sesl').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b&&sessions[+b.dataset.i])showSummary(sessions[+b.dataset.i])});
 $('dayimp').addEventListener('click',e=>{const b=e.target.closest('[data-rep]'),x=b&&sessions.find(q=>q.t===+b.dataset.rep);if(x)showSummary(x)});
@@ -6339,7 +6382,7 @@ $('jrn').addEventListener('close',()=>{clearInterval(jrIv);clearInterval(jrTy);c
 // Tells about a stop once nothing else is going on
 function jrTell(ms){clearTimeout(jrT);jrT=setTimeout(()=>{
   if(!JRN.up)jrNew=[]; // it hasn’t even lifted off: the row asks, and the first stop follows the lift-off
-  if(!jrNew.length)return;if(TGA||S||LOG||FLM||feeding||SAY||document.hidden||VIEWS[0].an||document.querySelector('dialog[open]')){jrTell(900);return}
+  if(!jrNew.length)return;if(TGA||S||LOG||FLM||feeding||SAY||document.hidden||VIEWS[0].an||winOn()){jrTell(900);return}
   const L=jrNew.splice(0),x=JRL[jrI(L[L.length-1])],c=L.reduce((a,i)=>a+JRL[jrI(i)][3],0),n=x[0]==='end'?'the last stop':x[1];toast('Ember reached '+n+' · +'+c.toLocaleString('en')+' cinders');SFX.play('goal');sayLater(()=>say(jrHere(x[0])+'|Come and look.',[['Show me',()=>jrOpen()]],16000),1400)},ms)}
 const jrHere=id=>id==='end'?'We’re at the end of the map.':'We made it to '+JRL[jrI(id)][1]+'.';
 // what Ember says when the app opens and the journey is waiting. Asks only once whether it should set off
@@ -6353,13 +6396,14 @@ addEventListener('storage',e=>{if(e.key===JRK){JRN=jrJoin(JRN,jrRead());render()
 // what four/scene.js sees of this page
 const foBridge={$,VIEWS,WLD,HOME,SFX,UI,COMET,ART,TY,DAY,DAYL,MON,MONL,GOAL,STEP,COIN,FOI,FON,key,today,parse,add,monday,active,mins,parts,fmtM,stats,play,render,drawEmber,showTab,sayHide,toast,buzz,wldOn,openLog,wldFar:()=>wldFar(),wldFull:()=>wldFull(),musicSync,nameTag,frameGo,drawFrame,typeOut,layText,plain,SKIN,FM,FU,dayXP,jrDay:k=>jrDay(k),levelOf,formOf,formAt:f=>formAt(f),quests:()=>questMet(),ST,seen:k=>{FO=foJoin(FO,foRead());FO.lo=k;foSave()},dlabel,plural,
   get tk(){return tk},get E(){return E},get reduce(){return reduce},get CURT(){return CURT},get FN(){return FN},get FO(){return FO},get days(){return days},get OK(){return foOK},get SAY(){return SAY},get LOG(){return LOG},get busy(){return!!(TGA||S||LOG||FLM||feeding||document.hidden||document.querySelector('dialog[open]'))},
-  on:(i,k)=>foOn(i,k),past:i=>foPast(i),mode:()=>foMode(),say:(...a)=>foSay(...a),letIn:i=>foLet(i),met:i=>foMet(i),hold:()=>{if(!formOn())E.hold=E.f},steps:i=>foSteps(i),grow:f=>foGrow(f),me:()=>tgMe(),speak:(t,re,ms)=>say(t,re,ms),voice:v=>{TGT=v},tune:n=>{foTune=n;musicSync()},native:NATIVE,pay:()=>foTwice().reduce((a,x)=>a+x[1],0),fact:()=>weekFact(stats()),lit:()=>stats().week>0,film:()=>introPlay(),filmKit:()=>filmMake()};
+  on:(i,k)=>foOn(i,k),past:i=>foPast(i),mode:()=>foMode(),say:(...a)=>foSay(...a),letIn:i=>foLet(i),met:i=>foMet(i),hold:()=>{if(!formOn())E.hold=E.f},steps:i=>foSteps(i),grow:f=>foGrow(f),me:()=>tgMe(),speak:(t,re,ms)=>say(t,re,ms),voice:v=>{TGT=v},tune:n=>{foTune=n;musicSync()},native:NATIVE,pay:()=>foTwice().reduce((a,x)=>a+x[1],0),fact:()=>weekFact(stats()),lit:()=>stats().week>0,film:()=>introPlay(),filmKit:()=>filmMake(),FLV:FORM_LV,LASTF,paths:()=>paths,gateData:()=>gateData(),gateDone:()=>gateDone(),wldAgain:()=>{WLD.live=0;wldFit();paint(VIEWS[0])},wldTo:(i,ms)=>wldTo(i,ms),wldNear:n=>wldNear(n),grown:f=>growLine('sun',f),gateShow:a=>gateShow(a),gateName:a=>gateName(a),gateWin:a=>gateWin(a)};
 // the song a scene brings with it
 let foTune=null;
 // with every render: has level 70 come, is somebody at the door, which change is new
 function foSync(){
+  gateSync();
   if(!FO.up){if(levelOf(fed).L<FORM_LV[LASTF]){FN=null;return}FO=foJoin(FO,foRead());if(!FO.up)FO.up=key(today());foSave()}
-  FN=foNow();if(UI.four&&!foOK)foLoad().then(()=>{FN=foNow();render();musicSync()},()=>{});
+  FN=foNow();if((UI.four||gateShut)&&!foOK)foLoad().then(()=>{FN=foNow();render();musicSync()},()=>{});
   const N=FN;if(N.here){let ch=false;for(let k=1;k<=FO8;k++)if(k>N.n&&FO.told[N.id+k]){delete FO.told[N.id+k];ch=true}if(ch)foSave()}}
 // let in: the workout this day already has stays outside. Already pays a day ahead, as much as a workout of yours usually brings
 function foLet(id){
@@ -6381,7 +6425,7 @@ function foSay(id,txt,re=[],ms){
   SAY={txt,re,end:false,who:id};const me=SAY,done=()=>{if(SAY!==me)return;me.end=true;$('say').classList.add('on');me.to=setTimeout(()=>{if(SAY===me&&!$('say').contains(document.activeElement))sayOff()},ms||(re.length?20000:9000))};TGT='fo_t'+id;me.iv=typeOut($('sayt'),txt,done);return true}
 // ---- the row on Today
 function foRender(st){
-  const N=FN,b=$('fosec'),on=!!N&&foMode()>0&&foOK&&!(N.id&&!N.here&&!N.due&&!N.rest);b.hidden=!on||CURT!=='today';if(!on)return;const [h,s]=FOS.words(N);$('foh0').textContent=h;$('fos0').textContent=s;$('fobtn').classList.toggle('due',!!N.due);b.dataset.w=N.id||N.rest||'e';FOS.draw(st)}
+  const N=FN,b=$('fosec'),on=!!N&&(foMode()>0||N.due==='gate')&&foOK&&!(N.id&&!N.here&&!N.due&&!N.rest);b.hidden=!on||CURT!=='today';if(!on)return;const [h,s]=FOS.words(N);$('foh0').textContent=h;$('fos0').textContent=s;$('fobtn').classList.toggle('due',!!N.due);b.dataset.w=N.id||N.rest||'e';FOS.draw(st)}
 $('fobtn').addEventListener('click',()=>{if(foOK&&FN)FOS.open()});
 addEventListener('storage',e=>{if(e.key===FOK){FO=foJoin(FO,foRead());render()}});
 // ---- a new form, like an evolution. f: 12 to 16
@@ -6404,12 +6448,12 @@ const wldFull=()=>WLD.p>=1;
 function wldSlide(p){const R=document.documentElement,was=WLD.p;WLD.p=p;R.style.setProperty('--wp',p.toFixed(3));R.classList.toggle('wmove',p>0);R.classList.toggle('wfull',p>=1);if(p>0&&WPN&&WPN.s)scrollTo(0,WPN.s*(1-p));else if(p>=1&&scrollY)scrollTo(0,0);
   if(p>=1!==was>=1){sayHide();SFX.play(p>=1?'more':'less',{i:3})}}
 // to a zoom, in about a third of a second. The end is always a whole step, so every pixel is square again
-function wldTo(i,ms=360){
-  const L=WLD.U,o=WLD.o;if(!o)return;const n=++WAN,z0=WLD.cam.z,z1=L[i]/o.d,t0=performance.now(),r=L[i]/L[WLD.i0],done=()=>{WLD.live=0;if(r<=WR2)WLD.m=i-WLD.i0;else{WLD.m=-9;WLD.n=i-WLD.i0;try{localStorage.setItem(WZK,WLD.n)}catch(e){}}paint(VIEWS[0])};
-  WLD.dir=z1>z0?1:-1;if(reduce||ms<20){done();return}const step=t=>{if(n!==WAN)return;const k=Math.min(1,(t-t0)/ms),e=1-(1-k)**3;if(k>=1){done();return}WLD.live=z0*(z1/z0)**e;wldMove();requestAnimationFrame(step)};WLD.live=z0;requestAnimationFrame(step)}
+function wldTo(i,ms=360,cin=WLD.cin||0){
+  const L=WLD.U,o=WLD.o;if(!o)return;const n=++WAN,c0=WLD.cin||0,z0=WLD.cam.z,z1=L[i]/o.d,t0=performance.now(),r=L[i]/L[WLD.i0],done=()=>{WLD.live=0;WLD.cin=cin;if(r<=WR2||WLD.cin)WLD.m=i-WLD.i0;else{WLD.m=-9;WLD.n=i-WLD.i0;try{localStorage.setItem(WZK,WLD.n)}catch(e){}}paint(VIEWS[0])};
+  WLD.dir=z1>z0?1:-1;if(reduce||ms<20){done();return}const step=t=>{if(n!==WAN)return;const k=Math.min(1,(t-t0)/ms),e=1-(1-k)**3;if(k>=1){done();return}WLD.live=z0*(z1/z0)**e;WLD.cin=c0+(cin-c0)*e;wldMove();requestAnimationFrame(step)};WLD.live=z0;requestAnimationFrame(step)}
 // where a zoom that was let go comes to rest: with the cards or without them, never halfway
 function wldRest(){const L=WLD.U,z=WLD.cam.z*WLD.o.d,b=L[WLD.i0],full=z/b<.62;let i=0,m=9e9;L.forEach((U,j)=>{if(full?U/b>WR2:U/b<WR1)return;const e=Math.abs(Math.log(U/z));if(e<m){m=e;i=j}});return i}
-const wldFar=()=>{if(WLD.o&&!TGA)wldTo(0,900)},wldNear=(now)=>{if(!WLD.o)return;let i=Math.max(0,Math.min(WLD.U.length-1,WLD.i0+WLD.n));while(i<WLD.i0&&WLD.U[i]/WLD.U[WLD.i0]<WR1)i++;wldTo(i,now?0:700)};
+const wldFar=()=>{if(WLD.o&&!TGA)wldTo(0,900)},wldNear=(now)=>{if(!WLD.o)return;if(WLD.cin)E.boost=Date.now()+1800;let i=Math.max(0,Math.min(WLD.U.length-1,WLD.i0+WLD.n));while(i<WLD.i0&&WLD.U[i]/WLD.U[WLD.i0]<WR1)i++;wldTo(i,now?0:700,0)};
 const wGap=t=>Math.max(24,Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY));
 let wRaf=0;const wldGo=z=>{const L=WLD.U,d=WLD.o.d,a=L[0]/d,b=L[L.length-1]/d;WLD.dir=z>WLD.live?1:-1;WLD.live=Math.max(a,Math.min(b,z));if(!wRaf)wRaf=requestAnimationFrame(()=>{wRaf=0;if(!WLD.live)return;wldMove();wldAhead(5)})};
 addEventListener('touchstart',e=>{
@@ -6420,7 +6464,7 @@ for(const n of ['touchend','touchcancel'])addEventListener(n,e=>{if(!WPN||e.touc
 // a trackpad pinches with the wheel
 let wWh=0;$('stage').addEventListener('wheel',e=>{if(!e.ctrlKey||!wldOn()||!WLD.o||TGA)return;e.preventDefault();WAN++;if(!WLD.live)WLD.live=WLD.cam.z;wldGo(WLD.live*Math.exp(-e.deltaY*.01));clearTimeout(wWh);wWh=setTimeout(()=>wldTo(wldRest(),200),180)},{passive:false});
 $('zmchip').addEventListener('click',e=>{e.stopPropagation();wldFar()});$('wback').addEventListener('click',e=>{e.stopPropagation();wldNear()});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&wldFull()&&!document.querySelector('dialog[open]')){e.preventDefault();wldNear()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]')&&(foOK&&FOS.back()||wldFull()&&!wldNear()))e.preventDefault()});
 // the world goes on behind the cards, but a tap between two cards isn't meant for Ember
 for(const n of ['click','pointerdown'])$('stage').addEventListener(n,e=>{if(wldOn()&&!wldFull()&&e.target===$('ember')&&e.clientY>$('stage').getBoundingClientRect().bottom)e.stopPropagation()},true);
 WLD.mq.addEventListener('change',()=>{WLD.live=0;WLD.m=-9;WLD.lay=null;wldSlide(0);$('ember').style.height='';wldFit();drawEmber()});
@@ -6442,7 +6486,7 @@ const onView=el=>!!el&&el.getClientRects().length>0;
 let tutT=0;
 function tutDue(){
   clearTimeout(tutT);if(TT||tutSeen.has(CURT))return;
-  tutT=setTimeout(()=>{if(S)return;if(LOG||feeding||document.hidden||document.querySelector('dialog[open]')){tutDue();return}tutOpen(CURT)},TT?0:700);
+  tutT=setTimeout(()=>{if(S)return;if(LOG||feeding||document.hidden||winOn()){tutDue();return}tutOpen(CURT)},TT?0:700);
 }
 function tutOpen(tab){
   if(tab==='stats'&&VIEW.stats!=='month')showTab('stats','month',true);if(tab==='ember'&&VIEW.ember!=='looks')showTab('ember','looks',true);
@@ -7039,7 +7083,7 @@ shot('turn',2,84,1.2,function*(){const W=84,H=168,cx=42,by=104,g=TN.g=new P(W,H)
  snow(g,t,60,{sd:2});
  // a wall of fire runs up the picture and leaves the app behind
  if(on&&L>1.15){const y0=190-(L-1.15)/.55*270,C=HOTP;for(let x=0;x<84;x++){const e=y0+(tn(x*.13+3,T*.5)-.5)*26+(tn(x*.45+9,T*.9)-.5)*10;for(let y=mxx(0,fl(e));y<168;y++){const v=(y-e)/62;if(v>1)g.c[y*84+x]=0;else{const h=v<.5?.25+v*1.6:1.05-(v-.5)*1.7,k=v>.72&&dz(x,y)<(v-.72)*3.6;g.c[y*84+x]=k?0:rp(C,h+(tn(x*.2+5,y*.12+t*9)-.5)*.5,x,y,.9)}}}}},{say:[.35,'Ember','start',0,'Your move.',{up:1}],wait:1});
-return{SH,P,F,VIS,FM,CPS,RG,first};
+return{SH,P,F,VIS,FM,CPS,RG,first,KIT:{eo,ei,pop,hx,pal,hc,mx,BY,dz,rp,h2,vn,fbm,rid,tn,tf,rng,P,EMB_,stageZ,maskOf,word,text,textC,tw,mount,fire,tower,gateS,hourS,hourL,skyP,moon,manD,eyeP,handP,HCOL,thrP,galP,liteP,GT,GT4,NIGHT,FAR,MID,NEAR,HOTP,WH,CREAM,GOLD,AMB,ORG,RED,DRK}};
 };
 // ---------- the opening film: the player ----------
 // Plays once, the first time the app opens, and again from Help. The rest of the app waits, as it does for any open dialog.
@@ -7133,7 +7177,7 @@ const chev='<i aria-hidden="true">›</i>',strow=(id,n,sub,v)=>'<button type="bu
 function renderSet(){
   abShow();if(!updRun)updMsg='';updRow();
   const seg=(id,v,L)=>{$(id).innerHTML=L.map((n,i)=>'<button type="button" data-n="'+i+'" aria-pressed="'+(i===v)+'">'+n+'</button>').join('')},w=curW(),F=formAt(E.f);
-  seg('stsfx',snd,['Off','Soft','Full']);seg('stmus',mus,['Off','Soft','Full']);seg('sttalk',TK.on?1:0,['Off','On']);seg('stmove',reduce?0:1,['Calm','Full']);seg('sttap',UI.tap?1:0,['Off','On']);$('stfourr').hidden=!FO.up;seg('stfour',UI.four,['Off','World','All']);seg('stvib',UI.vib?1:0,['Off','On']);seg('stask',UI.ask?1:0,['At once','Ask']);$('staskr').hidden=!NATIVE&&!APPWIN();
+  seg('stsfx',snd,['Off','Soft','Full']);seg('stmus',mus,['Off','Soft','Full']);seg('sttalk',TK.on?1:0,['Off','On']);seg('stmove',reduce?0:1,['Calm','Full']);seg('sttap',UI.tap?1:0,['Off','On']);$('stfourr').hidden=!FO.gate;seg('stfour',UI.four,['Off','World','All']);seg('stvib',UI.vib?1:0,['Off','On']);seg('stask',UI.ask?1:0,['At once','Ask']);$('staskr').hidden=!NATIVE&&!APPWIN();
   $('stsongs').innerHTML=strow('songs','Songs','Hear the song of each path',songName(songOf(F.line,E.f)));
   $('sttrain').innerHTML=strow('third','Third workout','The row under Run and Gym',TY[THIRD].n)+strow('weight','Weight','Makes the calories fit you',w?w+' kg':'Not set')+(NATIVE&&!$('hc').hidden?strow('watch','Watch and steps','From Health Connect',H&&H.on?'On':''):'');
   $('setage').value=age??'';
@@ -7156,6 +7200,7 @@ const topDlg=()=>{const L=[...document.querySelectorAll('dialog[open]')];if(L.le
 function goBack(){
   if(lnOn.length){lookBye();return true}
   const d=topDlg();if(d){if(d.dispatchEvent(new Event('cancel',{cancelable:true})))d.close();return true} // some windows answer Back themselves: the log asks about unsaved minutes
+  if(foOK&&FOS.back())return true; // Not now, or the smoke
   if(CURT==='today'&&WLD.p>0){wldNear();return true}
   if(CURT!=='today'){SFX.play('tab');showTab('today');return true}
   if(!UI.ask)return false;exitAsk();return true;
@@ -7263,7 +7308,7 @@ function eggWon(id){
 }
 // Six secrets wake the form that stands apart from the paths.
 function eggWake(){
-  if(document.hidden||S||feeding||LOG||document.querySelector('dialog[open]')){setTimeout(eggWake,1500);return}
+  if(document.hidden||S||feeding||LOG||winOn()){setTimeout(eggWake,1500);return}
   const V=VIEWS[2],P=COMET.SP[EGGF],from=[E.line,E.f];V.form=['sun',EGGF];V.an=null;EGG.on=1;mirror();sayHide();
   const done=()=>{setTimeout(render,0);$('lvh').textContent=P.name;$('lvp').textContent='You woke an older fire. It burned before the first path and remembers all four. Ember wears it now. Change back any time in Ember, under Evolution.'};
   $('lvlb').textContent='Six secrets found';if(reduce)done();else{$('lvh').textContent='Something wakes up';$('lvp').textContent='…'}
@@ -7300,7 +7345,7 @@ if('DeviceMotionEvent'in window&&!DeviceMotionEvent.requestPermission){let v=nul
 // the clock and the moon
 const moonFull=d=>Math.abs(((d-Date.UTC(2000,0,6,18,14))/864e5)%29.530588853-14.765)<.9;
 function eggClock(){
-  if(document.hidden||S||feeding||LOG||document.querySelector('dialog[open]')||performance.now()<eggT)return;const d=new Date(),h=d.getHours(),m=d.getMinutes(),k=key(d);
+  if(document.hidden||S||feeding||LOG||winOn()||performance.now()<eggT)return;const d=new Date(),h=d.getHours(),m=d.getMinutes(),k=key(d);
   if(h===0&&m<10){if(!eggSeen('zero',k))eggGo('zero')}else if((h===11||h===23)&&m===11){if(!eggSeen('wish',k+h))eggGo('wish')}else if((h>=20||h<4)&&moonFull(d)&&!eggSeen('moon',k))eggGo('moon');
 }
 setTimeout(eggClock,2600);setInterval(eggClock,12000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(eggClock,1600)});
@@ -7345,7 +7390,7 @@ if(WGP&&WGP.addListener)try{WGP.addListener('go',e=>wdgGo(e&&e.to))}catch(e){}
 // ---------- update log ----------
 // Newest first. NEWS[0].v must be the number in sw.js. Each update adds one entry; it opens once by itself on phones that had an older version.
 const NEWSK='ember.news.v1',NEWS=[
-  {v:29,d:'25 Dec 2026',l:[['New','Level 70 is no longer the end','Four somebodies have been standing in the dark around Ember all along. After level 70 they come to the ridge, one after another.'],['New','They change the app','Each stays for eight days with a workout, and every one of those days it changes a little more: the land, the way from tab to tab, the hit after a workout, the other tabs, your home screen, what your fingers do. When it leaves, something stays.'],['New','Five more forms','One from each of the four, with its own words, moves and song. And one at the very end. The vault has a door for each of them.'],['New','A new opening','The film begins earlier now, where the story begins. The gate has a new look, and there are shots of the forms, the land and the way back. Settings plays it any time.'],['New','Come closer, and only Ember grows','The moon, the mountains and the gate keep the size and the place they have from far away. So do the places you wear.'],['Better','Updates get through','A download that breaks off goes on where it stopped, and tries again by itself. Settings has a button that looks for an update right away. In the Android app this comes with the new app file.']]},
+  {v:29,d:'25 Dec 2026',l:[['New','Up to the gate','At level 70 the gate on the mountain calls. You climb there together, 70 steps with your own workouts on them, and open it with your fingers: hold, pull, turn, and one time don’t touch. What comes down is yours to uncover. From then on the gate stands open.'],['New','Level 70 is no longer the end','Four somebodies have been standing in the dark around Ember all along. After level 70 they come to the ridge, one after another.'],['New','They change the app','Each stays for eight days with a workout, and every one of those days it changes a little more: the land, the way from tab to tab, the hit after a workout, the other tabs, your home screen, what your fingers do. When it leaves, something stays.'],['New','Five more forms','One from each of the four, with its own words, moves and song. And one at the very end. The vault has a door for each of them.'],['New','A new opening','The film begins earlier now, where the story begins. The gate has a new look, and there are shots of the forms, the land and the way back. Settings plays it any time.'],['New','Come closer, and only Ember grows','The moon, the mountains and the gate keep the size and the place they have from far away. So do the places you wear.'],['Better','Updates get through','A download that breaks off goes on where it stopped, and tries again by itself. Settings has a button that looks for an update right away. In the Android app this comes with the new app file.']]},
   {v:28,d:'24 Dec 2026',l:[['New','Ember’s world','Ember has left the card. The whole screen is its world now, from behind the title to behind your cards: the ridge where it fell, the valley, the lake, and far away the gate.'],['New','Zoom with two fingers','Come closer, or go so far out that the cards slide away and only the land is left. Zoom in or press Back and they return. The app remembers how close you like it.'],['New','A sky that follows your clock','Dawn, day, dusk and night, and always the real moon of that night.'],['New','Ember lights the land','Every evolution reaches further and puts the fire back on one more tower. The stone next to Ember gets a scratch for every week of your streak.'],['New','Every place fills the screen','The scenes from the shop, the awards and the space journey go from edge to edge, and you can zoom in and out of them too.'],['New','Look closely','Once Berry is connected, somebody has a light on in the hills. And in two places of the night sky there are no stars at all.']]},
   {v:27,d:'24 Dec 2026',l:[['New','The space journey','Ember wants to know where it fell from. Every kilometre you move takes it further out: steps, workouts and weeks on goal. Tap the new row on Today to set off.'],['New','Twelve places','From the Moon to the edge of the map. Each one is a scene that answers what Ember says. Look closely. Somebody may have been there before you.'],['New','Postcards','Every stop gives you a stamped card you can send, 100 to 1,000 cinders, and the place as a scene to wear.'],['New','The flight and the map','See how near the next stop is, what today added, and the whole way. The last stop stays a secret.'],['New','A song for the way','The journey has music of its own. After the lift-off it is in the list of songs as well.']]},
   {v:26,d:'24 Dec 2026',l:[['New','Every form, cooler','All 32 forms are drawn anew in the same style: bigger fire, real horns, wings, waves and planets. When Ember blazes, a second fire burns behind it.'],['New','The vault: choose your fighter','Tap a form to see it large, with its own words. One more tap and Ember wears it. Statues crack open when you wake them.'],['New','Ember and Berry together','Send Ember over to Berry in a chat message. It lands on her meadow in the outfit it wears that day, says your words and stays. Berry visits you the same way. Tap Together on Today.'],['New','What they do together','Tap the guest: a greeting, marshmallows, a flower crown and a night light. Every visit brings another one.'],['New','The bridge','Every week you both reach your goal adds one of twelve parts and pays 100 cinders. A missed week takes nothing away.'],['New','Three gifts','Berry’s bow, Little Berry as a buddy, and the bridge as a scene. Only the two of you can earn them.']]},
@@ -7392,7 +7437,7 @@ const LUP=plug('LiveUpdate'),LATERK='ember.later.v1';
 let UPD=null,updT=0; // the update on offer: {kind:'live'|'web'|'app', v, notes}
 const vnum=v=>(/(\d+)$/.exec(v||'')||[])[1]||'';
 function verLine(v,more){if(!vnum(v))return;$('setver').textContent='Ember Streak · version '+vnum(v);const el=$('verline');el.textContent='This is version '+vnum(v)+'.'+(more||'');el.hidden=false}
-const updBusy=()=>S||LOG||feeding||document.hidden||document.querySelector('dialog[open]')||/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||'');
+const updBusy=()=>S||LOG||feeding||document.hidden||winOn()||/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||'');
 const updLater=u=>{try{const x=JSON.parse(localStorage.getItem(LATERK)||'null');return!!x&&x.v===u.kind+u.v&&x.d===key(today())}catch(e){return false}};
 const updNotes=t=>{const m=/NOTES\s*=\s*\[([\s\S]*?)\];/.exec(t||'');return m?[...m[1].matchAll(/'((?:[^'\\]|\\.)*)'/g)].map(x=>x[1].replace(/\\(.)/g,'$1')).slice(0,5):[]};
 // Offers an update: the bar at the top at once, the pop-up as soon as nothing else is going on. "Later" keeps the pop-up away until tomorrow.
@@ -7554,7 +7599,7 @@ function paceDue(){
   if(!PACE)return;
   if(S||feeding||document.hidden||document.querySelector('dialog[open]')){setTimeout(paceDue,900);return}
   const {L0,f0}=PACE,L1=levelOf(fed).L,f1=formOf(L1);PACE=null;paceDone();
-  if(CURT!=='today')showTab('today');levelUp(L1,f1>f0,f0);
+  if(CURT!=='today')showTab('today');if(gateDue()){gateShut=true;E.hold=null;render();gateCall(L1)}else levelUp(L1,f1>f0,f0);
   if(f1<LASTF)$('lvp').textContent='Levels are faster now, so the XP you already fed takes Ember from level '+L0+' to '+L1+'.'+(f1>f0?' It grew into '+formAt(f1).name+'.':'')+(()=>{const G=game(stats()),x=G.coins-QST.c-G.A.co-eggN()*COIN.egg-blocks(G.g)*5-G.g.hits*50;return x>0?' Training pays more too: '+x.toLocaleString('en')+' extra cinders for what you already did.':''})();
 }
 paceDue();

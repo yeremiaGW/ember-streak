@@ -486,9 +486,10 @@ return MV})();
 // One frame as rows of colours ('shadow' marks the shadow, null is empty), MX and MY pixels larger than the stage on each side. For the last form (10) an is the animation's name and i its frame.
 // o also takes toLine, spark (crumb colour), dx (moves it aside for a buddy) and near (the lights of levels 66 to 69).
 function stage(o){
-  let g;
-  if(o.last){const Q=SP[o.last];g=wide();Q.tint(o.spark);const A=o.an&&Q.AN[o.an];if(A)A[Math.min(A.length-1,o.i)](g,o.t||0,o);else Q.idle(g,o.t||0,o,o.heat)}else g=draw(o);
-  const b=[];for(let y=0;y<g.h;y++)b.push(g.c.slice(y*g.w,y*g.w+g.w));b.mx=MX;b.my=MY;
+  let g,R=0; // R: how many rows more there are above and below
+  if(o.last){const Q=SP[o.last];R=o.roomy&&Q.roomy||0;g=R?new G(S+2*MX,S+2*(MY+R),MX,MY+R):wide();Q.tint(o.spark);const A=o.an&&Q.AN[o.an];if(A)A[Math.min(A.length-1,o.i)](g,o.t||0,o);else Q.idle(g,o.t||0,o,o.heat)}else g=draw(o);
+  const b=[],n=g.bg?R:0;for(let y=n;y<g.h-n;y++)b.push(g.c.slice(y*g.w,y*g.w+g.w));b.mx=MX;b.my=MY+R-n;b.R=R-n;
+  if(b.R)for(let y=0;y<R;y++)for(let x=0;x<g.w;x++)if((BY4[(y&3)<<2|x&3]+.5)*R>=y*16)b[y][x]=b[g.h-1-y][x]=null;
   if(g.bg)b.bg=g.bg;return b}
 // A still figure without ground or crumbs, for small pictures. ink draws it as a flat shape.
 Object.assign(LAST,{snd:{strike:'z_break',feed:'z_open',evolve:'z_theme',tap:'z_tap',xp:'z_xp',level:'z_level'},face:[16,12],land:2.06,wait:2900,edge:['#FF7A2B','#FFC24F','#D6336C','#4AB4FF']});
@@ -539,10 +540,10 @@ function fig({beat=0,fold=0,ph=0,eyes='open',len=1,z=1,sweep=-1,wear='',crown=1,
   return g}
 const pf=(g,f,x=28,y=30,sx=1,sy=1,tint=null)=>place(g,fig(f),x,y,sx,sy,tint),sol=k=>()=>k,hold=(n,f)=>Array(n).fill(f),rep=(n,f)=>Array.from({length:n},(_,i)=>(g,t,o)=>f(g,t,o,n>1?i/(n-1):1,i));
 const ez=k=>k<.5?2*k*k:1-(2-2*k)**2/2,G1=['#2c386b','#232a59','#1c2048','#171a3b'],SW=S+2*MX;let mc=null;
-const each=(g,f)=>{for(let y=-MY;y<S+MY;y++)for(let x=-MX;x<S+MX;x++)f(x,y)};
-const ND=[],NA=[];each(0,(x,y)=>{ND.push(Math.hypot(x-27.5,(y-27)*1.08)+((x+y)&1)*1.1);NA.push(Math.atan2(x-27.5,y+34))});
-const b0=(g,k=1)=>{let n=0;each(g,(x,y)=>{const d=ND[n++];if(d<33*k)g.set(x,y,G1[cl(Math.floor(d/33/k*4.4),0,3)])})};
-const b1=(g,t,k=1)=>{const Q=[-3,-2,-1,0,1,2,3].map(i=>[i*.2+sin(t*.03+i)*.035,.045+.02*sin(t*.05+i*2),mix(BG,i%2?A2[1]:A1[2],.1*k),i%2?A2[1]:A1[2]]);let n=0;each(g,(x,y)=>{const q=NA[n++];if(y>GR+7)return;const i=Math.round(q*5)+3;for(let j=Math.max(0,i-1);j<=i+1&&j<7;j++)if(Math.abs(q-Q[j][0])<Q[j][1]){const c=g.get(x,y);g.set(x,y,c?mix(c,Q[j][3],.1*k):Q[j][2]);break}})};
+const each=(g,f)=>{for(let y=-g.my;y<g.h-g.my;y++)for(let x=-MX;x<S+MX;x++)f(x,y)};
+const ROWS=26,ND=[],NA=[];each({my:MY+ROWS,h:S+2*(MY+ROWS)},(x,y)=>{ND.push(Math.hypot(x-27.5,(y-27)*1.08)+((x+y)&1)*1.1);NA.push(Math.atan2(x-27.5,y+34))});
+const b0=(g,k=1)=>{let n=(MY+ROWS-g.my)*SW;each(g,(x,y)=>{const d=ND[n++];if(d<33*k)g.set(x,y,G1[cl(Math.floor(d/33/k*4.4),0,3)])})};
+const b1=(g,t,k=1)=>{const Q=[-3,-2,-1,0,1,2,3].map(i=>[i*.2+sin(t*.03+i)*.035,.045+.02*sin(t*.05+i*2),mix(BG,i%2?A2[1]:A1[2],.1*k),i%2?A2[1]:A1[2]]);let n=(MY+ROWS-g.my)*SW;each(g,(x,y)=>{const q=NA[n++];if(y>GR+7)return;const i=Math.round(q*5)+3;for(let j=Math.max(0,i-1);j<=i+1&&j<7;j++)if(Math.abs(q-Q[j][0])<Q[j][1]){const c=g.get(x,y);g.set(x,y,c?mix(c,Q[j][3],.1*k):Q[j][2]);break}})};
 const b2=(g,t,r,k=1)=>{const n=Math.ceil(r*7);for(let i=0;i<n;i++){const a=i/n*tau,c=cos(a),s=sin(a);g.set(28+c*r,29+s*r,mix(BG,A2[3],.55*k));if(Math.floor(a/tau*72+t*.12)%3===0)g.set(28+c*(r+2),29+s*(r+2),mix(BG,A1[4],.6*k))}for(let i=0;i<24;i++){const a=i/24*tau+t*.008,l=i%6?1.6:4;for(let d=0;d<l;d+=.6)g.set(28+cos(a)*(r-1-d),29+sin(a)*(r-1-d),mix(BG,i%6?A2[3]:A2[1],.6*k))}for(let i=0;i<4;i++){const a=i/4*tau-t*.013+PI/4,x=28+cos(a)*(r+1),y=29+sin(a)*(r+1);g.lay(g.poly(g.mask(),[[x-2,y],[x,y-2.6],[x+2,y],[x,y+2.6]]),mix(BG,A2[1],k),mix(BG,Q4[i],k),.6)}};
 const b3=(g,t,k=1)=>{for(let i=0;i<4;i++){const R=((t*.28+i*8.5)%34)+3,c=mix(BG,i%2?A2[2]:A1[3],(1-R/37)*.85*k);for(let a=0;a<tau;a+=.035)g.set(28+cos(a)*R,GR+9+sin(a)*R*.17,c)}for(let i=-11;i<=11;i++)if((i+Math.floor(t*.2))%3)g.set(28+i,GR+9,mix(BG,W,(1-Math.abs(i)/13)*.7*k))};
 const b4=(g,t,n=26,k=1)=>{const R=rng(57);for(let i=0;i<n;i++){const x=Math.floor(-14+R()*84),y=Math.floor(-6+R()*46),p=(sin(t*(.05+R()*.06)+R()*9)+1)/2,c=mix(BG,i%4?A1[1]:A2[1],(.25+p*.75)*k);g.set(x,y,c);if(p>.86&&i%3===0)for(const [u,v] of [[1,0],[-1,0],[0,1],[0,-1]])g.set(x+u,y+v,mix(BG,c,.5))}};
@@ -606,7 +607,7 @@ function sky(cx,w,h,ox,oy,k){cx.clearRect(0,0,w,h);const R=rng(7),far=Math.hypot
   const z=Math.min(w,h)*.46*ez(cl(k*2.4)),al=cl((.86-k)*4)*.9;if(z>4){cx.globalAlpha=al;const n=Math.ceil(z*3);for(let i=0;i<n;i++){px(ox+cos(i/n*tau)*z,oy+sin(i/n*tau)*z,1,A2[2]);if((i>>2)%3)px(ox+cos(i/n*tau)*(z-4),oy+sin(i/n*tau)*(z-4),1,A1[3])}for(let i=0;i<48;i++){const a=i/48*tau+k*1.6,l=i%12?3:9;for(let d=0;d<l;d++)px(ox+cos(a)*(z+3+d),oy+sin(a)*(z+3+d),1,i%12?A2[2]:A2[1])}for(let i=0;i<4;i++){const a=i/4*tau-k*1.6+PI/4,x=ox+cos(a)*z,y=oy+sin(a)*z;for(let d=-5;d<=5;d++)for(let e=-5;e<=5;e++)if(Math.abs(d)+Math.abs(e)<6)px(x+d,y+e,1,Math.abs(d)+Math.abs(e)>4?A2[1]:Q4[i])}}
   for(let i=0;i<60;i++){const s=.45+R()*.7,u=cl(k*1.15*s+.02),X=R()*w+sin(u*8+i)*9,Y=-14+u*(h*(.6+R()*.8)+14),q=sin(u*8+i)*.9,c=i%4?A1[1+i%2]:A2[1],l=3+i%3;cx.globalAlpha=cl((1-k)*3.2);for(let d=-l;d<=l;d++)px(X+cos(q)*d,Y+sin(q)*d,1,d===l?A2[2]:d>0?A1[3]:W);for(let d=1-l;d<l-1;d++)px(X+cos(q)*d-sin(q),Y+sin(q)*d+cos(q),1,c)}
   for(let i=0;i<70;i++){const x=R()*w,y=h*(1.1-((k*(.5+R())+R())%1)*1.2),p=(sin(k*30*(.5+R())+i)+1)/2;cx.globalAlpha=cl((1-k)*2.4)*p;px(x,y,i%5?1:2,PX[i%7])}cx.globalAlpha=1}
-return{name:r13('Fnatenry'),fig,AN:{strike,feed,evolve,tap,tap2,tap3,spin,greet},idle,near,sky,tint(c){mc=c||null},skyAt:{strike:13,evolve:93,greet:14},snd:{strike:'y_break',feed:'y_open',evolve:'y_theme',tap:'y_tap',tap2:'y_bow',tap3:'y_chime',spin:'y_spin',greet:'y_greet',xp:'y_xp',level:'y_level'},face:[16,13],land:1.72,wait:2700,edge:Q4,cam:66,wide:71,sm:{z:.7,len:.9,crown:.9},zy:28.5}})();
+return{name:r13('Fnatenry'),fig,AN:{strike,feed,evolve,tap,tap2,tap3,spin,greet},idle,near,sky,tint(c){mc=c||null},skyAt:{strike:13,evolve:93,greet:14},snd:{strike:'y_break',feed:'y_open',evolve:'y_theme',tap:'y_tap',tap2:'y_bow',tap3:'y_chime',spin:'y_spin',greet:'y_greet',xp:'y_xp',level:'y_level'},face:[16,13],land:1.72,wait:2700,edge:Q4,cam:66,wide:71,roomy:ROWS,sm:{z:.7,len:.9,crown:.9},zy:28.5}})();
 const SP={10:TOPF,11:LAST};
 // a path form in the middle of a square that is big enough for all of it
 function portrait(line,f,ink,full){const b=body(line,f,{ph:2,flat:ink||!full?1:0}).c;let x0=BW,x1=0,y0=BW,y1=0;b.forEach((k,i)=>{if(k){const x=i%BW,y=i/BW|0;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}});
