@@ -58,12 +58,12 @@ class UpdateTest {
 
     @Test
     fun aWaitingVersionIsFoundOnThePhone() {
-        val dir = File(ctx.filesDir, "liveweb/ember-v99").apply { mkdirs() }
+        val dir = File(ctx.filesDir, "liveweb/ember-v9999").apply { mkdirs() }
         File(dir, "index.html").writeText("page")
-        File(dir, "sw.js").writeText(sw.replace("v21", "v99"))
+        File(dir, "sw.js").writeText(sw.replace("v21", "v9999"))
         ctx.getSharedPreferences("CapWebViewSettings", Context.MODE_PRIVATE).edit().putString("serverBasePath", dir.absolutePath).commit()
         val web = WebFiles(ctx)
-        assertEquals("ember-v99", web.nextVersion())
+        assertEquals("ember-v9999", web.nextVersion())
         assertEquals(2, web.nextNotes().size)
         assertEquals(dir, web.pendingDir())
         assertNull(WebFiles(ctx) { dir }.pendingDir())
@@ -75,7 +75,7 @@ class UpdateTest {
         val asked = mutableListOf<String>()
         val cut = java.util.concurrent.atomic.AtomicBoolean(true)
         val page = "<html>Ember Streak" + "x".repeat(21000) + "</html>"
-        val list = "const VERSION = 'ember-v97';\nconst FILES = ['./', './index.html', './a.js', './b/c.webm', './d.js'];"
+        val list = "const VERSION = 'ember-v9997';\nconst FILES = ['./', './index.html', './a.js', './b/c.webm', './d.js'];"
         val server = com.sun.net.httpserver.HttpServer.create(java.net.InetSocketAddress("127.0.0.1", 0), 0)
         server.createContext("/") { x ->
             val name = x.requestURI.path.removePrefix("/")
@@ -97,7 +97,7 @@ class UpdateTest {
             assertNull(web.pendingDir())
             assertEquals(listOf("sw.js", "index.html", "a.js", "b/c.webm"), asked)
             asked.clear()
-            assertEquals("ember-v97", web.sync())
+            assertEquals("ember-v9997", web.sync())
             assertEquals(listOf("sw.js", "b/c.webm", "d.js"), asked) // the first two had arrived already
             val dir = web.pendingDir()!!
             assertEquals("file b/c.webm", File(dir, "b/c.webm").readText())

@@ -2,10 +2,9 @@
 const VERSION = 'ember-v291';
 // What the update pop-up and the Android notification say about this version: up to five short lines.
 const NOTES = [
-  'Tap Ember: every form has a move of its own now, made for its new look',
-  'Horns ram, fists slam, the volcano erupts, the Abyss turns off the light',
-  'What a form carries also moves when it eats and when a workout hits',
-  'Each of these moves has its own sound'
+  'Fixed: with steps or a workout on that day, the app could stop halfway while it opened',
+  'If one picture fails, your days, your log and all buttons still work',
+  'Small updates count at the end now: 0.29.1 comes after 0.29.0'
 ];
 const FILES = [
   './', './index.html', './manifest.webmanifest',
