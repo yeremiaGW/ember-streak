@@ -60,6 +60,7 @@ A separate strawberry-themed app for iPhone, served at /ember-streak/berry/. Sin
 - On Today, Ember, the buttons, this week's numbers and the week must fit on the first phone screen (checked at 360×740 and up). Quests and the closest awards come below. The owner wants dense information on every screen and turned down a simplified redesign. Extra detail goes in folds (`.fd` sections with `.wx` parts). On phones the Ember, Stats and Awards tabs show one view at a time (`data-v`, `VIEW`); wide screens show everything.
 - `render()` draws only the tab on screen (`CURT`). Call `showTab` or `render` after switching.
 - `NEWS` holds the update log. Every version bump adds one entry at the top, and `NEWS[0].v` must equal the number in `sw.js`.
+- People see version 29 as **0.29**: `vShow` in the page, `UpdateNotice.kt`, `versionName` in `android/app/build.gradle` and the title of the release. Everything that compares versions keeps the whole number: `VERSION` in `sw.js`, `NEWS[].v`, `versionCode` and the tag `android-vN`. Never put the dot there: installed apps read the digits at the end.
 - Several tabs can be open: `freshen()` runs before every tap and takes over what another tab saved. New saved state must be added to `loadState`, `mirror`, `snapAll`, `putAll`, `backup` and `restore`.
 
 ## Watch data: sleep, resting heart rate, reports (Ember)

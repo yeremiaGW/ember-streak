@@ -97,7 +97,7 @@ Intensity comes from your average heart rate as a share of your max: under 64 % 
 2. Under **Build and deployment**, pick **Deploy from a branch**, choose `main` and `/ (root)`, and save.
 3. After a minute the app is live at `https://<your-user>.github.io/<repo>/`.
 
-**Updating the app:** after changing any file, change `VERSION` in `sw.js` (for example `ember-v2`) and the short `NOTES` below it. A pop-up then tells everyone who opens the app that a new version is there, and one tap moves to it.
+**Updating the app:** after changing any file, change `VERSION` in `sw.js` (for example `ember-v30`, which people see as version 0.30) and the short `NOTES` below it. A pop-up then tells everyone who opens the app that a new version is there, and one tap moves to it.
 
 ## Android app (Health Connect)
 

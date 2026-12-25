@@ -7183,7 +7183,7 @@ function renderSet(){
   $('setage').value=age??'';
   $('stremh').hidden=$('strem').hidden=$('remlink').hidden;
   if(!$('remlink').hidden)$('strem').innerHTML=strow('rem',NTP?'Reminders, updates, widget':'Widget',NTP?'When your week is at risk':'Ember on your home screen',NTP?(REM.on?pad(REM.h)+':'+pad(REM.m):'Off'):'');
-  $('sthelp').innerHTML=strow('help','How it works','Levels, paths, cinders, quests')+strow('tut','Tutorials','Show them again on every tab')+strow('film','Opening film','64 seconds, drawn live')+strow('news','What’s new','','Version '+NEWS[0].v)+strow('eggs','Secrets','Riddles, and what you found',eggN()+' of '+EGGN);
+  $('sthelp').innerHTML=strow('help','How it works','Levels, paths, cinders, quests')+strow('tut','Tutorials','Show them again on every tab')+strow('film','Opening film','64 seconds, drawn live')+strow('news','What’s new','','Version '+vShow(NEWS[0].v))+strow('eggs','Secrets','Riddles, and what you found',eggN()+' of '+EGGN);
 }
 $('setopen').addEventListener('click',()=>{sayHide();renderSet();$('set').showModal();$('setl').scrollTop=0;$('seth').focus({preventScroll:true})});
 $('setx').addEventListener('click',()=>$('set').close());
@@ -7390,7 +7390,7 @@ if(WGP&&WGP.addListener)try{WGP.addListener('go',e=>wdgGo(e&&e.to))}catch(e){}
 // ---------- update log ----------
 // Newest first. NEWS[0].v must be the number in sw.js. Each update adds one entry; it opens once by itself on phones that had an older version.
 const NEWSK='ember.news.v1',NEWS=[
-  {v:29,d:'25 Dec 2026',l:[['New','Up to the gate','At level 70 the gate on the mountain calls. You climb there together, 70 steps with your own workouts on them, and open it with your fingers: hold, pull, turn, and one time don’t touch. What comes down is yours to uncover. From then on the gate stands open.'],['New','Level 70 is no longer the end','Four somebodies have been standing in the dark around Ember all along. After level 70 they come to the ridge, one after another.'],['New','They change the app','Each stays for eight days with a workout, and every one of those days it changes a little more: the land, the way from tab to tab, the hit after a workout, the other tabs, your home screen, what your fingers do. When it leaves, something stays.'],['New','Five more forms','One from each of the four, with its own words, moves and song. And one at the very end. The vault has a door for each of them.'],['New','A new opening','The film begins earlier now, where the story begins. The gate has a new look, and there are shots of the forms, the land and the way back. Settings plays it any time.'],['New','Come closer, and only Ember grows','The moon, the mountains and the gate keep the size and the place they have from far away. So do the places you wear.'],['Better','Updates get through','A download that breaks off goes on where it stopped, and tries again by itself. Settings has a button that looks for an update right away. In the Android app this comes with the new app file.']]},
+  {v:29,d:'25 Dec 2026',l:[['New','Up to the gate','At level 70 the gate on the mountain calls. You climb there together, 70 steps with your own workouts on them, and open it with your fingers: hold, pull, turn, and one time don’t touch. What comes down is yours to uncover. From then on the gate stands open.'],['New','Level 70 is no longer the end','Four somebodies have been standing in the dark around Ember all along. After level 70 they come to the ridge, one after another.'],['New','They change the app','Each stays for eight days with a workout, and every one of those days it changes a little more: the land, the way from tab to tab, the hit after a workout, the other tabs, your home screen, what your fingers do. When it leaves, something stays.'],['New','Five more forms','One from each of the four, with its own words, moves and song. And one at the very end. The vault has a door for each of them.'],['New','A new opening','The film begins earlier now, where the story begins. The gate has a new look, and there are shots of the forms, the land and the way back. Settings plays it any time.'],['New','Come closer, and only Ember grows','The moon, the mountains and the gate keep the size and the place they have from far away. So do the places you wear.'],['Better','Updates get through','A download that breaks off goes on where it stopped, and tries again by itself. Settings has a button that looks for an update right away. In the Android app this comes with the new app file.'],['Better','A new name for versions','This one is 0.29, and the one before it was 0.28. Only the name is new.']]},
   {v:28,d:'24 Dec 2026',l:[['New','Ember’s world','Ember has left the card. The whole screen is its world now, from behind the title to behind your cards: the ridge where it fell, the valley, the lake, and far away the gate.'],['New','Zoom with two fingers','Come closer, or go so far out that the cards slide away and only the land is left. Zoom in or press Back and they return. The app remembers how close you like it.'],['New','A sky that follows your clock','Dawn, day, dusk and night, and always the real moon of that night.'],['New','Ember lights the land','Every evolution reaches further and puts the fire back on one more tower. The stone next to Ember gets a scratch for every week of your streak.'],['New','Every place fills the screen','The scenes from the shop, the awards and the space journey go from edge to edge, and you can zoom in and out of them too.'],['New','Look closely','Once Berry is connected, somebody has a light on in the hills. And in two places of the night sky there are no stars at all.']]},
   {v:27,d:'24 Dec 2026',l:[['New','The space journey','Ember wants to know where it fell from. Every kilometre you move takes it further out: steps, workouts and weeks on goal. Tap the new row on Today to set off.'],['New','Twelve places','From the Moon to the edge of the map. Each one is a scene that answers what Ember says. Look closely. Somebody may have been there before you.'],['New','Postcards','Every stop gives you a stamped card you can send, 100 to 1,000 cinders, and the place as a scene to wear.'],['New','The flight and the map','See how near the next stop is, what today added, and the whole way. The last stop stays a secret.'],['New','A song for the way','The journey has music of its own. After the lift-off it is in the list of songs as well.']]},
   {v:26,d:'24 Dec 2026',l:[['New','Every form, cooler','All 32 forms are drawn anew in the same style: bigger fire, real horns, wings, waves and planets. When Ember blazes, a second fire burns behind it.'],['New','The vault: choose your fighter','Tap a form to see it large, with its own words. One more tap and Ember wears it. Statues crack open when you wake them.'],['New','Ember and Berry together','Send Ember over to Berry in a chat message. It lands on her meadow in the outfit it wears that day, says your words and stays. Berry visits you the same way. Tap Together on Today.'],['New','What they do together','Tap the guest: a greeting, marshmallows, a flower crown and a night light. Every visit brings another one.'],['New','The bridge','Every week you both reach your goal adds one of twelve parts and pays 100 cinders. A missed week takes nothing away.'],['New','Three gifts','Berry’s bow, Little Berry as a buddy, and the bridge as a scene. Only the two of you can earn them.']]},
@@ -7413,8 +7413,8 @@ const NEWSK='ember.news.v1',NEWS=[
 let NEWSW=null; // what was seen before, while the log is open by itself
 const newsSeen=()=>{try{localStorage.setItem(NEWSK,NEWS[0].v)}catch(e){}};
 function newsOpen(list,older){
-  $('newsv').textContent=(older?'Version ':'Updated to version ')+NEWS[0].v;
-  $('newsl').innerHTML=list.map((n,i)=>(i||list.length>1?'<h3>Version '+n.v+' · '+n.d+'</h3>':'')+'<ul>'+n.l.map(x=>'<li><i>'+x[0]+'</i><span><b>'+x[1]+'</b>'+x[2]+'</span></li>').join('')+'</ul>').join('');
+  $('newsv').textContent=(older?'Version ':'Updated to version ')+vShow(NEWS[0].v);
+  $('newsl').innerHTML=list.map((n,i)=>(i||list.length>1?'<h3>Version '+vShow(n.v)+' · '+n.d+'</h3>':'')+'<ul>'+n.l.map(x=>'<li><i>'+x[0]+'</i><span><b>'+x[1]+'</b>'+x[2]+'</span></li>').join('')+'</ul>').join('');
   $('newsold').hidden=list.length>=NEWS.length;if(!$('news').open)$('news').showModal();$('news').scrollTop=0;newsSeen();
 }
 function newsDue(){
@@ -7436,7 +7436,9 @@ $('news').addEventListener('close',()=>{NEWSW=null});
 const LUP=plug('LiveUpdate'),LATERK='ember.later.v1';
 let UPD=null,updT=0; // the update on offer: {kind:'live'|'web'|'app', v, notes}
 const vnum=v=>(/(\d+)$/.exec(v||'')||[])[1]||'';
-function verLine(v,more){if(!vnum(v))return;$('setver').textContent='Ember Streak · version '+vnum(v);const el=$('verline');el.textContent='This is version '+vnum(v)+'.'+(more||'');el.hidden=false}
+// what people see: 0.29. Inside it stays the whole number 29, because installed apps compare it with the one in sw.js
+function vShow(v){return '0.'+v}
+function verLine(v,more){if(!vnum(v))return;$('setver').textContent='Ember Streak · version '+vShow(vnum(v));const el=$('verline');el.textContent='This is version '+vShow(vnum(v))+'.'+(more||'');el.hidden=false}
 const updBusy=()=>S||LOG||feeding||document.hidden||winOn()||/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||'');
 const updLater=u=>{try{const x=JSON.parse(localStorage.getItem(LATERK)||'null');return!!x&&x.v===u.kind+u.v&&x.d===key(today())}catch(e){return false}};
 const updNotes=t=>{const m=/NOTES\s*=\s*\[([\s\S]*?)\];/.exec(t||'');return m?[...m[1].matchAll(/'((?:[^'\\]|\\.)*)'/g)].map(x=>x[1].replace(/\\(.)/g,'$1')).slice(0,5):[]};
@@ -7444,12 +7446,12 @@ const updNotes=t=>{const m=/NOTES\s*=\s*\[([\s\S]*?)\];/.exec(t||'');return m?[.
 function updOffer(u){
   if(!u||(UPD&&UPD.kind+UPD.v===u.kind+u.v&&!u.notes.length))return;
   if(UPD&&u.kind==='app'&&UPD.kind!=='app')return; // the new screens come first, the app file after them
-  UPD=u;$('upd').hidden=false;$('upd').textContent=u.kind==='app'?'New app file ready · Tap to install':'Version '+u.v+' is ready · Tap to update';updPop();
+  UPD=u;$('upd').hidden=false;$('upd').textContent=u.kind==='app'?'New app file ready · Tap to install':'Version '+vShow(u.v)+' is ready · Tap to update';updPop();
 }
 function updPop(){clearTimeout(updT);if(!UPD||updLater(UPD))return;if(updBusy()||PACE){updT=setTimeout(updPop,2500);return}updOpen()}
 function updOpen(){
   const u=UPD,app=u.kind==='app';if(!u)return;
-  $('updv').textContent=app?'App build '+u.v+(u.size?' · '+Math.max(1,Math.round(u.size/1048576))+' MB':''):'You have version '+NEWS[0].v;$('updh').textContent=app?'New app file':'Version '+u.v+' is here';
+  $('updv').textContent=app?'App build '+u.v+(u.size?' · '+Math.max(1,Math.round(u.size/1048576))+' MB':''):'You have version '+vShow(NEWS[0].v);$('updh').textContent=app?'New app file':'Version '+vShow(u.v)+' is here';
   $('updl').innerHTML=(u.notes.length?u.notes:[app?'New phone features that only an app file can bring.':'New things for Ember are ready.']).map(x=>'<li>'+esc(x)+'</li>').join('');
   $('updp').textContent=app?'Android may ask you to confirm, then the app closes: open it again. Your log, Ember and cinders stay.':'Takes a second. Your log, Ember and cinders stay.';
   $('updgo').textContent=app?'Install now':'Update now';$('updgo').disabled=false;$('updno').hidden=false;
@@ -7501,14 +7503,14 @@ if(LUP){
 }
 // The row in the settings looks right away and says what came of it, so nobody has to guess why no update shows up
 let updRun=false,updMsg='';
-function updRow(){$('updcks').textContent=updMsg||'You have version '+NEWS[0].v;$('updck').disabled=updRun}
+function updRow(){$('updcks').textContent=updMsg||'You have version '+vShow(NEWS[0].v);$('updck').disabled=updRun}
 async function updLook(){
-  if(updRun)return;updRun=true;updMsg='Looking…';updRow();SFX.play('tab');const slow=setTimeout(()=>{updMsg='Still busy. New files can take a minute';updRow()},5000);let r='You have the newest version ('+NEWS[0].v+')';
+  if(updRun)return;updRun=true;updMsg='Looking…';updRow();SFX.play('tab');const slow=setTimeout(()=>{updMsg='Still busy. New files can take a minute';updRow()},5000);let r='You have the newest version ('+vShow(NEWS[0].v)+')';
   try{
     if(LUP){const st=await(typeof LUP.check==='function'?LUP.check():LUP.status());luShow(st);if(st&&!vnum(st.pending)){if(st.error)r='Couldn’t reach the website. Check your internet and tap again ('+String(st.error).slice(0,70)+')';else{appT=0;await appCheck()}}}
     else if(!navigator.onLine)r='You’re offline';else{try{sessionStorage.removeItem('ember.tried')}catch(e){}await webCheck()}
   }catch(e){r='Couldn’t look for updates. Tap to try again'}
-  clearTimeout(slow);updRun=false;updMsg=r;if(UPD){updMsg=UPD.kind==='app'?'A new app file is ready':'Version '+UPD.v+' is ready';if($('set').open){$('set').close();updOpen()}}updRow()}
+  clearTimeout(slow);updRun=false;updMsg=r;if(UPD){updMsg=UPD.kind==='app'?'A new app file is ready':'Version '+vShow(UPD.v)+' is ready';if($('set').open){$('set').close();updOpen()}}updRow()}
 $('updck').addEventListener('click',updLook);
 updCheck();setInterval(updCheck,18e5);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')updCheck()});
