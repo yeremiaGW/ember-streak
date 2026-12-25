@@ -353,6 +353,7 @@ function fig({beat=0,fold=0,ph=0,eyes='open',len=1,sweep=-1,wear='',crown=1,ball
     if(eyes==='closed')put(x,ey+2,2,1,'#c9a86a');
     else if(eyes==='glare'){put(x,ey+1,2,2,E);g.set(s?x+2:x-1,ey,GLD);g.set(s?x+1:x,ey,GLD)}
     else if(eyes==='burn'){put(x,ey-1,2,4,W);put(s?x+2:x-1,ey-1,1,2,'#8fdcff');g.set(s?x+3:x-2,ey-2,'#8fdcff')}
+    else if(eyes==='wink'&&s){put(x,ey+2,3,1,E);g.set(x+2,ey+1,GLD)}
     else{put(x,ey,2,3,E);g.set(x+(s?0:1),ey+2,GLD)}}
   // gem at the throat
   g.lay(g.poly(g.mask(),[[C-2.6,C+9],[C,C+6.2],[C+2.6,C+9],[C,C+12.4]]),INKL,FOUR[Math.floor(ph*.25)%4]);g.set(C-1,C+8,W);
@@ -370,7 +371,6 @@ const motes=(g,t,n,k=1)=>{const Q=mc||PR;const R=rng(31);for(let i=0;i<n;i++){co
 const feather=(g,x,y,a,k)=>{const d=cos(a),e=sin(a);for(let i=-2;i<=2;i++){g.set(x+d*i,y+e*i,i>0?k:mix(k,W,.5));if(Math.abs(i)<2)g.set(x+d*i-e,y+e*i+d,mix(k,INKL,.3))}};
 const plume=(g,u,n=9)=>{const R=rng(17);for(let i=0;i<n;i++){const x=28+(R()-.5)*50,y=-6+u*(30+R()*34)+R()*8;if(y<GR+3)feather(g,x+sin(u*9+i)*3,y,sin(u*8+i)*.9,FEA[1+i%6])}};
 const rings=(g,r,w=3)=>{for(let j=0;j<PR.length;j++)for(let a=0;a<tau;a+=.02){const R=r-j*w/2;if(R>1)g.set(28+cos(a)*R,29+sin(a)*R,PR[j])}};
-const shield=(g,k)=>{const r=25;for(let y=0;y<S;y++)for(let x=0;x<S;x++){const X=x-27.5,Y=y-27.5,D=Math.hypot(X,Y);if(D>r)continue;const q=Y/4.4,row=Math.round(q),o=(row%2)*2.6,cx=Math.round((X-o)/5.2)*5.2+o,cy=row*4.4,dx=Math.abs(X-cx),dy=Math.abs(Y-cy),edge=Math.max(dx,dx*.5+dy*.87)>2.1,hit=Math.abs(D-k*30)<4.5;if(D>r-1.2)g.set(x,y,mix(BG,'#8fdcff',1-k*.8));else if(edge&&hit)g.set(x,y,D<k*30?'#8fdcff':W)}};
 const spiral=(g,k,n=46)=>{for(let i=0;i<n;i++){const u=(i/n+k)%1,r=30*(1-u)**1.2+3,a=i*2.4+u*5+k*3;g.rect(28+cos(a)*r,30+sin(a)*r*.8,u>.6?1:2,u>.6?1:2,PR[i%6])}};
 const cracks=(g,k)=>{const R=rng(23);for(let i=0;i<11;i++){let a=i/11*tau+R()*.3,x=28,y=29;for(let d=0;d<34*k;d++){a+=(R()-.5)*.5;x+=cos(a);y+=sin(a);g.set(x,y,d<20*k?W:PR[i%6]);if(d<9*k)g.set(x+1,y,W)}}};
 const solid=k=>()=>k;
@@ -397,10 +397,94 @@ const feed=[
  (g)=>{g.c.fill('#ffe9a6');g.bg='#ffe9a6';FX.lines(g,W,20,61,28,29,14);put(g,{beat:1.5},{},28,30,1.1,1.08,solid('#5a1f6e'))},
  ...rep(6,(g,t,o,k)=>{base(g,t,o,{hr:21+3*(1-k),mo:24});rings(g,8+k*34,2);put(g,{beat:1.5-k*1.5,ph:t,eyes:k<.6?'burn':'open',sweep:k,wear:o.wear},{},28,30,1.06-k*.06,1.06-k*.06)}),
  ...hold(4,(g,t,o)=>{base(g,t,o,{mo:20});put(g,{beat:t*.4,ph:t,wear:o.wear})})];
-const tap=[
- (g,t,o)=>{base(g,t,o);put(g,{beat:t*.4,ph:t,eyes:'glare',wear:o.wear});shield(g,.08)},
- ...rep(5,(g,t,o,k)=>{base(g,t,o);put(g,{beat:t*.4,ph:t,eyes:'glare',wear:o.wear});shield(g,.25+k*.7)}),
- ...hold(3,(g,t,o)=>{base(g,t,o);put(g,{beat:t*.4,ph:t,eyes:'glare',wear:o.wear})})];
+// ---- what the taps share
+const by4=(x,y)=>(BY4[(y&3)<<2|x&3]+.5)/16,h1=n=>{const v=sin(n*12.9898)*43758.5453;return v-Math.floor(v)},LN=['sun','run','gym','swim'],ez=k=>k<.5?2*k*k:1-(2-2*k)**2/2,SW=S+2*MX,TY=158,TH=288;
+// Ember in front of all this. z: its size, or how wide and how high. At .9 and at SMALL its eyes keep all their dots. E: the edges around it, from the inside out
+const SMALL=[.74,.78],front=(g,f,z=1,y=30,E=[],tint=null)=>{const q=new G(SW,112,MX,40),[zx,zy]=[z,z].flat(),c=q.c,see=new Uint8Array(c.length);place(q,fig(f),28,y,zx,zy,tint);let L=[];for(let n=0;n<c.length;n++)if(c[n]){L.push(n);see[n]=1}const all=L,put=n=>{if(!see[n]){see[n]=1;L.push(n)}};
+  for(const k of E){const M=L;L=[];for(let i=0;i<M.length;i++){const n=M[i];put(n-1);put(n+1);put(n-SW);put(n+SW)}for(let i=0;i<L.length;i++)g.set(L[i]%SW-MX,(L[i]/SW|0)-40,k)}for(let i=0;i<all.length;i++){const n=all[i];g.set(n%SW-MX,(n/SW|0)-40,c[n])}},EDG=[INKL,W];
+// a cold Ember folds its wings again at the end
+const tired=(o,k)=>o.heat?0:.85*k;
+// ---- a tap: one beat of its wings lifts it off the ground
+const gust=(g,u)=>{for(let j=0;j<6;j++)for(const s of [-1,1]){const x=9+u*48+(j%3)*8,y=GR+3-j*3.1*(1+u*.9),L=(17-j*1.5)*(1-u*.6);for(let d=0;d<L;d++)if(u<.85)g.set(28+s*(x+d),y-sin(d*.16+j)*1.4-u*3,d>L*.65?W:FOUR[j%4])}};
+const wave=(g,R,w)=>{const n=Math.ceil(R*7);for(let i=0;i<n;i++){const a=i/n*tau,k=FOUR[Math.floor(i/n*4)];if(w<1&&(i>>2)%3===2)continue;for(let d=0;d<Math.max(1,w);d++){const y=GR+4+sin(a)*(R-d*2.4)*.24;g.rect(28+cos(a)*(R-d*2.4),y,2,1,d?k:w>2?W:k)}}};
+// feathers that were blown off and come down again
+const down=(g,u,n,x0,y0)=>{for(let j=0;j<n;j++){const s=j%2?1:-1,v=1-(1-Math.min(1,u*1.5))**2,x=x0+s*(12+v*(14+h1(j)*32)),y=y0-6-h1(j+4)*14*v+u*u*(46+h1(j+8)*24)+sin(u*8+j)*1.5;if(y<GR+3&&u<.97)feather(g,x+sin(u*9+j*2)*3,y,sin(u*8+j*1.7)*.9+(s<0?PI:0),FEA[1+j%6])}};
+const tap=rep(12,(g,t,o,k,i)=>{if(i>10){idle(g,t,o,o.heat);return}const Y=[31.4,32.4,22,18,17,17,18.5,22,27,31.6,30.6][i],f=[-.45,-.68,.34,.46,.12,-.3,-.16,.1,.22,.05,0][i],s=[[1.03,.96],[1.1,.88],[.9,1.16],[.94,1.08],[1,1],[1,1],[1,1],[1,1],[.97,1.04],[1.08,.92],[1,1]][i],u=(i-2)/8;
+ base(g,t,o,{gk:i>1&&i<9?1.12:1});if(i<2){const R=[34,20][i];for(let a=0;a<tau;a+=.03)if(Math.floor(a*9)%3)g.set(28+cos(a)*R,GR+4+sin(a)*R*.24,FOUR[Math.floor(a/tau*4)])}
+ if(i>1&&i<8){wave(g,8+(i-2)*12,[4,3,2,1.4,.8,.6][i-2]);gust(g,(i-2)/6)}if(i===9)wave(g,17,1);if(i===10)wave(g,25,.6);if(i>1)down(g,u,9,28,24);
+ put(g,{beat:i<2?-1.5:1.2,ph:t,fold:f+tired(o,(i-8)/2.6*(i>8)),len:[1,.9,1.12,1.12,1.1,1.1,1.08,1.06,1.05,1,1.05][i],eyes:i<1?'glare':i<9?'burn':o.heat?'glare':'closed',sweep:i>1&&i<6?(i-2)/3:-1,wear:o.wear},{},28,Y,s[0],s[1],i===2?c=>mix(c,W,.25):null)});
+// ---- the second tap: it opens a wheel of feathers, and every one of them carries a small dark sun like its own
+// FT: the colours of a feather: its edge, its middle line, its dark stripes, itself, and the last three once more while light runs over it
+const FT=[k=>mix(k,INKL,.72),k=>mix(k,W,.45),k=>mix(k,INKL,.28),k=>k,k=>mix(k,W,.7),k=>mix(k,'#b8a0d8',.4),k=>mix(k,W,.4)].map(f=>FEA.map(f));
+// FAN: where they stand: how far from the one in the middle (in degrees), and how far out its sun is. The wheel is higher than it is wide, so that a phone shows all of it. It hands back where the suns are: every second one as long as it is so narrow that they would lie on each other
+const FAN=[[0,33],[17,32.6],[34,31.2],[51.5,28.8],[70,26.4],[90,25.2],[111,25.4]];
+const wheel=(g,t,open,len,lit)=>{const A=[],L=[],I=[],hw=Math.tan(Math.max(PI*.1*open,.03)/2),R=38*len;for(let j=-6;j<7;j++){const [a,l]=FAN[Math.abs(j)];A.push(Math.sign(j)*(a*PI/180*open+sin(t*.3+Math.abs(j)*.8)*.012));L.push((l+5)*len-5);I.push(lit(j))}
+ for(let y=Math.floor(29-R);y<GR+4;y++)for(let x=Math.floor(28-R);x<28+R;x++){const X=x+.5-28,Y=y+.5-29,r=Math.sqrt(X*X+Y*Y);if(r<5)continue;const a=Math.atan2(X,-Y);let j=0,da=9;for(let n=0;n<13;n++){const d=a-A[n];if(Math.abs(d)<Math.abs(da)){da=d;j=n}}if(da>.6||da<-.6)continue;const u=r*cos(da),av=Math.abs(r*sin(da)),l=L[j];
+  if(u>l)continue;const w=Math.min(1.6+u*.055,Math.max(.7,r*hw));if(av>=w+.8)continue;const m=cl(Math.floor(u/(l-3)*8+((u*.9+av*.8)%3<1?.45:0)),0,7),k=av>w-.35?0:av<.6?1:(u-av*1.1+60)%3<1?2:3;g.set(x,y,FT[k&&I[j]>.6?k+3:k][m])}
+ return A.map((a,j)=>[28+Math.round(sin(a)*L[j]),29-Math.round(cos(a)*L[j]),I[j],FOUR[(j+2)%4]]).filter((_,j)=>open>.4||j%2===0)};
+// a small sun with a star of one path in it. q: how much light runs over it, k: its size
+const suns=(g,P,k)=>{for(const [x,y,q,c] of P)for(let b=-5.5;b<6;b++)for(let a=-5.5;a<6;a++){const u=Math.abs(a),v=Math.abs(b),e=Math.sqrt(a*a+b*b)/k;if(e<5.3)g.set(x+a,y+b,u<1&&v<1?k<.7?c:W:u+v<2.6*k?c:e<3.4?'#1b0c2c':e<4.45?q>.5?W:'#ffc24f':q>.2?'#ffe9a6':'#7a2a1c')}};
+const tap2=rep(22,(g,t,o,k,i)=>{if(i>19){idle(g,t,o,o.heat);return}const op=[0,0,0,.3,.68,1.09,1.02,1,1,1,1,1,1,1,1,.88,.58,.26,0,0][i],ln=[0,0,0,1,1,1.05,1.01,1,1,1,1,1,1,1,1.05,1,1,.98,0,0][i],Y=[31.6,31,29.6,28.6,28,27.4,27.6,28,28.2,28.4,28.4,28.2,28,27.8,27,28,28.8,29.6,30.4,30.2][i],z=(i-6)/7*16-8;
+ base(g,t,o,{gk:1+.15*sin(cl(k*1.1)*PI)});if(i>3&&i<9)wave(g,6+(i-4)*11,[3,3,2,1,.6][i-4]);const P=ln?wheel(g,t,op,ln,j=>i===5?1:i===14?.45:i>5&&i<14?Math.max(0,1-Math.abs(j-z)/2.2):0):[],big=op<.4?op*2:Math.min(1,op+.1);
+ if(i>4&&i<17)for(let j=0;j<26;j++){const u=((i-5)*.09+h1(j))%1,a=(h1(j+5)-.5)*PI*1.25,r=u*20;g.rect(28+sin(a)*(32+r),29-cos(a)*(38+r)+u*u*14,j%3?1:2,1,u<.4?W:FOUR[j%4])}
+ front(g,{beat:t*.4,ph:t,fold:[-.5,-.66,-.6,-.2,.15,.42,.4,.38,.36,.36,.36,.36,.36,.38,.42,.2,.05,-.2,-.35,-.1][i]+tired(o,(i-17)/2.6*(i>17)),len:1,eyes:i<2?'glare':i<6||i===14?'burn':i<14?'open':'glare',sweep:i===5||i===14?.5:-1,wear:o.wear},i<4?1-i*.03:i<16?.9:.88+(i-15)*.03,Y,i>0&&i<19?[INKL]:[],i===0?c=>mix(c,W,.2):null);suns(g,P,big)});
+// ---- the great move. The stars are only holes in the night: it burns away from them, and behind it is the place where every fire this Ember has ever been still burns
+const HT=Float32Array.from({length:4096},(_,i)=>h1(i*1.37+.5)),vn=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),u=x-i,v=y-j,s=u*u*(3-2*u),q=v*v*(3-2*v),h=(a,b)=>HT[(Math.imul(a,374761393)^Math.imul(b,668265263))>>>11&4095],a=h(i,j),b=h(i+1,j),c=h(i,j+1),d=h(i+1,j+1);return a+(b-a)*s+(c-a)*q+(a-b-c+d)*s*q};
+// where they stand, seen from Ember: first the four of level 50, last those of level 5. And smaller stars between them
+const HOST='-9,-42|13,-27|17,-55|-22,-17|25,-15|-9,-63|-23,5|22,5|-39,-42|36,-34|14,-77|-44,-4|35,-78|-33,-65|-11,-95|18,-106|-37,-96|46,7|49,-12|-9,-122|50,-58|-31,-121|-56,-84|10,-131|-9,-147|38,-102|29,-127|-56,-106|55,-79|-51,-23|-27,-152|52,-95'.split('|').map(p=>p.split(',').map(Number)),DUST='-66,94|66,94|0,72|66,-184|-66,42|-66,-184|20,-184|42,54|66,-144|-66,-144|-26,44|-30,92|30,92|10,38|-14,-184|66,32|38,-158|-50,68|-66,-56|-66,14|66,-34|-40,-176|66,66|66,-118|-42,24|34,30|12,-160|-24,68|-10,26|20,60|-6,94|42,-180|46,76|-58,-164|-44,-138|-66,-8|58,-164|-6,52|66,0|-46,48|46,-138|-66,-124|-66,-36|8,18|-8,-166|-22,-80|-33,-30|31,-38|3,-62|32,-3|-33,17|-17,23|18,21|-15,-31'.split('|').map(p=>p.split(',').map(Number)),HOLES=[...HOST,...DUST];
+// a drawing at half its size: of four dots the one that says most stays, and a dark edge around it makes it stand out from the light. X, Y, C: its dots
+const lum=c=>{const [r,q,b]=hex(c);return(r*.3+q*.59+b*.11)/255},half=g=>{const N=48,o=Array(N*N).fill(null),q=[],X=[],Y=[],C=[];for(let y=0;y<BW;y+=2)for(let x=0;x<BW;x+=2){q.length=0;for(let n=0;n<4;n++){const c=g.c[(y+(n>>1))*BW+x+(n&1)];if(c)q.push(c)}if(q.length<2)continue;let k=q[0],z=0;for(let a=0;a<q.length;a++){const l=lum(q[a]);let w=l<.12?.6:l*.5;for(let b=0;b<q.length;b++)if(q[b]===q[a])w++;if(w>z){z=w;k=q[a]}}o[(y/2+3)*N+x/2+3]=k}
+  for(let n=N;n<N*N-N;n++)if(!o[n]&&(o[n-1]||o[n+1]||o[n-N]||o[n+N])){X.push(n%N-26);Y.push((n/N|0)-26);C.push('#54203a')}for(let n=0;n<N*N;n++)if(o[n]){X.push(n%N-26);Y.push((n/N|0)-26);C.push(o[n])}return{X,Y,C}};
+// All of this is worked out once, a part of it with each of the first pictures. SPR: the earlier forms, their flames away from Ember. FAR: how far a dot is from the nearest hole. NV and HV: night and heaven
+const SPR=[],FAR=new Float32Array(SW*TH),NV=Array(SW*TH),HV=Array(SW*TH),CLO=new Map();let nn=0,hn=0;
+// heaven: light in all directions, and three rows of clouds below. It goes on for ever
+const cloud=x=>{let c=CLO.get(x);if(!c){const X=x+.5-28,w=(a,b,c,d,e)=>a-b*Math.abs(sin(X*c+d))-b*.5*Math.abs(sin(X*c*2.5+e));c=[w(22,6,.075,1.1,.4),w(37,8,.052,2.4,1.9),w(60,10,.041,.3,2.2)];CLO.set(x,c)}return c};
+const heaven=(X,Y)=>{const C=cloud(X),x=X+.5-28,y=Y+.5-29,a=y-C[0],b=y-C[1],c=y-C[2],o=by4(X+MX,Y+TY);if(c>0)return c<2?W:c<12?'#fffdf8':c<22+o*6?'#fbdcd8':'#dfaec8';if(b>0)return b<1.8?W:b<8?'#fff7ea':b<14+o*4?'#ffe0cc':'#f3b9ae';if(a>0)return a<1.6?W:a<6?'#ffeed2':a<11+o*3?'#ffdcb8':'#fbc49a';
+  const q=Math.atan2(y,x),z=cl(Math.floor(Math.sqrt(x*x+y*y)/62+(o-.5)*.7),0,3);return(sin(q*17+1)+sin(q*29+2.6)*.7>0?['#fffbe8','#fff3cf','#ffe9ad','#ffdd8c']:['#fff6da','#ffebb8','#ffdf97','#ffd078'])[z]};
+// rows from the middle outward, so that what is seen first is there first. a: rows of night, b: rows of heaven, c: earlier forms
+const row=n=>187+(n&1?-1:1)*(n+1>>1),brew=(a,b,c)=>{for(;nn<a&&nn<376;nn++){const Y=row(nn),y=Y-TY+.5-29;if(Y>=0&&Y<TH)for(let X=0;X<SW;X++){const x=X-MX+.5-28,v=vn(x*.035+3,y*.05+20)*.65+vn(x*.1,y*.13+4)*.35,q=by4(X,Y);NV[Y*SW+X]=v>.62+q*.12?'#1f0f3a':v>.5+q*.14?'#180a2e':'#100620'}}
+  for(;hn<b&&hn<376;hn++){const Y=row(hn),y=Y-TY+.5-29;if(Y<0||Y>=TH)continue;const LX=[],LY=[],LE=[];HOLES.forEach((p,n)=>{if(Math.abs(p[1]-y)<30){LX.push(p[0]);LY.push(p[1]);LE.push(n<32?0:3)}});for(let X=0;X<SW;X++){const n=Y*SW+X,x=X-MX+.5-28,o=by4(X,Y);let m=30;for(let i=0;i<LX.length;i++){const a=x-LX[i],b=y-LY[i],d=Math.sqrt(a*a+b*b)+LE[i];if(d<m)m=d}FAR[n]=m+(vn(x*.16+40,y*.16+9)-.5)*7+(vn(x*.5,y*.5+70)-.5)*3;
+    HV[n]=heaven(X-MX,Y-TY)}}
+  for(let n=SPR.length;n<Math.min(32,c);n++){const [x,y]=HOST[n];SPR.push(half(body(LN[n%4],9-(n>>2),{wind:Math.atan2(y,x),len:.9,ph:3,expr:'open'})))}},all=()=>brew(376,376,32);
+// at rest a little of it gets ready with every picture, so that the first time runs smoothly as well
+let wm=0;const warm=()=>{if(wm<66){wm++;brew(nn+12,hn+8,SPR.length+(wm&1))}};
+// the night, with holes in it. R: how far the holes have burned open. cool: they are closing again
+const EDGE=['#fffbe8','#ffd873','#ff8a2b','#d6331c','#6a1426'],HEAL=['#e8dcff','#a884ff','#6a34c4','#3d2a96','#22104a'];
+const night=(g,R,cool)=>{const n0=(TY-g.my)*SW,E=cool?HEAL:EDGE,at=(m,d)=>R>0&&d<5.4?d<1?E[0]:d<2.1?E[1]:d<3.3?E[2]:d<4.4?E[3]:E[4]:NV[m],turn=(v,n)=>(v=(v%(2*n)+2*n)%(2*n))<n?v:2*n-1-v;for(let n=0;n<g.c.length;n++){const m=n+n0,d=FAR[m]-R;g.c[n]=d<0?HV[m]:at(m,d)}
+  g.out=(x,y)=>{const m=turn(y+TY,TH)*SW+turn(x+MX,SW),d=FAR[m]-R;return d<0?heaven(x,y):at(m,d)}};
+const whole=(g,k)=>{g.c.fill(k);g.bg=k;g.all=1;g.mid=[28,29]};
+// the stars. n: how many of them are awake, l: how long the light is that falls through them, away from Ember. own: each in the colour of its fire
+const RAYC=['#fffbe8','#ffe9a6','#c9a25a','#6a4a4a','#33204a'];
+const starlit=(g,t,n,l,own)=>{HOLES.forEach(([x,y],j)=>{const big=j<32,X=28+x,Y=29+y,on=j<n,a=Math.atan2(y,x),c=cos(a),s=sin(a);if(on&&l>0){const L=l*(big?1:.6)*(.7+h1(j)*.6);for(let d=1;d<L;d+=.8){const v=d/L,k=RAYC[Math.min(4,Math.floor(v*5+(1-Math.min(1,l/20))))];if(big&&v<.4)g.rect(X+c*d-(l>60?1:0),Y+s*d,l>60?3:2,l>60?2:1,k);else g.set(X+c*d,Y+s*d,k)}}
+  const k=own&&big?PAL[LN[j%4]].l:on?W:'#b9a6d8';if(on||big||(t+j*7)%9){g.set(X,Y,k);if(big||on){const q=own?mix(k,'#100620',.35):on?'#ffe9a6':'#5b3a8c';g.set(X-1,Y,q);g.set(X+1,Y,q);g.set(X,Y-1,q);g.set(X,Y+1,q);if(on&&big&&(own||l>4))for(const e of [-2,2]){g.set(X+e,Y,'#ff9a3a');g.set(X,Y+e,'#ff9a3a')}}}})};
+// a round piece of that night comes out of its face, or goes back into it. Its rim burns in the four colours. How far it reaches (d) and how long its flames are (l) depends on the direction only, so no piece of it can come loose
+const iris=(g,t,R)=>{g.hard=1;const n0=(TY-g.my)*SW;for(let y=Math.max(-g.my,Math.floor(29-R-15));y<Math.min(g.h-g.my,29+R+15);y++)for(let x=-MX;x<S+MX;x++){const X=x+.5-28,Y=y+.5-29,r=Math.sqrt(X*X+Y*Y);if(r>R+15)continue;const n=(y+g.my)*SW+x+MX;if(r<R-3){g.c[n]=NV[n+n0];continue}const e=R/Math.max(r,1),z=Math.min(1,R/26),d=r-R-(vn(X*e*.2+t*.9+9,Y*e*.2-t*.7+9)-.4)*7*z,f=vn(X*e*.42-t*1.1+70,Y*e*.42+t*.6+70),l=2.2+f*f*8.5*z;if(d<0)g.c[n]=NV[n+n0];else if(d<l){const k=FOUR[Math.abs(X)>Math.abs(Y)?X>0?1:3:Y<0?0:2];g.c[n]=d<1.1?'#fff4dc':d<.7*l?k:mix(k,INKL,.5)}}
+  HOLES.forEach(([x,y],j)=>{if(Math.hypot(x,y)<R-3){g.set(28+x,29+y,j<32?W:'#b9a6d8');if(j<32)for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]])g.set(28+x+a,29+y+b,'#5b3a8c')}})};
+// the earlier forms. lit(j, distance): how high each of them blazes up just now. e: how far the light of each has come on its way to Ember. c: how close they have come themselves
+const stroke=(g,x,y,a,l,w,k)=>{const c=cos(a),s=sin(a);for(let d=0;d<l;d+=.8){const h=w*(1-d/l)**.7*(1+.16*sin(d*.7));for(let q=-h;q<=h;q+=.8)g.set(x+c*d-s*q,y+s*d+c*q,k)}};
+// one of them at X, Y. R: only as much of it as a hole of that size shows
+const dots=(g,j,X,Y,R=99)=>{const S=SPR[j];for(let n=0;n<S.C.length;n++){const a=S.X[n],b=S.Y[n];if(R>90||a*a+b*b<R*R)g.set(X+a,Y+b,S.C[n])}},through=(g,R)=>HOST.forEach(([x,y],j)=>dots(g,j,28+x,29+y,R));
+// All flames first, then the light, then all the forms, so that no flame lies over the face of another
+const host=(g,t,lit,e=0,c=1)=>{const H=HOST.map(([x0,y0],j)=>{const x=x0*c,y=y0*c,r=Math.hypot(x,y),q=lit(j,r),a=Math.atan2(y,x);return{r,q,a,P:PAL[LN[j%4]],X:28+x+cos(a)*q*1.2,Y:29+y+sin(a)*q*1.2+sin(t*.55+j*1.7)*.9}});
+  for(let j=31;j>=0;j--){const {q,a,P,X,Y}=H[j];if(q<=0)continue;const L=(16-(j>>2))*(.6+q)+q*14*h1(j+3);stroke(g,X,Y,a,L+5,6.4*(.55+.45*q)-(j>>2)*.3,P.o);for(const s of [-.42,.42])stroke(g,X,Y,a+s,L*.62,3.4,P.o);stroke(g,X,Y,a,L,4.2*(.55+.45*q)-(j>>2)*.2,P.l);stroke(g,X,Y,a,L*.7,2,'#fff4c8')}
+  if(e>0)for(let j=31;j>=0;j--){const {r,a,P}=H[j],l=(r-15)*Math.min(1,e);for(let d=0;d<l;d+=.7){const u=r-d,h=l-d<9?W:P.l;g.rect(28+cos(a)*u-1,29+sin(a)*u-1,2,2,h)}}
+  for(let j=31;j>=0;j--)dots(g,j,H[j].X,H[j].Y)};
+// sparks that rise through all of it
+const rise=(g,t,n)=>{for(let j=0;j<n;j++){const u=(t*(.012+h1(j)*.014)+h1(j+50))%1,x=28+(h1(j+9)-.5)*132+sin(t*.13+j)*3,y=122-u*280,k=['#ff8a2b','#ffc24f','#e8433a','#ff7a2b'][j%4];g.rect(x,y,1,j%3?1:2,k);if(j%4===0)g.set(x+1,y,k)}};
+const tap3=[
+ // the night in its face comes out and covers everything
+ ...rep(4,(g,t,o,k,i)=>{brew([68,104,170,250][i],[0,16,40,72][i],(i+1)*3);base(g,t,o,{gk:1-k*.8});iris(g,t,[20,33,47,60][i]);front(g,{beat:t*.4,ph:t,eyes:i<2?'glare':'closed',fold:[.12,.3,.42,.5][i],len:1.08-k*.2,wear:o.wear,sweep:i<3?i/2.2:-1},1,30+k,[],i?c=>mix(c,'#100620',k*.36):c=>mix(c,W,.3))}),
+ // it is quiet. Then light falls through the first star, and the next, and all of them
+ ...rep(7,(g,t,o,k,i)=>{brew(376,110+i*45,12+(i+1)*3);whole(g,'#100620');for(let n=0,m=(TY-g.my)*SW;n<g.c.length;n++)g.c[n]=NV[m+n];starlit(g,t,[0,4,11,22,99,99,0][i],[0,16,24,34,48,64,0][i]);front(g,{beat:1,ph:t*.4,eyes:i<6?'closed':'burn',fold:[.5,.5,.46,.42,.36,.3,.3][i],len:.88,wear:o.wear},1,31,[],c=>mix(c,'#100620',[.42,.34,.28,.2,.1,0,.2][i]))}),
+ // the night burns away
+ ...rep(5,(g,t,o,k,i)=>{all();whole(g,'#100620');const R=[1.6,4.6,8.6,13,18][i];night(g,R);if(i>1)host(g,t,()=>0);else through(g,R);front(g,{beat:1.5-k,ph:t,eyes:'burn',fold:lerp(.3,-.1,ez(k)),len:.95+k*.2,wear:o.wear},[1,.94,.9,SMALL,SMALL][i],30,i>1?EDG:[])}),
+ // every fire it has ever been. They blaze up one after another and give it their light, and it opens its wings
+ ...rep(12,(g,t,o,k,i)=>{all();whole(g,'#fff0c8');night(g,99);const p=6+i*28,z=i-8,q=z*26+6;rise(g,t,46);if(z>=0)for(let a=0;a<tau;a+=.9/q)for(let d=0;d<10;d++){const X=28+cos(a)*(q-d),Y=29+sin(a)*(q-d);if(Y<50)g.set(X,Y,FOUR[(d/2.6)|0])}
+  host(g,t,(j,r)=>i<5?Math.max(0,1-Math.abs(r-p)/30):i<9?1:i===9?.7:i===10?.35:0,i<5||i>8?0:(i-4)/2.6,[1,.99,.97,.95,.93,.92,.91,.91,.96,1.03,1.02,1][i]);front(g,{beat:t*.5,ph:t,eyes:'burn',wear:o.wear,fold:[-.1,-.14,-.2,-.28,-.36,-.44,-.5,-.52,.22,.12,0,.04][i],len:1.12+(z>=0?.4*(1-z/4):i>4?(i-4)*.05:0),sweep:i>4&&i<8?(i-4)/3.2:z>=0?z/3:-1},z===0?.9:SMALL,30,EDG)}),
+ // it closes again around each of them, and what is left is a star
+ ...rep(5,(g,t,o,k,i)=>{all();whole(g,'#100620');const R=[15,9.4,5,2,-9][i];night(g,R,1);if(i<4)through(g,R+1.5);else starlit(g,t,32,0,1);front(g,{beat:1,ph:t,eyes:i<3?'burn':i<4?'open':'wink',fold:.1,len:1.05,wear:o.wear},[SMALL,SMALL,.9,1,1][i],30,i<2?EDG:i<3?[INKL]:[])}),
+ // and the night goes back to where it came from
+ ...rep(5,(g,t,o,k,i)=>{if(i>2){if(i<4)plume(g,.8,7);idle(g,t,o,o.heat);return}brew(376,0,0);base(g,t,o,{gk:1});iris(g,t,[60,40,20][i]);front(g,{beat:t*.55,ph:t,eyes:!i?'wink':o.heat?'open':'closed',fold:tired(o,i/2.6),len:1.05,wear:o.wear},1,30)})];
 // becoming it: every earlier form passes by, folds into one light, and opens
 const ALL=[];for(const l of ['sun','run','gym','swim'])for(let f=2;f<10;f++)ALL.push([l,f]);ALL.unshift(['sun',0],['sun',1]);
 const dark0=(g,k)=>{const c=mix(BG,'#07040c',k);g.c.fill(c);g.bg=c};
@@ -419,12 +503,12 @@ const evolve=[
  ...rep(10,(g,t,o,k)=>{glow(g,1.25);rings(g,8+k*60,4);floor(g,t);halo(g,28,28,21+5*(1-k),t,2);plume(g,k*.6,14);gems(g,t,1.4-k*.4);put(g,{beat:1.5-k*1.5,ph:t,eyes:'burn',sweep:(k*2)%1,len:1.15-k*.13},{},28,30,1.14-k*.14,1.14-k*.14,k<.25?c=>mix(c,W,.5-k*2):null)}),
  ...rep(14,(g,t,o,k)=>{base(g,t,o,{mo:26});plume(g,.6+k*.4,14);put(g,{beat:t*.4,ph:t,eyes:k<.4?'glare':'open'})})];
 // standing still, by heat
-const idle=(g,t,o,h)=>{
+const idle=(g,t,o,h)=>{warm();
   if(h===0){floor(g,t*.3,.4);put(g,{fold:.85,beat:t*.12,ph:t*.3,len:.7},{},28,32+sin(t*.12)*.6,1,1,c=>mix(c,'#1c1420',.42));motes(g,t*.4,5,.6);return}
   if(h===1){if(!o.scene)glow(g,.7);floor(g,t*.6,.6);halo(g,28,28,20,t*.5);gems(g,t*.6,.92);put(g,{beat:t*.25,ph:t*.6,fold:.12,len:.85,eyes:'glare',wear:o.wear},{},28,30,1,1,c=>mix(c,'#1c1420',.2));motes(g,t*.6,7);return}
   const v=h===3?.55:.4,b=sin(t*v)*.7;base(g,t,o,{mo:h===3?26:14,gl:h===3?1.12:1});if(h===3){for(let i=0;i<2;i++){const r=((t*1.4+i*16)%32)+12;for(let a=0;a<tau;a+=.03)if(Math.floor(a*8+i)%2)g.set(28+cos(a)*r,29+sin(a)*r,mix(BG,PR[Math.floor(a/tau*6)],cl(1.3-r/36)))}plume(g,(t*.016)%1,5)}
   put(g,{beat:t*v,ph:t,len:h===3?1.08:1,eyes:t%31>28?'closed':h===3?'burn':'open',wear:o.wear,sweep:(t%46)/18<1?(t%46)/18:-1},{},28,30+b*.6)};
-const AN={strike,feed,evolve,tap};
+const AN={strike,feed,evolve,tap,tap2,tap3};
 // the levels just before it: one more light joins the stage each time
 const near=(g,n,t)=>{for(let i=0;i<n;i++){const X=[7,48,17,38][i]+Math.round(sin(t*.05+i)),w=3+i%2;for(let y=-MY;y<GR+1;y++)for(let x=-w;x<=w;x++)if((x+y+(t>>2))%2===0&&Math.abs(x)<=w-(y%7===0?1:0))g.set(X+x,y,mix(BG,FOUR[i],.2+.12*sin(t*.1+i)))}feather(g,28+sin(t*.09)*18,((t*.35)%60)-8,sin(t*.12),FEA[n])};
 // loose light over the whole screen, beyond the stage. k runs 0 to 1.
@@ -433,7 +517,7 @@ function sky(cx,w,h,ox,oy,k){cx.clearRect(0,0,w,h);const R=rng(3),far=Math.hypot
   const r=far*Math.min(1,k*2.2);if(k<.5)for(let j=0;j<6;j++)for(let a=0;a<tau;a+=1.4/Math.max(20,r)){const q=r-j*2;if(q>4){cx.globalAlpha=cl(1-k*2);px(ox+cos(a)*q,oy+sin(a)*q,1,PR[j])}}
   cx.globalAlpha=1;for(let i=0;i<54;i++){const s=.5+R()*.8,u=cl(k*1.25*s),X=R()*w+sin(u*9+i)*5,Y=-10+u*(h*(.5+R()*.8)+10),c=FEA[1+i%6],a=cl((1-k)*3);cx.globalAlpha=a;const q=sin(u*10+i)*.9;for(let d=-3;d<=3;d++)px(X+cos(q)*d,Y+sin(q)*d,1,d>0?c:mix(c,W,.5));for(let d=-1;d<=1;d++)px(X+cos(q)*d-sin(q),Y+sin(q)*d+cos(q),1,c)}
   for(let i=0;i<40;i++){const a=R()*tau,v=.3+R()*.7,d=far*v*(1-(1-cl(k*1.8))**2);cx.globalAlpha=cl(1-k*1.6);px(ox+cos(a)*d,oy+sin(a)*d,2,PR[i%6])}cx.globalAlpha=1}
-return{name:'Empyrean',fig,AN,idle,near,sky,tint(c){mc=c||null},skyAt:{strike:18,evolve:50}}})();
+return{name:'Empyrean',fig,AN,idle,near,sky,rm:(an,i)=>an==='tap3'?i<36?150:0:an==='tap'?i<11?70:0:an==='tap2'?i<20?70:0:0,tint(c){mc=c||null},skyAt:{strike:18,evolve:50}}})();
 // draws one moment. o: line, f, to (next form), heat, wear, t (clock), p (a pose from ANIM)
 function draw(o,R=0){const g=R?new G(S+2*MX,S+2*(MY+R),MX,MY+R):wide(),line=o.p&&o.p.ev&&o.toLine||o.line||'sun',{f=3,heat=2,wear='',t=0}=o,p=o.p,H=HEAT[p?2:heat],ff=p&&p.ev?(o.to??Math.min(9,f+1)):f,P=(EXT[line+ff]||{}).pal||(ff<2?PAL.sun:PAL[line]),sec=ff>6&&!(p&&p.so)?o.second||'':'',nk=p&&p.ev?0:o.marks||0;
  const bob=p?0:sin(t*.42*(heat===3?1.6:1))*(heat===0?o.zz?1.2:.4:1.4),q={x:33,y:H.y+bob*(o.zz?.5:1),s:o.zz?[1-bob*.022,1+bob*.03]:[1-bob*.012,1+bob*.012],w:UP+(p?0:sin(t*.3)*.08),l:H.l,e:o.zz?'zz':H.e||(!p&&t%26>23?'closed':'open'),m:H.m||'',hot:H.hot,...(p||{})};if(q.x===undefined)q.x=33;q.x+=1+(o.dx||0);if(o.near)SP[10].near(g,o.near,t);const r=spec(line,ff).r;if(!q.dv&&q.y+r*q.s[1]>GR+1)q.y=GR+1-r*q.s[1];
@@ -717,13 +801,13 @@ Object.assign(MV,(()=>{
 // o also takes toLine, spark (crumb colour), dx (moves it aside for a buddy) and near (the lights of levels 66 to 69).
 function stage(o){
   let g,R=0; // R: how many rows more there are above and below
-  if(o.last){const Q=SP[o.last];R=o.roomy&&Q.roomy||0;g=R?new G(S+2*MX,S+2*(MY+R),MX,MY+R):wide();Q.tint(o.spark);const A=o.an&&Q.AN[o.an];if(A)A[Math.min(A.length-1,o.i)](g,o.t||0,o);else Q.idle(g,o.t||0,o,o.heat)}else{R=o.roomy&&o.p?o.p.rm||22:0;g=draw(o,R)}
-  const b=[],n=g.bg?R:0;for(let y=n;y<g.h-n;y++)b.push(g.c.slice(y*g.w,y*g.w+g.w));b.mx=MX;b.my=MY+R-n;b.R=R-n;
-  const Z=o.last?R:Math.min(R,14);if(b.R)for(let y=0;y<Z;y++)for(let x=0;x<g.w;x++)if((BY4[(y&3)<<2|x&3]+.5)*Z>=y*16)b[y][x]=b[g.h-1-y][x]=null;
+  if(o.last){const Q=SP[o.last];R=Q.rm&&Q.rm(o.an,o.i)||o.roomy&&Q.roomy||0;g=R?new G(S+2*MX,R>60?R+MY+130:S+2*(MY+R),MX,MY+R):wide();Q.tint(o.spark);const A=o.an&&Q.AN[o.an];if(A)A[Math.min(A.length-1,o.i)](g,o.t||0,o);else Q.idle(g,o.t||0,o,o.heat)}else{R=o.roomy&&o.p?o.p.rm||22:0;g=draw(o,R)}
+  const b=[],n=g.bg&&!g.all?R:0;for(let y=n;y<g.h-n;y++)b.push(g.c.slice(y*g.w,y*g.w+g.w));b.mx=MX;b.my=MY+R-n;b.R=g.bg?0:Math.min(R,g.h-g.my-S-MY);if(g.mid)b.mid=g.mid;if(g.out)b.out=g.out;
+  const Z=o.last?R>60?26:R:Math.min(R,14);if(b.R&&!g.hard)for(let y=0;y<Z;y++)for(let x=0;x<g.w;x++)if((BY4[(y&3)<<2|x&3]+.5)*Z>=y*16)b[y][x]=b[g.h-1-y][x]=null;
   if(b.R&&!o.last)for(let y=0;y<b.length;y++)for(let x=0;x<14;x++)if((BY4[(y&3)<<2|x&3]+.5)*14>=x*16)b[y][x]=b[y][g.w-1-x]=null;
   if(g.bg)b.bg=g.bg;return b}
 // A still figure without ground or crumbs, for small pictures. ink draws it as a flat shape.
-Object.assign(LAST,{snd:{strike:'z_break',feed:'z_open',evolve:'z_theme',tap:'z_tap',xp:'z_xp',level:'z_level'},face:[16,12],land:2.06,wait:2900,edge:['#FF7A2B','#FFC24F','#D6336C','#4AB4FF']});
+Object.assign(LAST,{snd:{strike:'z_break',feed:'z_open',evolve:'z_theme',tap:'z_beat',tap2:'z_show',tap3:'z_every',xp:'z_xp',level:'z_level'},face:[16,12],land:2.06,wait:2900,back:{tap:84,tap2:78,tap3:100},hush:{tap3:[4,16]},bz:{tap:[6,194,60,640,30],tap2:[6,294,12,30,12,30,12,104,60,840,40],tap3:[6,994,18,102,14,466,110,690,80]},edge:['#FF7A2B','#FFC24F','#D6336C','#4AB4FF']});
 const TOPF=(()=>{
 const N0='#07051c',C=BC;
 const A1=['#ffffff','#fff6e7','#ffe2b5','#f0c57c','#c59f5a','#96653b','#6a3f2c'],A2=['#ffffff','#ebfaf9','#c4edf7','#94cfe8','#72a5cd','#567cb0','#3f5787'],A3=['#ffffff','#fff1f7','#ffd5ec','#fbaae0','#e474c5','#b54694'],A4=['#ffffff','#f9ffde','#e4f5bd','#c3d0ae','#a1ab8d','#808270'];
@@ -733,7 +817,7 @@ const rt=(p,a,x0,y0,k=1)=>p.map(([x,y])=>[x0+((x-x0)*cos(a)-(y-y0)*sin(a))*k,y0+
 const ZD=new Float32Array(BW*BW),ZI=new Int16Array(BW*BW),ZV=new Float32Array(BW*BW);
 const lf=(g,L,s,w,R,E,o={})=>{const n=L.length-1,Q=[],e=o.e??.95;let X0=BW,Y0=BW,X1=0,Y1=0;for(let i=0;i<=n;i++){const a=L[Math.max(0,i-1)],b=L[Math.min(n,i+1)],d=Math.hypot(b[0]-a[0],b[1]-a[1])||1,q=Math.max(.55,w(i/n)),x=C+s*L[i][0]+g.mx,y=C+L[i][1]+g.my;Q.push([x,y,-s*(b[1]-a[1])/d,(b[0]-a[0])/d,q]);X0=Math.min(X0,x-q-1);X1=Math.max(X1,x+q+1);Y0=Math.min(Y0,y-q-1);Y1=Math.max(Y1,y+q+1)}
   X0=cl(Math.floor(X0),0,BW-1);X1=cl(Math.ceil(X1),0,BW-1);Y0=cl(Math.floor(Y0),0,BW-1);Y1=cl(Math.ceil(Y1),0,BW-1);for(let y=Y0;y<=Y1;y++)ZD.fill(9,y*BW+X0,y*BW+X1+1);
-  for(let i=0;i<=n;i++){const [x,y,u,v,q]=Q[i],r=q+1.2,b1=Math.min(Y1,Math.ceil(y+r)),a1=Math.min(X1,Math.ceil(x+r));for(let b=Math.max(Y0,Math.floor(y-r));b<=b1;b++)for(let a=Math.max(X0,Math.floor(x-r));a<=a1;a++){const dx=a+.5-x,dy=b+.5-y,d=Math.hypot(dx,dy)-q,k=b*BW+a;if(d<ZD[k]){ZD[k]=d;ZI[k]=i;ZV[k]=(dx*u+dy*v)/Math.max(.8,q)}}}
+  for(let i=0;i<=n;i++){const [x,y,u,v,q]=Q[i],r=q+1.2,b1=Math.min(Y1,Math.ceil(y+r)),a1=Math.min(X1,Math.ceil(x+r));for(let b=Math.max(Y0,Math.floor(y-r));b<=b1;b++)for(let a=Math.max(X0,Math.floor(x-r));a<=a1;a++){const dx=a+.5-x,dy=b+.5-y,d=Math.sqrt(dx*dx+dy*dy)-q,k=b*BW+a;if(d<ZD[k]){ZD[k]=d;ZI[k]=i;ZV[k]=(dx*u+dy*v)/Math.max(.8,q)}}}
   for(let b=Y0;b<=Y1;b++)for(let a=X0;a<=X1;a++){const k=b*BW+a,d=ZD[k];if(d>e)continue;const t=ZI[k]/n,q=w(t);if(d>0){if(E&&(q>1.4&&t<.93||d<.6))g.c[k]=E;continue}const v=ZV[k];let c=R[cl(Math.round(t*(R.length-1)*(o.k||1)+(q<1.5?0:v>.42?1.1:v<-.55?-.7:0)+(o.j||0)),0,R.length-1)];if(o.v&&Math.abs(v)<.24&&q>1.7)c=mix(c,W,.55);if(o.b&&q>1.5&&((t*o.b+Math.abs(v)*.5)%1)<.16)c=mix(c,E||N0,.35);if(o.sw>=0&&Math.abs(t-o.sw)<.06)c=W;g.c[k]=c}};
 const lw=(a,m=.35,z=1.35)=>t=>Math.max(.3,a*(t<m?Math.sin(t/m*PI/2)*.7+.3:Math.cos((t-m)/(1-m)*PI/2)**z));
 const U1=[[[2.4,6],[9,5.4],[15,-.4],[17.4,-10],[14.4,-20],[7.8,-26.6]],[[2.6,7.6],[12,9.6],[22.4,5],[27.4,-6.6],[25.6,-20],[17.4,-32]],[[19,7.4],[26,6.6],[31.4,3],[36,-2.4]],[[25,0],[30,-4],[33,-10],[36,-17]],[[27,-12],[29.6,-18],[30.8,-24],[33.6,-30]]];
@@ -807,7 +891,81 @@ const feed=[
  ...rep(5,(g,t,o,k)=>{ba(g,t,o,{m:22});pf(g,{beat:t*.22,ph:t,eyes:'soft',wear:o.wear});bz(g,t)})];
 const tap=rep(14,(g,t,o,k,i)=>{ba(g,t,o);pf(g,{beat:t*.22,ph:t,eyes:k<.75?'soft':'open',wear:o.wear,m:i},28,30-sin(k*PI)*1.5);bz(g,t);const r=2+k*30,n=Math.ceil(r*6);for(let j=0;j<n;j++){const a=j/n*tau;if(((j>>2)+i)%3)g.set(28+cos(a)*r,25+sin(a)*r*.92,mix(BG,PX[Math.floor(j/n*7)],1-k*.75))}if(k<.35)c2(g,28,25,7*(1-k*2.4),A2[1])});
 const tap2=rep(20,(g,t,o,k)=>{const u=sin(k*PI),d=ez(cl(u*1.25));ba(g,t,o,{b:1+u});if(u>.5)b6(g,k*.8,7,63);pf(g,{fold:d*.95,beat:t*.2,ph:t,eyes:u>.45?'closed':'soft',wear:o.wear},28,30+d*4,1,1-d*.05);bz(g,t)});
-const tap3=rep(24,(g,t,o,k,i)=>{ba(g,t,o,{r:27});const n=Math.min(12,i*.72);for(let j=0;j<=n;j++){const a=-PI/2+j/12*tau,x=28+cos(a)*27,y=29+sin(a)*27,c=j%3?A2[1]:Q4[j/3%4];g.lay(g.disc(g.mask(),x,y,j===Math.floor(n)&&i<17?2.6:1.5),c,W,.9)}if(i>16){const q=(i-16)/7;for(let j=0;j<12;j++){const a=-PI/2+j/12*tau;for(let d=27*(1-q);d<27;d+=1.3)g.set(28+cos(a)*d,29+sin(a)*d,mix(BG,j%3?A2[1]:Q4[j/3%4],(1-q)*.9))}}pf(g,{beat:t*.22,ph:t,eyes:i>16&&i<22?'burn':'soft',sweep:i>16?(i-16)/7:-1,wear:o.wear});bz(g,t)});
+// ---- the great move. All the light of the sky runs into it, up to the brim. One last drop, and then its own light stands behind it: a window as large as the night
+const GL=[['#7a4206','#d08a18','#ffc83a','#fff3b8'],['#7a2008','#d2501a','#ff8a2b','#ffd4a0'],['#560818','#ae1430','#f0364a','#ffa0a0'],['#0c1c68','#1f4cc8','#3f92ff','#bdeaff'],['#2a0e58','#5c28b0','#9c54f0','#e4bcff'],['#04423e','#0c8470','#2fd0a0','#c4ffe4'],['#620c46','#b42c82','#fb70c8','#ffdcf2']],GD=['#120a2e','#1a1040'],STN=['#8a5a34','#d8a860','#ffe2b5','#fffaf0'],ARC=[0,1,2,6,4,3];
+const by4=(x,y)=>(BY4[(y&3)<<2|x&3]+.5)/16,h1=n=>{const v=sin(n*12.9898)*43758.5453;return v-Math.floor(v)};
+// what stands at every dot of the window: 0 nothing, 1 lead, 4 to 7 stone, 8 and up glass (its colour * 4 + its tone). Worked out once for every size k. G: which of its rings
+const WT={},wmk=k=>{if(WT[k])return WT[k];const R=Math.ceil(62*k),K=new Uint8Array(4*R*R),Q=new Uint8Array(4*R*R),wr=(q,n)=>((Math.round(q)%n)+n)%n,abs=Math.abs,hy=Math.hypot,s15=sin(PI/12),c15=cos(PI/12),z=1/k,l=k<1?.6*z:.8;
+  const pane=(r,a)=>{const ring=(p,q)=>r<p+l||r>q-l?1:r>q-1.1-l?6:r<p+1+l?4:5,gl=(c,t)=>8+c*4+t;
+    if(r<9.8)return gl(0,r<6?3:2);if(r<13.4)return ring(9.8,13.4);
+    // twelve petals in the four colours, and columns of stone between them
+    if(r<30.6){const q=a/(PI/6),j=wr(q,12),b=(q-Math.round(q))*PI/6,u=r*cos(b),w=r*sin(b),v=abs(w),c=24.2,R=5.3,d=u<c?(1.4+(R-1.4)*Math.min(1,(u-13)/(c-13))-v)*.97:R-hy(u-c,v);
+      if(d>0)return gl([0,3,2,1][j%4],hy(u-24.6,w+1.6)<1.3*z?3:d>2.7?2:d>1.1?1:0);if(30.6-r<l)return 1;const e=u*s15-v*c15;
+      if(e<1.05*z&&u<c+.6)return e<.1?5:6;return d>-l-.2?1:d>-l-1.3?5:gl(4,2)}
+    if(r<34.4)return ring(30.6,34.4);
+    // twelve roundels with a flower in each
+    if(r<47.4){const q=a/(PI/6)-.5,j=wr(q,12),b=(q-Math.round(q))*PI/6,X=r*cos(b)-40.9,Y=r*sin(b),e=hy(X,Y);
+      if(e<5.2){let m=9;for(const [p,s] of [[2.5,0],[-2.5,0],[0,2.5],[0,-2.5]])m=Math.min(m,hy(X-p,Y-s)-1.95);return e<1.2?gl(0,3):m<0?gl([6,0,5][j%3],2):gl([4,2,3][j%3],0)}
+      return e<5.2+l?1:e<6.3+l?(Y+X>0?5:6):e<6.3+2*l?1:r>40.9?gl(3,abs(r-40.9)>5?0:1):gl(4,abs(r-40.9)>5?0:1)}
+    if(r<50.4)return ring(47.4,50.4);
+    // and twenty-four small ones
+    if(r<58.8){const q=a/(PI/12),b=(q-Math.round(q))*PI/12,j=wr(q,24),X=r*cos(b),Y=abs(r*sin(b)),c=54.6,d=X<c?3.9-Y:3.9-hy(X-c,Y);return d>0?gl(ARC[j%6],d>1.9?2:1):d>-l?1:X<c+1?5:gl(3,0)}
+    return r<62?ring(58.8,62):0};
+  for(let y=-R,n=0;y<R;y++)for(let x=-R;x<R;x++,n++){const X=(x+.5)*z,Y=(y+.5)*z,r=hy(X,Y);K[n]=pane(r,Math.atan2(X,-Y));Q[n]=r<13.4?0:r<32.5?1:r<49?2:3}return WT[k]={R,K,Q}};
+// k: its size, on: how many of its rings are lit, p: a wave of light that runs outward through the glass, sw: a glint that crosses it. s: seen from further away
+const win=(g,k,on,p=-99,sw=-999,s=1)=>{const {R,K,Q}=wmk(k),N=Math.ceil(R*s);for(let y=-N;y<N;y++)for(let x=-N;x<N;x++){const X=Math.floor((x+.5)/s+R),Y=Math.floor((y+.5)/s+R);if(X<0||Y<0||X>=2*R||Y>=2*R)continue;const n=Y*2*R+X,q=K[n];if(!q)continue;const L=on-Q[n],lit=L>=1||L>0&&by4(x,y)<L,v=x+y*.6-sw,hi=lit&&(v>-5&&v<5||Math.abs(Math.sqrt(x*x+y*y)-p)<4.5);
+  g.set(28+x,29+y,q===1?N0:q<8?STN[Math.min(3,q-4+(hi?1:0))]:!lit?GD[q&1]:GL[(q>>2)-2][Math.min(3,(q&3)+(hi?1:0))])}};
+// the light it throws into the dark: a beam from each of the small panes. BMR: how far away a dot is, BMQ: which beam it is in (0 none), + 8 at its edges, BMW: how far from the line between two of them
+let BMR=null,BMQ,BMW;const bmk=()=>{if(BMR)return;BMR=new Float32Array(SW*288);BMQ=new Uint8Array(SW*288);BMW=new Float32Array(SW*288);for(let y=0,n=0;y<288;y++)for(let x=0;x<SW;x++,n++){const X=x-MX+.5-28,Y=y-158+.5-29,q=Math.atan2(X,-Y)/(PI/12),j=Math.round(q),b=Math.abs(q-j);BMR[n]=Math.sqrt(X*X+Y*Y);BMW[n]=.5-b;BMQ[n]=b>.36?0:1+ARC[((j%6)+6)%6]+(b>.24?8:0)}};
+// l: how far they reach, P: waves that run on through them
+const beams=(g,l,P)=>{bmk();for(let n=0,m=(158-g.my)*SW;n<g.c.length;n++){const r=BMR[n+m],q=BMQ[n+m];if(!q||r<61||r>l)continue;const x=n%SW,y=n/SW|0;let v=2.05-(r-61)/60-(q>7?.75:0)+(by4(x,y)-.5)*.9;for(let i=0;i<P.length;i++)if(r-P[i]<9&&P[i]-r<9)v+=.9;if(v>0)g.c[n]=GL[(q&7)-1][v>2?2:v|0]}
+  g.out=(x,y)=>{const X=x+.5-28,Y=y+.5-29,r=Math.sqrt(X*X+Y*Y);if(r>l||r>200)return N0;const q=Math.atan2(X,-Y)/(PI/12),j=Math.round(q),b=Math.abs(q-j),v=2.05-(r-61)/60-(b>.24?.75:0)+(by4(x,y)-.5)*.9+(P.some(p=>Math.abs(r-p)<9)?.9:0);return b>.36||v<=0?N0:GL[ARC[((j%6)+6)%6]][v>2?2:v|0]}};
+// Its arms make a cup. How wide that is at every height, and where it ends (X.y)
+const cup=(beat,fold)=>{const X=new Float32Array(70),a=(sin(beat)*.073+cos(beat)*.012)*(1-fold*.7),L=crv(rt(lp(U1[1],U0[1],fold),a,2.6,6));X.y=Math.ceil(L[L.length-1][1]);for(let i=1;i<L.length;i++)for(let y=Math.floor(Math.min(L[i][1],L[i-1][1]));y<=Math.max(L[i][1],L[i-1][1]);y++)if(y>-56&&y<14)X[y+56]=Math.max(X[y+56],L[i][0]);return X};
+// four rivers of light: where they fall in, and the way they come, two from the sides and two from high above. a, b: which part of the way is wet
+const RIV=[[10,-70,-84,-40,-80,-12,-56,4,-26],[19,-20,-176,-24,-112,-3,-64,15,-28],[37,76,-176,80,-112,59,-64,41,-28],[46,126,-84,96,-80,68,-56,52,-26]],RC=[2,0,3,1];
+let RIP=null;const rip=()=>RIP=RIP||RIV.map(P=>{const L=crv([[P[1],P[2]],[P[3],P[4]],[P[5],P[6]],[P[7],P[8]],[P[0],40]],12),Q={X:[],Y:[],D:[],l:0};for(let i=1;i<L.length;i++){const [x,y]=L[i-1],[p,q]=L[i],d=Math.hypot(p-x,q-y);for(let e=0;e<d;e++){Q.X.push(lerp(x,p,e/d));Q.Y.push(lerp(y,q,e/d));Q.D.push(Q.l+e)}Q.l+=d}return Q});
+// where each of them meets the line lv
+const land=lv=>rip().map(Q=>{let i=Q.X.length-1;while(i&&Q.Y[i]>lv)i--;return Q.X[i]});
+const river=(g,t,a,b,lv)=>rip().forEach((Q,j)=>{const C=GL[RC[j]],n=Q.X.length,e=Math.min(1,b)*n;for(let l=0;l<3;l++){const w=[2.9,2,.9][l],k=C[l+1];for(let i=Math.floor(n*a);i<e;i++){const y=Q.Y[i],d=Q.D[i];if(y>lv+1)break;if(l>1&&sin(d*.24-t*2.2+j*2)<-.5)continue;const x=Q.X[i]+sin(d*.045-t*.9+j)*1.4*Math.min(1,(Q.l-d)/60),z=w*Math.min(1,(b*n-i)/14+.3,(i-a*n)/16+.3);for(let q=Math.floor(y-z);q<y+z;q++)for(let p=Math.floor(x-z);p<x+z;p++)if((p+.5-x)*(p+.5-x)+(q+.5-y)*(q+.5-y)<z*z+.2&&(p>-27&&p<82||by4(p,q)*13<(p<28?p+40:95-p)))g.set(p,q,k)}}});
+// what has run into it, up to the line lv. F: where it is still falling in. Without that it is full, and stands higher than the rim. hot: just before it overflows with light
+const LQ=['#e8923a','#f5b04a','#ffc54e','#ffd873','#fff3c4',W],fill=(g,t,X,y0,lv,F,hot=0)=>{const top=y0+X.y+1,w0=X[Math.floor(X.y+1)+56]-.6;for(let y=Math.floor(Math.min(lv,top)-9);y<y0+10;y++){const w=y<top?w0:(X[Math.floor(y-y0)+56]||0)-1.4;for(let x=Math.ceil(28-w);x<28+w;x++){const u=(x+.5-28)/w0,s=!F?Math.abs(u)<1?top-6.5*Math.sqrt(1-u*u):-99:lv+sin(x*.42+t*.9)*.9,d=y+.5-s;if(d<0)continue;let k=d<1.1?W:d<2.4?'#fff3c4':null;
+  if(!k&&F)for(let j=0;j<4;j++){const e=Math.abs(x+.5-F[j]-sin(d*.3+t+j)*d*.12);if(e<3.4-d*.12){k=GL[RC[j]][e<1.4-d*.05?3:2];break}}
+  if(!k){const v=sin(x*.36+sin(y*.27+t*.35)*1.6)+sin(y*.42-t*.5+x*.11),q=(y-top)/44;k=LQ[hot+(v>1.15?4:v>.1-q?q<.62?3:1:q<.4?2:0)]}g.set(x,y,k)}}};
+// the stars come down, each along its own bow
+const stars=(g,i,lv)=>{for(let j=0;j<40;j++){const u=(i+1.6-h1(j)*8)/4.4;if(u<0||u>1.2)continue;const x0=-40+h1(j+70)*136,y0=-154+h1(j+140)*176,x1=28+(h1(j+30)-.5)*32,y1=Math.min(y0,-34)-6,x2=lerp(x0,x1,.55),X=m=>(1-m)*(1-m)*x0+2*(1-m)*m*x2+m*m*x1,Y=m=>(1-m)*(1-m)*y0+2*(1-m)*m*y1+m*m*lv,a=Math.max(0,u-.2),b=Math.min(1,u),n=4+Math.ceil(Math.hypot(X(b*b)-X(a*a),Y(b*b)-Y(a*a))*1.2);
+  for(let e=0;e<=n;e++){const q=e/n,v=lerp(a,b,q)**2;g.set(X(v),Y(v),q>.8?W:q>.45?A1[1+j%2]:Q4[j%4])}if(u<1){g.rect(X(b*b),Y(b*b),2,2,W);if(u<.3){const c=j%2?W:A2[1];g.set(x0-1,y0,c);g.set(x0+1,y0,c);g.set(x0,y0-1,c);g.set(x0,y0+1,c)}}}};
+// what is around it at rest, put into a picture that is much higher. b: how bright the light from above is, it fades out towards the top as it does at rest. o: with the four that circle around it
+const under=(g,t,o,e)=>{const q=g.my>MY+ROWS?new G(SW,S+2*(MY+ROWS),MX,MY+ROWS):g,n=(g.my-q.my)*SW,b=e.b;if(!o.scene){b0(q,1.12);b4(q,t,26,e.s)}b1(q,t,b);if(b>2){const A=mix(BG,A2[1],.1*b),B=mix(BG,A1[2],.1*b),A3=mix(A,'#fff0c4',.12*b-.2),B3=mix(B,'#ffcf7a',.12*b-.2);for(let i=0;i<q.c.length;i++)if(q.c[i]===A)q.c[i]=A3;else if(q.c[i]===B)q.c[i]=B3}
+  if(e.q>.1)b2(q,t,27,e.q);b3(q,t);b5(q,t,26);if(e.o)b9(q,t,false);if(q!==g)for(let i=0;i<q.c.length;i++)if(q.c[i]&&(i>=SW*26||by4(i%SW,i/SW|0)*26<(i/SW|0)))g.c[n+i]=q.c[i]};
+const hb=(t,o)=>t*(o.heat===3?.26:.2),hy=(t,o)=>30+sin(t*(o.heat===3?.2:.15))*1.1;
+// the glass once more, lying on the ground under everything: that light stays a little longer
+const carpet=(g,k)=>{const {R,K}=wmk(1);for(let y=-9;y<9;y++)for(let x=-37;x<37;x++){const q=K[Math.floor((y+.5)*3.45+R)*2*R+Math.floor((x+.5)*.84+R)];if(q>7&&Math.hypot(x+.5,(y+.5)*4.1)>14&&by4(x,y)<k&&!g.get(28+x,GR+8+y))g.set(28+x,GR+8+y,GL[(q>>2)-2][Math.min(2,1+(q&1))])}};
+const full=(g,k)=>{c1(g,0,k);g.all=1;g.mid=[28,29]};
+// a star with four points at its throat
+const gem=(g,y,l,k=A1[1])=>{for(let d=-l;d<=l;d++){const w=Math.abs(d)<l*.3?1:0,c=Math.abs(d)<l*.6?W:k;g.rect(28+d,y-w,1,1+w*2,c);if(Math.abs(d)<l*.7)g.rect(28-w,y+d,1+w*2,1,c)}};
+const tap3=[
+ // it opens its arms, and the sky begins to run
+ ...rep(11,(g,t,o,k,i)=>{const e=ez(cl(i/4)),f=-.1*e,b=hb(t,o),X=cup(b,f),y=lerp(hy(t,o),30+k*1.4,e),lv=lerp(41,y+X.y+1,cl((i-2)/8)**.85);under(g,t,o,{b:[6,8,7.4,7,6.4,5.8,5.2,4.6,3.8,2.8,1.6][i],q:1-k*1.2,s:1-k,o:i<2});
+  const F=land(lv);if(i>2)fill(g,t,X,y,lv,F);stars(g,i,Math.min(lv,4));river(g,t,cl((i-7.6)/2.4)**1.4,.22+i*.27,Math.min(lv,36));
+  if(i>2&&i<10)for(let j=0;j<18;j++){const a=h1(j+i*9)*PI,r=2+h1(j+i*5)*8;g.set(F[j%4]+cos(a)*r,lv-1-sin(a)*r,j%3?W:GL[RC[j%4]][3])}
+  pf(g,{fold:f,beat:b,ph:t,len:1.05,eyes:'closed',sweep:i<5?i/4:-1,wear:o.wear},28,y,1,1,i?null:c=>mix(c,W,.4));if(i<2)bz(g,t);if(i<3)gem(g,Math.round(y+10),[12,8,4][i])}),
+ // no light is left but this. The very last of it comes down on its own
+ ...rep(6,(g,t,o,k,i)=>{[bmk,()=>wmk(.72),()=>wmk(.86),()=>wmk(1),()=>wmk(.46)][i]?.();full(g,'#06041a');const y=31.4,X=cup(1,-.1),top=Math.round(y+X.y-5.5);for(let q=-46;q<GR+20;q++)for(let x=-36;x<92;x++){const d=Math.hypot(x+.5-28,(q+.5-11)*1.02),e=Math.hypot((x+.5-28)/42,(q+.5-GR-9)/8);if(e<1&&by4(x,q)>e)g.set(x,q,e<.45?'#7a4a3a':'#3a2246');else if(d<62&&by4(x,q)>(d-28)/34)g.set(x,q,d<39?'#251844':d<48?'#180f36':'#0f0926')}
+  fill(g,t*.2,X,y,-99,null,i>4?1:0);pf(g,{fold:-.1,beat:1,ph:t*.25,len:1.05,eyes:i<4?'closed':'soft',wear:o.wear},28,y);
+  const tip=[-96,-50,-22,-15][i];g.out=(x,q)=>i<3&&x>>1===14&&q<0?A2[4]:'#06041a';if(i<4)for(let q=-g.my;q<tip;q++)if(i<3||q>-70&&(q&3)>1)g.set(28,q,q>tip-24?A2[1]:A2[4]);if(i===2||i===3){g.rect(27,tip-1,3,3,W);g.set(28,tip-2,A2[1]);g.set(28,tip-3,A2[2]);g.set(27,tip+1,A2[3]);g.set(29,tip+1,A2[3])}if(i===3)c2(g,28,tip,5,A2[1]);
+  // the ring it makes, and the one drop that jumps up again
+  if(i===4){g.rect(26,top-1,5,1,W);g.rect(28,top-6,1,5,A2[1]);g.rect(27,top-8,3,2,W);for(const s of [-1,1]){g.rect(28+s*6-(s<0?2:0),top-1,3,1,W);g.set(28+s*8,top-3,A2[1]);g.set(28+s*5,top-4,W)}}if(i===5)for(const s of [-1,1])g.rect(28+s*13-(s<0?3:0),top,4,1,W)}),
+ // it has fallen
+ (g)=>{full(g,W);const {R,K}=wmk(1);bmk();for(let n=0,m=(158-g.my)*SW;n<g.c.length;n++){const r=BMR[n+m];if(r>65&&BMW[n+m]<(r-60)*.0021)g.c[n]=N0}
+  for(let y=-R,n=0;y<R;y++)for(let x=-R;x<R;x++,n++){const q=K[n];if(q===1||q===4)g.set(28+x,29+y,N0)}const f=fig({fold:-.08,beat:1.2,crown:1.15});for(const [a,b] of [[-2,0],[2,0],[0,-2],[0,2],[1,1],[-1,1],[1,-1],[-1,-1]])place(g,f,28+a,30+b,1.04,1.04,sol(W));place(g,f,28,30,1.04,1.04,sol(N0));for(const x of [-4,2])g.rect(28+x,28,3,4,W)},
+ // ring by ring the glass begins to burn, and it grows until it is larger than the night
+ ...rep(13,(g,t,o,k,i)=>{full(g,N0);const P=[(i-5)*24,(i-8)*24,(i-11)*24].filter(p=>p>=0);if(i>4)beams(g,[96,190,400][i-5]||400,P);win(g,[.72,.72,.72,.86,.86,1][i]||1,[1,2,2.5,3,3.5,4][i]||4,i<5?[-99,16,24,-99,40][i]:P.find(p=>p<70)??-99,i>6&&i<12?-60+(i-7)*32:-999);
+  pf(g,{fold:i<6?1:lerp(1,.74,ez(cl((i-6)/3))),beat:t*.2,ph:t,eyes:i<5?'closed':'burn',crown:1+.25*cl((i-4)/2),wear:o.wear},28,30-(i>4?1:0));if(i===1||i===3||i===5)gem(g,39,i+3)}),
+ // it takes the light back in, and only the ground still shows it
+ ...rep(7,(g,t,o,k,i)=>{const H=o.heat===3;if(i>3){idle(g,t,o,o.heat);carpet(g,[.5,.22,0][i-4]);return}if(!i){full(g,N0);win(g,.86,2.4);pf(g,{fold:.6,beat:hb(t,o),ph:t,eyes:'burn',wear:o.wear},28,29,1,1,c=>mix(c,W,.3));return}
+  carpet(g,[0,1,.85,.68][i]);under(g,t,o,{b:H?1.5:1,q:(i-1)/2,s:1,o:1});if(i<2)win(g,.46,4);
+  pf(g,{fold:[0,.3,.08,0][i]+(o.heat?0:[0,.1,.5,.85][i]),beat:hb(t,o),ph:t,len:H?1.05:1,eyes:o.heat||i<2?'burn':'closed',sweep:(i-1)/3,wear:o.wear},28,lerp(29,hy(t,o),i/3),1,1,i<2?c=>mix(c,W,.25):null);bz(g,t);gem(g,40,[0,12,7,4][i])})];
 const spin=rep(22,(g,t,o,k)=>{const a=ez(k)*tau*2,q=cos(a),s=Math.max(.1,Math.abs(q)),u=sin(k*PI);ba(g,t,o,{b:1+u*.8});for(let j=0;j<90;j++){const w=j/90,b=a*1.1-w*7,r=31-w*4,z=sin(b);if(z<0)g.set(28+cos(b)*r,46-w*52+z*5,mix(BG,PX[j%7],(1-w)*u))}pf(g,{beat:1.3*u+t*.1,ph:t,eyes:q<0?'none':'soft',wear:q>0?o.wear:'',len:1+u*.08},28,30-u*3,s,1);for(let j=0;j<90;j++){const w=j/90,b=a*1.1-w*7,r=31-w*4,z=sin(b);if(z>=0){g.set(28+cos(b)*r,46-w*52+z*5,mix(BG,PX[j%7],(1-w*.7)*u));if(j%4===0)g.set(28+cos(b)*r,45-w*52+z*5,mix(BG,W,(1-w)*u))}}if(k>.75)b6(g,(k-.75)*1.6,8,71);bz(g,t)});
 const greet=[...rep(14,(g,t,o,k)=>{const e=1-(1-k)**2;ba(g,t,o,{g:.4+k*.6,s:k,b:2.2-k,q:k,o:k,f:k});pf(g,{fold:1-e*.35,beat:t*.2,ph:t,eyes:'closed',wear:o.wear},28,30-(1-e)*46,1,1,k<.5?c=>mix(c,W,.5-k):null);b6(g,k*.5,8,91)}),...rep(9,(g,t,o,k)=>{ba(g,t,o,{b:1.2});b7(g,6+k*44,1.5);b6(g,.5+k*.4,8,91);pf(g,{fold:.65*(1-ez(k)),beat:t*.22,ph:t,eyes:k<.5?'closed':'soft',wear:o.wear,sweep:k});bz(g,t)}),...rep(6,(g,t,o,k)=>{ba(g,t,o);pf(g,{beat:t*.22,ph:t,eyes:'soft',wear:o.wear});bz(g,t)})];
 const L4=['sun','run','gym','swim'],P4=[[6,8],[50,8],[50,48],[6,48]];
@@ -838,7 +996,7 @@ function sky(cx,w,h,ox,oy,k){cx.clearRect(0,0,w,h);const R=rng(7),far=Math.hypot
   const z=Math.min(w,h)*.46*ez(cl(k*2.4)),al=cl((.86-k)*4)*.9;if(z>4){cx.globalAlpha=al;const n=Math.ceil(z*3);for(let i=0;i<n;i++){px(ox+cos(i/n*tau)*z,oy+sin(i/n*tau)*z,1,A2[2]);if((i>>2)%3)px(ox+cos(i/n*tau)*(z-4),oy+sin(i/n*tau)*(z-4),1,A1[3])}for(let i=0;i<48;i++){const a=i/48*tau+k*1.6,l=i%12?3:9;for(let d=0;d<l;d++)px(ox+cos(a)*(z+3+d),oy+sin(a)*(z+3+d),1,i%12?A2[2]:A2[1])}for(let i=0;i<4;i++){const a=i/4*tau-k*1.6+PI/4,x=ox+cos(a)*z,y=oy+sin(a)*z;for(let d=-5;d<=5;d++)for(let e=-5;e<=5;e++)if(Math.abs(d)+Math.abs(e)<6)px(x+d,y+e,1,Math.abs(d)+Math.abs(e)>4?A2[1]:Q4[i])}}
   for(let i=0;i<60;i++){const s=.45+R()*.7,u=cl(k*1.15*s+.02),X=R()*w+sin(u*8+i)*9,Y=-14+u*(h*(.6+R()*.8)+14),q=sin(u*8+i)*.9,c=i%4?A1[1+i%2]:A2[1],l=3+i%3;cx.globalAlpha=cl((1-k)*3.2);for(let d=-l;d<=l;d++)px(X+cos(q)*d,Y+sin(q)*d,1,d===l?A2[2]:d>0?A1[3]:W);for(let d=1-l;d<l-1;d++)px(X+cos(q)*d-sin(q),Y+sin(q)*d+cos(q),1,c)}
   for(let i=0;i<70;i++){const x=R()*w,y=h*(1.1-((k*(.5+R())+R())%1)*1.2),p=(sin(k*30*(.5+R())+i)+1)/2;cx.globalAlpha=cl((1-k)*2.4)*p;px(x,y,i%5?1:2,PX[i%7])}cx.globalAlpha=1}
-return{name:r13('Fnatenry'),fig,AN:{strike,feed,evolve,tap,tap2,tap3,spin,greet},idle,near,sky,tint(c){mc=c||null},skyAt:{strike:13,evolve:93,greet:14},snd:{strike:'y_break',feed:'y_open',evolve:'y_theme',tap:'y_tap',tap2:'y_bow',tap3:'y_chime',spin:'y_spin',greet:'y_greet',xp:'y_xp',level:'y_level'},face:[16,13],land:1.72,wait:2700,edge:Q4,cam:66,wide:71,roomy:ROWS,sm:{z:.7,len:.9,crown:.9},zy:28.5}})();
+return{name:r13('Fnatenry'),fig,AN:{strike,feed,evolve,tap,tap2,tap3,spin,greet},idle,near,sky,tint(c){mc=c||null},skyAt:{strike:13,evolve:93,greet:14},snd:{strike:'y_break',feed:'y_open',evolve:'y_theme',tap:'y_tap',tap2:'y_bow',tap3:'y_glass',spin:'y_spin',greet:'y_greet',xp:'y_xp',level:'y_level'},face:[16,13],land:1.72,wait:2700,edge:Q4,cam:66,wide:71,roomy:ROWS,back:{tap3:100},hush:{tap3:[11,17]},bz:{tap3:[6,1694,110,90,30,170,40,160,90]},rm:(an,i)=>an==='tap3'&&i<32?150:0,sm:{z:.7,len:.9,crown:.9},zy:28.5}})();
 const SP={10:TOPF,11:LAST};
 // a path form in the middle of a square that is big enough for all of it
 function portrait(line,f,ink,full){const b=body(line,f,{ph:2,flat:ink||!full?1:0}).c;let x0=BW,x1=0,y0=BW,y1=0;b.forEach((k,i)=>{if(k){const x=i%BW,y=i/BW|0;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}});

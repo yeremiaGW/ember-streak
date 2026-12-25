@@ -1,8 +1,9 @@
 // Berry Streak offline cache. Bump VERSION whenever any file below changes.
-const VERSION = 'berry-v9';
+const VERSION = 'berry-v10';
 // What the update pop-up says about this version: up to five short lines.
 const NOTES = [
-  'A small update behind the scenes. Everything stays where it was'
+  'Fixed: three workouts to track again, never a fourth one squeezed in',
+  'Every workout name fits its button'
 ];
 const FILES = [
   './', './index.html', './manifest.webmanifest',

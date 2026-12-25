@@ -521,7 +521,7 @@ header{padding-bottom:0}
 .sport .ty .k{font-size:12px;letter-spacing:-.02em;white-space:nowrap}
 .sport .nm{min-width:0}.sport h3.lg{font-size:17px}
 .sport .ty{width:100%;height:auto;min-height:46px;background:none;color:var(--pi);text-align:left;padding:0;border-radius:6px;display:flex;flex-direction:column;justify-content:center;font:inherit}.sport .ty u{font-weight:700;color:#A33A0C;text-underline-offset:3px;margin-right:5px}
-.lvs .chg{flex:0 0 auto;color:var(--o);border-style:dashed}.lvs button{padding:0 8px}
+.lvs .chg{color:var(--o);border-style:dashed}#lvsport button{flex:1 1 0;min-width:min-content;height:auto;min-height:44px;padding:4px 9px;line-height:1.1}#lvsport .chg{flex:0 0 auto}#lvsport .lw1{font-size:13px}#lvsport .lw2{font-size:12px}
 #pick{width:min(560px,100vw);max-width:none;height:min(860px,100dvh);max-height:none;padding:0;overflow:hidden;box-sizing:border-box;border-radius:18px}
 #pick[open]{display:flex;flex-direction:column}
 #pick>*{flex:none;margin-left:16px;margin-right:16px}
@@ -9110,7 +9110,7 @@ const lnote=m=>{$('lvnote').textContent=m};
 function renderLive(){if(TUTS)musicSync();
   const run=!!S,now=Date.now(),bpm=liveBpm(),mh=maxHR();
   const at=document.activeElement,ls=at&&at.closest&&at.closest('#lvsport')?at.dataset.ls||'pick':'';
-  $('lvsport').innerHTML=[...ROWS,lvSport].filter((x,i,a)=>a.indexOf(x)===i).map(id=>'<button type="button" data-ls="'+id+'" aria-pressed="'+(lvSport===id)+'"'+(run?' disabled':'')+'>'+TY[id].n+'</button>').join('')+'<button type="button" class="chg" data-pick aria-label="Choose another workout"'+(run?' disabled':'')+'>Change</button>';
+  $('lvsport').innerHTML=(ROWS.includes(lvSport)?ROWS:[...ROWS.slice(0,2),lvSport]).filter((x,i,a)=>a.indexOf(x)===i).map(id=>'<button type="button"'+(l=>l>13?' class="lw2"':l>11?' class="lw1"':'')(Math.max(...TY[id].n.split(/[ -]/).map(w=>w.length)))+' data-ls="'+id+'" aria-pressed="'+(lvSport===id)+'"'+(run?' disabled':'')+'>'+TY[id].n+'</button>').join('')+'<button type="button" class="chg" data-pick aria-label="Choose another workout"'+(run?' disabled':'')+'>Change</button>';
   if(ls){const e=$('lvsport').querySelector(ls==='pick'?'[data-pick]':'[data-ls="'+ls+'"]');if(e)e.focus({preventScroll:true})}
   $('lvtime').textContent=run?fmtT(now-S.start):'0:00';
   $('lvhr').textContent=bpm??'—';
@@ -10216,8 +10216,9 @@ if(WGP&&WGP.addListener)try{WGP.addListener('go',e=>wdgGo(e&&e.to))}catch(e){}
 
 // ---------- update log ----------
 // Newest first. PGV must be the number in sw.js. Each update adds one entry; it opens once by itself on phones that had an older version.
-const PGV=9;
+const PGV=10;
 const NEWSK='berry.news.v1',NEWS=[
+  {v:10,d:'25 Dec 2026',l:[['Fixed','Three workouts to track','When Berry had an idea for a workout, it squeezed in as a fourth button. Now there are always three, and every name fits its button.']]},
   {v:8,d:'24 Dec 2026',l:[['New','A brand-new Berry','She grows up like in a fairy tale: from a tiny seed to a queen, with a new gown at every step. Four flavours, 35 forms, all the way to level 70.'],
    ['New','Once upon a time','The story of Berry as a little storybook, with a waltz of its own. Read it again any time in Settings, under Help.'],
    ['New','375 looks to dress up','Bows, tiaras, wings, trails, scenes and little friends, all drawn just for Berry. 219 are in the shop, the rest come from achievements and secrets.'],
@@ -10232,7 +10233,7 @@ const NEWSK='berry.news.v1',NEWS=[
   {v:6,d:'20 Dec 2026',l:[['New','Share cards and videos','A picture or a short film of your week or month with Berry on it.'],['New','Quests and streak freezes','Three little quests every Monday, and a freeze for the week that just didn’t work out.']]}
 ];
 // Version 9 is a surprise: the log only tells about it once Ember has been here, and it never pops up for it.
-function tgNews(){if(!TG.n||NEWS[0].v>8)return;NEWS.unshift({v:9,d:'25 Dec 2026',l:[['New','Ember comes to visit','Ember lands on Berry’s meadow in the outfit it wears that day, says a few words and stays. Send Berry over the same way: tap Together on Today, or the pink bow.'],['New','What they do together','Tap Ember while it is here: a greeting, marshmallows, a flower crown and a night light. Every visit brings another one.'],['New','The bridge','Every week you both reach your goal adds one of twelve parts and pays 100 petals. A missed week takes nothing away.'],['New','Three gifts','A comet pin, Little Ember as a friend, and the bridge as a scene. Only the two of you can earn them.']]});try{if(+localStorage.getItem(NEWSK)===8)localStorage.setItem(NEWSK,9)}catch(e){}}
+function tgNews(){if(!TG.n||NEWS.some(n=>n.v===9))return;NEWS.splice(NEWS.findIndex(n=>n.v<9),0,{v:9,d:'25 Dec 2026',l:[['New','Ember comes to visit','Ember lands on Berry’s meadow in the outfit it wears that day, says a few words and stays. Send Berry over the same way: tap Together on Today, or the pink bow.'],['New','What they do together','Tap Ember while it is here: a greeting, marshmallows, a flower crown and a night light. Every visit brings another one.'],['New','The bridge','Every week you both reach your goal adds one of twelve parts and pays 100 petals. A missed week takes nothing away.'],['New','Three gifts','A comet pin, Little Ember as a friend, and the bridge as a scene. Only the two of you can earn them.']]});try{if(+localStorage.getItem(NEWSK)===8)localStorage.setItem(NEWSK,9)}catch(e){}}
 tgNews();
 let NEWSW=null; // what was seen before, while the log is open by itself
 const newsSeen=()=>{try{localStorage.setItem(NEWSK,NEWS[0].v)}catch(e){}};

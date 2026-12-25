@@ -162,6 +162,8 @@ const ovTop=()=>{const [c]=ovEl();if(!c.showPopover||c.matches(':popover-open'))
 // everything behind it in other colours: impact frames, and grey while time stands still
 let FI=null;const tint=f=>{if(!FI){if(!f)return;FI=document.createElement('div');FI.id='fofi';FI.setAttribute('aria-hidden','true');document.body.append(FI)}FI.style.display=f?'block':'none';FI.style.webkitBackdropFilter=FI.style.backdropFilter=f||''};const HOT1='grayscale(1) invert(1) contrast(3)',HOT2='grayscale(1) contrast(3)',GREY='grayscale(1) contrast(1.12) brightness(.8)';
 const CSS=`.foback{background:#f1ede2!important;color:#1a1620!important}#fofi{position:fixed;inset:0;z-index:29;pointer-events:none;display:none}#fov:popover-open{margin:0;padding:0;border:0;background:none;inset:0 auto auto 0;overflow:visible}
+.forb #tabs{background:none;border-color:transparent}
+.forw #ember{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;border-radius:0!important}.forw .hero{background:none;border-color:transparent}.forr .hero{overflow:visible}.forw header,.forw #tabs{position:relative;z-index:3}
 #fov{position:fixed;left:0;top:0;pointer-events:none;image-rendering:pixelated;display:none;view-transition-name:fov}
 ::view-transition-old(fov){display:none}::view-transition-new(fov){animation:none}::view-transition-group(fov){animation:none;z-index:9}
 .fovt::view-transition-group(root){animation:fovt 3s linear}@keyframes fovt{from{opacity:1}to{opacity:1}}.fovt::view-transition-old(root),.fovt::view-transition-new(root){animation:none;mix-blend-mode:normal;height:100%;width:100%}.fovt::view-transition-image-pair(root){isolation:auto}
@@ -171,8 +173,10 @@ const CSS=`.foback{background:#f1ede2!important;color:#1a1620!important}#fofi{po
 // ---------- from tab to tab ----------
 // Both pages at once is something only the browser can do (view transitions). Without it the change happens behind a curtain in the visitor's own cloth
 const VT=!!document.startViewTransition;
-function both(id,go,ms,fn){const R=document.documentElement,off=()=>{R.classList.remove('fovt','fo-'+id);for(const v of ['--vt','--va','--vb'])R.style.removeProperty(v);ovOff()};R.classList.add('fovt','fo-'+id);ovShow(ovG(),60);let T;try{T=document.startViewTransition(go)}catch(e){off();go();return}
-  T.ready.then(()=>film(ms,fn,()=>{try{T.skipTransition()}catch(e){}}),()=>{});T.finished.then(off,off)}
+// Two quick taps: the second change can begin before the first one was ready. Then only the last one (VTN) may clear the screen, and whatever ends a change also ends its film
+let VTN=0;
+function both(id,go,ms,fn){const R=document.documentElement,me=++VTN,off=()=>{if(me!==VTN)return;R.classList.remove('fovt','fo-'+id);for(const v of ['--vt','--va','--vb'])R.style.removeProperty(v);ovOff()};R.classList.add('fovt','fo-'+id);ovShow(ovG(),60);let T,F=null;try{T=document.startViewTransition(go)}catch(e){off();go();return}
+  T.ready.then(()=>{if(me===VTN)F=film(ms,fn,()=>{F=null;try{T.skipTransition()}catch(e){}})},()=>{});const end=()=>{if(F)F.stop();off()};T.finished.then(end,end)}
 function curtain(go,tex,ms=620){let did=false;const sw=()=>{if(!did){did=true;go()}},[,w,h]=ovEl();film(ms,u=>{const g=grid(w,h),a=u<.45?u/.45:u<.55?1:1-(u-.55)/.45;if(u>=.45)sw();g.all((x,y)=>a>bay(x,y)*.7+hx((x>>2)*7+(y>>2)*131)*.3?tex(x,y):null);ovShow(g,60)},()=>{sw();ovOff()})}
 // everything outside of what ok says, as one path in points: rows of cells joined into boxes
 function pathOf(w,h,ok){let s='';for(let y=0;y<h;y++){let a=-1;for(let x=0;x<=w;x++){const v=x<w&&ok(x,y);if(v&&a<0)a=x;else if(!v&&a>=0){s+='M'+a*3+' '+y*3+'h'+(x-a)*3+'v3h'+(a-x)*3+'z';a=-1}}}return s}
@@ -233,6 +237,83 @@ function save(go,k){if(!X.FN||X.FN.id!=='r'||X.reduce||RUN&&!RUN.soft||!(X.on('r
  ovShow(grid(w,h),60);ovTop();$('log').addEventListener('click',skip,true);X.SFX.play('fo_rev');let done=false;
  film(1500,(u,f)=>{const n=f*.86,g=grid(w,h);for(let j=0;j<230;j++){const s=hx(j*3)*13,u=cl((n-s)/9);if(n<s-10||u>=1)continue;const v=1-u,a=-PI*(hx(j*5)*1.16-.08),r=(26+hx(j*7)*250)*v**1.25,x=x0+cos(a)*r*.62+sin(v*5+j)*3*v,y=y0+sin(a)*r,z=1+floor(hx(j*11)*2.6),c=['#d81f18','#ff5a3a','#f1ede2','#ff8a2b','#ffd873'][j%5];for(let d=0;d<8*(.3+v);d++){const q=1+d*.018;g.set(x0+(x-x0)*q,y0+(y-y0)*q,mix(c,'#0b0b0b',d/12))}g.rect(x,y,z,z,c)}
   const p=cl((n-14)/4)*(1-cl((n-19)/5));if(p>0)for(let a=0;a<TAU;a+=.01){const r=(1-p)*46+6;if(floor(a*26)%4)g.set(x0+cos(a)*r*1.5,y0+sin(a)*r,'#ff5a3a')}ovShow(g,60);if(n>=19&&!done){done=true;b.textContent='Saved. You were great.';b.classList.add('foback');X.buzz(40)}},()=>{$('log').removeEventListener('click',skip,true);b.classList.remove('foback');b.textContent=was;ovOff();go()});return true}
+// ---------- a tap reaches out of the picture ----------
+// From Nobody's form on, a tap on Ember changes the app itself. What a form does stands here in REACH, or in its COMET.SP[f].reach: {tap,tap2,tap3}, called 24 times a second with r while the move runs:
+// n: the picture of the move with its fraction, N: how many there are, w, h: the screen in cells of three points, x, y: Ember's middle in them, u: one pixel of Ember in them, low: where the tab bar begins, at(a,b): a place of Ember's stage, g: an empty grid over everything.
+// P: the parts of the app you can see. e, x, y: their middle, W, H: their size, d: how far from Ember, i: their place counted from Ember outwards, o: from top to bottom (both 0 to 1), k: a number of their own.
+// put(p,x,y,turn,size,light): where a part is now, in cells from its own place. open(p,q): only the middle of it is there (q 0 to 1). shade(k): how much of the shadow under the cards is left, bar(on): the ground of the tab bar, face(a,b,k): nothing stays over Ember's face (a, b: where it is on the stage, k: how far around it), tint(f): everything in other colours, snd(name,o).
+// In a wide window Ember's picture has a frame. COMET.SP[f].win = {tap3:[4,25]} says from which picture to which one it breaks out of it and fills the window.
+// It ends with true. Nothing of it stays: a finger that is not on Ember (its picture may fill the screen, so the distance counts), a key, another tab, a window, an error or a dark screen, and the app is back where it was.
+let RC=null;const wait4=fn=>{if(!RC)return false;RC.then=fn;return true};
+// called before every picture of Ember: out of its frame, or back into it. The canvas gets its size at once, so nothing is painted twice
+const grow=v=>{const q=RC&&v.an===RC.an&&!X.wldOn()&&RC.win,on=!!q&&v.an.i>=q[0]&&v.an.i<=q[1];if(on===!!v.big)return;v.big=on;document.documentElement.classList.toggle('forw',on);const r=v.cv.getBoundingClientRect(),d=devicePixelRatio||1;v.cv.width=max(1,round(r.width*d));v.cv.height=max(1,round(r.height*d))};
+// on a phone: how large a pixel of Ember is while its picture fills the screen, so that 87 of them fit side by side
+const wide4=U=>{const v=X.VIEWS[0];return RC&&v.an===RC.an?max(1,min(U,floor(v.cv.width/87))):U};
+const REACH={},RPART='header>*,.hero .stage>:not(canvas),.hero>.lvrow>*,.hero>.btns>*,#f4>*,.hero>:not(.stage):not(.lvrow):not(.btns):not(#f4),main>:not(.hero),#tabs>*';
+let REAT=0;addEventListener('click',e=>{if(e.detail&&performance.now()-REAT<700){REAT=0;e.stopPropagation();e.preventDefault()}},true);
+function reach(an){
+  const v=X.VIEWS[0],cv=v.cv,f=X.E.f,S=X.COMET.SP[f],fn=f>11&&(S&&S.reach||REACH[f]||{})[an.id],N=fn&&S.AN[an.id].length;
+  if(!fn||X.reduce||X.UI.four<2||X.CURT!=='today'||X.wldFull()||busy()||document.querySelector('dialog[open]')||!cv.getClientRects().length)return;
+  const [,w,h]=ovEl(),R=document.documentElement,sh=$('wshade'),y0=scrollY,had=[],P=[],fixed=getComputedStyle($('tabs')).position==='fixed',KEEP=['translate','rotate','scale','filter','visibility','willChange','clipPath'];
+  for(const e of document.querySelectorAll(RPART)){if(had.some(q=>q.contains(e)))continue;const q=e.getBoundingClientRect(),c=getComputedStyle(e);if(q.width<4||q.height<4||q.bottom<-20||q.top>innerHeight+20||c.visibility==='hidden'||c.opacity==='0')continue;had.push(e);
+    // cards that have come in are held by the end of their own animation. It isn't needed any more
+    for(const a of e.getAnimations())if(a.playState==='finished')a.cancel();
+    const m=c.transform==='none'?null:new DOMMatrixReadOnly(c.transform);P.push({e,x:(q.left+q.width/2)/3,Y:(q.top+q.height/2)/3,y:0,W:q.width/3,H:q.height/3,fix:fixed&&!!e.closest('#tabs'),hot:e.id==='logbtn'||e.getAttribute('aria-selected')==='true',mx:m?m.m41:0,my:m?m.m42:0,was:KEEP.map(k=>e.style[k])})}
+  if(!P.length)return;for(let q=cv;q;q=q.parentElement)for(const a of q.getAnimations())if(a.playState==='finished')a.cancel();
+  const rank=(k,fn)=>P.slice().sort((a,b)=>fn(a)-fn(b)).forEach((p,i)=>{p[k]=P.length>1?i/(P.length-1):0}),[ex,ey]=at(34,27),u0=at(35,27)[0]-ex;
+  P.forEach((p,i)=>{p.y=p.Y;p.d=hypot(p.x-ex,p.y-ey);p.k=hx(i*7+3);p.e.style.willChange='transform'});rank('i',p=>p.d);rank('o',p=>p.y*4+p.x*.05);
+  const low=fixed?$('tabs').getBoundingClientRect().top/3:h+9;let g=null,drawn=false,last=-1,t=performance.now(),dt=100;const r={N,w,h,P,at,low,n:0,x:ex,y:ey,u:1,get g(){return g||(g=grid(w,h))},snd:(n,o)=>X.SFX.play(n,o),tint,
+    put(p,x=0,y=0,turn=0,size=1,light=1){const s=p.e.style,a=turn*PI/180,c=cos(a)*size,q=sin(a)*size;s.translate=(x*3+p.mx-p.mx*c+p.my*q).toFixed(1)+'px '+(y*3+p.my-p.mx*q-p.my*c).toFixed(1)+'px';s.rotate=turn?turn.toFixed(1)+'deg':'none';s.scale=size===1?'none':max(.002,size).toFixed(3);s.visibility=light<.02?'hidden':'';s.filter=light>.98||light<.02?'':'opacity('+light.toFixed(2)+')'},
+    open(p,q){const a=round(p.W/2*(1-q))*3,b=round(p.H/2*(1-q))*3;p.e.style.clipPath=q>=1?'':'inset('+b+'px '+a+'px)'},
+    shade(k){sh.style.opacity=k>=1?'':max(0,k).toFixed(2)},bar(on){R.classList.toggle('forb',!on)},
+    face(a,b,k=10.4){if(!g)return;const R4=k*r.u,[p,q]=at(a,b),x0=max(0,floor(p-R4)),y0=max(0,floor(q-R4));for(let y=y0;y<min(h,q+R4+1);y++)for(let x=x0;x<min(w,p+R4+1);x++)if(hypot(x+.5-p,y+.5-q)<R4)g.c[y*g.w+x]=null}};
+  if(y0>0)scrollTo({top:0,behavior:'smooth'});
+  const stop=e=>{if(e.type==='pointerdown'){const on=(q,u)=>hypot(e.clientX/3-q[0],e.clientY/3-q[1])<min(30*u,60);if(e.target===cv&&(on(at(34,27),r.u)||on([ex,ey],u0)))return;REAT=performance.now()}if(RC)RC.stop()},EV=['pointerdown','wheel','keydown','resize'];
+  RC=film(9e3,()=>{const now=performance.now(),run=v.an===an,i=run?an.i:N;if(X.CURT!=='today'||X.wldFull()||v.an&&!run||!run&&last<N-1&&last>=0)return true;
+    if(i!==last){if(last>0&&i===last+1)dt=lerp(dt,cl(now-t,70,190),.3);last=i;t=now}const q=(now-t)/dt;r.n=max(0,i-1+(run?min(1,q):q));
+    const up=(y0-scrollY)/3;for(const p of P)p.y=p.fix?p.Y:p.Y+up;[r.x,r.y]=at(34,27);r.u=at(35,27)[0]-r.x;
+    const done=fn(r);if(g){ovShow(g);g=null;drawn=true}else if(drawn){ovOff();drawn=false}return done===true||r.n>N+14},
+   ()=>{for(const n of EV)removeEventListener(n,stop,true);for(const p of P)KEEP.forEach((k,i)=>{p.e.style[k]=p.was[i]});sh.style.opacity='';R.classList.remove('forb','forr');tint('');ovOff();const then=RC&&RC.then;RC=null;if(v.big){grow(v);X.drawEmber()}if(then)then()});
+  if(RC){RC.an=an;R.classList.add('forr');RC.win=(S.win||WINS[f]||{})[an.id]}
+  if(RC)for(const n of EV)addEventListener(n,stop,{capture:true,passive:true})}
+// a line of light from one point to another, bright at its head
+const ray=(g,x0,y0,x1,y1,c=['#ffffff','#b8a8ff','#6a4ae0','#2a1c66'])=>{const n=max(1,ceil(max(abs(x1-x0),abs(y1-y0))));for(let i=n;i>=0;i--)g.set(lerp(x0,x1,i/n),lerp(y0,y1,i/n),c[min(c.length-1,floor(i/n*c.length))])};
+const HOT=['#ffffff','#ffd873','#ff8a2b','#a8320f'];
+// a window opens where a part of the app belongs: first a piece of the sky inside Nobody, then the part itself. k: 0 to 1
+function window4(r,p,k,t){const g=r.g,q=out(k*1.7),z=out(k*1.7-.55),x0=round(p.x-p.W/2*q),x1=round(p.x+p.W/2*q),y0=round(p.y-p.H/2*q),y1=round(p.y+p.H/2*q),a0=round(p.x-p.W/2*z),a1=round(p.x+p.W/2*z),b0=round(p.y-p.H/2*z),b1=round(p.y+p.H/2*z);r.put(p);r.open(p,q);
+  for(let y=y0;y<(p.fix?y1:min(y1,r.low));y++)for(let x=x0;x<x1;x++){const rim=x<x0+1||y<y0+1||x>=x1-1||y>=y1-1;if(z>0&&x>=a0&&x<a1&&y>=b0&&y<b1)continue;g.set(x,y,rim?p.hot?'#ffd873':'#ffffff':h2(x*3+1,y*5+2)>.985?'#ffffff':h2(x,y+9)>.975?'#6f7fd0':'#05030f')}}
+const WINS={12:{tap3:[4,25]}};
+REACH[12]={
+ // Nobody lifts Ember, and for as long as that lasts nothing in the app weighs anything
+ tap(r){const {n,P}=r,up=ez((n-1.5)/4)*(1-ez((n-11)/2.6)),hit=n>13?Math.exp(-(n-13)*.9)*cos((n-13)*2.6):0;for(const p of P){const s=sin(n*.5+p.k*TAU),c=cos(n*.38+p.k*9);r.put(p,up*(c*2.2+(p.x-r.x)*.03),-up*min(4+p.k*7+s*1.6,max(1.5,p.y-p.H/2-2))+hit*1.6,up*(p.W>60?s*1.6:s*7),1+up*.03)}
+  if(n>=13&&n<16.5)for(const p of P){if(p.W<40)continue;const g=r.g,b=p.y+p.H/2+1;for(let j=0;j<p.W*.5;j++){const q=hx(j*3+p.k*99),u=(n-13)/3.4,x=p.x+(q-.5)*p.W*(1+u*.12),y=b-sin(cl(u*1.1)*PI)*(1+hx(j*7)*6);if(hx(j*11)>u*.95)g.set(x,y,q>.6?'#ffffff':'#8f9fe0')}}
+  return n>18},
+ // it steps out, waves, and the whole app waves back
+ tap2(r){const {n,P}=r,k=ez((n-8.6)/2)*(1-ez((n-16.4)/2.4));for(const p of P){const a=sin(n*1.5-p.i*4.6)*k;r.put(p,a*.8,-abs(a)*2.2,a*(p.W>60?2.6:p.W>30?6:13),1+abs(a)*.02)}return n>20},
+ // the hole in the flame swallows the app, and then there is nothing but a few stars. Somebody opens their arms: every part of the app is a star now and circles around Ember. One after another they fly home and open
+ tap3(r){const {n,P,w,h}=r,K=P.length,go=n<14?ez((n-.4)/4):1-ez((n-24)/5),HX=lerp(40,29,go),HY=lerp(27,33,go),[x,y]=r.at(HX,HY),[X0,Y0]=r.at(lerp(24,29,ez((n-1)/3)),lerp(29,31,ez((n-1)/3))),S0=19.4,ST=.36,FLY=2.5,OPEN=2.2,when=p=>S0+p.o*(K-1)*min(ST,7.6/(K-1));r.shade(n<14?1-ez((n-1.2)/3.6):ez((n-25.5)/4));r.bar(n<4.6||P.some(p=>p.fix&&n>when(p)+FLY));
+  if(n<7){const g=r.g;let c=-1;
+   // light goes in from everywhere
+   for(let j=0;j<46;j++){const s=hx(j*3)*5-.3,u=(n-s)/1.9;if(u<0||u>=1)continue;const a=j*2.399+u*.9,l=(1-u*u)*(44+hx(j*7)*h*.5),L=6+u*20;if(l<9)continue;ray(g,X0+cos(a)*l*.75,Y0+sin(a)*l,X0+cos(a+.05)*(l+L)*.75,Y0+sin(a+.05)*(l+L),j%5?undefined:HOT)}
+   for(const p of P){const s=w>h&&p.W>100?p.i*.7:.7+p.i*3.1,u=(n-s)/2.3,dx=X0-p.x,dy=Y0-p.y,l=hypot(dx,dy)||1,way=v=>{const e=v**2.1,b=sin(v*PI)*min(l*.3,26);return[dx*e-dy/l*b,dy*e+dx/l*b]};
+    if(u<0){const q=ez(n/.8)*(.5+p.k*.5),z=max(0,1+u*1.4),j=floor(n*2.4);r.put(p,dx/l*(q*1.6+z*z*5)+(hx(j+p.k*50)-.5)*q,dy/l*(q*1.6+z*z*5)+(hx(j+p.k*70)-.5)*q,(p.k-.5)*q*(p.W>60?3:9)+z*z*(p.W>60?5:14));continue}
+    if(u>=1){r.put(p,dx,dy,0,.01,0);continue}
+    c=max(c,p.i);const [a,b]=way(u);r.put(p,a,b,(p.W>60?150:320)*u**1.7,(1-u**1.25)*.97+.03,u>.93||u>.6&&hypot(p.x+a-x,p.y+b-y)<9.4*r.u?0:1);
+    // three lines show the way it takes
+    if(u>.12)for(const q of [-.36,0,.36]){let f=null;for(let i=0;i<8;i++){const v=u-.03-i*.045;if(v<=0)break;const [d,e]=way(v),m=q*(1-v**1.25);const X1=p.x+d+(abs(dy)>abs(dx)?m*p.W:0),Y1=p.y+e+(abs(dy)>abs(dx)?0:m*p.H);if(f)ray(g,f[0],f[1],X1,Y1,[(p.hot?HOT:['#ffffff','#b8a8ff','#6a4ae0','#2a1c66'])[min(3,i>>1)]]);f=[X1,Y1]}}}
+   r.face(HX,HY);const q=floor(c*(K-1));if(c>=0&&q!==r.q){r.q=q;if(q%2===0||q===K-1)r.snd('fo_in',{i:cl(q/K)})}return}
+  if(n<11.9){for(const p of P)r.put(p,0,0,0,.01,0);return}
+  // where a star is on its way around Ember. Those behind are hidden by whoever holds them
+  const big=cl(r.u/1.53,.8,2.6),wide=min(w*.42,37*r.u),ring=(p,m)=>{const a=p.i*TAU*(K-1)/K+(m-12)*.5,z=sin(a),q=out((m-11.9)/2.4);return[x+cos(a)*wide*q,y+(z*17+cos(a)*7)*q*big,z]},g=r.g;let l4=-1;
+  if(n<27)for(let j=0;j<150;j++){const a=j/150*TAU+n*.1,z=sin(a),q=out((n-11.9)/2.4);if(j%3===2||z<0&&abs(cos(a)*wide)<16*r.u||hx(j*3)<(n-19)/7)continue;g.rect(round(x+cos(a)*wide*q),round(y+(z*17+cos(a)*7)*q*big),round(big),round(big),z>0?'#8f7cf0':'#3a2a90')}
+  for(const p of [...P].sort((a,b)=>ring(a,n)[2]-ring(b,n)[2])){const s=when(p),u=(n-s)/FLY,C=p.hot?HOT:undefined;
+   if(u>=1){const k=(n-s-FLY)/OPEN;l4=max(l4,p.o);if(k<1){window4(r,p,k,n);if(k<.45)star(g,p.x,p.y,round(9*(1-k*2)),'#ffffff',p.hot?'#ffd873':'#a9b6f4')}else{r.put(p);r.open(p,1)}continue}
+   r.put(p,0,0,0,.01,0);
+   if(u>0){const [a,b]=ring(p,s),way=v=>{const e=v*v*(3-2*v),t=sin(v*PI);return[lerp(a,p.x,e)+(a-x)*.5*t,lerp(b,p.y,e)-t*14]};let f=null;for(let i=0;i<11;i++){const v=u-i*.035;if(v<0)break;const q=way(v);if(f)ray(g,f[0],f[1],q[0],q[1],[(C||['#ffffff','#d8c8ff','#8f7cf0','#3a2a90'])[min(3,floor(i/3))]]);f=q}const q=way(u);star(g,q[0],q[1],5,'#ffffff',p.hot?'#ffd873':'#a9b6f4');continue}
+   const [a,b,z]=ring(p,n);if(z<-.05&&abs(a-x)<16*r.u)continue;for(let i=1;i<9;i++){const [c,d]=ring(p,n-i*.09);g.set(c,d,i<3?p.hot?'#ffd873':'#d8c8ff':i<6?p.hot?'#ff8a2b':'#8f7cf0':'#3a2a90')}star(g,a,b,round((3.6+z*2.4+(hx(floor(n*2)+p.k*77)>.8?1.5:0))*big),'#ffffff',p.hot?'#ff8a2b':'#a9b6f4');if(z>-.2)g.rect(round(a-big),round(b-big),round(3*big),round(3*big),p.hot?'#ffe9a8':'#ffffff')}
+  r.face(HX,HY);
+  if(l4>=0){const q=floor(l4*(K-1)+.01);if(q!==r.l){r.l=q;r.snd('fo_put',{i:q})}}
+  return n>31}};
 // ---------- the other tabs ----------
 const mkEl=(tag,id,cls,html,put)=>{let e=$(id);if(!e){e=document.createElement(tag);e.id=id;if(cls)e.className=cls;if(html)e.innerHTML=html;put(e)}return e},hid4=id=>{const e=$(id);if(e)e.hidden=true};
 const train=()=>Object.keys(X.days).filter(k=>X.active(X.days[k])).sort(),main4=k=>{const q=X.parts(X.days[k]).sort((a,b)=>b[1]-a[1])[0];return q?[q[0],X.mins(X.days[k])]:null},gap4=(a,b)=>round((X.parse(b)-X.parse(a))/864e5);
@@ -369,6 +450,11 @@ const snd={
  fo_paper:(K,t,o)=>{if(o.i)K.tone(t,150,{to:90,d:.09,v:.3,type:'sine'});else{K.hiss(t,900,{to:4200,d:.22,v:.32,crush:1});K.hiss(t+.2,2600,{to:1200,d:.16,v:.2,crush:1});[62,65,69].forEach((n,i)=>ping(K,t+.34+i*.11,n,.1,1.2))}},
  // one more step: a star, an eye, a knot, a piece
  fo_new:(K,t,o)=>{const i=(o.i||1)-1;if(o.k==='n')ping(K,t,STARN[i],.16,1.6);else if(o.k==='a'){K.tone(t,N8(EYEN[i]),{to:N8(EYEN[i]+7),type:'sine',v:.2,d:.12});ping(K,t+.06,EYEN[i]+24,.08,.8)}else if(o.k==='b')pluck(K,t,KNOTN[i],.28);else{K.hiss(t,1800-R1(i)*900,{to:300,d:.12,v:.24,type:'lowpass',crush:1});ping(K,t+.04,GLASN[i],.12,1.1)}}};
+Object.assign(snd,{
+ // Nobody takes the app apart: one gulp after another, lower and lower. i: how much is gone already
+ fo_in:(K,t,o)=>{const i=o.i||0;K.hiss(t,2600-i*1500,{to:240,d:.17,v:.22,q:.9});K.tone(t,300-i*150,{to:70-i*26,d:.2,v:.3,type:'sine'})},
+ // and puts a part back: a soft knock, and a star
+ fo_put:(K,t,o)=>{const i=o.i||0;K.tone(t,150,{to:78,d:.07,v:.26,type:'sine'});ping(K,t,[62,65,69,72,74,77,81,84][i%8]+(i>15?12:0),.07,.7)}});
 const LV={fo_catch:2,fo_pull:2.2,fo_back:1.5,fo_tb:1.6,fo_ta:1.15,fo_tr:1.2,fo_new:1.2,fo_paper:1.4};
 Object.assign(snd,{
  fo_tap:(K,t)=>{K.tone(t,520,{to:760,d:.05,v:.12,type:'triangle'});K.hiss(t,2600,{d:.02,v:.14,q:2})},
@@ -871,4 +957,4 @@ let SKIPF=false;
 const SK={n:{p:['#ffffff','#8f9fe0','#1c1040','#c8ccff'],bg:'#05030c',ink:'#ffffff',dim:'#8f8ac0',h:'#c8ccff',e:'#c8ccff',ring:1,rc:(i,j,t)=>((i*7+t)%23<9?'#ffffff':'#8f9fe0'),edge(){}},a:{p:['#ffdf8a','#b8862e','#0a2a32','#4fe0e8'],bg:'#061a22',ink:'#f4fffb',dim:'#7fb0b4',h:'#ffdf8a',e:'#ffdf8a',ring:2,rc:(i,j)=>j?'#b8862e':'#ffdf8a',edge(){}},b:{p:['#a8f4ff','#ff8ae0','#1d0a30','#ffffff'],bg:'#0d0518',ink:'#fbeaff',dim:'#b494c8',h:'#ffb0ea',e:'#e0a8ff',ring:2,rc:(i,j,t)=>((i>>3)&1)?'#7af0ff':'#ff8ae0',edge(){}},r:{p:['#1a1620','#5a5446','#d4cdbd','#d81f18'],bg:'#f4f1e8',ink:'#1a1620',dim:'#6a6256',h:'#c01812',e:'#e8452f',flat:1,edge(){}},q:{p:['#8f9fe0','#3a4488','#10132a','#8f9fe0'],bg:'#06070f',ink:'#d8dcff',dim:'#8f9fe0',h:'#8f9fe0',e:'#8f9fe0',ring:1,rc:(i,j)=>(i>>1)&1?'#8f9fe0':'#3a4488',edge(){}}};
 const off=()=>{},start=()=>{setInterval(()=>{if(!document.hidden&&!X.reduce){rowT++;if(rowT%2||document.querySelector('dialog[open]'))return;const c=X.CURT;if(c==='today'){if(rowSee)draw()}else if(c==='stats'||c==='awards'){peek();if(c==='stats'&&$('fosaw')&&!$('fosaw').hidden)sawDraw()}}},85)};
 function init(b){if(X)return;X=b;for(const k in SK)X.SKIN['fo'+k]=SK[k];new IntersectionObserver(e=>{rowSee=e[0].isIntersecting},{rootMargin:'60px'}).observe($('focv0'));start()}
-return{init,snd,LV,tag,words,draw,land,inPlace,tabs,day,unsay,remind,home,homeKey,held,hit,save,still:still4,page,greet,open,off,news,busy,back,gateCall,T:{SCENE,scene,GATEP,gate,gateFall,GF,come,meet,win,seam,COME,MEET,WITH,FXO,ROW,hole,eye,hand,hour,puta,grid}}})();
+return{init,snd,LV,tag,words,draw,land,inPlace,tabs,day,unsay,remind,home,homeKey,held,hit,reach,grow,wide:wide4,wait:wait4,save,still:still4,page,greet,open,off,news,busy,back,gateCall,T:{SCENE,scene,GATEP,gate,gateFall,GF,come,meet,win,seam,COME,MEET,WITH,FXO,ROW,hole,eye,hand,hour,puta,grid,ray,window4,star,thr,knot,HOT}}})();
