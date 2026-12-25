@@ -4,8 +4,8 @@ const VERSION = 'ember-v292';
 const NOTES = [
   'Tap Ember: every form has a move of its own now, made for its new look',
   'Horns ram, fists slam, the volcano erupts, the Abyss turns off the light',
-  'What a form carries also moves when it eats and when a workout hits',
-  'Each of these moves has its own sound'
+  'The Phoenix burns to ash and rises again. The largest moves are at level 50',
+  'What a form carries also moves when it eats and when a workout hits, all with new sounds'
 ];
 const FILES = [
   './', './index.html', './manifest.webmanifest',
