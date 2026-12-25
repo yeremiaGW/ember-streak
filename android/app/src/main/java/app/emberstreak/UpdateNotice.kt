@@ -27,11 +27,11 @@ object UpdateNotice {
 
     fun setOn(context: Context, on: Boolean) = prefs(context).edit().putBoolean("notify", on).apply()
 
-    /** New screens are downloaded and waiting: [next] is their version number (30 is shown as 0.30), [seen] the one the person knows. */
+    /** New screens are downloaded and waiting: [next] is their version number, [seen] the one the person knows. */
     fun screens(context: Context, next: Int, seen: Int, notes: List<String>): Boolean {
         if (!due(context, "toldWeb", next.toLong(), seen.toLong())) return false
         val text = if (notes.isEmpty()) "Tap to open the new version." else notes.joinToString("\n") { "• $it" }
-        return post(context, "Version 0.$next is here", notes.firstOrNull() ?: "Tap to open the new version.", text)
+        return post(context, "Version ${WebFiles.label(next)} is here", notes.firstOrNull() ?: "Tap to open the new version.", text)
             .also { if (it) told(context, "toldWeb", next.toLong()) }
     }
 

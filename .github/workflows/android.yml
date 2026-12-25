@@ -77,17 +77,20 @@ jobs:
           name: ember-streak-apk
           path: ember-streak.apk
 
-      # People see version 29 as 0.29. The tag keeps the number of the build, because installed apps compare it.
+      # People see 29 as 0.29.0 and 291 as 0.29.1. The tag keeps the number of the build, because installed apps compare it.
       - name: Read the version of the screens inside
         id: ver
-        run: echo "web=$(grep -oE 'ember-v[0-9]+' sw.js | head -1 | grep -oE '[0-9]+$')" >> "$GITHUB_OUTPUT"
+        run: |
+          n=$(grep -oE 'ember-v[0-9]+' sw.js | head -1 | grep -oE '[0-9]+$')
+          if [ "$n" -lt 100 ]; then name="0.$n.0"; else name="$((n / 1000)).$((n % 1000 / 10)).$((n % 10))"; fi
+          echo "name=$name" >> "$GITHUB_OUTPUT"
 
       - name: Publish it as a release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: android-v${{ github.run_number }}
           target_commitish: ${{ github.sha }}
-          name: Ember Streak 0.${{ steps.ver.outputs.web }} for Android (build ${{ github.run_number }})
+          name: Ember Streak ${{ steps.ver.outputs.name }} for Android (build ${{ github.run_number }})
           draft: true
           files: ember-streak.apk
           body: |

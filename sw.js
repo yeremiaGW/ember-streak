@@ -1,12 +1,11 @@
 // Ember Streak offline cache. Bump VERSION whenever any file below changes.
-const VERSION = 'ember-v29';
+const VERSION = 'ember-v291';
 // What the update pop-up and the Android notification say about this version: up to five short lines.
 const NOTES = [
-  'At level 70 you climb to the gate and open it with your own fingers',
-  'Level 70 is no longer the end: four visitors wait behind it',
-  'Five more forms, each with its own words, moves and song',
-  'A new opening that begins where the story begins, and a new gate',
-  'Zoom in, and only Ember comes closer'
+  'Tap Ember: every form has a move of its own now, made for its new look',
+  'Horns ram, fists slam, the volcano erupts, the Abyss turns off the light',
+  'What a form carries also moves when it eats and when a workout hits',
+  'Each of these moves has its own sound'
 ];
 const FILES = [
   './', './index.html', './manifest.webmanifest',

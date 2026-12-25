@@ -205,6 +205,9 @@ class WebFiles(private val context: Context, private val base: String = BASE, pr
 
         fun versionOf(sw: String?): String? = VERSION_RE.find(sw ?: "")?.groupValues?.get(1)
 
+        /** What people see for that number: 0.29.0 for 29, and since then 0.29.1 for 291. */
+        fun label(n: Int): String = if (n < 100) "0.$n.0" else "${n / 1000}.${n % 1000 / 10}.${n % 10}"
+
         /** The number a version name ends with: 20 for ember-v20, -1 when there is none. */
         fun number(version: String?): Int = NUM_RE.find(version ?: "")?.groupValues?.get(1)?.toIntOrNull() ?: -1
 

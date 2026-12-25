@@ -45,6 +45,11 @@ class UpdateTest {
     fun theWebsiteFileIsRead() {
         assertEquals("ember-v21", WebFiles.versionOf(sw))
         assertEquals(21, WebFiles.number("ember-v21"))
+        assertEquals(291, WebFiles.number("ember-v291"))
+        assertEquals("0.29.0", WebFiles.label(29))
+        assertEquals("0.29.1", WebFiles.label(291))
+        assertEquals("0.30.0", WebFiles.label(300))
+        assertEquals("1.0.0", WebFiles.label(1000))
         assertEquals(-1, WebFiles.number(null))
         assertEquals(listOf("index.html", "icons/icon-192.png"), WebFiles.filesIn(sw))
         assertEquals(listOf("A first thing", "Ember's second thing"), WebFiles.notesIn(sw))
